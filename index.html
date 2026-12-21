@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J. Lee | Strategist — US markets in 60 seconds a day</title>
+<meta name="description" content="Free trade journal and budget starters, practical investing playbooks, and the All-Access Pass from J. Lee | Strategist (@JLeeDigitalLab).">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23181A1F'/%3E%3Ctext x='50' y='64' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='44' fill='%23E7C27A'%3EJL%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#FAF7F0;
+    --cream-deep:#F3EEE2;
+    --ink:#181A1F;
+    --ink-soft:#3B3E44;
+    --muted:#5B616A;
+    --line:#DCD4C1;
+    --terra:#B84A24;
+    --terra-dark:#8C3517;
+    --green:#1E7A5F;
+    --green-dark:#155C47;
+    --gold:#E7C27A;
+    --card:#FFFDF9;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans KR",Arial,sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{
+    max-width:660px;
+    margin:0 auto;
+    padding:26px 20px 44px;
+  }
+
+  /* ---------- Header ---------- */
+  .hero{
+    padding:8px 0 24px;
+    border-bottom:1.5px solid var(--line);
+  }
+  .brand-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .mark{
+    width:66px;
+    height:66px;
+    flex:0 0 66px;
+    display:block;
+  }
+  .name{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:29px;
+    line-height:1.15;
+    letter-spacing:-0.3px;
+    font-weight:700;
+  }
+  .name .bar{color:var(--terra);font-weight:400;margin:0 2px;}
+  .handle{
+    display:inline-block;
+    margin-top:2px;
+    font-size:16.5px;
+    font-weight:600;
+    color:var(--green);
+  }
+  .handle:hover{text-decoration:underline;}
+  .tagline{
+    margin:20px 0 0;
+    font-size:22px;
+    line-height:1.4;
+    font-weight:700;
+    letter-spacing:-0.2px;
+  }
+  .tagline .beat{color:var(--terra);}
+  .sub{
+    margin:8px 0 0;
+    color:var(--muted);
+    font-size:17px;
+    font-weight:500;
+  }
+
+  /* ---------- Sections ---------- */
+  section{margin-top:32px;}
+  .eyebrow{
+    margin:0 0 4px;
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:0.09em;
+    text-transform:uppercase;
+    color:var(--terra);
+  }
+  h2{
+    margin:0 0 14px;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:26px;
+    line-height:1.25;
+    letter-spacing:-0.2px;
+  }
+
+  /* ---------- Cards ---------- */
+  .card{
+    display:block;
+    position:relative;
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:16px;
+    padding:18px 18px 16px;
+    margin-top:12px;
+    box-shadow:0 1px 0 rgba(24,26,31,0.03);
+    transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover,.card:focus-visible{
+    border-color:var(--green);
+    box-shadow:0 6px 18px rgba(24,26,31,0.08);
+    outline:none;
+  }
+  .card-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:0.04em;
+    color:var(--green-dark);
+  }
+  .tag.warm{color:var(--terra-dark);}
+  .price{
+    flex:0 0 auto;
+    font-size:17px;
+    font-weight:800;
+    color:var(--ink);
+    background:var(--cream-deep);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:2px 12px;
+    white-space:nowrap;
+  }
+  .card h3{
+    margin:6px 0 4px;
+    font-size:21px;
+    line-height:1.3;
+    font-weight:800;
+    letter-spacing:-0.1px;
+  }
+  .card p{
+    margin:0;
+    font-size:16.5px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+  .cta{
+    display:inline-block;
+    margin-top:12px;
+    font-size:17.5px;
+    font-weight:800;
+    color:var(--terra-dark);
+  }
+  .card .cta::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:16px;
+  }
+
+  /* ---------- All-Access featured card ---------- */
+  .card.featured{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--cream);
+    padding:22px 20px 20px;
+    box-shadow:0 10px 26px rgba(24,26,31,0.18);
+  }
+  .card.featured:hover,.card.featured:focus-visible{
+    border-color:var(--gold);
+  }
+  .card.featured .tag{
+    color:var(--gold);
+  }
+  .card.featured .price{
+    background:rgba(250,247,240,0.10);
+    border-color:rgba(250,247,240,0.28);
+    color:var(--cream);
+  }
+  .card.featured h3{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:27px;
+    margin-top:8px;
+  }
+  .card.featured p{
+    color:#C9CDD4;
+    font-size:17px;
+  }
+  .card.featured .cta{
+    color:var(--gold);
+    font-size:18px;
+  }
+  .featured-list{
+    margin:14px 0 0;
+    padding:0;
+    list-style:none;
+    display:grid;
+    gap:6px;
+  }
+  .featured-list li{
+    position:relative;
+    padding-left:22px;
+    font-size:16.5px;
+    color:#E4E6EA;
+  }
+  .featured-list li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:8px;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--gold);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:38px;
+    padding-top:22px;
+    border-top:1.5px solid var(--line);
+  }
+  .x-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    background:var(--ink);
+    color:var(--cream);
+    border-radius:14px;
+    padding:14px 18px;
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:-0.1px;
+  }
+  .x-btn:hover,.x-btn:focus-visible{
+    background:#000;
+    outline:none;
+  }
+  .x-btn svg{width:22px;height:22px;flex:0 0 22px;}
+  .fine{
+    margin:14px 0 0;
+    font-size:16px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+  .fine strong{color:var(--ink-soft);}
+  .copy{
+    margin:8px 0 0;
+    font-size:16px;
+    color:var(--muted);
+  }
+
+  @media (min-width:560px){
+    .wrap{padding:36px 24px 52px;}
+    .name{font-size:32px;}
+    .tagline{font-size:24px;}
+    .card{padding:20px 22px 18px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card{transition:none;}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="brand-row">
+      <svg class="mark" viewBox="0 0 100 100" role="img" aria-label="J. Lee monogram">
+        <circle cx="50" cy="50" r="48" fill="#181A1F"/>
+        <circle cx="50" cy="50" r="42.5" fill="none" stroke="#2E3138" stroke-width="1.5"/>
+        <text x="50" y="63" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="42" letter-spacing="-2" fill="#E7C27A">JL</text>
+      </svg>
+      <div>
+        <h1 class="name">J. Lee <span class="bar">|</span> Strategist</h1>
+        <a class="handle" href="https://x.com/JLeeDigitalLab" rel="noopener">@JLeeDigitalLab</a>
+      </div>
+    </div>
+    <p class="tagline">US markets in 60 seconds a day. <span class="beat">30s pre-market. 30s close.</span></p>
+    <p class="sub">Visual data charts &amp; practical playbooks — plus a free trade journal to start.</p>
+  </header>
+
+  <section aria-labelledby="free-title">
+    <p class="eyebrow">Free Resources</p>
+    <h2 id="free-title">Start with the free tools</h2>
+
+    <a class="card" href="https://payhip.com/b/hQm2s" rel="noopener">
+      <span class="card-top">
+        <span class="tag">FREE STARTER</span>
+        <span class="price">$0</span>
+      </span>
+      <h3>1-Page Trade Review &amp; 30-Trade Journal</h3>
+      <p>One-page review sheet plus a 30-trade Excel journal to log entries, exits and lessons.</p>
+      <span class="cta">Get the free journal →</span>
+    </a>
+
+    <a class="card" href="https://payhip.com/b/b7u9m" rel="noopener">
+      <span class="card-top">
+        <span class="tag">FREE EXCEL STARTER</span>
+        <span class="price">$0</span>
+      </span>
+      <h3>2027 Budget: The 15-Minute Setup</h3>
+      <p>A quick-setup budget workbook with three ready-to-use Excel sheets.</p>
+      <span class="cta">Get the free budget starter →</span>
+    </a>
+  </section>
+
+  <section aria-labelledby="featured-title">
+    <p class="eyebrow">Featured Playbooks &amp; All-Access</p>
+    <h2 id="featured-title">Go deeper</h2>
+
+    <a class="card featured" href="https://payhip.com/b/WSb7x" rel="noopener">
+      <span class="card-top">
+        <span class="tag">BEST VALUE</span>
+        <span class="price">$14.99/mo · $99/yr</span>
+      </span>
+      <h3>All-Access Pass</h3>
+      <p>25 guides &amp; kits in one pass — every playbook, workbook and toolkit.</p>
+      <ul class="featured-list">
+        <li>25 paid guides &amp; Excel kits</li>
+        <li>Every new release while your pass is active</li>
+      </ul>
+      <span class="cta">Explore the All-Access Pass →</span>
+    </a>
+
+    <a class="card" href="https://payhip.com/b/MJSpx" rel="noopener">
+      <span class="card-top">
+        <span class="tag warm">THE LEGENDS PLAYBOOK · VOL. 1</span>
+        <span class="price">$4.99</span>
+      </span>
+      <h3>The Legends Playbook — Vol. 1: Warren Buffett</h3>
+      <p>Book plus a 13-sheet Excel kit on patience, cash and compounding.</p>
+      <span class="cta">View Vol. 1 →</span>
+    </a>
+
+    <a class="card" href="https://payhip.com/b/FGdkc" rel="noopener">
+      <span class="card-top">
+        <span class="tag warm">THE LEGENDS PLAYBOOK · VOL. 5</span>
+        <span class="price">$9.99</span>
+      </span>
+      <h3>The Legends Playbook — Vol. 5: John Bogle</h3>
+      <p>Book plus a 12-sheet cost &amp; allocation kit on index funds and staying the course.</p>
+      <span class="cta">View Vol. 5 →</span>
+    </a>
+  </section>
+
+  <footer>
+    <a class="x-btn" href="https://x.com/JLeeDigitalLab" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      Follow @JLeeDigitalLab on X
+    </a>
+    <p class="fine"><strong>Not investment advice.</strong> For education only. Prices in USD; store links open on Payhip.</p>
+    <p class="copy">© 2026 J. Lee | Strategist</p>
+  </footer>
+
+</main>
+</body>
+</html>
