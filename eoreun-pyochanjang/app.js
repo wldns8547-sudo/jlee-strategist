@@ -408,10 +408,11 @@
     ctx.lineWidth = r * 0.028;
     ctx.beginPath(); ctx.arc(0, 0, r * 0.83, 0, Math.PI * 2); ctx.stroke();
 
-    const ring = '어른의 표창장 · 2026 ·';
-    const total = Math.PI * 2 * 0.80;
+    // 위쪽 둘레: 어른의 표창장 (글자는 바깥을 향해 바로 서게)
+    const ring = '어른의 표창장';
+    const total = Math.PI * 2 * 0.40;
     const start = -Math.PI / 2 - total / 2;
-    setFont(ctx, 700, Math.round(r * 0.168), C.serif);
+    setFont(ctx, 700, Math.round(r * 0.185), C.serif);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const rad = r * 0.70;
@@ -424,8 +425,11 @@
       ctx.restore();
     }
 
-    setFont(ctx, 700, Math.round(r * 0.60), C.serif);
-    ctx.fillText('賞', 0, r * 0.03);
+    // 가운데 賞, 아래 2026
+    setFont(ctx, 700, Math.round(r * 0.54), C.serif);
+    ctx.fillText('賞', 0, -r * 0.03);
+    setFont(ctx, 700, Math.round(r * 0.16), C.serif);
+    ctx.fillText('2026', 0, r * 0.37);
     ctx.restore();
   }
 
@@ -560,7 +564,9 @@
     y += 22;
     setFont(ctx, 700, 20, C.sans);
     ctx.fillStyle = C.accent;
-    ctx.fillText('2 0 2 6 년 의  당 신 에 게', CW / 2, y);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '7px';
+    ctx.fillText('2026년의 당신에게', CW / 2, y);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
     y += 40;
     setFont(ctx, 700, 33, C.serif);
     ctx.fillStyle = C.ink;
@@ -600,7 +606,7 @@
 
     // 각주
     ctx.textAlign = 'center';
-    setFont(ctx, 400, 20, C.sans);
+    setFont(ctx, 400, 22, C.sans);
     ctx.fillStyle = C.muted;
     ctx.fillText('※ 이 표창장은 공식 문서가 아니라, 마음에 남기려고 만든 기록입니다.', CW / 2, 1526);
   }
@@ -671,7 +677,12 @@
       const p = b64d(decodeURIComponent(m[1]));
       resetState('self');
       applyPayload(p);
-      S.received = true;
+      let mine = false;
+      try {
+        const last = JSON.parse(localStorage.getItem('eoreun-pyochanjang:last') || 'null');
+        if (last && JSON.stringify(last) === JSON.stringify(p)) mine = true;
+      } catch (e) {}
+      S.received = !mine;
       showResult();
       return true;
     } catch (e) {
@@ -730,7 +741,8 @@
     }));
 
     $('brand-home').addEventListener('click', () => {
-      if ($('screen-result').hidden === false && !S.received) { /* keep state, go intro */ }
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+      resetState('self');
       goIntro();
     });
 
