@@ -411,8 +411,8 @@
     // 위쪽 둘레: 어른의 표창장 (글자는 바깥을 향해 바로 서게)
     const ring = '어른의 표창장';
     const total = Math.PI * 2 * 0.40;
-    const start = -Math.PI / 2 - total / 2;
-    setFont(ctx, 700, Math.round(r * 0.185), C.serif);
+    const start = -total / 2; // 0 = 맨 위 (rotate(0) 뒤 translate(0,-rad))
+    setFont(ctx, 700, Math.round(r * 0.20), C.serif);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const rad = r * 0.70;
