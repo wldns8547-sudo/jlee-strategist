@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>어른의 표창장 — 2026년 수고한 당신에게, 아무도 안 준 표창장</title>
+  <meta name="description" content="2026년 가장 버거웠던 일 몇 가지를 고르면, 1분 만에 당신 이름의 표창장이 완성됩니다. 무료 · 로그인 없음 · 저장해서 소장하거나 수고한 누군가에게 보내 주세요.">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="어른의 표창장 — 2026년 수고한 당신에게">
+  <meta property="og:description" content="올해 가장 버거웠던 일을 고르면, 2026년의 당신 이름으로 표창장이 발급됩니다. 1분 · 무료 · 로그인 없음.">
+  <meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/eoreun-pyochanjang/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-head">
+    <div class="wrap site-head__inner">
+      <button class="brand" id="brand-home" type="button" aria-label="어른의 표창장 처음으로">
+        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="none" stroke="#A63B2A" stroke-width="3.2"/>
+          <circle cx="32" cy="32" r="23.5" fill="none" stroke="#A63B2A" stroke-width="1.2"/>
+          <text x="32" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#A63B2A" font-family="'Nanum Myeongjo', serif">賞</text>
+        </svg>
+        <span class="brand__name">어른의 표창장</span>
+      </button>
+      <nav class="site-head__nav" aria-label="안내">
+        <a href="#about">만드는 법</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 0. 인트로 -->
+    <section id="screen-intro" class="screen" aria-labelledby="intro-title">
+      <div class="wrap hero">
+        <div class="hero__text">
+          <p class="eyebrow">2026. 12. 22. · 1분이면 끝나는 연말 의식</p>
+          <h1 id="intro-title">2026년 수고한 당신에게,<br><em>아무도 안 준</em> 표창장</h1>
+          <p class="lead">올해 가장 버거웠던 일 몇 가지를 고르면,<br class="br-wide">
+            1분 만에 당신 이름의 표창장이 완성됩니다.<br>
+            저장해서 소장하거나, 수고한 누군가에게 보내 주세요.</p>
+          <div class="cta-row">
+            <button class="btn btn--primary btn--lg" id="btn-start-self" type="button">내 표창장 받기 <span aria-hidden="true">→</span></button>
+            <button class="btn btn--ghost btn--lg" id="btn-start-other" type="button">누군가에게 보내기</button>
+          </div>
+          <ul class="mini-facts" aria-label="이용 안내">
+            <li>무료</li>
+            <li>로그인 없음</li>
+            <li>입력한 내용은 내 기기에만</li>
+          </ul>
+          <button id="btn-resume" class="resume-link" type="button" hidden>이전에 받은 표창장 다시 보기</button>
+        </div>
+        <figure class="hero__art">
+          <img src="assets/hero.webp" width="1152" height="864" alt="눈 내리는 창가 책상 위, 붉은 리본으로 묶인 표창장과 김이 오르는 차, 잠든 고양이" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 1. 이름 -->
+    <section id="screen-step1" class="screen step" aria-labelledby="s1-title" hidden>
+      <div class="wrap step__wrap">
+        <div class="step__bar">
+          <button class="back" type="button" data-back="intro">← 처음으로</button>
+          <div class="dots" aria-hidden="true"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+          <span class="step__count">1 / 3</span>
+        </div>
+        <p class="step__kicker" id="s1-kicker">나에게 주는 표창장</p>
+        <h2 class="step__title" id="s1-title">표창장에 새길 이름은?</h2>
+        <p class="step__sub">이름·닉네임·호칭 무엇이든 좋아요. 표창장에 그대로 인쇄됩니다.</p>
+
+        <div class="field">
+          <label for="inp-name" id="lbl-name">받는 분</label>
+          <input id="inp-name" type="text" maxlength="12" placeholder="예: 지운, 엄마, 팀장님" autocomplete="off" enterkeyhint="next">
+        </div>
+        <div class="field" id="from-field" hidden>
+          <label for="inp-from">보내는 사람 <span class="opt">선택</span></label>
+          <input id="inp-from" type="text" maxlength="12" placeholder="예: 지운, 아들" autocomplete="off">
+        </div>
+
+        <div class="step__actions">
+          <button class="btn btn--primary btn--lg" id="btn-s1-next" type="button" disabled>다음</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 해낸 일 -->
+    <section id="screen-step2" class="screen step" aria-labelledby="s2-title" hidden>
+      <div class="wrap step__wrap">
+        <div class="step__bar">
+          <button class="back" type="button" data-back="step1">← 이전</button>
+          <div class="dots" aria-hidden="true"><span class="dot done"></span><span class="dot on"></span><span class="dot"></span></div>
+          <span class="step__count">2 / 3</span>
+        </div>
+        <h2 class="step__title" id="s2-title">2026년, 어떤 일을 해냈나요?</h2>
+        <p class="step__sub">가장 버거웠거나, 가장 자랑스러운 일을 <strong>최대 3개</strong>까지.<br>
+          고르지 않으면 ‘한 해를 무사히 넘겼다’가 새겨집니다.</p>
+
+        <div class="tabs" role="tablist" aria-label="분야" id="cat-tabs"></div>
+        <div class="chips" id="deed-chips" role="group" aria-label="해낸 일 고르기"></div>
+
+        <p class="picked" id="deed-picked" aria-live="polite"></p>
+
+        <div class="step__actions step__actions--split">
+          <button class="btn btn--primary btn--lg" id="btn-s2-next" type="button">다음</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 한마디 + 2027 허락 -->
+    <section id="screen-step3" class="screen step" aria-labelledby="s3-title" hidden>
+      <div class="wrap step__wrap">
+        <div class="step__bar">
+          <button class="back" type="button" data-back="step2">← 이전</button>
+          <div class="dots" aria-hidden="true"><span class="dot done"></span><span class="dot done"></span><span class="dot on"></span></div>
+          <span class="step__count">3 / 3</span>
+        </div>
+        <h2 class="step__title" id="s3-title">2026년의 당신에게, 한마디</h2>
+        <p class="step__sub">표창장 가운데에 작게 새겨집니다. 비워 두어도 괜찮아요.</p>
+
+        <div class="field">
+          <label for="inp-msg">스스로에게 건넬 한마디 <span class="opt">선택</span></label>
+          <textarea id="inp-msg" maxlength="40" rows="2" placeholder="예: 그동안 정말 고생했어."></textarea>
+          <div class="counter"><span id="msg-count">0</span> / 40</div>
+        </div>
+
+        <h3 class="subhead">2027년, 나에게 허락할 한 가지 <span class="opt">선택</span></h3>
+        <div class="chips chips--wish" id="wish-chips" role="group" aria-label="2027년의 허락 고르기"></div>
+
+        <div class="step__actions">
+          <button class="btn btn--primary btn--lg" id="btn-issue" type="button">표창장 받기 <span aria-hidden="true">✳</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 결과 -->
+    <section id="screen-result" class="screen result" aria-labelledby="result-title" hidden>
+      <div class="wrap">
+        <div class="recv-banner" id="recv-banner" hidden>
+          <p id="recv-text"></p>
+          <button class="btn btn--small" id="btn-recv-mine" type="button">나도 한 장 받기</button>
+        </div>
+
+        <h2 class="sr-only" id="result-title">표창장이 완성되었습니다</h2>
+
+        <div class="result-grid">
+          <div class="cert-holder" id="cert-holder">
+            <canvas id="cert-canvas" width="1200" height="1600" role="img" aria-label="2026년 어른의 표창장"></canvas>
+          </div>
+
+          <div class="result-side">
+            <p class="ai-kicker">2026년의 당신에게</p>
+            <p class="ai-line" id="result-ai-line"></p>
+            <button class="btn btn--small btn--ghost" id="btn-reroll" type="button">다른 한마디 보기</button>
+
+            <div class="actions">
+              <button class="btn btn--primary btn--lg" id="btn-save" type="button">표창장 이미지로 저장</button>
+              <button class="btn btn--lg" id="btn-print" type="button">인쇄하기</button>
+              <button class="btn btn--lg" id="btn-share" type="button">보낼 링크 복사</button>
+              <button class="btn btn--ghost" id="btn-again" type="button">처음부터 다시</button>
+            </div>
+
+            <p class="fineprint">저장한 이미지는 이 기기의 ‘다운로드’ 폴더에 들어갑니다.<br>
+              이름과 한마디는 어디에도 전송되지 않고, 이 브라우저 안에서만 쓰입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 만드는 법 -->
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <p class="eyebrow">HOW IT'S MADE</p>
+        <h2 id="about-title">어떻게 만든 표창장인가요?</h2>
+
+        <ul class="about-grid">
+          <li>
+            <h3>문장 <span class="tag">AI + 사람</span></h3>
+            <p>AI(Claude)가 2026년의 흔한 하루들을 붙잡아 32개의 ‘해낸 일’과 위로의 한마디 초안을 쓰고, 사람이 실제 사람들이 쓰는 말투로 고르고 다듬었습니다. 당신이 고른 조합이 표창장의 내용을 만듭니다.</p>
+          </li>
+          <li>
+            <h3>그림 <span class="tag">생성형 이미지 AI</span></h3>
+            <p>생성형 이미지 AI가 「눈 내리는 밤, 책상 위의 표창장」을 그렸습니다. 표지와 표창장 테두리·인장은 코드로 그려 화면과 저장 이미지가 똑같이 나옵니다.</p>
+          </li>
+          <li>
+            <h3>발급 <span class="tag">브라우저 안에서</span></h3>
+            <p>서버도 회원가입도 없습니다. 표창장은 당신의 브라우저 안에서 그려지고, 링크를 보내기 전까지 이름과 한마디는 어디에도 저장·전송되지 않습니다.</p>
+          </li>
+          <li>
+            <h3>사람이 한 일 <span class="tag">기획 · 검수</span></h3>
+            <p>문장 32종·허락 8종·한마디 16종의 선별과 표창장 서식, ‘남의 표창을 사칭하지 않는다’는 규칙, 15·16세도 읽기 쉬운 낱말을 사람이 정했습니다.</p>
+          </li>
+        </ul>
+
+        <p class="disclaimer">※ 어른의 표창장은 공식 기관의 문서가 아닙니다. 어떤 자격이나 상도 부여하지 않으며, 2026년을 보낸 마음을 남기려고 만든 기록입니다.</p>
+        <p class="madeby">만든 사람 이지운 · 2026.12.22 · <span id="about-booth">첫선 AI 창작·메이커 등단전 출품작</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__inner">
+      <span>어른의 표창장 · 2026</span>
+      <span>무료 · 광고 없음 · 로그인 없음</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
