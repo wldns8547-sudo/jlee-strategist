@@ -5,21 +5,21 @@
 
 @font-face {
   font-family: "Pretendard";
-  src: url("assets/fonts/Pretendard-Regular.woff2") format("woff2");
+  src: url("assets/fonts/Pretendard-Regular.woff2?v=3") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Pretendard";
-  src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2");
+  src: url("assets/fonts/Pretendard-Bold.woff2?v=3") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Nanum Myeongjo";
-  src: url("assets/fonts/NanumMyeongjo-Bold.woff2") format("woff2");
+  src: url("assets/fonts/NanumMyeongjo-Bold.woff2?v=3") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
