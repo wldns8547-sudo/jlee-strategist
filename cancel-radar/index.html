@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancel Radar — Free Demo · Find Hidden Subscriptions in Your Statement · $9 One-Time</title>
+<meta name="description" content="Drop a CSV or OFX bank statement and find recurring subscriptions in your browser. No bank login, no upload (connect-src 'none'). Cancel-by dates, .ics reminders, email templates. Free demo; Pro is a one-time $9 with the full report, bulk .ics and audit CSV.">
+<meta name="robots" content="index,follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Ctext x='32' y='42' font-size='24' text-anchor='middle' fill='%23FAF7F0' font-family='Georgia,serif' font-weight='700'%3ECR%3C/text%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   Cancel Radar — subscription statement audit
+   Free demo = built from this file with pro-only blocks stripped.
+   ========================================================================== */
+:root{
+  --bg:#FAF7F0;
+  --surface:#FFFFFF;
+  --surface-2:#F3EEE2;
+  --surface-3:#FCFAF5;
+  --ink:#111318;
+  --ink-2:#33373F;
+  --muted:#6B6659;
+  --line:#E6DDCD;
+  --line-2:#D3C8B3;
+  --accent:#0E7A5F;
+  --accent-strong:#0A5A46;
+  --accent-soft:#E1F1EB;
+  --ok:#1C6440;
+  --ok-soft:#E2F0E8;
+  --warn:#8A4B08;
+  --warn-soft:#F8EAD6;
+  --danger:#9A2B2B;
+  --danger-soft:#F8E3E0;
+  --focus:#0E7A5F;
+  --shadow:0 1px 2px rgba(17,19,24,.05), 0 10px 30px rgba(17,19,24,.06);
+  --radius:14px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","Pretendard",sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman","Liberation Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+[hidden]{display:none !important}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent-strong)}
+code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);border-radius:4px;padding:1px 5px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 28px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- truth strip ---------- */
+.truth-bar{background:var(--ink);color:#EFEAE0;font-size:12.5px}
+.truth-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:6px 22px;min-height:34px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.truth-bar b{color:#fff;font-weight:700}
+.truth-bar .cmp{color:#A9A294}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(250,247,240,.93);backdrop-filter:saturate(1.1) blur(10px);-webkit-backdrop-filter:saturate(1.1) blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:6px}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--ink);color:#FAF7F0;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.01em;flex:none}
+.brand-mark.sm{width:26px;height:26px;border-radius:7px;font-size:11.5px}
+.brand-name{font-family:var(--serif);font-size:17.5px;font-weight:700;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+.brand-sub{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:1px;white-space:nowrap}
+.top-spacer{flex:1}
+.saved{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
+.saved i{width:7px;height:7px;border-radius:50%;background:#2F8B57;display:inline-block;flex:none}
+.ver-pill{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:750;border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;color:var(--muted);white-space:nowrap}
+.ver-pill.pro{border-color:var(--ink);color:var(--ink);background:var(--surface)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;border:1px solid transparent;padding:0 15px;height:38px;font-weight:650;font-size:13.5px;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+.btn-primary{background:var(--ink);color:#FAF7F0;border-color:var(--ink)}
+.btn-primary:hover{background:#262A33;border-color:#262A33}
+.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-accent:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn-outline{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-outline:hover{background:var(--surface-2)}
+.btn-soft{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
+.btn-soft:hover{background:var(--surface-2)}
+.btn-sm{height:32px;padding:0 11px;font-size:12.5px;border-radius:8px}
+.btn-xs{height:26px;padding:0 9px;font-size:11.5px;border-radius:7px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,392px);gap:44px;align-items:start;padding:30px 0 22px}
+.eyebrow{font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:750;color:var(--accent-strong)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.3vw,46px);line-height:1.05;letter-spacing:-.022em;margin:10px 0 12px}
+.hero-lead{font-size:15px;color:var(--ink-2);max-width:64ch}
+.trust{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;list-style:none;padding:0}
+.trust li{font-size:12px;font-weight:600;border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:4px 10px;color:var(--ink-2)}
+.trust li::before{content:"✓ ";color:var(--ok);font-weight:800}
+
+/* ---------- price card ---------- */
+.price-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;box-shadow:var(--shadow)}
+.price-card h3{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:750}
+.price-top{display:flex;align-items:baseline;gap:9px;margin-top:6px}
+.price-num{font-family:var(--serif);font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.price-note{font-size:12.5px;color:var(--muted);line-height:1.3}
+.price-list{list-style:none;padding:0;margin:10px 0 14px;font-size:12.8px;color:var(--ink-2);display:grid;gap:5px;line-height:1.4}
+.price-list li{display:flex;gap:8px}
+.price-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:6.5px;flex:none}
+.price-list li.pro-add::before{background:var(--ink)}
+.price-card .btn{width:100%}
+.price-fine{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.price-fine.cmp-note{border-top:1px solid var(--line);padding-top:8px}
+.pc-ok{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.pc-ok .dot{width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.price-card.pro{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+
+/* ---------- dropzone ---------- */
+.drop-section{padding:2px 0 8px}
+.dropzone{border:1.5px dashed var(--line-2);background:var(--surface);border-radius:16px;padding:26px 24px 22px;text-align:center;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease}
+.dropzone:hover,.dropzone:focus-visible,.dropzone.drag{border-color:var(--accent);background:#FDFCF8;box-shadow:0 0 0 4px var(--accent-soft)}
+.dropzone.drag{border-style:solid}
+.dz-icon{width:56px;height:56px;margin:0 auto 10px;border-radius:14px;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center}
+.dropzone h2{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.01em}
+.dz-lead{font-size:13.5px;color:var(--ink-2);margin-top:5px;max-width:70ch;margin-left:auto;margin-right:auto}
+.dz-pick{color:var(--accent-strong);font-weight:650}
+.dz-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px;margin-top:14px}
+.dz-privacy{font-size:12px;color:var(--muted);max-width:52ch;text-align:left;line-height:1.45}
+.fmt-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.fmt-chips span{font-size:11px;font-weight:650;letter-spacing:.02em;color:var(--muted);border:1px solid var(--line);background:var(--surface-3);border-radius:999px;padding:3px 9px}
+.drop-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.dm-file{display:flex;align-items:center;gap:10px;min-width:0}
+.dm-ic{width:32px;height:32px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;color:var(--ink-2);flex:none}
+.dm-file b{display:block;font-size:13.5px;overflow-wrap:anywhere}
+.dm-file span{display:block;font-size:12px;color:var(--muted)}
+.dm-actions{display:flex;gap:7px;flex-wrap:wrap}
+.error-box{margin-top:10px;border:1px solid #E4BEBE;background:var(--danger-soft);color:var(--danger);border-radius:11px;padding:11px 14px;font-size:13px;line-height:1.45}
+.error-box b{display:block;font-size:13.5px}
+
+/* ---------- summary ---------- */
+#results{padding-bottom:56px}
+.summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin-top:18px;box-shadow:var(--shadow)}
+.big-number{font-family:var(--serif);font-size:clamp(40px,5vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.big-number span{font-size:.34em;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:4px}
+.sum-sub{font-size:13px;color:var(--muted);margin-top:8px}
+.sum-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{border:1px solid var(--line);background:var(--surface-3);border-radius:11px;padding:10px 12px;min-width:0}
+.stat span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:var(--muted);line-height:1.3}
+.stat b{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.analysis-note{font-size:12px;color:var(--muted);margin:9px 2px 0;line-height:1.5}
+.analysis-note b{color:var(--ink-2)}
+
+/* ---------- panels ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;margin-top:16px}
+.panel-head{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+.panel-head.wrap-head{align-items:center}
+.panel-head h2{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-.01em}
+.panel-sub{font-size:12px;color:var(--muted);line-height:1.4}
+.tool-row{display:flex;gap:7px;flex-wrap:wrap}
+
+/* ---------- timeline ---------- */
+.timeline{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.tl-cell{border:1px solid var(--line);background:var(--surface-3);border-radius:10px;padding:8px 8px 9px;min-width:0;min-height:92px;display:flex;flex-direction:column;gap:4px}
+.tl-cell.now{border-color:var(--accent);background:var(--accent-soft)}
+.tl-month{font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.tl-cell.now .tl-month{color:var(--accent-strong)}
+.tl-amt{font-size:13.5px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.tl-dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto}
+.tl-dot{width:7px;height:7px;border-radius:50%;display:block}
+.tl-more{font-size:9.5px;color:var(--muted);font-weight:700}
+.tl-empty{font-size:11px;color:var(--muted);margin-top:auto}
+
+/* ---------- subscription rows ---------- */
+.sub-list{display:grid;gap:10px}
+.sub{border:1px solid var(--line);background:var(--surface-3);border-radius:13px;overflow:hidden}
+.sub-top{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 14px}
+.mono{width:40px;height:40px;border-radius:10px;background:var(--c,#33373F);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:17px;flex:none;letter-spacing:.01em}
+.sub-id{min-width:0}
+.sub-name{font-size:15.5px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.25}
+.sub-meta{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+.sub-meta b{color:var(--ink-2);font-weight:650}
+.sub-amt{text-align:right;white-space:nowrap}
+.sub-amt b{display:block;font-size:16.5px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sub-amt span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.sub-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.flag{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:2px 6px;line-height:1.4;white-space:nowrap}
+.flag-up{background:var(--danger-soft);color:var(--danger)}
+.flag-dup{background:var(--warn-soft);color:var(--warn)}
+.flag-cad{background:var(--surface-2);color:var(--ink-2)}
+.flag-due{background:var(--accent-soft);color:var(--accent-strong)}
+.dday{font-weight:750;color:var(--accent-strong)}
+.dday.soon{color:var(--danger)}
+
+.playbook{border-top:1px solid var(--line);background:var(--surface);padding:14px 16px 16px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,.85fr);gap:18px}
+.playbook[hidden]{display:none}
+.play-col h4{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.steps{padding-left:0;list-style:none;counter-reset:st;display:grid;gap:6px;font-size:12.8px;line-height:1.45;color:var(--ink-2)}
+.steps li{display:flex;gap:8px;counter-increment:st}
+.steps li::before{content:counter(st);flex:none;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:10.5px;font-weight:750;display:grid;place-items:center;margin-top:1px}
+.trap{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:7px 9px;margin-top:8px;line-height:1.45}
+.play-link{font-size:11.5px;font-weight:650}
+.copybox{font-family:var(--mono);font-size:11.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface-3);border:1px solid var(--line);border-radius:9px;padding:10px 11px;margin:0;color:var(--ink-2);max-height:260px;overflow:auto}
+.checklist{list-style:none;padding:0;display:grid;gap:5px;font-size:12.5px;line-height:1.42;color:var(--ink-2)}
+.checklist li{display:flex;gap:7px}
+.checklist li::before{content:"☐";flex:none;color:var(--accent-strong);font-size:13px;line-height:1.25}
+
+/* ---------- locked (free) ---------- */
+.locked{margin-top:12px;border:1px dashed var(--line-2);border-radius:13px;background:var(--surface-3);padding:14px 16px}
+.locked-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lock-badge{font-size:10px;letter-spacing:.12em;font-weight:800;background:var(--ink);color:#FAF7F0;border-radius:6px;padding:4px 8px;flex:none}
+.locked-copy{flex:1;min-width:220px}
+.locked-copy b{display:block;font-size:14.5px;font-weight:750}
+.locked-copy p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+/* ---------- yoy ---------- */
+.yoy{display:grid;gap:10px}
+.yoy-empty{font-size:13px;color:var(--muted);border:1px dashed var(--line-2);border-radius:11px;padding:12px 14px;background:var(--surface-3)}
+.yoy-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.yoy-stat{border:1px solid var(--line);background:var(--surface-3);border-radius:11px;padding:10px 12px}
+.yoy-stat span{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:var(--muted)}
+.yoy-stat b{display:block;font-size:19px;font-weight:750;margin-top:2px;font-variant-numeric:tabular-nums}
+.yoy-stat small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.yoy-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.yoy-table th{text-align:left;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:6px 8px;border-bottom:1px solid var(--line-2)}
+.yoy-table td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.yoy-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yoy-table tr:last-child td{border-bottom:0}
+.up{color:var(--danger);font-weight:700}
+.same{color:var(--muted)}
+
+/* ---------- history ---------- */
+.history{display:grid;gap:8px}
+.hist-empty{font-size:13px;color:var(--muted);border:1px dashed var(--line-2);border-radius:11px;padding:12px 14px;background:var(--surface-3)}
+.hist-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:var(--surface-3);font-size:12.5px;flex-wrap:wrap}
+.hist-row .when{font-weight:750;font-size:13px}
+.hist-row .nums{color:var(--muted);flex:1;min-width:180px}
+.hist-row .nums b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);background:var(--surface-3);padding:22px 0 30px;margin-top:20px}
+.foot-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.foot-top a{margin-left:8px;font-weight:650}
+.foot .fine{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:6px;max-width:120ch}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#FAF7F0;font-size:13px;font-weight:600;border-radius:10px;padding:10px 16px;box-shadow:0 10px 30px rgba(17,19,24,.25);z-index:80;max-width:min(92vw,560px);text-align:center;line-height:1.4}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:20px}
+  .summary{grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}
+  .playbook{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .playbook .play-col:last-child{grid-column:1/-1}
+  .timeline{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .wrap{padding:0 18px}
+  .sub-top{grid-template-columns:36px minmax(0,1fr) auto;gap:10px}
+  .mono{width:36px;height:36px;font-size:15px}
+  .sub-actions{grid-column:2/-1;justify-content:flex-start}
+  .sub-amt{text-align:right}
+  .sum-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .yoy-top{grid-template-columns:minmax(0,1fr)}
+  .brand-sub{display:none}
+}
+@media (max-width:620px){
+  body{font-size:15px}
+  .truth-bar{font-size:11px}
+  .truth-bar .cmp{display:none}
+  .top-in{min-height:54px;gap:7px;flex-wrap:nowrap}
+  .brand-name{font-size:15.5px}
+  .ver-pill{display:none}
+  .top .btn-sm{padding:0 9px;font-size:12px}
+  .hero{padding:20px 0 14px}
+  .hero h1{font-size:30px}
+  .hero-lead{font-size:14px}
+  .dropzone{padding:20px 14px 18px}
+  .dropzone h2{font-size:19px}
+  .dz-actions{flex-direction:column;align-items:stretch}
+  .dz-actions .btn{width:100%}
+  .dz-privacy{text-align:center;max-width:none}
+  .summary{padding:18px 16px}
+  .panel{padding:14px 14px 16px;border-radius:14px}
+  .panel-head h2{font-size:18px}
+  .timeline{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tl-cell{min-height:82px;padding:7px}
+  .sub-top{grid-template-columns:34px minmax(0,1fr);gap:8px 10px;padding:11px 12px}
+  .sub-amt{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:6px}
+  .sub-amt b{display:inline;font-size:15.5px}
+  .sub-amt span{display:inline;margin:0}
+  .sub-actions{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .sub-actions .btn{width:100%;padding:0 8px}
+  .playbook{grid-template-columns:minmax(0,1fr);padding:12px}
+  .playbook .play-col:last-child{grid-column:auto}
+  .tool-row{width:100%}
+  .tool-row .btn{flex:1}
+  .locked-inner{gap:10px}
+  .locked-inner .btn{width:100%}
+  .foot{padding:18px 0 24px}
+  .hist-row .nums{min-width:0}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HONEST PRICING / TRUTH STRIP -->
+  <div class="truth-bar">
+    <div class="wrap">
+      <span><b>$9 one-time. No subscription. No account. No bank login.</b> &nbsp;·&nbsp; 0 bytes uploaded — the page blocks every network request.</span>
+      <span class="cmp">Rocket Money: $7–14/mo + 35–60% of negotiated savings &nbsp;·&nbsp; FTC + 5 states filed a proposed $27.5M settlement (Dec 10, 2026; awaiting court approval) — Rocket Money denies the allegations</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top" aria-label="Cancel Radar home">
+        <span class="brand-mark" aria-hidden="true">CR</span>
+        <span>
+          <span class="brand-name">Cancel Radar</span><br>
+          <span class="brand-sub">Subscription statement audit</span>
+        </span>
+      </a>
+      <span class="top-spacer"></span>
+      
+      <span class="ver-pill" id="verPill">Free demo</span>
+      <a class="btn btn-outline btn-sm" href="https://payhip.com/b/GlbTx" target="_blank" rel="noopener" data-buy id="topBuy">Get Pro — $9</a>
+      <button class="btn btn-primary btn-sm" id="sampleTop" type="button">Try sample</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div>
+        <p class="eyebrow">Subscription audit · 100% in your browser</p>
+        <h1 id="heroTitle">Find the subscriptions your statement is quietly charging you for.</h1>
+        <p class="hero-lead">Drop a CSV or OFX statement you already downloaded from your bank or card. Cancel Radar reads it inside this tab, groups the repeating charges, and hands you three things a renewal date alone won't: a <b>cancel-by date</b>, an <b>.ics reminder</b> for your calendar, and a <b>cancellation email + checklist</b>. No bank login. No upload. No account.</p>
+        <ul class="trust">
+          <li>No bank login · no Plaid</li>
+          <li>0 bytes uploaded</li>
+          <li>Cancel-by .ics reminders</li>
+          <li>Email &amp; checklist templates</li>
+          <li>Works offline</li>
+        </ul>
+      </div>
+
+      <!-- free-only:start -->
+      <aside class="price-card" id="pcFree" aria-label="Pricing">
+        <h3>Free demo · Pro is a one-time $9</h3>
+        <div class="price-top">
+          <span class="price-num">$9</span>
+          <span class="price-note">once. Not a trial.<br>No auto-renewal.</span>
+        </div>
+        <ul class="price-list">
+          <li>Free now — parse a CSV / OFX statement in this tab, sample included</li>
+          <li>Free now — top 5 recurring charges, monthly &amp; annual estimate, 1 cancel reminder .ics, playbook &amp; email templates</li>
+          <li class="pro-add">Pro adds — every subscription and the full statement period (not just the latest 90 days)</li>
+          <li class="pro-add">Pro adds — weekly / quarterly / annual cadence, price-increase alerts, duplicate-charge flags, year-over-year comparison</li>
+          <li class="pro-add">Pro adds — bulk .ics export, subscription audit CSV report, saved audit history</li>
+        </ul>
+        <a class="btn btn-accent" href="https://payhip.com/b/GlbTx" target="_blank" rel="noopener" data-buy>Get Pro — $9 one-time</a>
+        <p class="price-fine">One payment on Payhip. You download the full Pro file — it opens offline, no account. Nothing you load is uploaded, ever.</p>
+        <p class="price-fine cmp-note">For comparison: Rocket Money Premium lists $7–14/month and charges 35–60% of negotiated savings (public pricing, checked Dec 2026). Cancel Radar never cancels anything for you and never connects to your bank — you get the date, the file and the script; you stay in control.</p>
+      </aside>
+      <!-- free-only:end -->
+
+      
+    </section>
+
+    <!-- DROPZONE -->
+    <section class="drop-section" aria-labelledby="dropTitle">
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop a CSV, TSV, OFX or QFX statement here, or click to choose a file">
+        <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.ofx,.qfx" hidden>
+        <div class="dz-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        </div>
+        <h2 id="dropTitle">Drop your statement here</h2>
+        <p class="dz-lead">CSV, TSV, OFX or QFX — Chase, American Express, Capital One, Bank of America, or any bank's export. Or <u class="dz-pick">choose a file</u>.</p>
+        <div class="dz-actions">
+          <button class="btn btn-accent" id="sampleBtn" type="button">Try sample statement (90 days, synthetic)</button>
+          <span class="dz-privacy"><b>0 bytes uploaded.</b> Parsed in this tab only — the page's Content-Security-Policy sets <code>connect-src 'none'</code>.</span>
+        </div>
+        <div class="fmt-chips" aria-label="Supported formats">
+          <span>Chase CSV</span><span>Amex CSV</span><span>Capital One CSV</span><span>Bank of America CSV</span><span>Generic CSV</span><span>OFX / QFX</span>
+        </div>
+      </div>
+
+      <div class="drop-meta" id="dropMeta" hidden>
+        <div class="dm-file">
+          <span class="dm-ic" aria-hidden="true">▤</span>
+          <div>
+            <b id="dmName">statement.csv</b>
+            <span id="dmDetail">—</span>
+          </div>
+        </div>
+        <div class="dm-actions">
+          <button class="btn btn-outline btn-sm" id="reuploadBtn" type="button">Load another statement</button>
+          <button class="btn btn-soft btn-sm" id="resampleBtn" type="button">Reload sample</button>
+        </div>
+      </div>
+
+      <div class="error-box" id="errorBox" hidden role="alert"></div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" hidden aria-label="Audit results">
+
+      <!-- SUMMARY -->
+      <div class="summary" id="summary">
+        <div class="sum-main">
+          <span class="eyebrow">Recurring charges found</span>
+          <div class="big-number" id="sumAnnual">$0.00<span>/yr</span></div>
+          <p class="sum-sub" id="sumSub">Monthly estimate —</p>
+        </div>
+        <div class="sum-stats">
+          <div class="stat"><span>Monthly estimate</span><b id="statMonthly">$0.00</b></div>
+          <div class="stat"><span>Subscriptions found</span><b id="statCount">0</b></div>
+          <div class="stat"><span>Next 30 days</span><b id="statNext30">$0.00</b></div>
+          <div class="stat"><span>Largest by year</span><b id="statBiggest">—</b></div>
+        </div>
+      </div>
+      <p class="analysis-note" id="analysisNote"></p>
+
+      <!-- TIMELINE -->
+      <section class="panel" aria-labelledby="tlTitle">
+        <div class="panel-head">
+          <h2 id="tlTitle">12-month renewal timeline</h2>
+          <span class="panel-sub" id="tlSub">Expected charges by month, projected from the cycles detected in your statement.</span>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <!-- SUBSCRIPTIONS -->
+      <section class="panel" aria-labelledby="subsTitle">
+        <div class="panel-head wrap-head">
+          <h2 id="subsTitle">Recurring subscriptions</h2>
+          <span class="panel-sub" id="subsSub"></span>
+          <span class="top-spacer"></span>
+          
+        </div>
+        <div class="sub-list" id="subList"></div>
+
+        <!-- free-only:start -->
+        <div class="locked" id="lockedBox" hidden>
+          <div class="locked-inner">
+            <span class="lock-badge">PRO</span>
+            <div class="locked-copy">
+              <b id="lockedTitle">More recurring charges found</b>
+              <p id="lockedMsg"></p>
+            </div>
+            <a class="btn btn-accent btn-sm" href="https://payhip.com/b/GlbTx" target="_blank" rel="noopener" data-buy>Unlock Pro — $9</a>
+          </div>
+        </div>
+        <!-- free-only:end -->
+      </section>
+
+      
+
+    </section>
+
+    
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <span class="brand-mark sm" aria-hidden="true">CR</span>
+        <div><b>Cancel Radar</b> — a local subscription audit by J. Lee Digital Studio. <a href="#top">Back to top ↑</a></div>
+      </div>
+      <p class="fine">Cancel Radar is a self-check tool, not a cancellation service: it does not cancel subscriptions, does not contact providers, and does not connect to your bank, cards or accounts (no Plaid, no bank login). It does not provide legal, tax, investment or financial advice. Recurring-charge matches are automated estimates from the statement file you load — always confirm the amount, the renewal date and the cancellation terms with the provider. Sample data is synthetic. Nothing you load leaves this browser tab.</p>
+      <p class="fine">Comparison notes: Rocket Money Premium is listed at $7–14/month and charges 35–60% of negotiated savings (public pricing, checked Dec 2026). On Dec 10, 2026 the FTC and five states filed a proposed $27.5M settlement over cancellation and advertising claims (awaiting court approval); Rocket Money denies the allegations. Cancel Radar is not affiliated with Rocket Money.</p>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+/* ==========================================================================
+   Cancel Radar — subscription statement audit (100% local, zero network)
+   Built by _build/build.py. false is replaced with true/false.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var PRO = false;
+  var FREE_TOP_N = 5;
+  var FREE_WINDOW_DAYS = 90;
+  var ICS_FREE_LIMIT = 1;
+  var HISTORY_KEY = 'cancelRadar.history.v1';
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function fmtMoney(n) {
+    var v = Number(n) || 0;
+    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtDate(d) {
+    return d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+  }
+  function fmtShort(d) {
+    return d ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '—';
+  }
+  function isoDate(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function startOfToday() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function dayNum(d) {
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  }
+  function fromDay(n) {
+    var d = new Date(n * 86400000);
+    return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+  function addDays(d, n) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  }
+  function addMonths(d, n) {
+    return new Date(d.getFullYear(), d.getMonth() + n, d.getDate());
+  }
+  function titleCase(s) {
+    return String(s || '').toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+  }
+  function slug(s) {
+    return String(s || 'service').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28) || 'service';
+  }
+  function fileSlug(s) {
+    return String(s || 'service').replace(/[^A-Za-z0-9]+/g, '').slice(0, 28) || 'service';
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 3800);
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Categories, default playbooks, presets
+   * ------------------------------------------------------------------ */
+  var CAT = {
+    Streaming: { c: '#B4532A' }, Music: { c: '#7A62C4' }, Software: { c: '#2D7F6E' }, Cloud: { c: '#3A7CB5' },
+    News: { c: '#8C6B2F' }, Fitness: { c: '#A63D5C' }, Food: { c: '#4F7A3A' }, Shopping: { c: '#B08415' },
+    Gaming: { c: '#5B5BA6' }, Utilities: { c: '#6B6B7B' }, Other: { c: '#33373F' }
+  };
+  function catColor(c) { return (CAT[c] || CAT.Other).c; }
+
+  var TRAP_GENERIC = "If you don't recognise the charge, check whether an app store (Apple / Google Play) or PayPal created it — cancelling on the provider's website won't stop a store-billed subscription.";
+  var CAT_STEPS = {
+    Streaming: [
+      "Sign in to the service's website → Account or Profile → Subscription / Billing.",
+      "Choose Cancel and decline any pause, downgrade or discount screen.",
+      "If you signed up in an app: iPhone → Settings → [your name] → Subscriptions; Android → Play Store → Payments & subscriptions → Subscriptions."
+    ],
+    Music: [
+      "Sign in → Account → Plan / Subscription → Cancel subscription.",
+      "Click through the 'continue to cancel' and discount screens until you see a confirmation.",
+      "Save the confirmation email — access usually runs to the end of the paid period."
+    ],
+    Software: [
+      "Sign in → Account / Settings → Billing or Plans → Cancel subscription (or turn off auto-renew).",
+      "Read the confirmation screen for an early-termination fee or a 'pause instead' offer before confirming.",
+      "Save the confirmation email and check your next statement for one more cycle."
+    ],
+    Cloud: [
+      "Sign in → Account → Plan / Storage → Downgrade or Cancel.",
+      "Make sure auto-renew is off — changing the plan alone may not stop the charge.",
+      "Save the confirmation email and note the date your storage or access shrinks."
+    ],
+    News: [
+      "Sign in → Account → Manage subscription → Cancel.",
+      "Some publishers route cancellation through chat or phone — ask for written confirmation and a reference number.",
+      "Watch your next two statements for win-back charges after any 'pause' offer."
+    ],
+    Fitness: [
+      "Use the app or member portal → Manage membership → Cancel (or freeze).",
+      "Many gyms require 30 days' notice, a certified letter or an in-club visit — check your signed agreement.",
+      "Get written confirmation and keep it until the last charge is resolved."
+    ],
+    Food: [
+      "Sign in → Account / Plan settings → Cancel or skip deliveries.",
+      "Check the weekly cut-off time — after it you will still be charged for the next box or week.",
+      "Confirm the cancellation email and check your next statement."
+    ],
+    Shopping: [
+      "Sign in → Account → Memberships / Subscriptions → Manage → Cancel.",
+      "Decline the 'remind me later' and discount prompts.",
+      "Save the confirmation email and check the renewal date on your next statement."
+    ],
+    Gaming: [
+      "Sign in to the platform account → Subscriptions → Turn off auto-renew / Cancel.",
+      "Confirm on the review screen; access continues until the end of the paid period.",
+      "If you bought it through a store, cancel in the store's subscription settings instead."
+    ],
+    Utilities: [
+      "Sign in to the provider's account → Billing / Plan → Cancel or change plan.",
+      "Ask whether a final bill or notice period applies.",
+      "Save the confirmation and check your next statement."
+    ],
+    Other: [
+      "Sign in to the service's website or app → Account / Settings → Billing or Subscription.",
+      "Choose Cancel (decline any 'pause' or discount offer if you still want out).",
+      "If you signed up inside an app: iPhone → Settings → [your name] → Subscriptions; Android → Play Store → Payments & subscriptions."
+    ]
+  };
+
+  function P(name, cat, aliases, steps, trap, url) {
+    return {
+      name: name, cat: cat,
+      alias: aliases.split('|').map(function (a) { return a.toUpperCase().replace(/[^A-Z0-9+]+/g, ' ').trim(); }).filter(Boolean),
+      steps: steps ? steps.split('|') : null,
+      trap: trap || null,
+      url: url || null
+    };
+  }
+
+  var PRESETS = [
+    /* Streaming */
+    P('Netflix', 'Streaming', 'NETFLIX',
+      'Sign in at netflix.com → Account → Membership → Cancel Membership.|Choose Finish Cancellation on the retention screen — access continues to the end of the billing period.|Save the confirmation email; there is no prorated refund.',
+      'The first screen offers Remind Me Later and a cheaper ad plan — you still have to click Finish Cancellation.',
+      'https://www.netflix.com/cancelplan'),
+    P('Hulu', 'Streaming', 'HULU',
+      'Account → Your Subscription → Cancel (if billed by Apple, Amazon or Roku, cancel in that store instead).|Pick a reason → Continue to Cancel → Confirm.|Check the confirmation email; Hulu may offer a cheaper ad-supported plan.',
+      'Bundled with Disney+ or ESPN+? Cancelling one can change the bundle price on your next statement.', null),
+    P('Disney+', 'Streaming', 'DISNEY PLUS|DISNEY+',
+      'disneyplus.com → Account → Billing → Cancel Subscription.|Choose Continue to Cancel on the offer screen.|If you have a bundle, check the next statement — the bundle price changes when one service is removed.',
+      'Bundle discounts (Disney+/Hulu/ESPN+) are re-priced when you cancel one part.', null),
+    P('Max', 'Streaming', 'MAX COM|HBO MAX|MAX SUBSCRIPTION',
+      'max.com → Settings → Subscription → Cancel Subscription.|Choose Continue to Cancel.|Billed through a store? Cancel in the store subscriptions instead.',
+      'The $9.99 ad plan pops up first — make sure the plan you cancel is the one on your statement.', null),
+    P('Peacock', 'Streaming', 'PEACOCK',
+      'peacocktv.com → Account → Plan → Cancel Plan.|Pick a reason and confirm.|Check the confirmation email — access ends at the end of the paid period.',
+      'Peacock frequently offers a retention discount; it does not cancel the plan until you confirm.', null),
+    P('Paramount+', 'Streaming', 'PARAMOUNT PLUS|PARAMOUNT+',
+      'paramountplus.com → Account → Cancel Subscription.|Choose Continue to Cancel.|If billed via Apple TV or Amazon Channels, cancel there.',
+      null, null),
+    P('Crunchyroll', 'Streaming', 'CRUNCHYROLL',
+      'crunchyroll.com → Account → Subscription → Cancel.|Confirm on the review page.|Purchased via the app store? Cancel in the store subscriptions.',
+      null, null),
+    P('YouTube Premium', 'Streaming', 'YOUTUBE PREMIUM|YOUTUBE COM PREMIUM|GOOGLE YOUTUBE',
+      'youtube.com/paid_memberships → Manage → Cancel membership.|Confirm the cancellation.|Family plans: the plan manager cancels for everyone.',
+      null, null),
+    P('ESPN+', 'Streaming', 'ESPN PLUS|ESPN+',
+      'espn.com → Account → Subscription → Cancel.|If bought inside Disney+ or Hulu, cancel it there.|Save the confirmation email.',
+      null, null),
+    P('Apple TV+', 'Streaming', 'APPLE TV PLUS|APPLE TV+',
+      'If billed by Apple: Settings → [your name] → Subscriptions → Apple TV+ → Cancel.|Or on the web: tv.apple.com → Account → Subscriptions.|Apple bundles (Apple One) change price when one service is removed.',
+      'APPLE.COM/BILL can combine several Apple services on one statement line.', null),
+
+    /* Music */
+    P('Spotify', 'Music', 'SPOTIFY',
+      'spotify.com/account → Plan → Cancel subscription.|Keep clicking Continue to cancel past the discount offers.|Access continues until the end of the paid period.',
+      'A paused plan resumes charging without a new email — use Cancel, not Pause.', null),
+    P('Audible', 'Music', 'AUDIBLE',
+      'audible.com → Account Details → Membership → Cancel Membership.|Choose Cancel my membership rather than Pause.|Credits stay usable until the end of the billing period.',
+      null, null),
+    P('Tidal', 'Music', 'TIDAL',
+      'tidal.com → Account → Subscription → Cancel.|Confirm on the next screen.|Store-billed? Cancel in the store subscriptions.',
+      null, null),
+    P('SiriusXM', 'Music', 'SIRIUSXM|SIRIUS XM',
+      'Call SiriusXM or use siriusxm.com → Account → Cancel Plan.|Ask for a confirmation number.|Promotional rates often renew at a much higher price — cancel or renegotiate before renewal.',
+      'Cancelling usually requires a phone call or chat; ask for the confirmation number in writing.', null),
+
+    /* Software & cloud */
+    P('Adobe Creative Cloud', 'Software', 'ADOBE',
+      'account.adobe.com/plans → Manage plan → Cancel your plan.|Read the early-termination fee screen if you are in an annual plan paid monthly — it shows the amount before you confirm.|Save the confirmation email.',
+      'Annual-paid-monthly plans can carry a remaining-term fee when cancelled early.', 'https://account.adobe.com/plans'),
+    P('ChatGPT Plus', 'Software', 'CHATGPT|OPENAI',
+      'chatgpt.com → Settings → Subscription → Cancel plan.|Confirm the cancellation.|Billed through the iOS or Android app? Cancel in the store subscriptions instead.',
+      null, null),
+    P('Canva', 'Software', 'CANVA',
+      'canva.com → Settings → Billing and Plans → Cancel.|Decline the discount offer.|If bought via the app store, cancel in the store.',
+      null, null),
+    P('Dropbox', 'Cloud', 'DROPBOX',
+      'dropbox.com → Manage account → Plan → Cancel plan.|Confirm on the review page.|Downgrade to the free plan instead of deleting the account.',
+      null, null),
+    P('Google One', 'Cloud', 'GOOGLE ONE|GOOGLE STORAGE',
+      'one.google.com → Membership → Cancel membership.|Choose to keep or delete files above the free limit.|Check Google Play subscriptions if you signed up on Android.',
+      null, null),
+    P('Microsoft 365', 'Software', 'MICROSOFT 365|OFFICE 365|M365',
+      'account.microsoft.com/services → Microsoft 365 → Manage → Cancel.|Turn off recurring billing so it cannot charge again.|Uninstalling the apps does not cancel the subscription.',
+      null, null),
+    P('Notion', 'Software', 'NOTION',
+      'notion.so → Settings → Plans → Downgrade.|Confirm the downgrade.|Workspace owners only.',
+      null, null),
+    P('Figma', 'Software', 'FIGMA',
+      'figma.com → Settings → Plan → Cancel.|Confirm on the billing page.|Seat-based plans: remove paid seats too.',
+      null, null),
+    P('GitHub', 'Software', 'GITHUB',
+      'github.com → Settings → Billing → Cancel plan.|Confirm the cancellation.|Check whether the charge is for Pro or for a paid add-on.',
+      null, null),
+    P('NordVPN', 'Software', 'NORDVPN',
+      'nordaccount.com → Subscriptions → Cancel.|Turn off auto-renewal; do not just uninstall the app.|Confirm the email.',
+      null, null),
+    P('1Password', 'Software', '1PASSWORD',
+      '1password.com → Account → Billing → Cancel subscription.|Export your data first if you want a copy.|Confirm the email.',
+      null, null),
+    P('Zoom', 'Software', 'ZOOM',
+      'zoom.us → Account Management → Billing → Cancel.|Confirm on the next screen.|Free plan keeps basic meetings.',
+      null, null),
+    P('Slack', 'Software', 'SLACK',
+      'Workspace → Settings → Billing → Cancel plan.|Confirm the downgrade to free.|Workspace owners only.',
+      null, null),
+    P('Grammarly', 'Software', 'GRAMMARLY',
+      'grammarly.com → Account → Subscription → Cancel.|Decline the discount offer.|Confirm the email.',
+      null, null),
+    P('Malwarebytes', 'Software', 'MALWAREBYTES',
+      'my.malwarebytes.com → Subscriptions → Cancel.|Confirm the cancellation.|Check whether the charge is from a renewal you did not expect.',
+      null, null),
+    P('Apple (App Store, iCloud+, Apple One)', 'Cloud', 'APPLE COM BILL|APPLE COM|ITUNES COM|ICLOUD',
+      'iPhone/iPad: Settings → [your name] → Subscriptions → select → Cancel Subscription (Apple bills most App Store subscriptions here).|For iCloud+: Settings → [your name] → iCloud → Manage Account Storage → Downgrade Options.|On Mac/PC: App Store → Account → View Information → Manage Subscriptions.',
+      'APPLE.COM/BILL is one statement line for any Apple subscription (iCloud+, Apple TV+, App Store apps, Apple Music). Open the subscriptions list to see which are active.',
+      'https://support.apple.com/en-us/118428'),
+
+    /* News & reading */
+    P('The New York Times', 'News', 'NEW YORK TIMES|NYTIMES|NYT SUBSCRIPTION',
+      'nytimes.com → Account → Manage Subscription → Cancel.|You may have to chat or call — say cancel today, not pause.|Watch for a win-back charge after any pause offer.',
+      'NYT frequently routes cancellations through chat; ask for a confirmation email and keep it.', null),
+    P('The Wall Street Journal', 'News', 'WALL STREET JOURNAL|WSJ',
+      'wsj.com → My Account → Subscription → Cancel.|Confirm on the review page.|Check for a promotional rate that renews at full price.',
+      null, null),
+    P('The Economist', 'News', 'ECONOMIST',
+      'economist.com → Account → Subscription → Cancel.|Confirm the cancellation.|Confirm the email.',
+      null, null),
+    P('Substack', 'News', 'SUBSTACK',
+      'Open the newsletter email → Manage subscription → Cancel (or substack.com/account → subscriptions).|Confirm on the next page.|Per-publication subscriptions must each be cancelled.',
+      null, null),
+    P('Medium', 'News', 'MEDIUM MEMBERSHIP|MEDIUM COM',
+      'medium.com → Settings → Membership → Cancel.|Confirm the cancellation.|Confirm the email.',
+      null, null),
+    P('Kindle Unlimited', 'News', 'KINDLE UNLIMITED',
+      'amazon.com → Account & Lists → Memberships & Subscriptions → Kindle Unlimited → Cancel.|Choose End Membership.|Confirm the email.',
+      null, null),
+
+    /* Fitness & wellness */
+    P('Planet Fitness', 'Fitness', 'PLANET FITNESS',
+      'Use the Planet Fitness app or member portal → Manage my membership → Cancel.|Some clubs still require a visit or a mailed/certified letter — check your club agreement.|Get written confirmation; many agreements require 30 days notice.',
+      'Gym agreements often require 30 days written notice or an in-club visit; keep proof of the date.', null),
+    P('Crunch Fitness', 'Fitness', 'CRUNCH FITNESS',
+      'Member portal or app → Manage membership → Cancel.|Check your agreement for the notice period and cancellation fee.|Get written confirmation.',
+      'Check your signed agreement for the notice period and any cancellation fee.', null),
+    P('Equinox', 'Fitness', 'EQUINOX',
+      'equinox.com → Account → Membership → Cancel (or contact your club).|Ask for written confirmation and the final billing date.|Some memberships require 30–45 days notice.',
+      null, null),
+    P('24 Hour Fitness', 'Fitness', '24 HOUR FITNESS|24HOUR FITNESS',
+      '24hourfitness.com → My Account → Membership → Cancel.|Or send the cancellation form by certified mail per your agreement.|Get written confirmation.',
+      null, null),
+    P('Peloton', 'Fitness', 'PELOTON',
+      'account.onepeloton.com → Membership → Cancel.|Choose Cancel membership.|Hardware financing is separate from the membership.',
+      null, null),
+    P('Strava', 'Fitness', 'STRAVA',
+      'strava.com → Settings → Subscription → Cancel.|Decline the retention offer.|Confirm the email.',
+      null, null),
+    P('MyFitnessPal', 'Fitness', 'MYFITNESSPAL',
+      'myfitnesspal.com → Settings → Subscription → Cancel.|If bought in the app store, cancel in the store.|Confirm the email.',
+      null, null),
+    P('Calm', 'Fitness', 'CALM COM|CALM APP',
+      'calm.com → Account → Subscription → Cancel.|Decline the pause offer.|Store-billed? Cancel in the store subscriptions.',
+      null, null),
+    P('Headspace', 'Fitness', 'HEADSPACE',
+      'headspace.com → Account → Subscription → Cancel.|Confirm the cancellation.|Store-billed? Cancel in the store subscriptions.',
+      null, null),
+    P('Noom', 'Fitness', 'NOOM',
+      'noom.com → Settings → Manage subscription → Cancel.|Noom often requires chat — ask for written confirmation and the refund terms.|Check your trial end date; auto-renewal is the usual complaint.',
+      'Noom trials auto-renew into a full plan; if you are inside the trial, ask about the trial-period refund policy.', null),
+    P('WeightWatchers', 'Fitness', 'WEIGHTWATCHERS|WW STUDIO',
+      'weightwatchers.com → Account → Manage subscription → Cancel.|Confirm the cancellation.|Store-billed? Cancel in the store subscriptions.',
+      null, null),
+    P('ClassPass', 'Fitness', 'CLASSPASS',
+      'classpass.com → Account → Membership → Cancel.|Check the billing-cycle cut-off date.|Confirm the email.',
+      null, null),
+
+    /* Food & delivery */
+    P('HelloFresh', 'Food', 'HELLOFRESH',
+      'hellofresh.com → Account → Plan Settings → Cancel or pause.|Cancellations for the next week must be made before the weekly cut-off (usually 11:59pm CT, 5 days before delivery).|Confirm the cancellation email.',
+      'Missing the weekly cut-off means the next box is still charged — cancel at least 5 days before delivery.', null),
+    P('Blue Apron', 'Food', 'BLUE APRON',
+      'blueapron.com → Account → Plan Settings → Cancel.|Cancel before the weekly cut-off.|Confirm the email.',
+      null, null),
+    P('Factor', 'Food', 'FACTOR MEALS|FACTOR75',
+      'factor75.com → Account → Plan Settings → Cancel.|Cancel before the weekly cut-off.|Confirm the email.',
+      null, null),
+    P('DoorDash DashPass', 'Food', 'DASHPASS|DOORDASH DASH',
+      'doordash.com → Account → DashPass → Manage → Cancel.|Decline the retention offer.|Confirm the email.',
+      null, null),
+    P('Uber One', 'Food', 'UBER ONE',
+      'In the Uber or Uber Eats app → Account → Uber One → Manage membership → End membership.|Confirm the cancellation.|Check the next statement for a final charge.',
+      null, null),
+    P('Instacart+', 'Food', 'INSTACART',
+      'instacart.com → Account → Instacart+ → Cancel membership.|Decline the pause offer.|Confirm the email.',
+      null, null),
+    P('Grubhub+', 'Food', 'GRUBHUB',
+      'grubhub.com → Account → Grubhub+ → Cancel.|Confirm the cancellation.|Confirm the email.',
+      null, null),
+
+    /* Shopping */
+    P('Amazon Prime', 'Shopping', 'AMAZON PRIME|AMZN PRIME',
+      'amazon.com → Account & Lists → Memberships & Subscriptions → Prime → Manage Membership → End Membership.|Decline the reminder and discount prompts.|Check whether the charge is monthly or annual before cancelling.',
+      'Prime Video, Audible and Amazon Music can appear separately — cancelling Prime does not cancel every add-on.', null),
+    P('Walmart+', 'Shopping', 'WALMART PLUS|WALMART+',
+      'walmart.com → Account → Walmart+ → Manage membership → Cancel.|Decline the pause offer.|Confirm the email.',
+      null, null),
+    P('Costco membership', 'Shopping', 'COSTCO MEMBERSHIP|COSTCO WHOLESALE',
+      'costco.com → Account → Renewal → turn off auto-renew.|Membership fee refunds are handled at the membership counter.|Confirm the email.',
+      null, null),
+    P("Sam's Club", 'Shopping', 'SAMS CLUB|SAM S CLUB',
+      'samsclub.com → Account → Membership → Cancel.|Confirm the cancellation.|Confirm the email.',
+      null, null),
+    P('Chewy Autoship', 'Shopping', 'CHEWY',
+      'chewy.com → Autoship → Edit or Cancel.|Cancel the autoship, not just one delivery.|Confirm the email.',
+      null, null),
+
+    /* Gaming */
+    P('Xbox Game Pass', 'Gaming', 'XBOX|GAME PASS',
+      'account.microsoft.com/services → Game Pass → Manage → Cancel.|Turn off recurring billing.|Uninstalling the app does not cancel.',
+      null, null),
+    P('PlayStation Plus', 'Gaming', 'PLAYSTATION PLUS|PSN|PLAYSTATION NETWORK',
+      'PlayStation Store → Subscriptions → Turn off auto-renew.|Confirm on the review screen.|Access continues until the end of the paid period.',
+      null, null),
+    P('Nintendo Switch Online', 'Gaming', 'NINTENDO',
+      'accounts.nintendo.com → Shop Menu → Nintendo Switch Online → End automatic renewal.|Confirm the cancellation.|Family plan: the admin cancels for everyone.',
+      null, null),
+
+    /* Memberships & utilities */
+    P('AAA Membership', 'Utilities', 'AAA MEMBERSHIP|AAA AUTO',
+      'Sign in at aaa.com → Membership → Manage membership, or call the number on your card.|Ask for the effective cancellation date and whether a refund is due.|Confirm in writing.',
+      'Annual memberships auto-renew — cancel before the renewal date to be eligible for a refund of the unused term (policy varies by club).', null),
+    P('Costco Auto Renewal', 'Utilities', 'COSTCO AUTO',
+      'costco.com → Account → Renewal → turn off auto-renew.|Membership fee refunds are handled at the membership counter.|Confirm the email.',
+      null, null)
+  ];
+
+  var ALIAS_INDEX = [];
+  PRESETS.forEach(function (p) {
+    p.alias.forEach(function (a) { ALIAS_INDEX.push({ a: a, p: p }); });
+  });
+  ALIAS_INDEX.sort(function (x, y) { return y.a.length - x.a.length; });
+
+  function searchKey(desc) {
+    return String(desc || '').toUpperCase().replace(/[^A-Z0-9+]+/g, ' ').trim();
+  }
+  function matchPreset(desc) {
+    var k = searchKey(desc);
+    for (var i = 0; i < ALIAS_INDEX.length; i++) {
+      if (ALIAS_INDEX[i].a && k.indexOf(ALIAS_INDEX[i].a) !== -1) return ALIAS_INDEX[i].p;
+    }
+    return null;
+  }
+
+  var US_STATES = {};
+  ('AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC').split(' ').forEach(function (s) { US_STATES[s] = 1; });
+
+  /* One-off retail / groceries / gas / rides are ignored unless they match a known service. */
+  var EXCLUDE_RE = /\b(WHOLEFDS|WHOLE FOODS|TRADER JOE|SAFEWAY|KROGER|PUBLIX|ALDI|SHELL OIL|CHEVRON|EXXON|MOBIL|BP#|SPEEDWAY|STARBUCKS|DUNKIN|CHIPOTLE|MCDONALD|WENDY|TACO BELL|PANERA|UBER\s*\*?\s*TRIP|LYFT|TARGET|AMAZON MKTPLACE|AMZN MKTP|WALMART STORE|WAL-MART|COSTCO WHSE|CVS|WALGREENS|HOME DEPOT|LOWES|BEST BUY|EBAY|ETSY|DOORDASH\s*\*|GRUBHUB\s*\*|INSTACART\s*\*|AIRBNB|MARRIOTT|HILTON|DELTA AIR|UNITED AIR|SOUTHWEST|AMERICAN AIRLINES|USPS|FEDEX|UPS STORE|ATM|WIRE|ZELLE|VENMO)\b/i;
+
+  function normalizedKey(desc) {
+    var s = String(desc || '').toUpperCase();
+    s = s.replace(/\b(TST|SQ|SP|PAYPAL|PP|APL|GOOGLE)\s*[\*#]/g, ' ');
+    s = s.replace(/(?:\+?1[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}/g, ' ');
+    s = s.replace(/\.(?:COM|NET|ORG|TV|IO|CO|APP)\b(?:\/[A-Z0-9*_-]+)?/g, ' ');
+    s = s.replace(/WWW\b/g, ' ');
+    s = s.replace(/#\s*\d+/g, ' ');
+    s = s.replace(/\b(?:STORE|NO|NUM|REF|ORDER|INV|ID)\s*\.?\s*\d+\b/g, ' ');
+    s = s.replace(/\b\d[\d-]{2,}\b/g, ' ');
+    s = s.replace(/[^A-Z ]+/g, ' ');
+    s = s.replace(/\b(POS|DEBIT|PURCHASE|CHECKCARD|VISA|ACH|ONLINE|WEB|RECURRING|SUBSCRIPTION|PMNT|CARD|USA|US|INC|LLC|LTD|CORP|CO|PAYMENT|PAY)\b/g, ' ');
+    var toks = s.split(/\s+/).filter(function (t) { return t.length > 1 && !US_STATES[t]; });
+    return toks.slice(0, 3).join(' ');
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Dates & amounts
+   * ------------------------------------------------------------------ */
+  var MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  function mkDate(y, m, d) {
+    if (y < 100) y += 2000;
+    if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function parseDate(str) {
+    if (str === null || str === undefined) return null;
+    var s = String(str).trim();
+    if (!s) return null;
+    var m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+    if (m) return mkDate(+m[1], +m[2], +m[3]);
+    m = s.match(/^(\d{4})(\d{2})(\d{2})/);
+    if (m) return mkDate(+m[1], +m[2], +m[3]);
+    m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+    if (m) {
+      var a = +m[1], b = +m[2], y = +m[3];
+      if (a > 12 && b <= 12) return mkDate(y, b, a);
+      return mkDate(y, a, b);
+    }
+    m = s.match(/^([A-Za-z]{3})[A-Za-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/);
+    if (m && MONTHS[m[1].toLowerCase()] !== undefined) return mkDate(+m[3], MONTHS[m[1].toLowerCase()] + 1, +m[2]);
+    m = s.match(/^(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\.?,?\s+(\d{4})/);
+    if (m && MONTHS[m[2].toLowerCase()] !== undefined) return mkDate(+m[3], MONTHS[m[2].toLowerCase()] + 1, +m[1]);
+    return null;
+  }
+  function parseAmount(v) {
+    if (v === null || v === undefined) return NaN;
+    var s = String(v).trim().replace(/[$,\s]/g, '');
+    if (!s) return NaN;
+    if (/^\(.*\)$/.test(s)) s = '-' + s.slice(1, -1);
+    if (!/^[-+]?\d*\.?\d+$/.test(s)) return NaN;
+    var n = parseFloat(s);
+    return isNaN(n) ? NaN : n;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Parsing — CSV / TSV / OFX / QFX (all in this tab)
+   * ------------------------------------------------------------------ */
+  function parseDelimited(text, delim) {
+    var rows = [], row = [], cell = '', inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; } else inQ = false;
+        } else cell += ch;
+      } else if (ch === '"') {
+        inQ = true;
+      } else if (ch === delim) {
+        row.push(cell); cell = '';
+      } else if (ch === '\n') {
+        row.push(cell); cell = ''; rows.push(row); row = [];
+      } else if (ch !== '\r') {
+        cell += ch;
+      }
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+  }
+
+  function detectDelimiter(text) {
+    var first = text.split(/\r?\n/).slice(0, 5).join('\n');
+    var counts = { ',': 0, '\t': 0, ';': 0, '|': 0 };
+    for (var i = 0; i < first.length; i++) if (counts[first[i]] !== undefined) counts[first[i]]++;
+    var best = ',', n = -1;
+    Object.keys(counts).forEach(function (k) { if (counts[k] > n) { n = counts[k]; best = k; } });
+    return n > 0 ? best : ',';
+  }
+
+  var H_DATE_PRI = /(transaction\s*date|trans\.?\s*date|^date$|^date\b|posted\s*date|posting\s*date|post\s*date|book\s*date)/i;
+  var H_DATE_ALT = /(post\s*date|posted\s*date|posting\s*date)/i;
+  var H_DESC = /(description|merchant|payee|^name$|memo|narrative|details|transaction\s*detail|appears\s*on)/i;
+  var H_AMT = /(^amount$|^amt$|transaction\s*amount|^amount\b|amount\s*\(|^total$)/i;
+  var H_DEBIT = /(^debit$|debit\s*amount|withdrawal)/i;
+  var H_CREDIT = /(^credit$|credit\s*amount|deposit)/i;
+
+  function findHeader(rows) {
+    var limit = Math.min(rows.length, 12);
+    for (var r = 0; r < limit; r++) {
+      var row = rows[r].map(function (c) { return String(c).trim(); });
+      var dateIdx = -1, descIdx = -1, amtIdx = -1, debitIdx = -1, creditIdx = -1;
+      for (var c = 0; c < row.length; c++) {
+        var h = row[c];
+        if (!h) continue;
+        if (dateIdx < 0 && H_DATE_PRI.test(h)) dateIdx = c;
+        if (descIdx < 0 && H_DESC.test(h)) descIdx = c;
+        if (amtIdx < 0 && H_AMT.test(h)) amtIdx = c;
+        if (debitIdx < 0 && H_DEBIT.test(h)) debitIdx = c;
+        if (creditIdx < 0 && H_CREDIT.test(h)) creditIdx = c;
+      }
+      var hasAmt = amtIdx >= 0 || debitIdx >= 0 || creditIdx >= 0;
+      if (dateIdx >= 0 && hasAmt) {
+        if (descIdx < 0) {
+          for (var c2 = 0; c2 < row.length; c2++) {
+            if (c2 !== dateIdx && c2 !== amtIdx && c2 !== debitIdx && c2 !== creditIdx && row[c2] && !H_DATE_ALT.test(row[c2])) { descIdx = c2; break; }
+          }
+        }
+        return { dataStart: r + 1, dateIdx: dateIdx, descIdx: descIdx, amtIdx: amtIdx, debitIdx: debitIdx, creditIdx: creditIdx, header: row };
+      }
+    }
+    return null;
+  }
+
+  function positionalMap(rows) {
+    var n = Math.min(rows.length, 80);
+    var cols = Math.max.apply(null, rows.slice(0, n).map(function (r) { return r.length; }));
+    var dateRate = [], numRate = [], alphaScore = [];
+    for (var c = 0; c < cols; c++) {
+      var dOk = 0, nOk = 0, aSum = 0, cnt = 0;
+      for (var r = 0; r < n; r++) {
+        var v = rows[r][c] === undefined ? '' : String(rows[r][c]).trim();
+        if (!v) continue;
+        cnt++;
+        if (parseDate(v)) dOk++;
+        if (!isNaN(parseAmount(v))) nOk++;
+        aSum += v.replace(/[^A-Za-z]/g, '').length;
+      }
+      dateRate[c] = cnt ? dOk / cnt : 0;
+      numRate[c] = cnt ? nOk / cnt : 0;
+      alphaScore[c] = cnt ? aSum / cnt : 0;
+    }
+    var dateIdx = -1, best = 0.6;
+    for (var c1 = 0; c1 < cols; c1++) if (dateRate[c1] >= best) { best = dateRate[c1]; dateIdx = c1; }
+    if (dateIdx < 0) return null;
+    var descIdx = -1, bestA = 3;
+    for (var c2 = 0; c2 < cols; c2++) {
+      if (c2 === dateIdx || numRate[c2] > 0.5) continue;
+      if (alphaScore[c2] > bestA) { bestA = alphaScore[c2]; descIdx = c2; }
+    }
+    var amtIdx = -1, bestN = 0.6;
+    for (var c3 = 0; c3 < cols; c3++) {
+      if (c3 === dateIdx || c3 === descIdx) continue;
+      if (numRate[c3] > bestN) { bestN = numRate[c3]; amtIdx = c3; }
+    }
+    if (descIdx < 0 || amtIdx < 0) return null;
+    return { dataStart: 0, dateIdx: dateIdx, descIdx: descIdx, amtIdx: amtIdx, debitIdx: -1, creditIdx: -1, header: null };
+  }
+
+  var PAY_RE = /\b(AUTOPAY|PAYMENT\s*-?\s*THANK|THANK YOU|ONLINE TRANSFER|DIRECT DEPOSIT|ZELLE|CASHOUT|CASH BACK|REWARD|INTEREST EARNED|REFUND|RETURNS?|REVERSAL|BALANCE TRANSFER)\b/i;
+
+  function parseCSV(text, fileName) {
+    var delim = detectDelimiter(text);
+    var rows = parseDelimited(text, delim);
+    if (rows.length < 2) throw new Error('That file has fewer than 2 rows — it does not look like a statement export.');
+    var map = findHeader(rows);
+    var formatLabel = 'CSV';
+    if (map) {
+      if (map.debitIdx >= 0 && map.creditIdx >= 0) formatLabel = 'CSV (Debit / Credit columns)';
+      else if (map.header && map.header.some(function (h) { return /transaction\s*date/i.test(h); }) && map.header.some(function (h) { return /^description$/i.test(h.trim()); })) formatLabel = 'Chase-style CSV';
+      else if (map.header && map.header.some(function (h) { return /appears\s*on\s*your\s*statement/i.test(h); })) formatLabel = 'Amex-style CSV';
+      else if (map.header && map.header.some(function (h) { return /running\s*bal/i.test(h); })) formatLabel = 'Bank of America-style CSV';
+      else formatLabel = 'CSV (mapped columns)';
+    } else {
+      map = positionalMap(rows);
+      if (!map) throw new Error('Could not find a date column and an amount column. Export the statement as CSV or OFX from your bank, and keep the header row.');
+      formatLabel = 'CSV (no header row — columns detected)';
+    }
+
+    var raw = [];
+    var useDebitCredit = map.debitIdx >= 0 || map.creditIdx >= 0;
+    for (var r = map.dataStart; r < rows.length; r++) {
+      var row = rows[r];
+      if (!row) continue;
+      var date = parseDate(row[map.dateIdx]);
+      if (!date) continue;
+      var desc = String(row[map.descIdx] === undefined ? '' : row[map.descIdx]).trim();
+      if (!desc) continue;
+      if (PAY_RE.test(desc)) continue;
+      var amtRaw, val = NaN;
+      if (useDebitCredit) {
+        var dbt = map.debitIdx >= 0 ? parseAmount(row[map.debitIdx]) : NaN;
+        var crd = map.creditIdx >= 0 ? parseAmount(row[map.creditIdx]) : NaN;
+        if (!isNaN(dbt) && dbt !== 0) val = Math.abs(dbt);
+        else if (!isNaN(crd) && crd !== 0) val = -Math.abs(crd);
+        else if (map.amtIdx >= 0) { amtRaw = parseAmount(row[map.amtIdx]); if (!isNaN(amtRaw) && amtRaw < 0) val = Math.abs(amtRaw); else if (!isNaN(amtRaw)) val = amtRaw; }
+        if (isNaN(val) || val <= 0) continue;
+        raw.push({ date: date, day: dayNum(date), desc: desc, amount: val });
+      } else {
+        amtRaw = parseAmount(row[map.amtIdx]);
+        if (isNaN(amtRaw) || amtRaw === 0) continue;
+        raw.push({ date: date, day: dayNum(date), desc: desc, rawAmt: amtRaw });
+      }
+    }
+    if (!useDebitCredit) {
+      var neg = 0, pos = 0;
+      raw.forEach(function (t) { if (t.rawAmt < 0) neg++; else if (t.rawAmt > 0) pos++; });
+      var sign = (neg >= pos && neg > 0) ? -1 : 1;
+      var out = [];
+      raw.forEach(function (t) {
+        var amt = t.rawAmt * sign;
+        if (amt > 0) { t.amount = amt; delete t.rawAmt; out.push(t); }
+      });
+      raw = out;
+    }
+    if (!raw.length) throw new Error('No spending rows were found in that file. Check that it is a checking / credit-card statement (not an investment or payroll file).');
+    raw.sort(function (a, b) { return a.day - b.day; });
+    return { txs: raw, formatLabel: formatLabel };
+  }
+
+  function parseOFX(text, fileName) {
+    var blocks = text.match(/<STMTTRN>[\s\S]*?<\/STMTTRN>/gi);
+    if (!blocks || !blocks.length) throw new Error('No <STMTTRN> records were found in that OFX / QFX file.');
+    var out = [];
+    blocks.forEach(function (b) {
+      var type = (b.match(/<TRNTYPE>([^<\r\n]+)/i) || [])[1] || '';
+      type = type.trim().toUpperCase();
+      if (/^(CREDIT|DEPOSIT|INT|DIV|PAYMENT|REINVEST|REPEATPMT)$/.test(type)) return;
+      var dt = (b.match(/<DTPOSTED>([^<\r\n]+)/i) || [])[1] || '';
+      var date = parseDate(dt.trim().slice(0, 8));
+      if (!date) return;
+      var amt = parseFloat((b.match(/<TRNAMT>([^<\r\n]+)/i) || [])[1]);
+      if (isNaN(amt) || amt === 0) return;
+      var desc = ((b.match(/<NAME>([^<\r\n]+)/i) || [])[1] || (b.match(/<MEMO>([^<\r\n]+)/i) || [])[1] || '').trim();
+      if (!desc) return;
+      if (PAY_RE.test(desc)) return;
+      var expense;
+      if (amt < 0) expense = Math.abs(amt);
+      else if (/^(DEBIT|CHECK|POS|ATM|FEE|SRVCHG|OTHER)$/.test(type)) expense = Math.abs(amt);
+      else return; // positive amount with a non-debit type = credit
+      out.push({ date: date, day: dayNum(date), desc: desc.replace(/&amp;/g, '&').replace(/&nbsp;/g, ' '), amount: expense });
+    });
+    if (!out.length) throw new Error('The OFX / QFX file had no debit transactions that could be read.');
+    out.sort(function (a, b) { return a.day - b.day; });
+    return { txs: out, formatLabel: 'OFX / QFX' };
+  }
+
+  function parseStatement(text, fileName) {
+    var trimmed = String(text || '').replace(/^\uFEFF/, '').trim();
+    if (!trimmed) throw new Error('The file is empty.');
+    if (/<STMTTRN>/i.test(trimmed)) return parseOFX(trimmed, fileName);
+    if (/\.(ofx|qfx)$/i.test(fileName || '') && /<OFX/i.test(trimmed)) throw new Error('That OFX file had no <STMTTRN> transaction records.');
+    return parseCSV(trimmed, fileName);
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Detection — cadence + amount consistency + flags
+   * ------------------------------------------------------------------ */
+  var CADENCES = [
+    { id: 'weekly', label: 'Weekly', min: 6, max: 8, minCount: 4, stepMonths: 0, perYear: 52 },
+    { id: 'monthly', label: 'Monthly', min: 26, max: 35, minCount: 2, stepMonths: 1, perYear: 12 },
+    { id: 'quarterly', label: 'Quarterly', min: 85, max: 95, minCount: 2, stepMonths: 3, perYear: 4 },
+    { id: 'semiannual', label: 'Every 6 months', min: 175, max: 190, minCount: 2, stepMonths: 6, perYear: 2 },
+    { id: 'annual', label: 'Annual', min: 355, max: 375, minCount: 2, stepMonths: 12, perYear: 1 }
+  ];
+  function cadById(id) { for (var i = 0; i < CADENCES.length; i++) if (CADENCES[i].id === id) return CADENCES[i]; return CADENCES[1]; }
+  function monthlyOf(amount, cad) {
+    return cad.id === 'weekly' ? amount * 52 / 12 : amount / (cad.perYear >= 1 ? (12 / cad.perYear) : 1);
+  }
+
+  function nextChargeDate(lastDate, cad) {
+    var today = startOfToday();
+    var d = new Date(lastDate.getFullYear(), lastDate.getMonth(), lastDate.getDate());
+    var guard = 0;
+    do {
+      d = cad.id === 'weekly' ? addDays(d, 7) : addMonths(d, cad.stepMonths);
+      guard++;
+    } while (d <= today && guard < 400);
+    return d;
+  }
+
+  function modeDesc(items) {
+    var counts = {}, best = '', n = 0;
+    items.forEach(function (t) { counts[t.desc] = (counts[t.desc] || 0) + 1; if (counts[t.desc] > n) { n = counts[t.desc]; best = t.desc; } });
+    return best;
+  }
+
+  function analyzeGroup(key, preset, items) {
+    items = items.slice().sort(function (a, b) { return a.day - b.day || a.amount - b.amount; });
+    var core = [], dups = [];
+    for (var i = 0; i < items.length; i++) {
+      var prev = core.length ? core[core.length - 1] : null;
+      if (prev && (items[i].day - prev.day) <= 5 && Math.abs(items[i].amount - prev.amount) <= Math.max(0.5, prev.amount * 0.03)) {
+        dups.push(items[i]);
+      } else {
+        core.push(items[i]);
+      }
+    }
+    if (core.length < 2) return null;
+
+    var amounts = core.map(function (t) { return t.amount; });
+    var sortedAmts = amounts.slice().sort(function (a, b) { return a - b; });
+    var medAmt = sortedAmts[Math.floor(sortedAmts.length / 2)];
+    var inRange = amounts.filter(function (a) { return Math.abs(a - medAmt) <= Math.max(0.5, medAmt * 0.35); }).length;
+    var firstA = amounts[0], lastA = amounts[amounts.length - 1];
+    var nearEnds = amounts.filter(function (a) {
+      return Math.abs(a - firstA) <= Math.max(0.5, firstA * 0.35) || Math.abs(a - lastA) <= Math.max(0.5, lastA * 0.35);
+    }).length;
+    var amtRatio = sortedAmts[sortedAmts.length - 1] / Math.max(0.01, sortedAmts[0]);
+    var steady = inRange / amounts.length >= 0.75;
+    var stepped = amtRatio <= 2.5 && nearEnds / amounts.length >= 0.9; // one clean price step, e.g. 9.99 -> 15.49
+    if (!steady && !stepped) return null; // swinging amounts = variable bill, not a fixed subscription
+
+    var intervals = [];
+    for (var j = 1; j < core.length; j++) intervals.push(core[j].day - core[j - 1].day);
+    var sortedIv = intervals.slice().sort(function (a, b) { return a - b; });
+    var medIv = sortedIv[Math.floor(sortedIv.length / 2)];
+
+    var cad = null;
+    for (var c = 0; c < CADENCES.length; c++) {
+      var def = CADENCES[c];
+      if (core.length < def.minCount) continue;
+      if (medIv < def.min || medIv > def.max) continue;
+      var inBand = intervals.filter(function (iv) { return iv >= def.min && iv <= def.max; }).length;
+      if (inBand / intervals.length >= 0.6) { cad = def; break; }
+    }
+    if (!cad) return null;
+
+    var latest = core[core.length - 1].amount;
+    var firstAmt = core[0].amount;
+    var priceUp = latest > firstAmt * 1.03 + 0.2;
+    var nextDate = nextChargeDate(core[core.length - 1].date, cad);
+    var monthly = monthlyOf(latest, cad);
+    var name = preset ? preset.name : titleCase(key);
+    var cat = preset ? preset.cat : 'Other';
+
+    return {
+      key: key, name: name, cat: cat, preset: preset,
+      cadence: cad.id, cadenceLabel: cad.label,
+      amount: latest, prevAmount: priceUp ? firstAmt : null, priceUp: priceUp,
+      duplicate: dups.length > 0, dupCount: dups.length,
+      monthly: monthly, annual: monthly * 12,
+      count: core.length, firstDate: core[0].date, lastDate: core[core.length - 1].date,
+      nextDate: nextDate, nextDay: dayNum(nextDate),
+      confidence: core.length >= 3 ? 'high' : 'medium',
+      rawName: modeDesc(core.map(function (t) { return { desc: t.desc }; })),
+      rawDesc: core[core.length - 1].desc,
+      core: core
+    };
+  }
+
+  function detectSubscriptions(txs) {
+    var groups = new Map();
+    txs.forEach(function (t) {
+      var preset = matchPreset(t.desc);
+      var key, gkey;
+      if (preset) { gkey = 'P:' + preset.name; key = preset.name; }
+      else {
+        if (EXCLUDE_RE.test(t.desc)) return;
+        key = normalizedKey(t.desc);
+        if (!key) return;
+        gkey = 'K:' + key;
+      }
+      if (!groups.has(gkey)) groups.set(gkey, { key: key, preset: preset, items: [] });
+      groups.get(gkey).items.push(t);
+    });
+    var subs = [];
+    groups.forEach(function (g) {
+      var s = analyzeGroup(g.key, g.preset, g.items);
+      if (s) subs.push(s);
+    });
+    subs.sort(function (a, b) { return b.annual - a.annual || b.amount - a.amount || a.name.localeCompare(b.name); });
+    subs.forEach(function (s, i) { s.id = 'sub' + i; });
+    return subs;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  .ics / CSV / clipboard / download
+   * ------------------------------------------------------------------ */
+  function icsDate(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  function utcStamp(d) {
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()) + 'Z';
+  }
+  function icsEscape(s) {
+    return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+  }
+  function foldIcs(line) {
+    var out = [], cur = '', curLen = 0, limit = 75;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i);
+      var code = line.charCodeAt(i);
+      var n = code < 0x80 ? 1 : (code < 0x800 ? 2 : 3);
+      if (curLen + n > limit) { out.push(cur); cur = ' ' + ch; curLen = 1 + n; limit = 75; }
+      else { cur += ch; curLen += n; }
+    }
+    if (cur.length) out.push(cur);
+    return out.join('\r\n');
+  }
+  function reminderDate(sub) {
+    var today = startOfToday();
+    var r = addDays(sub.nextDate, -3);
+    if (r < today) r = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    return r;
+  }
+  function buildVevent(sub, dtstamp) {
+    var rem = reminderDate(sub);
+    var ds = icsDate(rem) + 'T090000', de = icsDate(rem) + 'T093000';
+    var summary = 'Cancel ' + sub.name + ' — ' + fmtMoney(sub.amount) + ' renews ' + fmtDate(sub.nextDate);
+    var desc = [
+      sub.name + ' · ' + sub.cat + ' · ' + sub.cadenceLabel,
+      'Estimated next charge: ' + fmtMoney(sub.amount) + ' on ' + fmtDate(sub.nextDate),
+      'Cancel by: ' + fmtDate(rem) + ' (3 days before the expected charge)',
+      'Source charge on statement: ' + sub.rawDesc,
+      'Reminder from Cancel Radar (100% local). Cancel Radar does not cancel subscriptions — cancel directly with the provider.'
+    ].join('\n');
+    var lines = [
+      'BEGIN:VEVENT',
+      'UID:cancel-' + slug(sub.name) + '-' + icsDate(sub.nextDate) + '@cancel-radar.local',
+      'DTSTAMP:' + dtstamp,
+      'DTSTART:' + ds,
+      'DTEND:' + de,
+      'SUMMARY:' + icsEscape(summary),
+      'DESCRIPTION:' + icsEscape(desc),
+      'BEGIN:VALARM',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:' + icsEscape('Cancel ' + sub.name + ' — renews ' + fmtDate(sub.nextDate)),
+      'TRIGGER:PT0M',
+      'END:VALARM',
+      'END:VEVENT'
+    ];
+    return lines.map(foldIcs).join('\r\n');
+  }
+  function buildIcs(subs) {
+    var dtstamp = utcStamp(new Date());
+    var head = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//J. Lee Digital Studio//Cancel Radar 1.0//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'X-WR-CALNAME:Cancel Radar — cancel reminders', 'X-WR-CALDESC:Cancel-by dates for recurring charges found in your statement'].map(foldIcs).join('\r\n');
+    var events = subs.map(function (s) { return buildVevent(s, dtstamp); }).join('\r\n');
+    return head + '\r\n' + events + '\r\nEND:VCALENDAR\r\n';
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function buildAuditCsv(subs) {
+    var head = ['Service', 'Category', 'Cadence', 'Current charge', 'Monthly estimate', 'Annual estimate', 'Charges found',
+      'First charge', 'Last charge', 'Next expected charge', 'Cancel-by date', 'Price change', 'Duplicate flag', 'Confidence', 'Statement description'];
+    var rows = [head];
+    subs.forEach(function (s) {
+      rows.push([
+        s.name, s.cat, s.cadenceLabel, s.amount.toFixed(2), s.monthly.toFixed(2), s.annual.toFixed(2), s.count,
+        isoDate(s.firstDate), isoDate(s.lastDate), isoDate(s.nextDate), isoDate(reminderDate(s)),
+        s.priceUp ? (fmtMoney(s.prevAmount) + ' -> ' + fmtMoney(s.amount)) : '',
+        s.duplicate ? ('Yes (' + s.dupCount + ' extra charge)') : '',
+        s.confidence, s.rawDesc
+      ]);
+    });
+    return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+
+  function download(filename, content, mime) {
+    var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) { } }, 1500);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Templates
+   * ------------------------------------------------------------------ */
+  function emailTemplate(sub) {
+    return 'Subject: Cancel my ' + sub.name + ' subscription — please confirm\n\n' +
+      'Hello ' + sub.name + ' Support,\n\n' +
+      'I would like to cancel my subscription. My most recent charge was ' + fmtMoney(sub.amount) + ' on ' + fmtDate(sub.lastDate) +
+      ', and the next charge is due around ' + fmtDate(sub.nextDate) + '.\n\n' +
+      'Please cancel the subscription effective immediately and stop all future charges, including any scheduled renewal. ' +
+      'If the plan renews before you process this request, please treat this email as cancellation notice and refund the renewal charge.\n\n' +
+      'Please confirm the cancellation in writing.\n\n' +
+      'Thank you,\n[Your name]\n[Account email or phone on file]\n[Last 4 digits of the card on the statement]';
+  }
+  function checklistTemplate(sub) {
+    return [
+      'Confirm how you are billed — direct with ' + sub.name + ' or through an app store / PayPal (see Watch out).',
+      'Cancel before ' + fmtDate(sub.nextDate) + ' — the calendar reminder is set for ' + fmtDate(reminderDate(sub)) + ' (3 days before).',
+      'Take a screenshot or save the confirmation email / reference number.',
+      'Watch the next two statements for a charge after the cancellation date.',
+      "If a charge still posts, reply to the cancellation email first, then use your card issuer's dispute process."
+    ];
+  }
+  function playbookFor(sub) {
+    var steps = (sub.preset && sub.preset.steps) ? sub.preset.steps : (CAT_STEPS[sub.cat] || CAT_STEPS.Other);
+    var trap = (sub.preset && sub.preset.trap) ? sub.preset.trap : TRAP_GENERIC;
+    var url = (sub.preset && sub.preset.url) ? sub.preset.url : null;
+    return { steps: steps, trap: trap, url: url };
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  State & rendering
+   * ------------------------------------------------------------------ */
+  var state = { fileName: '', formatLabel: '', fullTxs: [], txs: [], period: null, spanDays: 0, totalRows: 0, subs: [], visible: [], locked: [], icsUsed: 0, templates: {}, history: [], fileIsSample: false, windowNote: '' };
+  var today = startOfToday();
+  var todayDay = dayNum(today);
+
+  function renderSummary() {
+    var subs = state.subs, vis = state.visible;
+    var visMonthly = vis.reduce(function (a, s) { return a + s.monthly; }, 0);
+    var allMonthly = subs.reduce(function (a, s) { return a + s.monthly; }, 0);
+    $('#sumAnnual').innerHTML = esc(fmtMoney(visMonthly * 12)) + '<span>/yr</span>';
+    var subTxt = '≈ ' + fmtMoney(visMonthly) + '/month across ' + vis.length + ' shown subscription' + (vis.length === 1 ? '' : 's');
+    if (state.locked.length) subTxt += ' · ' + fmtMoney(allMonthly) + '/month including ' + state.locked.length + ' hidden in free';
+    $('#sumSub').textContent = subTxt;
+
+    $('#statMonthly').textContent = fmtMoney(visMonthly);
+    $('#statCount').textContent = String(vis.length) + (state.locked.length ? ' / ' + subs.length : '');
+    var next30 = 0;
+    vis.forEach(function (s) { next30 += occurrenceSum(s, 30); });
+    $('#statNext30').textContent = fmtMoney(next30);
+    if (vis.length) {
+      var big = vis[0];
+      $('#statBiggest').textContent = big.name;
+      $('#statBiggest').title = fmtMoney(big.annual) + '/yr';
+    } else {
+      $('#statBiggest').textContent = '—';
+    }
+
+    var p = state.period;
+    var wMin = state.txs.length ? state.txs[0].date : p.min;
+    var wMax = state.txs.length ? state.txs[state.txs.length - 1].date : p.max;
+    var note = 'Analyzed <b>' + state.txs.length + '</b> transactions from ' + fmtDate(wMin) + ' to ' + fmtDate(wMax) + ' (' + esc(state.formatLabel) + '). ';
+    note += '<b>' + subs.length + '</b> recurring charge' + (subs.length === 1 ? '' : 's') + ' detected';
+    if (state.locked.length) note += ' — the free demo lists the top ' + FREE_TOP_N + ' by yearly cost.';
+    else note += '.';
+    if (state.windowNote) note += ' ' + esc(state.windowNote);
+    note += ' Estimates only — confirm amounts and renewal dates with each provider.';
+    $('#analysisNote').innerHTML = note;
+
+    var ss = $('#subsSub');
+    if (ss) {
+      if (PRO) ss.textContent = subs.length + ' found · sorted by yearly cost · click Playbook & email for the cancel path and a ready-to-send email.';
+      else ss.textContent = 'Top ' + vis.length + ' of ' + subs.length + ' · sorted by yearly cost · 1 free .ics reminder included.';
+    }
+  }
+
+  function occurrenceDates(sub, limitDays) {
+    var out = [];
+    var end = todayDay + limitDays;
+    var d = new Date(sub.nextDate.getFullYear(), sub.nextDate.getMonth(), sub.nextDate.getDate());
+    var cad = cadById(sub.cadence);
+    var guard = 0;
+    while (dayNum(d) <= end && guard < 60) {
+      out.push(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+      d = cad.id === 'weekly' ? addDays(d, 7) : addMonths(d, cad.stepMonths);
+      guard++;
+    }
+    return out;
+  }
+  function occurrenceSum(sub, days) {
+    var list = occurrenceDates(sub, days);
+    var sum = 0;
+    list.forEach(function (d) { if (dayNum(d) >= todayDay) sum += sub.amount; });
+    return sum;
+  }
+
+  function renderTimeline() {
+    var el = $('#timeline');
+    if (!el) return;
+    var cells = [];
+    for (var i = 0; i < 12; i++) {
+      var md = new Date(today.getFullYear(), today.getMonth() + i, 1);
+      cells.push({ date: md, total: 0, dots: [], count: 0, index: i });
+    }
+    state.visible.forEach(function (s) {
+      var occ = occurrenceDates(s, 370);
+      occ.forEach(function (d) {
+        var idx = (d.getFullYear() - today.getFullYear()) * 12 + (d.getMonth() - today.getMonth());
+        if (idx < 0 || idx > 11) return;
+        cells[idx].total += s.amount;
+        cells[idx].count++;
+        cells[idx].dots.push(catColor(s.cat));
+      });
+    });
+    el.innerHTML = cells.map(function (c) {
+      var label = c.date.toLocaleDateString('en-US', { month: 'short' }) + ' ’' + String(c.date.getFullYear()).slice(2);
+      var dots = c.dots.slice(0, 7).map(function (col) { return '<span class="tl-dot" style="background:' + col + '"></span>'; }).join('');
+      if (c.dots.length > 7) dots += '<span class="tl-more">+' + (c.dots.length - 7) + '</span>';
+      return '<div class="tl-cell' + (c.index === 0 ? ' now' : '') + '">' +
+        '<span class="tl-month">' + esc(label) + '</span>' +
+        (c.count ? '<span class="tl-amt">' + esc(fmtMoney(c.total)) + '</span><span class="tl-dots" title="' + c.count + ' charge(s)">' + dots + '</span>'
+          : '<span class="tl-empty">no charges</span>') +
+        '</div>';
+    }).join('');
+  }
+
+  function flagsHtml(s) {
+    var h = '';
+    if (s.cadence !== 'monthly') h += '<span class="flag flag-cad">' + esc(s.cadenceLabel) + '</span>';
+    
+    var dday = s.nextDay - todayDay;
+    if (dday <= 3) h += '<span class="flag flag-due">' + (dday <= 0 ? 'Due now' : 'Due in ' + dday + 'd') + '</span>';
+    return h;
+  }
+
+  function amountLine(s) {
+    var right;
+    if (s.cadence === 'monthly') right = fmtMoney(s.monthly) + '/mo · ' + fmtMoney(s.annual) + '/yr';
+    else if (s.cadence === 'weekly') right = 'per week · ' + fmtMoney(s.monthly) + '/mo · ' + fmtMoney(s.annual) + '/yr';
+    else right = s.cadenceLabel.toLowerCase() + ' · ' + fmtMoney(s.monthly) + '/mo · ' + fmtMoney(s.annual) + '/yr';
+    return '<b>' + esc(fmtMoney(s.amount)) + '</b><span>' + esc(right) + '</span>';
+  }
+
+  function subRowHtml(s) {
+    var pb = playbookFor(s);
+    var tl = state.templates[s.id];
+    var dday = s.nextDay - todayDay;
+    var ddayTxt = dday > 0 ? 'D-' + dday : (dday === 0 ? 'due today' : 'overdue ' + (-dday) + 'd');
+    var meta = esc(s.cat) + ' · ' + esc(s.cadenceLabel) + ' · ' + s.count + ' charge' + (s.count === 1 ? '' : 's') + ' found · last ' + esc(fmtShort(s.lastDate)) +
+      ' · next <b>' + esc(fmtShort(s.nextDate)) + '</b> <span class="dday' + (dday <= 3 ? ' soon' : '') + '">' + ddayTxt + '</span>' +
+      ' · cancel-by ' + esc(fmtShort(reminderDate(s)));
+    var steps = pb.steps.map(function (st) { return '<li><span>' + esc(st) + '</span></li>'; }).join('');
+    var checks = tl.checklist.map(function (c) { return '<li><span>' + esc(c) + '</span></li>'; }).join('');
+    var playLink = pb.url ? ' <a class="play-link" href="' + esc(pb.url) + '" target="_blank" rel="noopener">official page ↗</a>' : '';
+    return '<article class="sub" data-id="' + s.id + '">' +
+      '<div class="sub-top">' +
+      '<div class="mono" style="--c:' + catColor(s.cat) + '" aria-hidden="true">' + esc((s.name.match(/[A-Za-z0-9]/) || ['?'])[0].toUpperCase()) + '</div>' +
+      '<div class="sub-id">' +
+      '<h3 class="sub-name">' + esc(s.name) + flagsHtml(s) + '</h3>' +
+      '<p class="sub-meta">' + meta + '</p>' +
+      '</div>' +
+      '<div class="sub-amt">' + amountLine(s) + '</div>' +
+      '<div class="sub-actions">' +
+      '<button class="btn btn-primary btn-sm act-ics" type="button" data-id="' + s.id + '">Add cancel reminder (.ics)</button>' +
+      '<button class="btn btn-soft btn-sm act-play" type="button" aria-expanded="false" data-id="' + s.id + '">Playbook &amp; email ▾</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="playbook" hidden>' +
+      '<div class="play-col">' +
+      '<h4>Cancel path' + playLink + '</h4>' +
+      '<ol class="steps">' + steps + '</ol>' +
+      '<p class="trap"><b>Watch out:</b> ' + esc(pb.trap) + '</p>' +
+      '</div>' +
+      '<div class="play-col">' +
+      '<h4>Email template <button class="btn btn-xs btn-soft" type="button" data-copy="email" data-id="' + s.id + '">Copy email</button></h4>' +
+      '<pre class="copybox">' + esc(tl.email) + '</pre>' +
+      '</div>' +
+      '<div class="play-col">' +
+      '<h4>Checklist <button class="btn btn-xs btn-soft" type="button" data-copy="check" data-id="' + s.id + '">Copy checklist</button></h4>' +
+      '<ul class="checklist">' + checks + '</ul>' +
+      '</div>' +
+      '</div>' +
+      '</article>';
+  }
+
+  function renderSubs() {
+    var list = $('#subList');
+    if (!list) return;
+    state.templates = {};
+    state.visible.forEach(function (s) {
+      state.templates[s.id] = { email: emailTemplate(s), checklist: checklistTemplate(s) };
+    });
+    list.innerHTML = state.visible.map(subRowHtml).join('');
+    /* free-only:start */
+    var lb = $('#lockedBox');
+    if (lb) {
+      if (state.locked.length) {
+        lb.hidden = false;
+        var upto = state.subs.filter(function (s) { return s.priceUp; }).length;
+        var dups = state.subs.filter(function (s) { return s.duplicate; }).length;
+        var names = state.locked.slice(0, 3).map(function (s) { return s.name; }).join(', ');
+        $('#lockedTitle').textContent = '+' + state.locked.length + ' more recurring charge' + (state.locked.length === 1 ? '' : 's') + ' found';
+        var msg = 'Hidden in the free demo: ' + names + (state.locked.length > 3 ? ', +' + (state.locked.length - 3) + ' more' : '') + '. ';
+        if (upto || dups) msg += 'Also detected in the full list: ' + upto + ' price increase' + (upto === 1 ? '' : 's') + ' and ' + dups + ' possible duplicate' + (dups === 1 ? '' : 's') + '. ';
+        msg += 'Pro shows every subscription in the full statement period, price-increase and duplicate flags, the year-over-year comparison, bulk .ics reminders and the audit CSV.';
+        $('#lockedMsg').textContent = msg;
+      } else {
+        lb.hidden = true;
+      }
+    }
+    /* free-only:end */
+  }
+
+  
+
+  /* ------------------------------------------------------------------ *
+   *  Analyze + UI orchestration
+   * ------------------------------------------------------------------ */
+  function showError(msg) {
+    var box = $('#errorBox');
+    if (!box) return;
+    box.innerHTML = '<b>Could not read that statement</b>' + esc(msg);
+    box.hidden = false;
+  }
+  function hideError() {
+    var box = $('#errorBox');
+    if (box) box.hidden = true;
+  }
+
+  function analyze(text, fileName, isSample) {
+    hideError();
+    var parsed = parseStatement(text, fileName);
+    var all = parsed.txs.slice().sort(function (a, b) { return a.day - b.day; });
+    var minD = all[0].date, maxD = all[all.length - 1].date;
+    var minDay = dayNum(minD), maxDay = dayNum(maxD);
+    var spanDays = maxDay - minDay + 1;
+
+    var txs = all, windowNote = '';
+    if (!PRO) {
+      var cutoff = maxDay - (FREE_WINDOW_DAYS - 1);
+      var kept = all.filter(function (t) { return t.day >= cutoff; });
+      if (kept.length < all.length) {
+        windowNote = 'Free demo window: the most recent ' + FREE_WINDOW_DAYS + ' days (' + fmtDate(fromDay(cutoff)) + ' – ' + fmtDate(maxD) + ') of ' + spanDays + ' days in the file (' + all.length + ' transactions). Pro reads the full period.';
+      }
+      txs = kept;
+    }
+
+    var subs = detectSubscriptions(txs);
+    state.fileName = fileName;
+    state.fileIsSample = !!isSample;
+    state.formatLabel = parsed.formatLabel + (isSample ? ' · synthetic sample' : '');
+    state.fullTxs = all;
+    state.txs = txs;
+    state.period = { min: fromDay(minDay), max: fromDay(maxDay), minDay: minDay, maxDay: maxDay };
+    state.spanDays = spanDays;
+    state.windowNote = windowNote;
+    state.subs = subs;
+    if (PRO) { state.visible = subs.slice(); state.locked = []; }
+    else { state.visible = subs.slice(0, FREE_TOP_N); state.locked = subs.slice(FREE_TOP_N); }
+    state.icsUsed = 0;
+
+    var meta = $('#dropMeta');
+    if (meta) {
+      meta.hidden = false;
+      var dmMin = txs.length ? txs[0].date : minD, dmMax = txs.length ? txs[txs.length - 1].date : maxD;
+      $('#dmName').textContent = fileName;
+      $('#dmDetail').textContent = state.formatLabel + ' · ' + txs.length + ' transactions analyzed' + (all.length !== txs.length ? ' of ' + all.length + ' in file' : '') + ' · ' + fmtDate(dmMin) + ' – ' + fmtDate(dmMax);
+    }
+    $('#results').hidden = false;
+    renderSummary();
+    renderTimeline();
+    renderSubs();
+    
+    if (!subs.length) {
+      toast('No repeating charges matched a weekly / monthly / yearly cycle in this window. Try a longer statement export.');
+    }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Sample statement (90 days, synthetic, Chase-style CSV)
+   * ------------------------------------------------------------------ */
+  function makeSampleStatement() {
+    var t0 = startOfToday();
+    var rows = [];
+    function mmddyyyy(d) { return pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '/' + d.getFullYear(); }
+    function add(daysAgo, desc, amt, cat, type) {
+      var d = addDays(t0, -daysAgo);
+      var post = addDays(d, 1);
+      rows.push({ d: d, date: mmddyyyy(d), post: mmddyyyy(post), desc: desc, cat: cat || 'Shopping', type: type || 'Sale', amt: amt });
+    }
+    // --- monthly subscriptions (3 charges each inside the 90-day window)
+    [82, 52, 22].forEach(function (d, i) { add(d, 'NETFLIX.COM 866-579-7172 CA', i === 0 ? -13.99 : -15.49, 'Entertainment'); });
+    [65, 35, 5].forEach(function (d) { add(d, 'SPOTIFY USA 877-778-1161 NY', -11.99, 'Entertainment'); });
+    [71, 41, 11].forEach(function (d) { add(d, 'APPLE.COM/BILL 866-712-7753 CA', -2.99, 'Software'); });
+    [74, 44, 14].forEach(function (d) { add(d, 'ADOBE *800-833-6687 CA', -22.99, 'Software'); });
+    [78, 48, 18].forEach(function (d) { add(d, 'HULU 877-824-4858 CA', -18.99, 'Entertainment'); });
+    [69, 39, 9].forEach(function (d) { add(d, 'DISNEY PLUS 888-905-7888 CA', -13.99, 'Entertainment'); });
+    [86, 56, 26].forEach(function (d) { add(d, 'AUDIBLE *1-888-283-5051 NJ', -14.95, 'Books'); });
+    [63, 33, 3].forEach(function (d) { add(d, 'PLANET FITNESS #0412 CLIFTON NJ', -24.99, 'Health & Wellness'); });
+    [66, 36, 6].forEach(function (d) { add(d, 'PEACOCK TV 866-813-4100 CA', -7.99, 'Entertainment'); });
+    add(34, 'PEACOCK TV 866-813-4100 CA', -7.99, 'Entertainment'); // duplicate charge 2 days after the regular one
+    [76, 46, 16].forEach(function (d) { add(d, 'THE NEW YORK TIMES 800-698-4637 NY', -17.00, 'News'); });
+    // --- weekly meal kit (13 charges)
+    for (var w = 2; w <= 86; w += 7) add(w, 'HELLOFRESH 866-859-4121 NJ', -59.99, 'Groceries');
+    // --- one-off noise (groceries, gas, rides, coffee, retail)
+    add(2, 'WHOLEFDS MKT #10234 AUSTIN TX', -84.23, 'Groceries'); add(17, 'WHOLEFDS MKT #10234 AUSTIN TX', -61.40, 'Groceries');
+    add(4, 'TRADER JOE\'S #52', -43.18, 'Groceries'); add(21, 'TRADER JOE\'S #52', -38.77, 'Groceries');
+    add(3, 'SHELL OIL 5744321', -52.10, 'Gas'); add(19, 'SHELL OIL 5744321', -47.35, 'Gas'); add(41, 'SHELL OIL 5744321', -49.99, 'Gas');
+    add(1, 'UBER *TRIP HELP.UBER.COM CA', -18.42, 'Travel'); add(7, 'UBER *TRIP HELP.UBER.COM CA', -24.80, 'Travel'); add(12, 'UBER *TRIP HELP.UBER.COM CA', -11.20, 'Travel'); add(29, 'UBER *TRIP HELP.UBER.COM CA', -16.90, 'Travel');
+    add(0, 'STARBUCKS STORE 123', -6.45, 'Food & Drink'); add(8, 'STARBUCKS STORE 123', -5.75, 'Food & Drink'); add(27, 'STARBUCKS STORE 123', -6.80, 'Food & Drink');
+    add(5, 'CHIPOTLE 1459 AUSTIN TX', -13.85, 'Food & Drink'); add(13, 'CHIPOTLE 1459 AUSTIN TX', -12.40, 'Food & Drink');
+    add(6, 'TARGET 000231 AUSTIN TX', -76.12, 'Shopping'); add(24, 'TARGET 000231 AUSTIN TX', -41.55, 'Shopping');
+    add(9, 'AMAZON MKTPLACE PMTS AMZN.COM/BILL WA', -34.99, 'Shopping'); add(22, 'AMAZON MKTPLACE PMTS AMZN.COM/BILL WA', -19.48, 'Shopping');
+    add(10, 'TST* LOCAL PIZZA #4 AUSTIN TX', -48.60, 'Food & Drink'); add(28, 'TST* LOCAL PIZZA #4 AUSTIN TX', -52.15, 'Food & Drink');
+    add(15, 'CVS/PHARMACY #04412 AUSTIN TX', -18.34, 'Health'); add(33, 'CVS/PHARMACY #04412 AUSTIN TX', -9.99, 'Health');
+    // --- payments (credits) so the statement looks real
+    add(20, 'AUTOPAY PAYMENT - THANK YOU', 1204.55, 'Payment', 'Payment');
+    add(50, 'AUTOPAY PAYMENT - THANK YOU', 1102.20, 'Payment', 'Payment');
+
+    rows.sort(function (a, b) { return b.d - a.d; });
+    var lines = ['Transaction Date,Post Date,Description,Category,Type,Amount'];
+    rows.forEach(function (r) {
+      lines.push([r.date, r.post, '"' + r.desc.replace(/"/g, '""') + '"', r.category || r.cat, r.type, r.amt.toFixed(2)].join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  function loadSample() {
+    try { analyze(makeSampleStatement(), 'sample_statement_chase.csv', true); }
+    catch (e) { showError(e.message); }
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  Events
+   * ------------------------------------------------------------------ */
+  function handleFile(file) {
+    if (!file) return;
+    if (file.size > 15 * 1024 * 1024) { showError('That file is larger than 15 MB. Export a shorter date range (12–24 months) from your bank.'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      try { analyze(String(reader.result || ''), file.name, false); }
+      catch (e) { showError(e.message); }
+    };
+    reader.onerror = function () { showError('Could not read that file. Try exporting it again as CSV or OFX.'); };
+    reader.readAsText(file);
+  }
+
+  function onIcsClick(id) {
+    var sub = null;
+    for (var i = 0; i < state.visible.length; i++) if (state.visible[i].id === id) sub = state.visible[i];
+    if (!sub) return;
+    if (!PRO && state.icsUsed >= ICS_FREE_LIMIT) {
+      toast('Free demo includes 1 reminder. Pro exports a reminder for every subscription — and the whole list as one .ics.');
+      return;
+    }
+    download('Cancel_' + fileSlug(sub.name) + '_' + icsDate(sub.nextDate) + '.ics', buildIcs([sub]), 'text/calendar;charset=utf-8');
+    if (!PRO) {
+      state.icsUsed++;
+      var ss = $('#subsSub');
+      if (ss) ss.textContent = 'Top ' + state.visible.length + ' of ' + state.subs.length + ' · free .ics reminder used (1 of 1) — Pro exports all.';
+      toast('Reminder downloaded: 3 days before the next charge on ' + fmtDate(sub.nextDate) + '. Free demo includes 1 .ics — Pro exports all.');
+    } else {
+      toast('Reminder downloaded: 3 days before the next charge on ' + fmtDate(sub.nextDate) + '.');
+    }
+  }
+
+  function onSubListClick(ev) {
+    var t = ev.target.closest ? ev.target.closest('button') : null;
+    if (!t) return;
+    var id = t.getAttribute('data-id');
+    if (t.classList.contains('act-ics')) { onIcsClick(id); return; }
+    if (t.classList.contains('act-play')) {
+      var art = t.closest('.sub');
+      var pb = art ? art.querySelector('.playbook') : null;
+      if (!pb) return;
+      var open = pb.hidden;
+      pb.hidden = !open;
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      t.textContent = open ? 'Playbook & email ▴' : 'Playbook & email ▾';
+      return;
+    }
+    if (t.getAttribute('data-copy')) {
+      var tl = state.templates[id];
+      if (!tl) return;
+      var kind = t.getAttribute('data-copy');
+      var text = kind === 'email' ? tl.email : tl.checklist.map(function (c) { return '[ ] ' + c; }).join('\n');
+      copyText(text).then(function (ok) {
+        toast(ok ? (kind === 'email' ? 'Email template copied to clipboard.' : 'Checklist copied to clipboard.') : 'Copy failed — select the text and copy it manually.');
+      });
+    }
+  }
+
+  function init() {
+    
+
+    var dz = $('#dropzone'), fi = $('#fileInput');
+    if (dz && fi) {
+      dz.addEventListener('click', function (ev) {
+        if (ev.target.closest && ev.target.closest('button')) return;
+        fi.click();
+      });
+      dz.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fi.click(); }
+      });
+      ['dragenter', 'dragover'].forEach(function (n) {
+        dz.addEventListener(n, function (ev) { ev.preventDefault(); ev.stopPropagation(); dz.classList.add('drag'); });
+      });
+      ['dragleave', 'dragend'].forEach(function (n) {
+        dz.addEventListener(n, function (ev) { ev.preventDefault(); dz.classList.remove('drag'); });
+      });
+      dz.addEventListener('drop', function (ev) {
+        ev.preventDefault(); ev.stopPropagation(); dz.classList.remove('drag');
+        var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+        if (f) handleFile(f);
+      });
+      fi.addEventListener('change', function () {
+        var f = fi.files && fi.files[0];
+        if (f) handleFile(f);
+        fi.value = '';
+      });
+    }
+    document.addEventListener('dragover', function (ev) { ev.preventDefault(); });
+    document.addEventListener('drop', function (ev) { ev.preventDefault(); });
+
+    var sb = $('#sampleBtn'); if (sb) sb.addEventListener('click', function (ev) { ev.stopPropagation(); loadSample(); });
+    var st = $('#sampleTop'); if (st) st.addEventListener('click', function () { loadSample(); });
+    var rs = $('#resampleBtn'); if (rs) rs.addEventListener('click', function () { loadSample(); });
+    var ru = $('#reuploadBtn'); if (ru) ru.addEventListener('click', function () { if (fi) fi.click(); });
+
+    var sl = $('#subList'); if (sl) sl.addEventListener('click', onSubListClick);
+
+    
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
