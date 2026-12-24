@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Cost Ledger — Public Pricing Comparison (v1.1.0)</title>
+<meta name="description" content="The AI Cost Ledger: compare monthly and annual list prices, free-plan limits and hidden-fee notes for 104 AI tools (190 plans), with source links checked 2026-12-24.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23181A1F'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%23FAF7F0' font-family='Georgia,serif' font-weight='700'%3EAL%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#FAF7F0;
+    --surface:#FFFFFF;
+    --surface-2:#F4EFE4;
+    --surface-3:#FFFBF2;
+    --ink:#181A1F;
+    --ink-2:#3B3F48;
+    --muted:#615B50;
+    --line:#E4DBCB;
+    --line-strong:#CDC1AC;
+    --accent:#1E4E47;
+    --accent-2:#173D37;
+    --accent-soft:#E3EFEA;
+    --gold:#8A5A1C;
+    --gold-soft:#F7ECD9;
+    --ok:#1C6440;
+    --ok-soft:#E2F0E8;
+    --warn:#7E4610;
+    --warn-soft:#F8EAD6;
+    --danger:#942A2A;
+    --danger-soft:#F8E3E0;
+    --blue:#294B78;
+    --blue-soft:#E6EDF6;
+    --focus:#1E4E47;
+    --shadow:0 1px 2px rgba(24,26,31,.05), 0 8px 22px rgba(24,26,31,.045);
+    --radius:16px;
+    --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  [hidden]{display:none !important}
+  .wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 24px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#FAF7F0;padding:10px 14px;border-radius:8px;font-weight:650;text-decoration:none;transition:top .15s ease}
+  .skip-link:focus{top:12px}
+  button,input,select{font:inherit;color:inherit}
+  a{color:var(--accent)}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  h1,h2,h3{color:var(--ink)}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:rgba(250,247,240,.93);backdrop-filter:saturate(1.1) blur(10px);-webkit-backdrop-filter:saturate(1.1) blur(10px);border-bottom:1px solid var(--line)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;padding-top:8px;padding-bottom:8px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0}
+  .brand-mark{width:38px;height:38px;border-radius:10px;background:var(--ink);color:#FAF7F0;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.02em;flex:0 0 auto}
+  .brand-text{min-width:0}
+  .brand-name{margin:0;font-family:var(--serif);font-size:1.08rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-sub{margin:1px 0 0;font-size:.69rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid transparent;padding:10px 16px;font-weight:650;font-size:.9rem;line-height:1.2;text-decoration:none;cursor:pointer;min-height:44px;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  .btn-primary{background:var(--ink);color:#FAF7F0;border-color:var(--ink)}
+  .btn-primary:hover{background:#2C3039;border-color:#2C3039}
+  .btn-outline{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+  .btn-outline:hover{background:var(--surface-2)}
+  .btn-ghost{background:var(--surface);border-color:var(--line-strong);color:var(--ink);padding:9px 14px;font-size:.86rem;min-height:40px}
+  .btn-ghost:hover{background:var(--surface-2)}
+  .btn-sm{padding:9px 14px;font-size:.85rem;min-height:40px}
+  .btn-text{background:transparent;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:5px 0;min-height:36px;font-size:.82rem}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px;align-items:end;padding:42px 0 28px}
+  .eyebrow{margin:0;font-size:.75rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.8vw,2.95rem);line-height:1.1;letter-spacing:-.02em;margin:.4rem 0 .9rem}
+  .hero-lead{font-size:1.04rem;color:var(--ink-2);max-width:64ch;margin:0}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+  .stat-grid li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+  .stat-num{display:block;font-family:var(--serif);font-size:1.55rem;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+  .stat-label{display:block;font-size:.69rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:3px;font-weight:700}
+
+  /* Layout */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 376px;grid-template-areas:"controls stack" "results stack";gap:0 26px;align-items:start;padding-bottom:56px}
+  .controls-area{grid-area:controls;min-width:0}
+  .stack-panel{grid-area:stack;position:sticky;top:82px}
+  .results{grid-area:results;min-width:0;scroll-margin-top:84px}
+
+  /* Controls */
+  .controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px 14px;box-shadow:var(--shadow)}
+  .tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{appearance:none;-webkit-appearance:none;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-2);border-radius:999px;padding:8px 15px;font-weight:650;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:42px;text-align:left}
+  .tab:hover{border-color:var(--ink-2)}
+  .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#FAF7F0}
+  .tab small{font-weight:600;font-size:.74rem;opacity:.82;white-space:nowrap}
+  .control-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px 14px;align-items:end}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field-label, .field > label:not(.check){font-size:.72rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+  .f-search{grid-column:span 6}
+  .f-category{grid-column:span 3}
+  .f-sort{grid-column:span 3}
+  .f-checks{grid-column:span 5;flex-direction:row;align-items:center;gap:6px 16px;flex-wrap:wrap}
+  .f-billing{grid-column:span 3}
+  .f-seats{grid-column:span 4}
+  input[type="search"],input[type="number"],select{width:100%;color:var(--ink);background:#FFFDF9;border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;min-height:44px;font-size:.94rem}
+  input[type="search"]::placeholder{color:#7A7366}
+  input[type="search"]:hover,input[type="number"]:hover,select:hover{border-color:#A99C86}
+  .check{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--ink);min-height:44px;cursor:pointer;white-space:nowrap}
+  .check input{width:18px;height:18px;accent-color:var(--accent);margin:0;flex:0 0 auto}
+  .segmented{display:inline-flex;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:10px;padding:3px;min-height:44px;width:fit-content}
+  .seg-btn{appearance:none;-webkit-appearance:none;border:0;background:transparent;border-radius:8px;padding:8px 15px;font-weight:650;font-size:.88rem;color:var(--ink-2);cursor:pointer;min-height:36px}
+  .seg-btn[aria-pressed="true"]{background:var(--ink);color:#FAF7F0}
+  .seats-row{display:flex;align-items:center;gap:10px}
+  input[type="range"]{flex:1 1 auto;min-width:0;accent-color:var(--accent);min-height:44px;width:100%}
+  input[type="number"]{width:72px;flex:0 0 auto;text-align:center;padding:9px 6px}
+  .control-note{margin:11px 0 0;font-size:.78rem;color:var(--muted)}
+
+  /* Results */
+  .results-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;margin:16px 2px 12px;flex-wrap:wrap}
+  #results-summary{font-weight:650;font-size:.94rem;margin:0}
+  #results-sub{color:var(--muted);font-size:.82rem;margin:0}
+  .card-list{display:flex;flex-direction:column;gap:14px}
+  .plan-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:17px 20px 13px;box-shadow:var(--shadow)}
+  .plan-card.is-discontinued{background:#FBF8F1;border-style:dashed}
+  .plan-card.is-locked{background:#FCF9F2;border-style:dashed;box-shadow:none}
+  .pc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 12px;flex-wrap:wrap;margin-bottom:11px}
+  .pc-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+  .pc-title h3{margin:0;font-family:var(--serif);font-size:1.27rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhere}
+  .plan-pill{display:inline-block;background:var(--ink);color:#FAF7F0;font-size:.77rem;font-weight:650;padding:3px 9px;border-radius:7px;line-height:1.42;overflow-wrap:anywhere}
+  .cat-pill{display:inline-block;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;line-height:1.42;white-space:nowrap}
+  .pc-badges{display:flex;gap:5px;flex-wrap:wrap;padding-top:3px}
+  .badge{display:inline-block;font-size:.67rem;font-weight:750;letter-spacing:.055em;text-transform:uppercase;padding:3px 7px;border-radius:6px;border:1px solid transparent;white-space:nowrap;line-height:1.45}
+  .badge-usd{background:#EEF1F4;color:#28313D;border-color:#D5DCE4}
+  .badge-eur,.badge-gbp{background:var(--blue-soft);color:var(--blue);border-color:#C6D5E9}
+  .badge-free{background:var(--ok-soft);color:var(--ok);border-color:#BBD9C8}
+  .badge-seat{background:var(--gold-soft);color:var(--gold);border-color:#E7D0A9}
+  .badge-warn{background:var(--warn-soft);color:var(--warn);border-color:#E9CFA9}
+  .badge-danger{background:var(--danger-soft);color:var(--danger);border-color:#E8C0BB}
+  .badge-neutral{background:var(--surface-2);color:var(--ink-2);border-color:var(--line-strong)}
+  .badge-lock{background:var(--ink);color:#FAF7F0}
+  .badge-core{background:var(--accent-soft);color:var(--accent);border-color:#A9C8C0}
+  .pc-prices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr) auto;gap:10px;align-items:stretch}
+  .price-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;display:flex;flex-direction:column}
+  .price-cell.is-active{background:#FFF6E3;border-color:#D6B274;box-shadow:inset 3px 0 0 var(--gold)}
+  .cell-label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.68rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+  .cell-label em{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);font-size:.71rem}
+  .price-cell .raw{margin:4px 0 2px;font-size:.96rem;font-weight:650;overflow-wrap:anywhere;line-height:1.4}
+  .price-cell .calc{margin:0;font-size:.82rem;color:var(--ink-2);overflow-wrap:anywhere;line-height:1.45}
+  .price-cell.is-active .calc{color:var(--ink);font-weight:600}
+  .pc-add{display:flex;align-items:center}
+  .btn-add{background:var(--accent-soft);border:1px solid #93B7AE;color:var(--accent);padding:10px 13px;font-size:.86rem;white-space:nowrap}
+  .btn-add:hover{background:#D5E7E1;border-color:var(--accent)}
+  .btn-add.is-added{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+  .btn-add.is-added:hover{background:var(--accent-2);border-color:var(--accent-2)}
+  .btn-lock{background:var(--ink);color:#FAF7F0;border-color:var(--ink);padding:10px 13px;font-size:.82rem;white-space:nowrap}
+  .btn-lock:hover{background:#2C3039}
+  .pc-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:12px 0 10px;padding-top:11px;border-top:1px dashed var(--line)}
+  .pc-details > div{min-width:0}
+  .pc-details dt{font-size:.67rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 3px}
+  .pc-details dd{margin:0;font-size:.86rem;color:var(--ink-2);line-height:1.5;overflow-wrap:anywhere}
+  .pc-details .is-unverified dd{color:var(--warn)}
+  .uv-tag{display:inline-block;font-size:.62rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border:1px solid #E5C69C;border-radius:4px;padding:1px 5px;margin-right:5px;vertical-align:1px}
+  .pc-source{display:flex;flex-wrap:wrap;gap:3px 18px;font-size:.78rem;color:var(--muted);padding-top:1px}
+  .pc-source span,.pc-source a{overflow-wrap:anywhere}
+  .pc-source a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-weight:600}
+  .pc-source .src-sep{color:var(--line-strong)}
+  .locked-text{margin:4px 0 0;font-size:.85rem;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;line-height:1.4}
+  .lock-svg{width:13px;height:13px;flex:0 0 auto;fill:currentColor}
+  .locked-note{margin:0;font-size:.79rem;color:var(--muted);line-height:1.5}
+  .locked-note a{color:var(--accent);font-weight:600}
+
+  /* CTA banners */
+  .cta-banner{display:flex;justify-content:space-between;gap:18px 24px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#1A1D23 0%,#2B303A 100%);color:#FAF7F0;border-radius:var(--radius);padding:20px 22px;margin-bottom:14px;border:1px solid #2B303A}
+  .cta-copy{min-width:0;flex:1 1 360px}
+  .cta-kicker{margin:0 0 4px;font-size:.69rem;letter-spacing:.13em;text-transform:uppercase;color:#D9B77C;font-weight:750}
+  .cta-banner h2{font-family:var(--serif);font-size:1.24rem;margin:0 0 6px;line-height:1.28;color:#FAF7F0}
+  .cta-banner p{color:#D9D4C9;margin:0 0 4px;font-size:.87rem;max-width:66ch;line-height:1.5}
+  .cta-banner p:last-child{margin-bottom:0}
+  .cta-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .cta-banner .btn-primary{background:#FAF7F0;color:#181A1F;border-color:#FAF7F0}
+  .cta-banner .btn-primary:hover{background:#EFE9DB;border-color:#EFE9DB}
+  .cta-banner .btn-outline{border-color:#7A7264;color:#FAF7F0}
+  .cta-banner .btn-outline:hover{background:rgba(250,247,240,.1)}
+  .free-cta{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-top:14px}
+  .free-cta p{margin:0;font-size:.88rem;color:var(--ink-2);max-width:62ch}
+  .free-cta strong{color:var(--ink)}
+  .empty{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--radius);padding:34px 20px;text-align:center;color:var(--ink-2)}
+  .empty p{margin:0 0 12px;font-weight:600}
+
+  /* Stack panel */
+  .stack-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 102px)}
+  .stack-head{padding:15px 18px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FFFDF8,#FFF9EF);flex:0 0 auto}
+  .stack-head h2{margin:0;font-family:var(--serif);font-size:1.2rem;line-height:1.22;letter-spacing:-.01em}
+  #stack-context{margin:4px 0 0;font-size:.78rem;color:var(--muted);font-weight:650}
+  .stack-body{padding:13px 16px 16px;overflow-y:auto;overscroll-behavior:contain}
+  .totals{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:13px 13px 10px}
+  .total-main{display:flex;flex-direction:column;gap:1px;padding-bottom:9px;border-bottom:1px dashed var(--line-strong);margin-bottom:8px}
+  .total-main .label{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:750}
+  #total-main{font-family:var(--serif);font-size:2.05rem;line-height:1.06;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  #total-main-sub{font-size:.77rem;color:var(--muted);line-height:1.4}
+  .total-rows{display:grid;gap:4px}
+  .total-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.84rem;color:var(--ink-2)}
+  .total-row strong{font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+  .total-row.savings{margin-top:3px;padding-top:6px;border-top:1px dotted var(--line-strong)}
+  .total-row.savings strong{color:var(--ok)}
+  .total-row.savings.is-negative strong{color:var(--danger)}
+  .stack-note{margin:9px 0 0;font-size:.76rem;color:var(--muted);line-height:1.5}
+  .stack-items{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .stack-item{border:1px solid var(--line);border-radius:12px;padding:8px 9px 9px 11px;background:#FFFDF9}
+  .si-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .si-title{font-weight:700;font-size:.88rem;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+  .si-title small{display:block;font-weight:600;color:var(--muted);font-size:.76rem;margin-top:1px}
+  .si-remove{appearance:none;-webkit-appearance:none;border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;width:32px;height:32px;font-size:1.05rem;line-height:1;cursor:pointer;color:var(--ink-2);flex:0 0 auto;display:grid;place-items:center}
+  .si-remove:hover{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+  .si-price{margin:5px 0 0;font-size:.79rem;color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1.45;overflow-wrap:anywhere}
+  .si-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+  .stack-empty{margin:11px 0 0;padding:16px 12px;border:1px dashed var(--line-strong);border-radius:12px;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.5}
+  .stack-warnings{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+  .stack-warnings h3{margin:0 0 5px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);font-weight:750}
+  .warn-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+  #stack-warnings{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+  #stack-warnings li{font-size:.77rem;color:var(--ink-2);line-height:1.48;border-left:2px solid #D9B77C;padding-left:8px;overflow-wrap:anywhere}
+  #stack-warnings li b{display:block;color:var(--ink);font-size:.77rem;margin-bottom:1px}
+  .stack-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .stack-cta{margin-top:11px;padding:11px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .stack-cta p{margin:0;font-size:.78rem;color:var(--ink-2);font-weight:600;line-height:1.4;flex:1 1 150px}
+
+  /* Share, toast & disabled buttons */
+  .btn:disabled,.btn[disabled]{opacity:.55;cursor:not-allowed}
+  .free-cta-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .stack-share{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:8px}
+  .share-buttons{display:flex;gap:8px;flex-wrap:wrap}
+  .share-buttons .btn{flex:1 1 auto;padding-left:10px;padding-right:10px}
+  .share-url{font-size:.78rem;color:var(--ink-2);background:#FFFDF9;border:1px solid var(--line-strong);border-radius:8px;padding:7px 9px;width:100%;min-height:36px}
+  .share-note{margin:0;font-size:.72rem;color:var(--muted);line-height:1.45}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;background:var(--ink);color:#FAF7F0;padding:10px 16px;border-radius:999px;font-size:.84rem;font-weight:650;box-shadow:0 8px 24px rgba(24,26,31,.22);max-width:calc(100vw - 32px);text-align:center}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--line);background:#F3EEE3;padding:20px 0 28px}
+  .footer-line{margin:0 0 6px;font-size:.84rem;color:var(--ink-2);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+  .footer-small{margin:0;font-size:.79rem;color:var(--muted);line-height:1.5}
+
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important}}
+  @media (max-width:1120px){
+    .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"controls" "stack" "results";gap:0}
+    .stack-panel{position:static;max-height:none;margin-top:16px}
+    .stack-body{overflow:visible}
+    .hero{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:32px}
+    .stat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  }
+  @media (max-width:860px){
+    .f-search{grid-column:span 12}
+    .f-category{grid-column:span 6}
+    .f-sort{grid-column:span 6}
+    .f-checks{grid-column:span 12}
+    .f-billing{grid-column:span 4}
+    .f-seats{grid-column:span 8}
+    .pc-prices{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .pc-add{grid-column:1/-1}
+    .pc-add .btn{width:100%}
+    .pc-details{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:580px){
+    .wrap{padding:0 15px}
+    .hero{padding:26px 0 20px}
+    .hero h1{font-size:1.85rem}
+    .hero-lead{font-size:.96rem}
+    .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .brand-sub{display:none}
+    .header-inner{min-height:58px}
+    .controls{padding:14px 14px 12px}
+    .tab{padding:8px 12px;font-size:.84rem;flex:1 1 auto;justify-content:center}
+    .tab small{display:none}
+    .f-category,.f-sort{grid-column:span 12}
+    .f-billing{grid-column:span 12}
+    .f-seats{grid-column:span 12}
+    .f-checks{gap:0 16px;flex-direction:column;align-items:flex-start}
+    .check{min-height:38px}
+    .pc-prices{grid-template-columns:minmax(0,1fr)}
+    .plan-card{padding:15px 14px 12px}
+    .pc-title h3{font-size:1.15rem}
+    .cta-banner{padding:17px 16px}
+    .stack-head{padding:13px 14px 11px}
+    .stack-body{padding:12px 12px 14px}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#results">Skip to comparison</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="The AI Cost Ledger — back to top">
+      <span class="brand-mark" aria-hidden="true">AL</span>
+      <span class="brand-text">
+        <span class="brand-name">The AI Cost Ledger</span>
+        <span class="brand-sub">JLeeDigitalLab · public pricing reference</span>
+      </span>
+    </a>
+    <a class="btn btn-ghost" id="header-cta" data-store-link="payhip" href="https://payhip.com/b/OEpNr" target="_blank" rel="noopener">Unlock — $9 (reg. $19)</a>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow" id="hero-eyebrow">AI tool pricing · v1.1.0 · data checked 2026-12-24</p>
+      <h1 id="hero-title">Compare 104 AI tools’ list prices — monthly, annual, and per seat.</h1>
+      <p class="hero-lead">190 plans collected from official public pricing pages, with free-tier limits, hidden-fee notes and source links. The 20 core tools are fully unlocked below; the other 84 tools are indexed by tool, category and plan only. The complete 104-tool dataset is available as CSV + JSON for $9 early-bird (regular $19). Currency differences are shown as published — never converted.</p>
+    </div>
+    <ul class="stat-grid" id="stat-grid" aria-label="Dataset summary"></ul>
+  </section>
+
+  <div class="layout">
+    <div class="controls-area">
+      <section class="controls" aria-label="Filters and calculator settings">
+        <div class="tabs" role="tablist" aria-label="Table view">
+          <button class="tab" type="button" role="tab" id="tab-free" aria-selected="true" aria-controls="results" data-tab="free">Free Core 20 <small id="tab-free-count"></small></button>
+          <button class="tab" type="button" role="tab" id="tab-full" aria-selected="false" aria-controls="results" data-tab="full">Full Dataset Preview <small id="tab-full-count"></small></button>
+        </div>
+
+        <div class="control-grid">
+          <div class="field f-search">
+            <label for="search">Search</label>
+            <input type="search" id="search" placeholder="Tool, category or plan… (core plans also match fee notes)" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field f-category">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+          <div class="field f-sort">
+            <label for="sort">Sort</label>
+            <select id="sort">
+              <option value="default">Dataset order</option>
+              <option value="price-asc">Monthly price: low to high (USD)</option>
+              <option value="price-desc">Monthly price: high to low (USD)</option>
+              <option value="name">Tool name A–Z</option>
+            </select>
+          </div>
+          <div class="field f-checks">
+            <label class="check"><input type="checkbox" id="free-only"> Has a free plan</label>
+            <label class="check"><input type="checkbox" id="hide-discontinued" checked> Hide discontinued tools</label>
+          </div>
+          <div class="field f-billing">
+            <span class="field-label" id="billing-label">Billing cycle</span>
+            <div class="segmented" role="group" aria-labelledby="billing-label">
+              <button type="button" class="seg-btn" id="cycle-monthly" aria-pressed="true">Monthly</button>
+              <button type="button" class="seg-btn" id="cycle-annual" aria-pressed="false">Annual</button>
+            </div>
+          </div>
+          <div class="field f-seats">
+            <label for="seats-range">Team seats <span id="seats-out" aria-hidden="true">1</span></label>
+            <div class="seats-row">
+              <input type="range" id="seats-range" min="1" max="50" step="1" value="1">
+              <input type="number" id="seats-number" min="1" max="50" step="1" value="1" inputmode="numeric" aria-label="Team seats (1 to 50)">
+            </div>
+          </div>
+        </div>
+        <p class="control-note">Seats multiply per-seat plans only; flat-rate plans stay the same. USD totals exclude EUR / GBP, pay-as-you-go, custom-quote and unverified prices — nothing is converted or estimated.</p>
+      </section>
+    </div>
+
+    <aside class="stack-panel" aria-labelledby="stack-title">
+      <div class="stack-head">
+        <h2 id="stack-title">My AI Stack Cost Calculator</h2>
+        <p id="stack-context">Monthly billing · 1 seat · USD totals</p>
+      </div>
+      <div class="stack-body">
+        <div class="totals">
+          <div class="total-main">
+            <span class="label" id="total-main-label">Estimated monthly total</span>
+            <strong id="total-main">$0</strong>
+            <span id="total-main-sub">Add plans from the table to start.</span>
+          </div>
+          <div class="total-rows">
+            <div class="total-row"><span>Monthly billing</span><strong id="total-monthly">$0/mo</strong></div>
+            <div class="total-row"><span>Annual billing</span><strong id="total-annual">$0/yr</strong></div>
+            <div class="total-row savings" id="savings-row"><span>Annual savings</span><strong id="total-savings">—</strong></div>
+          </div>
+        </div>
+        <p class="stack-note" id="stack-coverage"></p>
+        <div class="stack-empty" id="stack-empty">Your stack is empty. Use “+ Add to stack” on any unlocked plan to estimate what your team would pay per month and per year.</div>
+        <ul class="stack-items" id="stack-items" aria-label="Plans in your stack"></ul>
+        <div class="stack-warnings" id="stack-warnings-wrap" hidden>
+          <h3>Hidden-fee notes to watch</h3>
+          <div class="warn-chips" id="warn-chips"></div>
+          <ul id="stack-warnings"></ul>
+        </div>
+        <div class="stack-actions">
+          <button type="button" class="btn btn-text" id="clear-stack" hidden>Clear stack</button>
+        </div>
+        <div class="stack-share">
+          <div class="share-buttons">
+            <button type="button" class="btn btn-outline btn-sm" id="copy-share-link">Copy share link</button>
+            <button type="button" class="btn btn-outline btn-sm" id="copy-summary" disabled>Copy summary</button>
+          </div>
+          <input type="text" class="share-url" id="share-url" readonly hidden aria-label="Share link for this stack">
+          <p class="share-note">Share links carry only your stack picks, billing cycle and seats in the URL hash (<code>#stack=m:1:3,4</code>). Nothing is sent anywhere.</p>
+        </div>
+        <div class="stack-cta">
+          <p>Need all 104 tools? Full CSV + JSON · 190 plans · 11 fields. Early-bird $9 (regular $19).</p>
+          <a class="btn btn-primary btn-sm" data-store-link="payhip" href="https://payhip.com/b/OEpNr" target="_blank" rel="noopener">Unlock all 104 tools — $9 (reg. $19)</a>
+        </div>
+      </div>
+    </aside>
+
+    <section class="results" id="results" aria-label="Comparison table">
+      <div class="results-head">
+        <p id="results-summary" aria-live="polite">Loading…</p>
+        <p id="results-sub"></p>
+      </div>
+
+      <div class="cta-banner" id="full-cta" hidden>
+        <div class="cta-copy">
+          <p class="cta-kicker" id="cta-kicker">Locked rows · early-bird $9 (regular $19)</p>
+          <h2 id="cta-heading">Unlock all 104 tools — $9 (reg. $19)</h2>
+          <p id="cta-body">The 20 core tools are fully unlocked in this free calculator. Locked rows show only tool, category, plan and free-plan availability. Get monthly and annual prices, free-plan limits, token limits, hidden-fee notes and official source links for all 104 tools (190 plans) in one CSV + JSON download. Early-bird price $9 — regular price $19.</p>
+          <p>Start free with the 10-tool sample CSV, or unlock the full dataset. Locked rows cannot be added to the stack.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" data-store-link="payhip" href="https://payhip.com/b/OEpNr" target="_blank" rel="noopener">Unlock all 104 tools — $9 (reg. $19)</a>
+          <a class="btn btn-outline" data-store-link="gumroad" href="https://jleedigitalstudio.gumroad.com/l/ai-cost-ledger" target="_blank" rel="noopener">Buy on Gumroad — $9 (reg. $19)</a>
+          <a class="btn btn-outline" data-store-link="sample" href="https://wldns8547-sudo.github.io/jlee-strategist/ai-cost-ledger/sample_top10_ai_tools_pricing.csv" target="_blank" rel="noopener">Get the free 10-tool sample CSV</a>
+        </div>
+      </div>
+
+      <div class="card-list" id="cards"></div>
+
+      <div class="empty" id="empty-state" hidden>
+        <p>No plans match the current search and filters.</p>
+        <button type="button" class="btn btn-outline btn-sm" id="clear-filters">Clear filters</button>
+      </div>
+
+      <div class="free-cta" id="free-cta">
+        <p id="free-cta-text"></p>
+        <div class="free-cta-actions">
+          <a class="btn btn-outline btn-sm" data-store-link="sample" href="https://wldns8547-sudo.github.io/jlee-strategist/ai-cost-ledger/sample_top10_ai_tools_pricing.csv" target="_blank" rel="noopener">Get the free 10-tool sample CSV</a>
+          <button type="button" class="btn btn-outline btn-sm" id="open-full-tab">Preview all 104 tools →</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-line">Data checked: 2026-12-24 · v1.1.0 / J. Lee | Strategist / @JLeeDigitalLab / Pricing facts from official public pages; verify before purchasing.</p>
+    <p class="footer-small">The AI Cost Ledger is a pricing reference compiled from official public pages on the checked date. Plans, limits and fees change; confirm current terms on each official source link before you buy.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript>
+  <div class="wrap"><p style="padding:16px 0;font-weight:600">This calculator needs JavaScript enabled to filter, sort and total prices.</p></div>
+</noscript>
+
+<!-- =====================================================================
+     STORE LINKS & CTA PRICE LABELS (live)
+     Every store button on the page is filled from this object.
+     ===================================================================== -->
+<script>
+window.LEDGER_CONFIG = {
+  payhipUrl: "https://payhip.com/b/OEpNr",
+  gumroadUrl: "https://jleedigitalstudio.gumroad.com/l/ai-cost-ledger",
+  sampleUrl: "https://wldns8547-sudo.github.io/jlee-strategist/ai-cost-ledger/sample_top10_ai_tools_pricing.csv",
+  priceLabel: "$9",
+  regularPriceLabel: "$19",
+  freeToolLimit: 20
+};
+</script>
+
+<!-- Split build: aggregate counts only (no per-row paid fields) -->
+<script id="ledger-meta" type="application/json">{"version":"v1.1.0","checkedAt":"2026-12-24","rowCount":190,"toolCount":104,"coreRows":39,"coreTools":20,"lockedRows":151,"lockedTools":84,"categoryCount":12,"unverifiedCells":22}</script>
+
+<!-- Free Core 20: 39 rows with all 11 fields -->
+<script id="ledger-free-data" type="application/json">[{"tool":"ChatGPT","category":"General LLM","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"Unlimited text chats with base models (GPT-6 Luna/Terra); limited uploads, image creation, voice chats, deep research, memory and Codex access","seat_included":"1","token_limit":"GPT Instant context 27K; reasoning context varies; usage limits apply","hidden_fees":"Usage subject to abuse guardrails; advanced models (GPT-6.3, expanded Codex) require paid plan; no API credits included","source_url":"https://chatgpt.com/pricing","checked_at":"2026-12-24"},{"tool":"ChatGPT","category":"General LLM","plan":"Plus","monthly_price":"$20/mo","annual_price":"Not offered for Plus (monthly only; annual available for Business/Enterprise)","free_limit":"Free tier: unlimited text chats with base models; limited uploads, image creation, voice, deep research","seat_included":"1","token_limit":"GPT Instant 54K context, reasoning 256K context (~320 pages input); expanded messages and uploads; limits apply","hidden_fees":"Monthly billing only; Go $8/mo (may include ads); Pro from $100/mo (Pro 100/200/500 tiers with $100/$200/$500 monthly API credits, credits expire); taxes not shown","source_url":"https://chatgpt.com/pricing","checked_at":"2026-12-24"},{"tool":"Claude","category":"General LLM","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"Limited usage every 5 hours and weekly; web search, file/code creation, memory, up to 5 projects, Artifacts","seat_included":"1","token_limit":"Context up to 1M tokens varies by model; usage limited every 5h and weekly; Sonnet/Haiku models only","hidden_fees":"Opus and usage credits require paid plan; prices exclude applicable tax","source_url":"https://claude.com/pricing","checked_at":"2026-12-24"},{"tool":"Claude","category":"General LLM","plan":"Pro","monthly_price":"$20/mo","annual_price":"$17/mo ($200/yr billed upfront)","free_limit":"Free tier: limited usage every 5h and weekly; Sonnet/Haiku; up to 5 projects","seat_included":"1","token_limit":"1x usage limits per 5h and weekly; context up to 1M varies by model; Fable paid via usage credits","hidden_fees":"Prices exclude tax; Max $100/mo (5x usage, $100/mo API credits), Ultra $200/mo (10x weekly, $200/mo API credits); Team $25/seat/mo monthly or $20/seat/mo annual; Enterprise $20/seat/mo annual + usage at API rates, 20-seat minimum","source_url":"https://claude.com/pricing","checked_at":"2026-12-24"},{"tool":"Microsoft Copilot","category":"General LLM","plan":"Microsoft 365 Copilot Business","monthly_price":"$25.20/user/mo (monthly billing; yearly promo $18/user/mo, list $21)","annual_price":"$18.00/user/mo paid yearly (promo; originally $21.00/user/mo)","free_limit":"Free consumer Copilot: limited Copilot chat at copilot.cloud.microsoft subject to capacity/usage limits (sign-in adds chat history, image creation, voice); no free business tier","seat_included":"Per user","token_limit":"Not disclosed; usage-based billing for select advanced AI features","hidden_fees":"Annual subscription auto-renews; usage-based billing for select advanced AI features; Microsoft 365 apps not included","source_url":"https://www.microsoft.com/en-us/copilot/pricing/business","checked_at":"2026-12-24"},{"tool":"Microsoft Copilot","category":"General LLM","plan":"Microsoft 365 Business Premium with Copilot","monthly_price":"$38.40/user/mo","annual_price":"$32.00/user/mo paid yearly","free_limit":"Free consumer Copilot: limited Copilot chat at copilot.cloud.microsoft subject to capacity/usage limits (sign-in adds chat history, image creation, voice); no free business tier","seat_included":"Per user (up to 300 users)","token_limit":"Not disclosed; usage-based billing for select advanced AI features","hidden_fees":"Annual or monthly subscription auto-renews; usage-based billing for select advanced AI features","source_url":"https://www.microsoft.com/en-us/copilot/pricing/business","checked_at":"2026-12-24"},{"tool":"Grok","category":"General LLM","plan":"Plus","monthly_price":"$8/mo","annual_price":"$7/mo ($80/yr)","free_limit":"Free tier: $0/month with limited chat requests and limited Grok Build agent requests; image generation limited; no video generation","seat_included":"1","token_limit":"Shared AI usage pool across all products; no numeric limit disclosed","hidden_fees":"Premium $30/mo after 14-day $0 trial; Super $100/mo; Ultra $200/mo; X Premium perks bundled; taxes not shown","source_url":"https://grok.com/plans","checked_at":"2026-12-24"},{"tool":"Grok","category":"General LLM","plan":"Premium","monthly_price":"$30/mo (after 14-day $0 trial)","annual_price":"$25/mo ($300/yr)","free_limit":"Free tier: $0/month with limited chat requests and limited Grok Build agent requests; image generation limited; no video generation","seat_included":"1","token_limit":"4x more usage than Plus; no numeric limit disclosed","hidden_fees":"Auto-renews at $30/mo after trial; annual $300/yr; Super $100/mo ($84/mo annual, $1,000/yr); Ultra $200/mo ($167/mo annual, $2,000/yr)","source_url":"https://grok.com/plans","checked_at":"2026-12-24"},{"tool":"Mistral Le Chat","category":"General LLM","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"Limited messages and web searches, limited coding sessions, basic image generation and editing, up to 5 scheduled tasks, 2 project folders, 100+ connectors","seat_included":"1","token_limit":"Limited messages/web searches; scheduled tasks up to 5; not quantified","hidden_fees":"Prices exclude taxes; Pro $14.99/mo, Max $74.99/mo, Team $24.99/user/mo; API pay-as-you-go separate","source_url":"https://mistral.ai/pricing","checked_at":"2026-12-24"},{"tool":"Mistral Le Chat","category":"General LLM","plan":"Pro","monthly_price":"$14.99/mo","annual_price":"Not disclosed (monthly listed only)","free_limit":"Free tier: limited messages/web searches, limited coding sessions, 2 project folders","seat_included":"1","token_limit":"Up to 6x free messages, 5x free web searches, 40x free image generation; 15GB uploads; unlimited scheduled tasks","hidden_fees":"Prices exclude taxes; Max $74.99/mo (5x Pro usage); Team $24.99/user/mo; extra usage via pay-as-you-go API credits; batch API 50% off","source_url":"https://mistral.ai/pricing","checked_at":"2026-12-24"},{"tool":"Google Gemini","category":"General LLM","plan":"Free (no Google AI plan)","monthly_price":"$0","annual_price":"N/A","free_limit":"15 GB Google storage; Gemini app access with baseline usage limits; Gemini Notebook basic","seat_included":"1","token_limit":"Lower usage limits than Google AI plans; not quantified on page","hidden_fees":"Age 18+ and feature limits per session apply; Google AI Plus $9.99/mo and Pro $19.99/mo available; taxes not shown","source_url":"https://one.google.com/about/plans","checked_at":"2026-12-24"},{"tool":"Google Gemini","category":"General LLM","plan":"Google AI Pro (5 TB)","monthly_price":"$19.99/mo","annual_price":"$199.99/yr ($16.67/mo; save 16% vs $19.99/mo monthly)","free_limit":"Free: 15 GB storage; Gemini app with baseline limits; Gemini Notebook basic","seat_included":"1","token_limit":"Gemini app access 4x higher than without Google AI plan; Gemini Neon model, Deep Research; expanded Flow and Gemini Notebook","hidden_fees":"Annual toggle discount up to 16%; Google AI Plus $9.99/mo (2 TB, Helium model); YouTube Premium Lite benefit void if already subscribed; age 18+ limits; taxes not shown","source_url":"https://one.google.com/about/plans","checked_at":"2026-12-24"},{"tool":"Poe","category":"General LLM","plan":"Basic","monthly_price":"$4.99/mo","annual_price":"$4.17/mo ($49.99/yr, save 17%)","free_limit":"Free access to free bots with daily points allowance; points amount not disclosed on subscription page","seat_included":"1","token_limit":"10 thousand compute points/day (~300K points/month)","hidden_fees":"Prices plus tax; unused points do not roll over; add-on points from $30 per 1M points (expire in 1 year); paid tiers up to $208.33/mo (8.25M points/mo)","source_url":"https://poe.com/subscription_plans","checked_at":"2026-12-24"},{"tool":"Poe","category":"General LLM","plan":"Plus","monthly_price":"$19.99/mo","annual_price":"$16.67/mo ($199.99/yr, save 17%)","free_limit":"Free access to free bots with daily points allowance; points amount not disclosed on subscription page","seat_included":"1","token_limit":"660 thousand compute points/month","hidden_fees":"Prices plus tax; automatic payments via Stripe; unused points do not roll over; higher tiers $41.67/mo ($499.99/yr), $83.33/mo ($999.99/yr), $208.33/mo ($2,499.99/yr)","source_url":"https://poe.com/subscription_plans","checked_at":"2026-12-24"},{"tool":"Character.AI","category":"General LLM","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"Unlimited free messaging; full ads; basic memory and 15 pins; slow mode at high load; limited daily feature limits","seat_included":"1","token_limit":"Limited daily feature access; premium chat styles only via daily taste (lite)","hidden_fees":"Charms (virtual items) sold separately; c.ai+ $94.99/yr or ~$9.99/mo for ads-free and higher limits","source_url":"https://character.ai/subscribe","checked_at":"2026-12-24"},{"tool":"Character.AI","category":"General LLM","plan":"c.ai+","monthly_price":"$9.99/mo","annual_price":"$7.92/mo ($94.99/yr; regular $119.88/yr)","free_limit":"Free: unlimited messaging, full ads, basic memory, 15 pins, slow mode","seat_included":"1","token_limit":"Highest daily feature limits; no slow mode; premium chat styles; 30 pins; +20% bonus Charms","hidden_fees":"Auto-renewing subscription; Charms sold separately; ads removed only with c.ai+","source_url":"https://character.ai/subscribe","checked_at":"2026-12-24"},{"tool":"GitHub Copilot","category":"Coding \u0026 Dev","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"2,000 completions/month; access to Haiku 4.5, GPT-5 mini and others; limited chat and agent usage; Community support","seat_included":"1","token_limit":"2,000 completions/month; limited chat and agent usage; Copilot Fusion Standard included","hidden_fees":"No credit card required; agent mode, code review and Copilot in the cloud need paid plan; extra AI credits not purchasable on Free","source_url":"https://github.com/features/copilot/plans","checked_at":"2026-12-24"},{"tool":"GitHub Copilot","category":"Coding \u0026 Dev","plan":"Pro","monthly_price":"$10/user/mo","annual_price":"unverified (2026-12-24 re-check: plans page lists $10/user/mo monthly only; annual billing is legacy-only; no annual price published)","free_limit":"Free tier: 2,000 completions/month, limited chat and agent usage","seat_included":"1","token_limit":"$15 monthly total GitHub AI credits ($10 base + $5 flex); unlimited code completions and next edit suggestions","hidden_fees":"Usage-based billing for additional AI credits; Pro+ $39/user/mo ($70 credits), Max $100/user/mo ($200 credits); Claude Code/Codex agents included","source_url":"https://github.com/features/copilot/plans","checked_at":"2026-12-24"},{"tool":"Replit","category":"Coding \u0026 Dev","plan":"Core","monthly_price":"$20/mo","annual_price":"$18/mo (billed annually; ~10% off)","free_limit":"Free Mode: up to 30 hours of chat, up to 60 projects","seat_included":"1","token_limit":"Up to 30 hours of chat on Free Mode; $20 toward more powerful models included; unlimited workspaces","hidden_fees":"Prices subject to tax; effort-based (pay-as-you-go) usage beyond included credits; Pro $100/mo ($90/mo annual, $100 credits, up to 15 collaborators)","source_url":"https://replit.com/pricing","checked_at":"2026-12-24"},{"tool":"Replit","category":"Coding \u0026 Dev","plan":"Pro","monthly_price":"$100/mo","annual_price":"$90/mo (billed annually; save $10/mo)","free_limit":"Free Mode: up to 30 hours of chat, up to 60 projects","seat_included":"1 (up to 15 collaborators)","token_limit":"$100 toward most powerful models included as credits","hidden_fees":"Prices subject to tax; extra usage via effort-based pay-as-you-go credits; Enterprise custom","source_url":"https://replit.com/pricing","checked_at":"2026-12-24"},{"tool":"Bolt.new","category":"Coding \u0026 Dev","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"300K tokens daily, 1M tokens monthly; up to 3 collaborators; 10MB upload limit; Bolt branding on sites; up to 333K web requests","seat_included":"1 (up to 3 collaborators)","token_limit":"300K tokens/day; 1M tokens/month; free tokens do not roll over","hidden_fees":"Free members on a team limited to 3 prompting slots; Enterprise custom pricing","source_url":"https://bolt.new/pricing","checked_at":"2026-12-24"},{"tool":"Bolt.new","category":"Coding \u0026 Dev","plan":"Pro","monthly_price":"$25/mo","annual_price":"$18/mo ($216/yr billed annually; save 28% vs $25/mo monthly)","free_limit":"Free: 1M tokens/month (300K daily), 3 collaborators, Bolt branding","seat_included":"1","token_limit":"No daily token limit; starts at 10M tokens/month; unused tokens roll over up to 2 months; 100MB uploads","hidden_fees":"Teams $30/seat/month (tokens not shared between members); Enterprise custom; annual billed upfront","source_url":"https://bolt.new/pricing","checked_at":"2026-12-24"},{"tool":"Lovable","category":"Coding \u0026 Dev","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"Daily grant of 5 build credits (up to 30/month) plus 20 Cloud credits/month; 5 lovable.app domains; invite-only publishing; unlimited collaborators","seat_included":"Unlimited users (shared credits)","token_limit":"5 build credits/day (max 30/month); 20 Cloud credits/month; 1 connector credit/month","hidden_fees":"Credits non-refundable; paid top-up credits expire after 12 months; usage-based hosting beyond grants","source_url":"https://lovable.dev/pricing","checked_at":"2026-12-24"},{"tool":"Lovable","category":"Coding \u0026 Dev","plan":"Pro","monthly_price":"$25/mo","annual_price":"$21/mo ($252/yr billed annually; 2 months free vs $25/mo monthly)","free_limit":"Free: 5 build credits/day (up to 30/month) and 20 Cloud credits/month","seat_included":"Unlimited users (shared credit pool)","token_limit":"100 monthly Pro credits; credits roll over 1 month on monthly plans; daily 5 build credits grant","hidden_fees":"On-demand credit top-ups; Business $50/mo (100 Business credits); credits expire 2 months after issue; students up to 50% off Pro","source_url":"https://lovable.dev/pricing","checked_at":"2026-12-24"},{"tool":"v0","category":"Coding \u0026 Dev","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"Free access to v0; deploy apps to Vercel; Design Mode; GitHub sync; 7 messages/day limit","seat_included":"1","token_limit":"7 messages/day limit; model usage measured in tokens","hidden_fees":"All prices exclude VAT/GST and other applicable taxes","source_url":"https://v0.app/pricing","checked_at":"2026-12-24"},{"tool":"v0","category":"Coding \u0026 Dev","plan":"Plus","monthly_price":"$30/user/mo (list $90/user/mo struck through; per user/month)","annual_price":"unverified (no annual billing option or annual price shown on pricing page/docs)","free_limit":"Free: 7 messages/day; Free access to v0","seat_included":"Per user","token_limit":"$30 included monthly credits per user + $2 free daily credits on login; model token rates $0.10-$8 per 1M input tokens","hidden_fees":"Taxes excluded (VAT/GST); extra credits purchasable and shared across team; Business $100/user/month; Enterprise custom","source_url":"https://v0.app/pricing","checked_at":"2026-12-24"},{"tool":"Cursor","category":"Coding \u0026 Dev","plan":"Premium (The X Subscription; new customers)","monthly_price":"$30/mo","annual_price":"$25/mo ($300/yr)","free_limit":"Free: $0 with limited usage; Agent, Chat and Tab completions with first-party models only","seat_included":"1","token_limit":"Weekly usage pool shared across Grok Build and Grok; 4x Plus usage; numeric limit not disclosed; third-party models at API list price from prepaid credit","hidden_fees":"Prices exclude tax; Teams $30/$100/$200 per seat/mo; third-party models billed at API list price from prepaid credit; legacy Cursor plans (Pro $20/mo, Pro+ $60/mo, Ultra $200/mo) remain only for existing subscribers","source_url":"https://cursor.com/help/account-and-billing/pricing","checked_at":"2026-12-24"},{"tool":"Cursor","category":"Coding \u0026 Dev","plan":"Pro (legacy Cursor plan; existing subscribers only)","monthly_price":"$20/mo","annual_price":"unverified (legacy annual price not published; Legacy plans page lists Pro $20/mo only)","free_limit":"Free: $0 with limited usage (legacy Hobby plan equivalent)","seat_included":"1","token_limit":"Two monthly usage pools (included models and other models); on-demand usage for extra requests","hidden_fees":"Not available to new customers; cursor.com/pricing now shows Grok Build (The X Subscription) pricing starting at Plus $8/mo; legacy Teams Standard $40/user/mo, Teams Premium $120/user/mo","source_url":"https://cursor.com/help/account-and-billing/pricing","checked_at":"2026-12-24"},{"tool":"Windsurf","category":"Coding \u0026 Dev","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"Light quota to code with agents; limited model availability; unlimited inline edits and Tab completions; free models such as SWE-1.5","seat_included":"1","token_limit":"Daily and weekly usage quota; not quantified; free models usable without limit charges","hidden_fees":"Extra usage requires paid plan; Enterprise custom pricing; 2-week Pro trial offered","source_url":"https://devin.ai/blog/windsurf-pricing-plans","checked_at":"2026-12-24"},{"tool":"Windsurf","category":"Coding \u0026 Dev","plan":"Pro","monthly_price":"$20/mo","annual_price":"unverified (2026-12-24 re-check: pricing blog lists monthly only; no annual amount published)","free_limit":"Free: light agent quota, limited model availability, unlimited tab completions","seat_included":"1","token_limit":"Est. 7-27 msgs/day premium-plus models (Opus/GPT-5.4/GPT-5.3-Codex), 8-101 msgs/day premium, 47-190 msgs/day lightweight; daily window plus weekly limit","hidden_fees":"Extra usage billed at API pricing; Teams $40/seat/mo; Max $200/mo (significantly higher quotas); prices effective March 19, 2026","source_url":"https://devin.ai/blog/windsurf-pricing-plans","checked_at":"2026-12-24"},{"tool":"Amazon Q Developer","category":"Coding \u0026 Dev","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"50 agentic requests/month; 1,000 lines of code/month Java upgrade transformation; IDE/CLI access; latest Claude models","seat_included":"1","token_limit":"50 agentic requests/month; 1,000 LOC/month for Java transformation","hidden_fees":"Free tier IDE limits available only to Builder ID users; exceeding limits requires Pro tier or pay-per-use","source_url":"https://aws.amazon.com/q/developer/pricing/","checked_at":"2026-12-24"},{"tool":"Amazon Q Developer","category":"Coding \u0026 Dev","plan":"Pro","monthly_price":"$19/user/mo","annual_price":"N/A (billed monthly per user; renews monthly until canceled; no annual option published)","free_limit":"Free tier: 50 agentic requests/month; 1,000 LOC/month Java transformation","seat_included":"Per user","token_limit":"Increased agentic request limits; 4,000 LOC/user/month Java upgrades pooled at payer-account level; extra at $0.003 per LOC","hidden_fees":"Billed per user per month, prorated first month; activates on first agentic request/completion; extra Java transformation $0.003/LOC; IP indemnity included","source_url":"https://aws.amazon.com/q/developer/pricing/","checked_at":"2026-12-24"},{"tool":"Augment Code","category":"Coding \u0026 Dev","plan":"Standard","monthly_price":"$20/mo (flat, no per-seat charge)","annual_price":"unverified (2026-12-24 re-check: pricing page lists monthly flat pricing only; annual discounts only via Enterprise quote)","free_limit":"None (no free plan listed)","seat_included":"Up to 50 seats included","token_limit":"$20/month usage included across LLM, Context Engine and compute; 50 concurrent sessions; daemon mode","hidden_fees":"Flat 40% service fee on LLM usage (none on compute); pay-as-you-go top-ups valid 12 months; Business $100/mo; Enterprise custom","source_url":"https://www.augmentcode.com/pricing","checked_at":"2026-12-24"},{"tool":"Augment Code","category":"Coding \u0026 Dev","plan":"Business","monthly_price":"$100/mo (flat, no per-seat charge)","annual_price":"unverified (2026-12-24 re-check: pricing page lists monthly flat pricing only; annual discounts only via Enterprise quote)","free_limit":"None (no free plan listed)","seat_included":"Up to 50 seats included","token_limit":"$100/month usage included across LLM, Context Engine and compute; 50 concurrent sessions","hidden_fees":"Flat 40% service fee on LLM usage; top-ups valid 12 months; Enterprise custom with volume-based annual discounts","source_url":"https://www.augmentcode.com/pricing","checked_at":"2026-12-24"},{"tool":"Devin","category":"Coding \u0026 Dev","plan":"Free","monthly_price":"$0","annual_price":"N/A","free_limit":"Light quota to code with agents; limited model availability; unlimited inline edits and Tab completions","seat_included":"1","token_limit":"Light quota to code with agents; not quantified; 2 concurrent sessions in Free mode (Pro)","hidden_fees":"Separate free offer with ChatGPT Free: $200 cloud credit for 30 days, requires connected GitHub; Enterprise custom","source_url":"https://devin.ai/pricing","checked_at":"2026-12-24"},{"tool":"Devin","category":"Coding \u0026 Dev","plan":"Pro","monthly_price":"$20/mo","annual_price":"unverified (2026-12-24 re-check: pricing page lists monthly only; no annual amount published)","free_limit":"Free: light agent quota, limited model availability, unlimited inline edits and Tab completions","seat_included":"1","token_limit":"Usage allowance refreshes daily and weekly; extra usage at API pricing; Devin Cloud; 150 concurrent sessions","hidden_fees":"On-demand credits at API pricing after allowance; Max $200/mo; Teams $80/mo flat for up to 100 members (no per-seat price, shared on-demand credits); Enterprise custom","source_url":"https://devin.ai/pricing","checked_at":"2026-12-24"},{"tool":"JetBrains AI","category":"Coding \u0026 Dev","plan":"AI Free","monthly_price":"$0","annual_price":"N/A","free_limit":"3 AI credits per 30 days; unlimited AI completion in JetBrains IDEs (commercial versions only); not available in IntelliJ IDEA without Ultimate, PyCharm without Pro, or Android Studio","seat_included":"1","token_limit":"3 AI credits per 30 days (1 credit = $1 of AI use); unused credits do not roll over","hidden_fees":"Commercial IDE versions only; cloud model usage beyond credits requires paid plan; taxes may apply","source_url":"https://www.jetbrains.com/store/ai/","checked_at":"2026-12-24"},{"tool":"JetBrains AI","category":"Coding \u0026 Dev","plan":"AI Pro","monthly_price":"$10/user/mo (individual; $20 for organizations)","annual_price":"$100/user/yr (~$8.33/mo; $200/yr for organizations)","free_limit":"AI Free: 3 AI credits per 30 days, unlimited AI completion (commercial IDE versions)","seat_included":"Per user","token_limit":"10 AI credits per 30 days; unlimited AI completion; 30-day free trial; top-up credits available (valid 12 months)","hidden_fees":"Unused credits do not roll over; top-ups valid 12 months and non-refundable; AI Ultimate $30/mo or $300/yr (35 credits; $60/mo orgs); prices exclude taxes","source_url":"https://www.jetbrains.com/store/ai/","checked_at":"2026-12-24"},{"tool":"Tabnine","category":"Coding \u0026 Dev","plan":"Custom quote (Tricentis)","monthly_price":"Custom (contact sales; no public price list)","annual_price":"Custom","free_limit":"None (free tier retired January 2024)","seat_included":"Per user (quote-based)","token_limit":"Not publicly disclosed; tabnine.com/pricing now redirects to Tricentis contact form (since Sep 2026)","hidden_fees":"unverified (2026-12-24 re-check: tabnine.com/pricing redirects to Tricentis contact form; no public price list; mid-2026 third-party list: Code Assistant $39/user/mo, Agentic Platform $59/user/mo; Tabnine is part of Tricentis)","source_url":"https://www.tabnine.com/pricing/","checked_at":"2026-12-24"}]</script>
+
+<!-- Locked index: 84 tools / 151 plans, public metadata only -->
+<script id="ledger-index-data" type="application/json">[{"tool_name":"Adobe Firefly","category":"Image Gen","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Adobe Firefly","category":"Image Gen","plan_name":"Firefly Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Leonardo.Ai","category":"Image Gen","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Leonardo.Ai","category":"Image Gen","plan_name":"Essential","has_free_plan":true,"is_discontinued":false},{"tool_name":"Midjourney","category":"Image Gen","plan_name":"Basic","has_free_plan":false,"is_discontinued":false},{"tool_name":"Midjourney","category":"Image Gen","plan_name":"Standard","has_free_plan":false,"is_discontinued":false},{"tool_name":"Ideogram","category":"Image Gen","plan_name":"Pay-as-you-go","has_free_plan":false,"is_discontinued":false},{"tool_name":"Ideogram","category":"Image Gen","plan_name":"Plus","has_free_plan":false,"is_discontinued":false},{"tool_name":"Freepik (Magnific)","category":"Image Gen","plan_name":"Premium","has_free_plan":false,"is_discontinued":false},{"tool_name":"Playground AI","category":"Image Gen","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Playground AI","category":"Image Gen","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Recraft","category":"Image Gen","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Recraft","category":"Image Gen","plan_name":"Basic","has_free_plan":true,"is_discontinued":false},{"tool_name":"Krea","category":"Image Gen","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Krea","category":"Image Gen","plan_name":"Basic","has_free_plan":true,"is_discontinued":false},{"tool_name":"Black Forest Labs (FLUX)","category":"Image Gen","plan_name":"Pay-as-you-go (Image)","has_free_plan":false,"is_discontinued":false},{"tool_name":"Black Forest Labs (FLUX)","category":"Image Gen","plan_name":"Pay-as-you-go (Video)","has_free_plan":false,"is_discontinued":false},{"tool_name":"Stability AI","category":"Image Gen","plan_name":"Community License","has_free_plan":true,"is_discontinued":false},{"tool_name":"Stability AI","category":"Image Gen","plan_name":"API Pay-as-you-go","has_free_plan":true,"is_discontinued":false},{"tool_name":"Runway","category":"Video Gen","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Runway","category":"Video Gen","plan_name":"Standard","has_free_plan":true,"is_discontinued":false},{"tool_name":"Pika","category":"Video Gen","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Pika","category":"Video Gen","plan_name":"Starter","has_free_plan":true,"is_discontinued":false},{"tool_name":"Luma","category":"Video Gen","plan_name":"Plus","has_free_plan":false,"is_discontinued":false},{"tool_name":"Luma","category":"Video Gen","plan_name":"Pro","has_free_plan":false,"is_discontinued":false},{"tool_name":"HeyGen","category":"Video Gen","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"HeyGen","category":"Video Gen","plan_name":"Creator","has_free_plan":true,"is_discontinued":false},{"tool_name":"Synthesia","category":"Video Gen","plan_name":"Basic","has_free_plan":true,"is_discontinued":false},{"tool_name":"Synthesia","category":"Video Gen","plan_name":"Starter","has_free_plan":true,"is_discontinued":false},{"tool_name":"Kling AI","category":"Video Gen","plan_name":"Basic","has_free_plan":true,"is_discontinued":false},{"tool_name":"Kling AI","category":"Video Gen","plan_name":"Standard","has_free_plan":true,"is_discontinued":false},{"tool_name":"VEED","category":"Video Gen","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"VEED","category":"Video Gen","plan_name":"Creator","has_free_plan":true,"is_discontinued":false},{"tool_name":"ElevenLabs","category":"Audio \u0026 Voice","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"ElevenLabs","category":"Audio \u0026 Voice","plan_name":"Starter","has_free_plan":true,"is_discontinued":false},{"tool_name":"Murf AI","category":"Audio \u0026 Voice","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Murf AI","category":"Audio \u0026 Voice","plan_name":"Creator","has_free_plan":true,"is_discontinued":false},{"tool_name":"Speechify","category":"Audio \u0026 Voice","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Speechify","category":"Audio \u0026 Voice","plan_name":"Premium","has_free_plan":true,"is_discontinued":false},{"tool_name":"Descript","category":"Audio \u0026 Voice","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Descript","category":"Audio \u0026 Voice","plan_name":"Hobbyist","has_free_plan":true,"is_discontinued":false},{"tool_name":"Suno","category":"Audio \u0026 Voice","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Suno","category":"Audio \u0026 Voice","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Udio","category":"Audio \u0026 Voice","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Udio","category":"Audio \u0026 Voice","plan_name":"Standard","has_free_plan":true,"is_discontinued":false},{"tool_name":"AssemblyAI","category":"Audio \u0026 Voice","plan_name":"Pay-as-you-go","has_free_plan":false,"is_discontinued":false},{"tool_name":"Deepgram","category":"Audio \u0026 Voice","plan_name":"Pay as you go","has_free_plan":false,"is_discontinued":false},{"tool_name":"PlayAI (Play.ht)","category":"Audio \u0026 Voice","plan_name":"Discontinued","has_free_plan":false,"is_discontinued":true},{"tool_name":"Otter.ai","category":"Audio \u0026 Voice","plan_name":"Basic","has_free_plan":true,"is_discontinued":false},{"tool_name":"Otter.ai","category":"Audio \u0026 Voice","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Fireflies.ai","category":"Audio \u0026 Voice","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Fireflies.ai","category":"Audio \u0026 Voice","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Perplexity","category":"Search \u0026 Research","plan_name":"Pro","has_free_plan":false,"is_discontinued":false},{"tool_name":"You.com","category":"Search \u0026 Research","plan_name":"Free (API/MCP)","has_free_plan":true,"is_discontinued":false},{"tool_name":"You.com","category":"Search \u0026 Research","plan_name":"Pay as you go","has_free_plan":true,"is_discontinued":false},{"tool_name":"Elicit","category":"Search \u0026 Research","plan_name":"Basic","has_free_plan":true,"is_discontinued":false},{"tool_name":"Elicit","category":"Search \u0026 Research","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Consensus","category":"Search \u0026 Research","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Consensus","category":"Search \u0026 Research","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Exa","category":"Search \u0026 Research","plan_name":"Starter (Free)","has_free_plan":true,"is_discontinued":false},{"tool_name":"Exa","category":"Search \u0026 Research","plan_name":"Developer (Pay-as-you-go)","has_free_plan":true,"is_discontinued":false},{"tool_name":"Scite","category":"Search \u0026 Research","plan_name":"Basic","has_free_plan":false,"is_discontinued":false},{"tool_name":"Scite","category":"Search \u0026 Research","plan_name":"Pro","has_free_plan":false,"is_discontinued":false},{"tool_name":"SciSpace","category":"Search \u0026 Research","plan_name":"Basic","has_free_plan":true,"is_discontinued":false},{"tool_name":"SciSpace","category":"Search \u0026 Research","plan_name":"Premium","has_free_plan":true,"is_discontinued":false},{"tool_name":"NotebookLM (Gemini Notebook)","category":"Search \u0026 Research","plan_name":"Free (Standard)","has_free_plan":true,"is_discontinued":false},{"tool_name":"NotebookLM (Gemini Notebook)","category":"Search \u0026 Research","plan_name":"Google AI Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Jasper","category":"Writing \u0026 Marketing","plan_name":"Pro","has_free_plan":false,"is_discontinued":false},{"tool_name":"Copy.ai","category":"Writing \u0026 Marketing","plan_name":"Chat","has_free_plan":false,"is_discontinued":false},{"tool_name":"Writesonic","category":"Writing \u0026 Marketing","plan_name":"Essentials","has_free_plan":false,"is_discontinued":false},{"tool_name":"Writesonic","category":"Writing \u0026 Marketing","plan_name":"Pro","has_free_plan":false,"is_discontinued":false},{"tool_name":"Grammarly","category":"Writing \u0026 Marketing","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Grammarly","category":"Writing \u0026 Marketing","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Surfer","category":"Writing \u0026 Marketing","plan_name":"Discovery","has_free_plan":false,"is_discontinued":false},{"tool_name":"Surfer","category":"Writing \u0026 Marketing","plan_name":"Pro","has_free_plan":false,"is_discontinued":false},{"tool_name":"QuillBot","category":"Writing \u0026 Marketing","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"QuillBot","category":"Writing \u0026 Marketing","plan_name":"Premium","has_free_plan":true,"is_discontinued":false},{"tool_name":"Rytr","category":"Writing \u0026 Marketing","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Rytr","category":"Writing \u0026 Marketing","plan_name":"Personal","has_free_plan":true,"is_discontinued":false},{"tool_name":"Writer","category":"Writing \u0026 Marketing","plan_name":"Starter","has_free_plan":false,"is_discontinued":false},{"tool_name":"Notion AI","category":"Productivity \u0026 Notes","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Notion AI","category":"Productivity \u0026 Notes","plan_name":"Business","has_free_plan":true,"is_discontinued":false},{"tool_name":"Mem","category":"Productivity \u0026 Notes","plan_name":"Discontinued (winding down)","has_free_plan":false,"is_discontinued":true},{"tool_name":"Superhuman","category":"Productivity \u0026 Notes","plan_name":"Starter","has_free_plan":false,"is_discontinued":false},{"tool_name":"Superhuman","category":"Productivity \u0026 Notes","plan_name":"Business","has_free_plan":false,"is_discontinued":false},{"tool_name":"Reclaim.ai","category":"Productivity \u0026 Notes","plan_name":"Lite (Free)","has_free_plan":true,"is_discontinued":false},{"tool_name":"Reclaim.ai","category":"Productivity \u0026 Notes","plan_name":"Starter","has_free_plan":true,"is_discontinued":false},{"tool_name":"Motion","category":"Productivity \u0026 Notes","plan_name":"Pro AI","has_free_plan":false,"is_discontinued":false},{"tool_name":"Motion","category":"Productivity \u0026 Notes","plan_name":"Business AI","has_free_plan":false,"is_discontinued":false},{"tool_name":"Taskade","category":"Productivity \u0026 Notes","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Taskade","category":"Productivity \u0026 Notes","plan_name":"Starter","has_free_plan":true,"is_discontinued":false},{"tool_name":"ClickUp","category":"Productivity \u0026 Notes","plan_name":"Free Forever","has_free_plan":true,"is_discontinued":false},{"tool_name":"ClickUp","category":"Productivity \u0026 Notes","plan_name":"Business","has_free_plan":true,"is_discontinued":false},{"tool_name":"Granola","category":"Productivity \u0026 Notes","plan_name":"Basic","has_free_plan":true,"is_discontinued":false},{"tool_name":"Granola","category":"Productivity \u0026 Notes","plan_name":"Business","has_free_plan":true,"is_discontinued":false},{"tool_name":"Zapier","category":"Automation \u0026 Agents","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Zapier","category":"Automation \u0026 Agents","plan_name":"Professional","has_free_plan":true,"is_discontinued":false},{"tool_name":"Make","category":"Automation \u0026 Agents","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Make","category":"Automation \u0026 Agents","plan_name":"Core","has_free_plan":true,"is_discontinued":false},{"tool_name":"n8n","category":"Automation \u0026 Agents","plan_name":"Starter","has_free_plan":false,"is_discontinued":false},{"tool_name":"n8n","category":"Automation \u0026 Agents","plan_name":"Pro","has_free_plan":false,"is_discontinued":false},{"tool_name":"Lindy","category":"Automation \u0026 Agents","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Lindy","category":"Automation \u0026 Agents","plan_name":"Team","has_free_plan":true,"is_discontinued":false},{"tool_name":"Bardeen","category":"Automation \u0026 Agents","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Bardeen","category":"Automation \u0026 Agents","plan_name":"Premium","has_free_plan":true,"is_discontinued":false},{"tool_name":"Relevance AI","category":"Automation \u0026 Agents","plan_name":"Enterprise","has_free_plan":false,"is_discontinued":false},{"tool_name":"Relay.app","category":"Automation \u0026 Agents","plan_name":"Discontinued","has_free_plan":false,"is_discontinued":true},{"tool_name":"Gumloop","category":"Automation \u0026 Agents","plan_name":"Enterprise","has_free_plan":false,"is_discontinued":false},{"tool_name":"Manus","category":"Automation \u0026 Agents","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Manus","category":"Automation \u0026 Agents","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Canva","category":"Design \u0026 Slides","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Canva","category":"Design \u0026 Slides","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Gamma","category":"Design \u0026 Slides","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Gamma","category":"Design \u0026 Slides","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Beautiful.ai","category":"Design \u0026 Slides","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Beautiful.ai","category":"Design \u0026 Slides","plan_name":"Pro","has_free_plan":true,"is_discontinued":false},{"tool_name":"Plus AI (Plus Docs)","category":"Design \u0026 Slides","plan_name":"Basic","has_free_plan":false,"is_discontinued":false},{"tool_name":"Plus AI (Plus Docs)","category":"Design \u0026 Slides","plan_name":"Pro","has_free_plan":false,"is_discontinued":false},{"tool_name":"Pitch","category":"Design \u0026 Slides","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Pitch","category":"Design \u0026 Slides","plan_name":"Plus","has_free_plan":true,"is_discontinued":false},{"tool_name":"Figma","category":"Design \u0026 Slides","plan_name":"Starter","has_free_plan":true,"is_discontinued":false},{"tool_name":"Figma","category":"Design \u0026 Slides","plan_name":"Professional (Full seat)","has_free_plan":true,"is_discontinued":false},{"tool_name":"Framer","category":"Design \u0026 Slides","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Framer","category":"Design \u0026 Slides","plan_name":"Basic","has_free_plan":true,"is_discontinued":false},{"tool_name":"Tome","category":"Design \u0026 Slides","plan_name":"Discontinued","has_free_plan":false,"is_discontinued":true},{"tool_name":"OpenRouter","category":"API \u0026 Model Platforms","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"OpenRouter","category":"API \u0026 Model Platforms","plan_name":"Standard (Pay-as-you-go)","has_free_plan":true,"is_discontinued":false},{"tool_name":"Together AI","category":"API \u0026 Model Platforms","plan_name":"Serverless Inference (Pay-as-you-go)","has_free_plan":false,"is_discontinued":false},{"tool_name":"Together AI","category":"API \u0026 Model Platforms","plan_name":"Dedicated GPU Inference","has_free_plan":false,"is_discontinued":false},{"tool_name":"Fireworks","category":"API \u0026 Model Platforms","plan_name":"Serverless (Pay-per-token)","has_free_plan":false,"is_discontinued":false},{"tool_name":"OpenAI API","category":"API \u0026 Model Platforms","plan_name":"Pay-as-you-go (gpt-6.3-astra)","has_free_plan":false,"is_discontinued":false},{"tool_name":"OpenAI API","category":"API \u0026 Model Platforms","plan_name":"Pay-as-you-go (gpt-6.2-sol)","has_free_plan":false,"is_discontinued":false},{"tool_name":"Anthropic API","category":"API \u0026 Model Platforms","plan_name":"Pay-as-you-go (Claude Sonnet 5.6)","has_free_plan":false,"is_discontinued":false},{"tool_name":"Anthropic API","category":"API \u0026 Model Platforms","plan_name":"Pay-as-you-go (Claude Opus 5.6)","has_free_plan":false,"is_discontinued":false},{"tool_name":"Groq","category":"API \u0026 Model Platforms","plan_name":"Pay-as-you-go (GroqCloud)","has_free_plan":false,"is_discontinued":false},{"tool_name":"Replicate","category":"API \u0026 Model Platforms","plan_name":"Pay-as-you-go","has_free_plan":false,"is_discontinued":false},{"tool_name":"Hugging Face","category":"API \u0026 Model Platforms","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Hugging Face","category":"API \u0026 Model Platforms","plan_name":"PRO","has_free_plan":true,"is_discontinued":false},{"tool_name":"DeepSeek API","category":"API \u0026 Model Platforms","plan_name":"Pay-as-you-go (deepseek-flash)","has_free_plan":false,"is_discontinued":false},{"tool_name":"DeepSeek API","category":"API \u0026 Model Platforms","plan_name":"Pay-as-you-go (deepseek-v4-pro)","has_free_plan":false,"is_discontinued":false},{"tool_name":"Google Gemini API","category":"API \u0026 Model Platforms","plan_name":"Free Tier","has_free_plan":true,"is_discontinued":false},{"tool_name":"Google Gemini API","category":"API \u0026 Model Platforms","plan_name":"Pay-as-you-go (Gemini 4 Neon)","has_free_plan":true,"is_discontinued":false},{"tool_name":"Julius AI","category":"Data \u0026 Analytics","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Julius AI","category":"Data \u0026 Analytics","plan_name":"Plus","has_free_plan":true,"is_discontinued":false},{"tool_name":"Hex","category":"Data \u0026 Analytics","plan_name":"Community","has_free_plan":true,"is_discontinued":false},{"tool_name":"Hex","category":"Data \u0026 Analytics","plan_name":"Professional","has_free_plan":true,"is_discontinued":false},{"tool_name":"Deepnote","category":"Data \u0026 Analytics","plan_name":"Free","has_free_plan":true,"is_discontinued":false},{"tool_name":"Deepnote","category":"Data \u0026 Analytics","plan_name":"Team","has_free_plan":true,"is_discontinued":false},{"tool_name":"Akkio","category":"Data \u0026 Analytics","plan_name":"Custom (demo request)","has_free_plan":false,"is_discontinued":false},{"tool_name":"Power BI","category":"Data \u0026 Analytics","plan_name":"Free account","has_free_plan":true,"is_discontinued":false},{"tool_name":"Power BI","category":"Data \u0026 Analytics","plan_name":"Power BI Pro","has_free_plan":true,"is_discontinued":false}]</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var CONFIG = window.LEDGER_CONFIG || { payhipUrl: '#', gumroadUrl: '#', sampleUrl: '#', priceLabel: '$9', regularPriceLabel: '$19', freeToolLimit: 20 };
+
+  function priceLabel() { return CONFIG.priceLabel || '$9'; }
+  function regularPriceLabel() { return CONFIG.regularPriceLabel || '$19'; }
+  function unlockFullLabel() { return 'Unlock all ' + MODEL.toolCount + ' tools — ' + priceLabel() + ' (reg. ' + regularPriceLabel() + ')'; }
+  function unlockShortLabel() { return 'Unlock — ' + priceLabel() + ' (reg. ' + regularPriceLabel() + ')'; }
+
+  /* =====================================================================
+     1. Pure helpers (no DOM) — also exposed as window.LedgerCore for tests
+     ===================================================================== */
+
+  function startsUnverified(v) {
+    return /^unverified/i.test(String(v == null ? '' : v).trim());
+  }
+
+  function curCode(sym) {
+    return sym === '\u20ac' ? 'EUR' : sym === '\u00a3' ? 'GBP' : 'USD';
+  }
+
+  function curSymbol(cur) {
+    return cur === 'EUR' ? '\u20ac' : cur === 'GBP' ? '\u00a3' : '$';
+  }
+
+  function fmtCur(value, cur) {
+    var neg = value < -0.004;
+    var n = Math.abs(value);
+    var centsTotal = Math.round(n * 100);
+    var whole = Math.floor(centsTotal / 100);
+    var cents = centsTotal % 100;
+    var ws = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var out = (cents === 0) ? ws : ws + '.' + (cents < 10 ? '0' + cents : String(cents));
+    return (neg ? '\u2212' : '') + curSymbol(cur) + out;
+  }
+
+  function fmtMoney(value) {
+    return fmtCur(value, 'USD');
+  }
+
+  function isPerSeat(priceStr, seatStr) {
+    var s = String(priceStr || '');
+    if (/flat,\s*no per-seat/i.test(s)) return false;
+    if (/(\/\s*(user|seat|member|editor)\b)/i.test(s)) return true;
+    if (/\bper\s+(seat|user|member|editor|person|active user)\b/i.test(s)) return true;
+    var t = String(seatStr || '').trim();
+    if (/^per\s+(user|seat|member|editor|person|active user)\b/i.test(t)) return true;
+    return false;
+  }
+
+  function parseMonthly(raw, seatStr) {
+    var s = String(raw == null ? '' : raw).trim();
+    var out = { raw: s };
+    if (/^unverified/i.test(s)) { out.kind = 'unverified'; return out; }
+    if (/^custom/i.test(s)) { out.kind = 'custom'; return out; }
+    if (/^pay[\s-]*(as|per)/i.test(s)) { out.kind = 'usage'; return out; }
+    var m = s.match(/^(?:from\s+)?([$\u20ac\u00a3])\s*([0-9][0-9,]*(?:\.[0-9]+)?)/i);
+    if (!m) { out.kind = 'other'; return out; }
+    var amount = parseFloat(m[2].replace(/,/g, ''));
+    if (isNaN(amount)) { out.kind = 'other'; return out; }
+    out.kind = 'price';
+    out.currency = curCode(m[1]);
+    out.amount = amount;
+    out.from = /^from\s+/i.test(s);
+    out.perSeat = isPerSeat(s, seatStr);
+    return out;
+  }
+
+  function findExplicitAnnualTotal(s, cur, monthlyAmount) {
+    var re = /([$\u20ac\u00a3])\s*([0-9][0-9,]*(?:\.[0-9]+)?)(?:\s*\/\s*(?:user|seat|member|editor))?\s*\/\s*(?:yr|year)\b/ig;
+    var target = monthlyAmount * 12;
+    var m;
+    while ((m = re.exec(s)) !== null) {
+      if (curCode(m[1]) !== cur) continue;
+      var before = s.slice(Math.max(0, m.index - 18), m.index);
+      if (/(save|saving|savings|off|regular|list|vs\.?|discount|credit|credits|struck)\s*$/i.test(before)) continue;
+      var v = parseFloat(m[2].replace(/,/g, ''));
+      if (isNaN(v)) continue;
+      if (v >= target * 0.4 && v <= target * 1.25) return v;
+    }
+    return null;
+  }
+
+  function parseAnnual(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    var out = { raw: s };
+    if (/^unverified/i.test(s)) { out.kind = 'unverified'; return out; }
+    if (/^custom/i.test(s)) { out.kind = 'custom'; return out; }
+    if (/^n\/a\b/i.test(s)) { out.kind = 'na'; return out; }
+    if (/^not offered\b/i.test(s)) { out.kind = 'na'; out.label = 'Not offered'; return out; }
+    if (/^not disclosed\b/i.test(s)) { out.kind = 'unstated'; out.label = 'Not disclosed'; return out; }
+    if (/^(reserved capacity|contact sales|enterprise quote)/i.test(s)) { out.kind = 'custom'; out.label = 'Contact sales'; return out; }
+    var m = s.match(/^(?:from\s+)?([$\u20ac\u00a3])\s*([0-9][0-9,]*(?:\.[0-9]+)?)/i);
+    if (!m) { out.kind = 'unstated'; out.label = 'Not stated'; return out; }
+    var amount = parseFloat(m[2].replace(/,/g, ''));
+    if (isNaN(amount)) { out.kind = 'unstated'; out.label = 'Not stated'; return out; }
+    var cur = curCode(m[1]);
+    var firstClause = s.split(/[;(]/)[0];
+    var afterAmt = firstClause.slice(m[0].length);
+    var unit = 'mo';
+    if (/\/\s*(yr|year)\b/i.test(afterAmt)) unit = 'yr';
+    else if (/\/\s*(mo|month)\b/i.test(afterAmt)) unit = 'mo';
+    else if (/\b(annually|yearly|annual|per year)\b/i.test(afterAmt)) unit = 'yr';
+    var annualTotal;
+    if (unit === 'yr') {
+      annualTotal = amount;
+    } else {
+      var explicit = findExplicitAnnualTotal(s, cur, amount);
+      annualTotal = (explicit !== null) ? explicit : amount * 12;
+    }
+    out.kind = 'price';
+    out.currency = cur;
+    out.annualTotal = annualTotal;
+    out.monthlyEq = annualTotal / 12;
+    out.listedAmount = amount;
+    out.unit = unit;
+    return out;
+  }
+
+  /* Build a unified model from two separate payloads:
+     - freeRows:  the Free Core rows with all 11 fields (verbatim)
+     - indexRows: locked tools' public index metadata only
+                  { tool_name, category, plan_name, has_free_plan, is_discontinued }
+     - meta:      aggregate counts only (no per-row paid fields) */
+  function buildModel(freeRows, indexRows, meta) {
+    freeRows = freeRows || [];
+    indexRows = indexRows || [];
+    meta = meta || {};
+    var tools = [], rank = {}, categories = [], catSeen = {}, i, k;
+    var rows = [];
+
+    function addTool(name) {
+      if (!Object.prototype.hasOwnProperty.call(rank, name)) {
+        tools.push(name);
+        rank[name] = tools.length;
+      }
+    }
+    function addCategory(cat) {
+      if (!catSeen[cat]) { catSeen[cat] = true; categories.push(cat); }
+    }
+
+    for (i = 0; i < freeRows.length; i++) addTool(freeRows[i].tool);
+    for (i = 0; i < indexRows.length; i++) addTool(indexRows[i].tool_name);
+
+    for (i = 0; i < freeRows.length; i++) {
+      var r = freeRows[i];
+      addCategory(r.category);
+      var monthly = parseMonthly(r.monthly_price, r.seat_included);
+      var annual = parseAnnual(r.annual_price);
+      var perSeat = isPerSeat(r.monthly_price, r.seat_included) || isPerSeat(r.annual_price, r.seat_included);
+      var unv = {
+        monthly: startsUnverified(r.monthly_price),
+        annual: startsUnverified(r.annual_price),
+        free_limit: startsUnverified(r.free_limit),
+        token_limit: startsUnverified(r.token_limit),
+        hidden_fees: startsUnverified(r.hidden_fees)
+      };
+      var unvCount = 0;
+      for (k in unv) { if (unv[k]) unvCount++; }
+      rows.push({
+        idx: i,
+        raw: r,
+        tool: r.tool,
+        category: r.category,
+        plan: r.plan,
+        toolRank: rank[r.tool],
+        isCore: true,
+        locked: false,
+        discontinued: /discontinued/i.test(r.plan),
+        perSeat: perSeat,
+        monthly: monthly,
+        annual: annual,
+        unverified: unv,
+        unverifiedCount: unvCount,
+        hasFree: (monthly.kind === 'price' && monthly.amount === 0)
+      });
+    }
+
+    var offset = freeRows.length;
+    for (i = 0; i < indexRows.length; i++) {
+      var m = indexRows[i];
+      addCategory(m.category);
+      rows.push({
+        idx: offset + i,
+        raw: null,
+        tool: m.tool_name,
+        category: m.category,
+        plan: m.plan_name,
+        toolRank: rank[m.tool_name],
+        isCore: false,
+        locked: true,
+        discontinued: !!m.is_discontinued,
+        perSeat: false,
+        monthly: { kind: 'locked', raw: '' },
+        annual: { kind: 'locked', raw: '' },
+        unverified: { monthly: false, annual: false, free_limit: false, token_limit: false, hidden_fees: false },
+        unverifiedCount: 0,
+        hasFree: !!m.has_free_plan
+      });
+    }
+
+    var hasFree = {}, discTool = {};
+    rows.forEach(function (row) {
+      if (row.hasFree) hasFree[row.tool] = true;
+      if (row.discontinued) discTool[row.tool] = true;
+    });
+    rows.forEach(function (row) { row.hasFree = !!hasFree[row.tool]; });
+
+    var unvCells = 0, coreRows = 0, lockedRows = 0, coreTools = 0, lockedTools = 0;
+    rows.forEach(function (row) {
+      unvCells += row.unverifiedCount;
+      if (row.locked) lockedRows++; else coreRows++;
+    });
+    coreTools = freeRows.length ? Object.keys(freeRows.reduce(function (acc, rr) { acc[rr.tool] = true; return acc; }, {})).length : 0;
+    lockedTools = tools.length - coreTools;
+    if (typeof meta.unverifiedCells === 'number') unvCells = meta.unverifiedCells;
+    if (typeof meta.coreRows === 'number') coreRows = meta.coreRows;
+    if (typeof meta.lockedRows === 'number') lockedRows = meta.lockedRows;
+    if (typeof meta.coreTools === 'number') coreTools = meta.coreTools;
+    if (typeof meta.lockedTools === 'number') lockedTools = meta.lockedTools;
+
+    return {
+      rows: rows,
+      tools: tools,
+      toolCount: tools.length,
+      rowCount: rows.length,
+      categories: categories,
+      categoryCount: categories.length,
+      unverifiedCells: unvCells,
+      discontinuedToolCount: Object.keys(discTool).length,
+      coreTools: coreTools,
+      coreRows: coreRows,
+      lockedRows: lockedRows,
+      lockedTools: lockedTools,
+      hasFreeTool: hasFree,
+      discontinuedTool: discTool,
+      meta: meta
+    };
+  }
+
+  function sortPrice(row, seats) {
+    if (row.locked) return null;
+    if (row.monthly.kind !== 'price' || row.monthly.currency !== 'USD') return null;
+    var mult = row.perSeat ? seats : 1;
+    return row.monthly.amount * mult;
+  }
+
+  /* Searchable text: core rows keep hidden-fee search (published in this page);
+     locked rows are searchable ONLY on tool_name, category and plan_name. */
+  function rowHaystack(row) {
+    if (row.locked) {
+      return (row.tool + ' | ' + row.category + ' | ' + row.plan).toLowerCase();
+    }
+    return (row.tool + ' | ' + row.category + ' | ' + row.plan + ' | ' + row.raw.hidden_fees).toLowerCase();
+  }
+
+  function matchFilters(model, row, state, q) {
+    if (state.hideDiscontinued && model.discontinuedTool[row.tool]) return false;
+    if (state.category !== 'all' && row.category !== state.category) return false;
+    if (state.freeOnly && !row.hasFree) return false;
+    if (q && rowHaystack(row).indexOf(q) === -1) return false;
+    return true;
+  }
+
+  function filterRows(model, state) {
+    var q = String(state.search || '').trim().toLowerCase();
+    var out = [];
+    model.rows.forEach(function (r) {
+      if (state.tab === 'free' && !r.isCore) return;
+      if (!matchFilters(model, r, state, q)) return;
+      out.push(r);
+    });
+    if (state.sort === 'name') {
+      out.sort(function (a, b) {
+        var an = a.tool.toLowerCase(), bn = b.tool.toLowerCase();
+        if (an < bn) return -1;
+        if (an > bn) return 1;
+        return a.idx - b.idx;
+      });
+    } else if (state.sort === 'price-asc' || state.sort === 'price-desc') {
+      var dir = state.sort === 'price-asc' ? 1 : -1;
+      out.sort(function (a, b) {
+        var pa = sortPrice(a, state.seats), pb = sortPrice(b, state.seats);
+        if (pa === null && pb === null) return a.idx - b.idx;
+        if (pa === null) return 1;
+        if (pb === null) return -1;
+        if (pa === pb) return a.idx - b.idx;
+        return (pa - pb) * dir;
+      });
+    }
+    return out;
+  }
+
+  function countLockedMatches(model, state) {
+    var q = String(state.search || '').trim().toLowerCase();
+    var n = 0;
+    model.rows.forEach(function (r) {
+      if (!r.locked) return;
+      if (matchFilters(model, r, state, q)) n++;
+    });
+    return n;
+  }
+
+  function computeStack(rows, stackIds, seats) {
+    var res = {
+      count: 0, monthlyTotal: 0, annualTotal: 0, monthlyAnnualized: 0, savings: 0,
+      monthlyCount: 0, annualCount: 0, bothCount: 0, nonUsdCount: 0,
+      outsideMonthly: 0, outsideAnnual: 0
+    };
+    (stackIds || []).forEach(function (idx) {
+      var r = rows[idx];
+      if (!r || r.locked) return;
+      res.count++;
+      var mult = r.perSeat ? seats : 1;
+      var hasM = r.monthly.kind === 'price' && r.monthly.currency === 'USD';
+      var hasA = r.annual.kind === 'price' && r.annual.currency === 'USD';
+      if (hasM) { res.monthlyTotal += r.monthly.amount * mult; res.monthlyCount++; } else { res.outsideMonthly++; }
+      if (hasA) { res.annualTotal += r.annual.annualTotal * mult; res.annualCount++; } else { res.outsideAnnual++; }
+      if (hasM && hasA) {
+        res.savings += (r.monthly.amount * mult * 12) - (r.annual.annualTotal * mult);
+        res.bothCount++;
+      }
+      if ((r.monthly.kind === 'price' && r.monthly.currency !== 'USD') ||
+          (r.annual.kind === 'price' && r.annual.currency !== 'USD')) {
+        res.nonUsdCount++;
+      }
+    });
+    res.monthlyAnnualized = res.monthlyTotal * 12;
+    return res;
+  }
+
+  function summarizeHiddenFees(rows) {
+    var res = { tax: 0, renew: 0, trial: 0, usage: 0, list: 0, unverified: 0 };
+    rows.forEach(function (r) {
+      if (r.locked || !r.raw) return;
+      var h = String(r.raw.hidden_fees).toLowerCase();
+      if (/\btax(es)?\b|\bvat\b/.test(h)) res.tax++;
+      if (/auto-?renew|\brenews?\b/.test(h)) res.renew++;
+      if (/\btrial\b|first month|promo/.test(h)) res.trial++;
+      if (/credit|usage|overage|\bcap\b/.test(h)) res.usage++;
+      if (/struck|list price|regular price/.test(h)) res.list++;
+      if (startsUnverified(r.raw.hidden_fees)) res.unverified++;
+    });
+    return res;
+  }
+
+  window.LedgerCore = {
+    startsUnverified: startsUnverified,
+    curCode: curCode,
+    curSymbol: curSymbol,
+    fmtCur: fmtCur,
+    fmtMoney: fmtMoney,
+    isPerSeat: isPerSeat,
+    parseMonthly: parseMonthly,
+    parseAnnual: parseAnnual,
+    buildModel: buildModel,
+    rowHaystack: rowHaystack,
+    filterRows: filterRows,
+    countLockedMatches: countLockedMatches,
+    computeStack: computeStack,
+    summarizeHiddenFees: summarizeHiddenFees
+  };
+
+  /* =====================================================================
+     2. App state
+     ===================================================================== */
+
+  var DATA_FREE = [];
+  var DATA_INDEX = [];
+  var DATA_META = {};
+  try { DATA_FREE = JSON.parse(document.getElementById('ledger-free-data').textContent); } catch (e) { DATA_FREE = []; }
+  try { DATA_INDEX = JSON.parse(document.getElementById('ledger-index-data').textContent); } catch (e) { DATA_INDEX = []; }
+  try { DATA_META = JSON.parse(document.getElementById('ledger-meta').textContent); } catch (e) { DATA_META = {}; }
+
+  var MODEL = buildModel(DATA_FREE, DATA_INDEX, DATA_META);
+
+  var state = {
+    tab: 'free',
+    search: '',
+    category: 'all',
+    freeOnly: false,
+    hideDiscontinued: true,
+    cycle: 'monthly',
+    seats: 1,
+    sort: 'default',
+    stack: [],
+    shareOpen: false
+  };
+
+  var STORAGE_KEY = 'theAICostLedger.stack.v2';
+
+  function loadSavedStack() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      var seen = {}, out = [];
+      arr.forEach(function (v) {
+        var i = parseInt(v, 10);
+        if (!isNaN(i) && MODEL.rows[i] && !MODEL.rows[i].locked && !seen[i]) { seen[i] = true; out.push(i); }
+      });
+      return out;
+    } catch (e) { return []; }
+  }
+
+  function saveStack() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.stack)); } catch (e) { /* file:// or private mode */ }
+  }
+
+  /* =====================================================================
+     2b. Share links (#stack=<cycle>:<seats>:<ids>)
+     ===================================================================== */
+
+  function encodeShareHash() {
+    var ids = [];
+    (state.stack || []).forEach(function (i) {
+      var r = MODEL.rows[i];
+      if (r && !r.locked && ids.indexOf(i) === -1) ids.push(i);
+    });
+    return '#stack=' + (state.cycle === 'annual' ? 'a' : 'm') + ':' + state.seats + ':' + ids.join(',');
+  }
+
+  function buildShareUrl() {
+    var loc = (typeof window !== 'undefined' && window.location) ? window.location : null;
+    var href = (loc && loc.href) ? String(loc.href) : '';
+    var base = href.split('#')[0];
+    return base + encodeShareHash();
+  }
+
+  function parseShareHash(hash) {
+    var m = /^#stack=([ma]):(\d{1,2}):([0-9,]*)$/i.exec(String(hash || '').trim());
+    if (!m) return null;
+    var seats = parseInt(m[2], 10);
+    if (isNaN(seats)) seats = 1;
+    if (seats < 1) seats = 1;
+    if (seats > 50) seats = 50;
+    var ids = [];
+    if (m[3]) {
+      m[3].split(',').forEach(function (part) {
+        if (!/^\d{1,3}$/.test(part)) return;
+        var i = parseInt(part, 10);
+        if (MODEL.rows[i] && !MODEL.rows[i].locked && ids.indexOf(i) === -1) ids.push(i);
+      });
+    }
+    return { cycle: m[1].toLowerCase() === 'a' ? 'annual' : 'monthly', seats: seats, stack: ids };
+  }
+
+  function syncUrlHash(force) {
+    try {
+      var loc = (typeof window !== 'undefined' && window.location) ? window.location : null;
+      if (!loc) return;
+      var cur = String(loc.hash || '');
+      if (!force && cur !== '' && cur.indexOf('#stack=') !== 0) return;
+      var h = encodeShareHash();
+      if (cur === h) return;
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', h);
+      } else {
+        loc.hash = h;
+      }
+    } catch (e) { /* file:// or sandboxed */ }
+  }
+
+  /* =====================================================================
+     3. DOM helpers
+     ===================================================================== */
+
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function clear(node) {
+    while (node.firstChild) node.removeChild(node.firstChild);
+  }
+
+  var LOCK_SVG = '<svg class="lock-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10V7a5 5 0 0 1 10 0v3h2a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h2zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>';
+
+  var E = {};
+
+  function cacheEls() {
+    [
+      'stat-grid', 'tab-free', 'tab-full', 'tab-free-count', 'tab-full-count',
+      'search', 'category', 'sort', 'free-only', 'hide-discontinued',
+      'cycle-monthly', 'cycle-annual', 'seats-range', 'seats-number', 'seats-out',
+      'results-summary', 'results-sub', 'full-cta', 'cta-kicker', 'cta-heading', 'cta-body',
+      'cards', 'empty-state', 'clear-filters', 'free-cta', 'free-cta-text', 'open-full-tab',
+      'stack-context', 'total-main-label', 'total-main', 'total-main-sub',
+      'total-monthly', 'total-annual', 'total-savings', 'savings-row',
+      'stack-coverage', 'stack-empty', 'stack-items', 'stack-warnings-wrap', 'stack-warnings',
+      'warn-chips', 'clear-stack', 'copy-share-link', 'copy-summary', 'share-url', 'toast'
+    ].forEach(function (id) { E[id] = $(id); });
+  }
+
+  function plural(n, one, many) { return n === 1 ? one : (many || one + 's'); }
+
+  /* =====================================================================
+     4. Rendering — stats, tabs, cards, CTA banner
+     ===================================================================== */
+
+  var STORE_URL_KEYS = { payhip: 'payhipUrl', gumroad: 'gumroadUrl', sample: 'sampleUrl' };
+
+  function applyStoreLinks() {
+    var links = document.querySelectorAll('[data-store-link]');
+    for (var i = 0; i < links.length; i++) {
+      var key = links[i].getAttribute('data-store-link');
+      var cfgKey = STORE_URL_KEYS[key] || 'payhipUrl';
+      var url = CONFIG[cfgKey];
+      if (url) links[i].setAttribute('href', url);
+    }
+  }
+
+  function populateCategories() {
+    MODEL.categories.forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c;
+      o.textContent = c;
+      E.category.appendChild(o);
+    });
+  }
+
+  function renderStats() {
+    var stats = [
+      { num: String(MODEL.toolCount), label: 'Tools in dataset' },
+      { num: String(MODEL.rowCount), label: 'Plans compared' },
+      { num: String(MODEL.categoryCount), label: 'Categories' },
+      { num: String(MODEL.unverifiedCells), label: 'Unverified cells disclosed' }
+    ];
+    clear(E['stat-grid']);
+    stats.forEach(function (s) {
+      var li = document.createElement('li');
+      li.appendChild(el('span', 'stat-num', s.num));
+      li.appendChild(el('span', 'stat-label', s.label));
+      E['stat-grid'].appendChild(li);
+    });
+    E['tab-free-count'].textContent = MODEL.coreRows + ' plans · ' + MODEL.coreTools + ' tools';
+    E['tab-full-count'].textContent = MODEL.toolCount + ' tools · ' + MODEL.rowCount + ' plans';
+    E['free-cta-text'].innerHTML = '';
+    E['free-cta-text'].appendChild(document.createTextNode('This free view covers the ' + MODEL.coreTools + ' core tools (' + MODEL.coreRows + ' plans). The full dataset adds ' + MODEL.lockedTools + ' more tools and ' + MODEL.lockedRows + ' more plans'));
+    E['free-cta-text'].appendChild(el('strong', '', ' as CSV + JSON — ' + priceLabel() + ' early-bird (regular ' + regularPriceLabel() + ').'));
+  }
+
+  function renderTabs() {
+    E['tab-free'].setAttribute('aria-selected', state.tab === 'free' ? 'true' : 'false');
+    E['tab-full'].setAttribute('aria-selected', state.tab === 'full' ? 'true' : 'false');
+  }
+
+  function renderCtaBanner(lockedShown, lockedMatches, q) {
+    E['free-cta'].hidden = state.tab !== 'free';
+    var showLockedSearch = state.tab === 'free' && q !== '' && lockedMatches > 0;
+    var showFull = state.tab === 'full' && lockedShown > 0;
+    var show = showLockedSearch || showFull;
+    E['full-cta'].hidden = !show;
+    if (!show) return;
+    if (showLockedSearch) {
+      E['cta-kicker'].textContent = 'Locked area · early-bird ' + priceLabel() + ' (regular ' + regularPriceLabel() + ')';
+      E['cta-heading'].textContent = lockedMatches + ' locked ' + plural(lockedMatches, 'plan') + ' match your search — Unlock all ' + MODEL.toolCount + ' tools — ' + priceLabel() + ' (reg. ' + regularPriceLabel() + ')';
+      E['cta-body'].textContent = 'Your search matches ' + lockedMatches + ' locked ' + plural(lockedMatches, 'plan') + ' in the full ' + MODEL.toolCount + '-tool dataset. Get monthly and annual prices, free-plan limits, token limits, hidden-fee notes and official source links for every plan in one CSV + JSON download. Early-bird price ' + priceLabel() + ' — regular price ' + regularPriceLabel() + '.';
+    } else {
+      E['cta-kicker'].textContent = 'Locked rows · early-bird ' + priceLabel() + ' (regular ' + regularPriceLabel() + ')';
+      E['cta-heading'].textContent = 'Unlock all ' + MODEL.toolCount + ' tools — ' + priceLabel() + ' (reg. ' + regularPriceLabel() + ')';
+      E['cta-body'].textContent = 'The ' + MODEL.coreTools + ' core tools are fully unlocked in this free calculator. Locked rows show only tool, category, plan and free-plan availability. Get monthly and annual prices, free-plan limits, token limits, hidden-fee notes and official source links for all ' + MODEL.toolCount + ' tools (' + MODEL.rowCount + ' plans) in one CSV + JSON download. Early-bird price ' + priceLabel() + ' — regular price ' + regularPriceLabel() + '.';
+    }
+  }
+
+  function currencyBadge(cur) {
+    return el('span', 'badge badge-' + cur.toLowerCase(), cur);
+  }
+
+  function badge(text, cls) {
+    return el('span', 'badge ' + cls, text);
+  }
+
+  function monthlyCalcText(row, seats) {
+    var m = row.monthly;
+    if (m.kind === 'price') {
+      var mult = row.perSeat ? seats : 1;
+      var total = m.amount * mult;
+      var parts = [];
+      if (row.perSeat) {
+        if (seats > 1) parts.push(fmtCur(m.amount, m.currency) + ' × ' + seats + ' seats = ' + fmtCur(total, m.currency) + '/mo');
+        else parts.push('Per seat · ' + fmtCur(total, m.currency) + '/mo');
+      } else {
+        parts.push((m.from ? 'From ' + fmtCur(m.amount, m.currency) + '/mo · ' : '') + 'flat rate · seats do not multiply');
+      }
+      if (m.currency !== 'USD') parts.push(m.currency + ' — not converted');
+      return parts.join(' · ');
+    }
+    if (m.kind === 'usage') return 'Usage-based · not in subscription totals';
+    if (m.kind === 'custom') return 'Custom quote · contact sales';
+    if (m.kind === 'unverified') return 'Unverified · no published amount';
+    return 'Not a fixed subscription price';
+  }
+
+  function annualCalcText(row, seats) {
+    var a = row.annual;
+    if (a.kind === 'price') {
+      var mult = row.perSeat ? seats : 1;
+      var total = a.annualTotal * mult;
+      var parts = [];
+      if (row.perSeat && seats > 1) parts.push(fmtCur(a.annualTotal, a.currency) + ' × ' + seats + ' seats = ' + fmtCur(total, a.currency) + '/yr');
+      else parts.push('Billed annually: ' + fmtCur(total, a.currency) + '/yr');
+      parts.push('≈ ' + fmtCur(total / 12, a.currency) + '/mo');
+      if (a.currency !== 'USD') parts.push(a.currency + ' — not converted');
+      return parts.join(' · ');
+    }
+    if (a.kind === 'na') return a.label === 'Not offered' ? 'No annual option for this plan' : 'No annual plan published';
+    if (a.kind === 'unverified') return 'Unverified · no published annual amount';
+    if (a.kind === 'unstated') return (a.label || 'Not stated') + ' · annual amount not published';
+    if (a.kind === 'custom') return (a.label || 'Custom quote') + ' · no public annual price';
+    return 'No annual subscription price listed';
+  }
+
+  function sourceLabel(url) {
+    return String(url).replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  }
+
+  function buildUnlockedCard(row, inStack) {
+    var card = el('article', 'plan-card' + (row.discontinued ? ' is-discontinued' : ''));
+    card.setAttribute('data-row', String(row.idx));
+    card.setAttribute('aria-labelledby', 'plan-title-' + row.idx);
+
+    var top = el('div', 'pc-top');
+    var titleWrap = el('div', 'pc-title');
+    var h3 = el('h3', '', row.tool);
+    h3.id = 'plan-title-' + row.idx;
+    titleWrap.appendChild(h3);
+    titleWrap.appendChild(el('span', 'plan-pill', row.plan));
+    titleWrap.appendChild(el('span', 'cat-pill', row.category));
+    if (state.tab === 'full') titleWrap.appendChild(badge('Core ' + MODEL.coreTools + ' · unlocked', 'badge-core'));
+    top.appendChild(titleWrap);
+
+    var badges = el('div', 'pc-badges');
+    if (row.monthly.kind === 'price') {
+      if (row.monthly.amount === 0) badges.appendChild(badge('Free plan', 'badge-free'));
+      badges.appendChild(currencyBadge(row.monthly.currency));
+    } else if (row.monthly.kind === 'usage') {
+      badges.appendChild(badge('Pay-as-you-go', 'badge-neutral'));
+    } else if (row.monthly.kind === 'custom') {
+      badges.appendChild(badge('Custom quote', 'badge-neutral'));
+    } else if (row.monthly.kind === 'unverified') {
+      badges.appendChild(badge('Price unverified', 'badge-warn'));
+    }
+    if (row.perSeat) badges.appendChild(badge('Per seat', 'badge-seat'));
+    if (row.discontinued) badges.appendChild(badge('Discontinued', 'badge-danger'));
+    if (row.monthly.kind !== 'unverified' && row.unverified.monthly) badges.appendChild(badge('Monthly unverified', 'badge-warn'));
+    if (row.unverified.annual) badges.appendChild(badge('Annual unverified', 'badge-warn'));
+    if (row.unverified.hidden_fees) badges.appendChild(badge('Fee note unverified', 'badge-warn'));
+    if (row.annual.kind === 'price' && row.annual.currency !== row.monthly.currency) badges.appendChild(currencyBadge(row.annual.currency));
+    top.appendChild(badges);
+    card.appendChild(top);
+
+    var prices = el('div', 'pc-prices');
+    var mCell = el('div', 'price-cell' + (state.cycle === 'monthly' ? ' is-active' : ''));
+    var mLabel = el('span', 'cell-label', 'Monthly price');
+    mLabel.appendChild(el('em', '', 'list price'));
+    mCell.appendChild(mLabel);
+    mCell.appendChild(el('p', 'raw', row.raw.monthly_price));
+    mCell.appendChild(el('p', 'calc', monthlyCalcText(row, state.seats)));
+    prices.appendChild(mCell);
+
+    var aCell = el('div', 'price-cell' + (state.cycle === 'annual' ? ' is-active' : ''));
+    var aLabel = el('span', 'cell-label', 'Annual price');
+    aLabel.appendChild(el('em', '', 'billed yearly'));
+    aCell.appendChild(aLabel);
+    aCell.appendChild(el('p', 'raw', row.raw.annual_price));
+    aCell.appendChild(el('p', 'calc', annualCalcText(row, state.seats)));
+    prices.appendChild(aCell);
+
+    var addWrap = el('div', 'pc-add');
+    var btn = el('button', 'btn btn-add' + (inStack ? ' is-added' : ''), inStack ? '✓ In stack — remove' : '+ Add to stack');
+    btn.type = 'button';
+    btn.setAttribute('data-action', 'toggle-stack');
+    btn.setAttribute('data-idx', String(row.idx));
+    btn.setAttribute('aria-pressed', inStack ? 'true' : 'false');
+    addWrap.appendChild(btn);
+    prices.appendChild(addWrap);
+    card.appendChild(prices);
+
+    var dl = el('dl', 'pc-details');
+    var fields = [
+      { label: 'Free plan limit', value: row.raw.free_limit, unv: row.unverified.free_limit },
+      { label: 'Token / usage limit', value: row.raw.token_limit, unv: row.unverified.token_limit },
+      { label: 'Hidden fees & caveats', value: row.raw.hidden_fees, unv: row.unverified.hidden_fees }
+    ];
+    fields.forEach(function (f) {
+      var wrap = el('div', f.unv ? 'is-unverified' : '');
+      wrap.appendChild(el('dt', '', f.label));
+      var dd = el('dd');
+      if (f.unv) dd.appendChild(el('span', 'uv-tag', 'Unverified'));
+      dd.appendChild(document.createTextNode(String(f.value)));
+      wrap.appendChild(dd);
+      dl.appendChild(wrap);
+    });
+    card.appendChild(dl);
+
+    var src = el('div', 'pc-source');
+    src.appendChild(el('span', '', 'Seats included: ' + row.raw.seat_included));
+    var srcSpan = el('span', '', 'Source: ');
+    var link = el('a', '', sourceLabel(row.raw.source_url) + ' ↗');
+    link.href = row.raw.source_url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    srcSpan.appendChild(link);
+    src.appendChild(srcSpan);
+    src.appendChild(el('span', '', 'Checked: ' + row.raw.checked_at));
+    card.appendChild(src);
+    return card;
+  }
+
+  function buildLockedCard(row) {
+    var card = el('article', 'plan-card is-locked' + (row.discontinued ? ' is-discontinued' : ''));
+    card.setAttribute('data-row', String(row.idx));
+    card.setAttribute('aria-labelledby', 'plan-title-' + row.idx);
+
+    var top = el('div', 'pc-top');
+    var titleWrap = el('div', 'pc-title');
+    var h3 = el('h3', '', row.tool);
+    h3.id = 'plan-title-' + row.idx;
+    titleWrap.appendChild(h3);
+    titleWrap.appendChild(el('span', 'plan-pill', row.plan));
+    titleWrap.appendChild(el('span', 'cat-pill', row.category));
+    top.appendChild(titleWrap);
+
+    var badges = el('div', 'pc-badges');
+    if (row.hasFree) badges.appendChild(badge('Free plan available', 'badge-free'));
+    if (row.discontinued) badges.appendChild(badge('Discontinued', 'badge-danger'));
+    badges.appendChild(badge('Locked · full dataset', 'badge-lock'));
+    top.appendChild(badges);
+    card.appendChild(top);
+
+    var prices = el('div', 'pc-prices');
+    var mCell = el('div', 'price-cell locked-cell' + (state.cycle === 'monthly' ? ' is-active' : ''));
+    var mLabel = el('span', 'cell-label', 'Monthly price');
+    mLabel.appendChild(el('em', '', 'locked'));
+    mCell.appendChild(mLabel);
+    var mlt = el('p', 'locked-text');
+    mlt.innerHTML = LOCK_SVG;
+    mlt.appendChild(document.createTextNode('In the full dataset'));
+    mCell.appendChild(mlt);
+    prices.appendChild(mCell);
+
+    var aCell = el('div', 'price-cell locked-cell' + (state.cycle === 'annual' ? ' is-active' : ''));
+    var aLabel = el('span', 'cell-label', 'Annual price');
+    aLabel.appendChild(el('em', '', 'locked'));
+    aCell.appendChild(aLabel);
+    var alt = el('p', 'locked-text');
+    alt.innerHTML = LOCK_SVG;
+    alt.appendChild(document.createTextNode('In the full dataset'));
+    aCell.appendChild(alt);
+    prices.appendChild(aCell);
+
+    var addWrap = el('div', 'pc-add');
+    var unlock = el('a', 'btn btn-lock', unlockShortLabel() + ' ↗');
+    unlock.setAttribute('data-store-link', 'payhip');
+    unlock.setAttribute('href', CONFIG.payhipUrl || '#');
+    unlock.setAttribute('target', '_blank');
+    unlock.setAttribute('rel', 'noopener');
+    addWrap.appendChild(unlock);
+    prices.appendChild(addWrap);
+    card.appendChild(prices);
+
+    var note = el('p', 'locked-note', 'Monthly price, annual price, free-plan limits, token limits, hidden-fee notes and the official source link for this plan are in the complete ' + MODEL.toolCount + '-tool dataset (CSV + JSON, ' + MODEL.rowCount + ' plans) — early-bird ' + priceLabel() + ' (regular ' + regularPriceLabel() + '). The ' + MODEL.coreTools + ' core tools are fully unlocked in this free calculator; locked rows show tool, category, plan and free-plan availability only.');
+    card.appendChild(note);
+    return card;
+  }
+
+  function renderCards() {
+    var rows = filterRows(MODEL, state);
+    var stackMap = {};
+    state.stack.forEach(function (i) { stackMap[i] = true; });
+
+    clear(E.cards);
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (row) {
+      frag.appendChild(row.locked ? buildLockedCard(row) : buildUnlockedCard(row, !!stackMap[row.idx]));
+    });
+    E.cards.appendChild(frag);
+
+    E['empty-state'].hidden = rows.length !== 0;
+
+    var tabTotal = state.tab === 'free' ? MODEL.coreRows : MODEL.rowCount;
+    var toolsShown = {}, toolCount = 0, lockedShown = 0, unlockedShown = 0;
+    rows.forEach(function (r) {
+      if (!toolsShown[r.tool]) { toolsShown[r.tool] = true; toolCount++; }
+      if (r.locked) lockedShown++; else unlockedShown++;
+    });
+    E['results-summary'].textContent = 'Showing ' + rows.length + ' of ' + tabTotal + ' plans · ' + toolCount + ' ' + plural(toolCount, 'tool') +
+      (state.tab === 'full' ? ' · ' + unlockedShown + ' unlocked (core ' + MODEL.coreTools + ') · ' + lockedShown + ' locked preview ' + plural(lockedShown, 'row') : ' · core ' + MODEL.coreTools + ' tools fully detailed');
+
+    var q = String(state.search || '').trim();
+    var lockedMatches = countLockedMatches(MODEL, state);
+    var sub;
+    if (state.tab === 'full') {
+      sub = 'Locked rows show tool, category, plan and free-plan availability only; locked prices are not published in this page. Search and filters work across all ' + MODEL.rowCount + ' plans.';
+    } else {
+      sub = 'Switch to “Full Dataset Preview” to see all ' + MODEL.toolCount + ' tools. Prices are list prices as published on official pages.';
+      if (q && lockedMatches > 0) sub += ' ' + lockedMatches + ' locked ' + plural(lockedMatches, 'plan') + ' also match your search in the full dataset.';
+    }
+    E['results-sub'].textContent = sub;
+    renderCtaBanner(lockedShown, lockedMatches, q);
+  }
+
+  /* =====================================================================
+     5. Rendering — stack calculator, share & copy
+     ===================================================================== */
+
+  function monthlyKindLabel(m) {
+    if (m.kind === 'usage') return 'Pay-as-you-go';
+    if (m.kind === 'custom') return 'Custom quote';
+    if (m.kind === 'unverified') return 'Unverified';
+    return 'Not fixed';
+  }
+
+  function annualKindLabel(a) {
+    if (a.kind === 'na') return 'No annual plan';
+    if (a.kind === 'unverified') return 'Unverified';
+    if (a.kind === 'unstated') return a.label || 'Not stated';
+    if (a.kind === 'custom') return a.label || 'Custom quote';
+    return 'Not listed';
+  }
+
+  function stackItemPriceLine(row, seats) {
+    var parts = [];
+    var mult = row.perSeat ? seats : 1;
+    var m = row.monthly, a = row.annual;
+    if (m.kind === 'price') {
+      var mt = fmtCur(m.amount * mult, m.currency) + '/mo';
+      if (row.perSeat && seats > 1) mt += ' (' + fmtCur(m.amount, m.currency) + ' × ' + seats + ' seats)';
+      parts.push('Monthly: ' + mt);
+    } else {
+      parts.push('Monthly: ' + monthlyKindLabel(m));
+    }
+    if (a.kind === 'price') {
+      var at = fmtCur(a.annualTotal * mult, a.currency) + '/yr';
+      if (row.perSeat && seats > 1) at += ' (' + fmtCur(a.annualTotal, a.currency) + ' × ' + seats + ' seats)';
+      parts.push('Annual: ' + at + ' ≈ ' + fmtCur(a.annualTotal * mult / 12, a.currency) + '/mo');
+    } else {
+      parts.push('Annual: ' + annualKindLabel(a));
+    }
+    return parts.join(' · ');
+  }
+
+  function stackItemTags(row) {
+    var tags = [];
+    var cur = row.monthly.kind === 'price' ? row.monthly.currency : (row.annual.kind === 'price' ? row.annual.currency : null);
+    if (row.perSeat) tags.push({ text: state.seats > 1 ? 'Per seat × ' + state.seats : 'Per seat', cls: 'badge-seat' });
+    else if (row.monthly.kind === 'price') tags.push({ text: 'Flat rate', cls: 'badge-neutral' });
+    if (cur && cur !== 'USD') tags.push({ text: cur + ' — excluded from USD totals', cls: 'badge-' + cur.toLowerCase() });
+    if (row.monthly.kind === 'price' && row.monthly.amount === 0) tags.push({ text: 'Free plan', cls: 'badge-free' });
+    if (row.unverifiedCount > 0) tags.push({ text: 'Unverified cells: ' + row.unverifiedCount, cls: 'badge-warn' });
+    return tags;
+  }
+
+  function updateSavingsDisplay(savings, bothCount) {
+    if (bothCount === 0) {
+      E['total-savings'].textContent = '—';
+      E['savings-row'].className = 'total-row savings';
+      return;
+    }
+    if (savings < -0.004) {
+      E['total-savings'].textContent = fmtMoney(savings) + '/yr · costs more';
+      E['savings-row'].className = 'total-row savings is-negative';
+    } else {
+      E['total-savings'].textContent = fmtMoney(savings) + '/yr';
+      E['savings-row'].className = 'total-row savings';
+    }
+  }
+
+  function stackItems() {
+    var items = [];
+    state.stack.forEach(function (idx) { if (MODEL.rows[idx] && !MODEL.rows[idx].locked) items.push(MODEL.rows[idx]); });
+    return items;
+  }
+
+  function buildSummaryText() {
+    var items = stackItems();
+    var t = computeStack(MODEL.rows, state.stack, state.seats);
+    var lines = [];
+    lines.push('The AI Cost Ledger — My AI Stack');
+    lines.push((state.cycle === 'monthly' ? 'Monthly billing' : 'Annual billing') + ' · ' + state.seats + ' ' + plural(state.seats, 'seat') + ' · USD totals');
+    if (items.length === 0) {
+      lines.push('(no plans added yet)');
+    } else {
+      items.forEach(function (row, n) {
+        var mult = row.perSeat ? state.seats : 1;
+        var mTxt = row.monthly.kind === 'price' ? fmtCur(row.monthly.amount * mult, row.monthly.currency) + '/mo' : monthlyKindLabel(row.monthly);
+        var aTxt = row.annual.kind === 'price' ? fmtCur(row.annual.annualTotal * mult, row.annual.currency) + '/yr' : annualKindLabel(row.annual);
+        lines.push((n + 1) + '. ' + row.tool + ' — ' + row.plan + ' · monthly ' + mTxt + ' · annual ' + aTxt);
+      });
+    }
+    lines.push('Monthly billing total: ' + fmtMoney(t.monthlyTotal) + '/mo (' + fmtMoney(t.monthlyAnnualized) + '/yr at monthly rates)');
+    lines.push('Annual billing total: ' + fmtMoney(t.annualTotal) + '/yr (≈ ' + fmtMoney(t.annualTotal / 12) + '/mo)');
+    if (t.bothCount === 0) {
+      lines.push('Annual savings: —');
+    } else if (t.savings < -0.004) {
+      lines.push('Annual savings: ' + fmtMoney(t.savings) + '/yr (costs more)');
+    } else {
+      lines.push('Annual savings: ' + fmtMoney(t.savings) + '/yr');
+    }
+    lines.push('Share link: ' + buildShareUrl());
+    lines.push('Data checked: ' + (DATA_META.checkedAt || '2026-12-24') + ' · ' + (DATA_META.version || 'v1.1.0') + ' · @JLeeDigitalLab');
+    return lines.join('\n');
+  }
+
+  function renderStack() {
+    var items = stackItems();
+    var t = computeStack(MODEL.rows, state.stack, state.seats);
+    var seatsLabel = state.seats + ' ' + plural(state.seats, 'seat');
+
+    E['stack-context'].textContent = (state.cycle === 'monthly' ? 'Monthly billing' : 'Annual billing') + ' · ' + seatsLabel + ' · USD totals';
+
+    if (state.cycle === 'monthly') {
+      E['total-main-label'].textContent = 'Estimated monthly total';
+      E['total-main'].textContent = fmtMoney(t.monthlyTotal);
+      var mSub = 'Billed monthly · ' + fmtMoney(t.monthlyAnnualized) + '/yr at monthly rates';
+      if (t.count > 0 && t.monthlyCount < t.count) mSub += ' · covers ' + t.monthlyCount + ' of ' + t.count + ' plans';
+      if (t.count === 0) mSub = 'Add plans from the table to start.';
+      E['total-main-sub'].textContent = mSub;
+    } else {
+      E['total-main-label'].textContent = 'Estimated annual total';
+      E['total-main'].textContent = fmtMoney(t.annualTotal);
+      var aSub = 'Billed annually · ≈ ' + fmtMoney(t.annualTotal / 12) + '/mo';
+      if (t.count > 0 && t.annualCount < t.count) aSub += ' · covers ' + t.annualCount + ' of ' + t.count + ' plans';
+      if (t.count === 0) aSub = 'Add plans from the table to start.';
+      E['total-main-sub'].textContent = aSub;
+    }
+
+    E['total-monthly'].textContent = fmtMoney(t.monthlyTotal) + '/mo';
+    E['total-annual'].textContent = fmtMoney(t.annualTotal) + '/yr';
+    updateSavingsDisplay(t.savings, t.bothCount);
+
+    if (t.count === 0) {
+      E['stack-coverage'].textContent = 'Totals use USD rows only. EUR / GBP, pay-as-you-go, custom-quote and unverified prices are shown as published — never converted or guessed.';
+    } else {
+      var cov = t.count + ' ' + plural(t.count, 'plan') + ' in stack · monthly USD total covers ' + t.monthlyCount + ' · annual USD total covers ' + t.annualCount + '.';
+      if (t.nonUsdCount > 0) cov += ' ' + t.nonUsdCount + ' EUR/GBP ' + plural(t.nonUsdCount, 'plan') + ' excluded from USD totals (not converted).';
+      if (t.outsideMonthly > 0 || t.outsideAnnual > 0) cov += ' Pay-as-you-go, custom-quote, unverified or N/A prices are not estimated.';
+      cov += ' Savings compare only the ' + t.bothCount + ' ' + plural(t.bothCount, 'plan') + ' with both monthly and annual USD prices published.';
+      E['stack-coverage'].textContent = cov;
+    }
+
+    clear(E['stack-items']);
+    items.forEach(function (row) {
+      var li = el('li', 'stack-item');
+      var head = el('div', 'si-head');
+      var title = el('div', 'si-title', row.tool);
+      title.appendChild(el('small', '', row.plan + ' · ' + row.category));
+      head.appendChild(title);
+      var rm = el('button', 'si-remove', '×');
+      rm.type = 'button';
+      rm.setAttribute('data-action', 'remove-stack');
+      rm.setAttribute('data-idx', String(row.idx));
+      rm.setAttribute('aria-label', 'Remove ' + row.tool + ' ' + row.plan + ' from stack');
+      head.appendChild(rm);
+      li.appendChild(head);
+      li.appendChild(el('p', 'si-price', stackItemPriceLine(row, state.seats)));
+      var tags = el('div', 'si-tags');
+      stackItemTags(row).forEach(function (tg) { tags.appendChild(badge(tg.text, tg.cls)); });
+      li.appendChild(tags);
+      E['stack-items'].appendChild(li);
+    });
+
+    E['stack-empty'].hidden = items.length > 0;
+    E['clear-stack'].hidden = items.length === 0;
+    E['stack-warnings-wrap'].hidden = items.length === 0;
+
+    clear(E['stack-warnings']);
+    clear(E['warn-chips']);
+    if (items.length > 0) {
+      var sum = summarizeHiddenFees(items);
+      var chips = [
+        { n: sum.tax, t: 'Mentions tax / VAT' },
+        { n: sum.renew, t: 'Auto-renewal' },
+        { n: sum.trial, t: 'Trial or promo pricing' },
+        { n: sum.usage, t: 'Credits / usage limits' },
+        { n: sum.list, t: 'List vs. regular price' },
+        { n: sum.unverified, t: 'Unverified fee note' }
+      ];
+      chips.forEach(function (c) {
+        if (c.n > 0) E['warn-chips'].appendChild(badge(c.t + ': ' + c.n, c.t.indexOf('Unverified') === 0 ? 'badge-warn' : 'badge-neutral'));
+      });
+      items.forEach(function (row) {
+        var wli = el('li');
+        wli.appendChild(el('b', '', row.tool + ' — ' + row.plan));
+        wli.appendChild(document.createTextNode(row.raw.hidden_fees));
+        E['stack-warnings'].appendChild(wli);
+      });
+    }
+
+    E['share-url'].value = buildShareUrl();
+    E['share-url'].hidden = !(items.length > 0 || state.shareOpen);
+    E['copy-summary'].disabled = items.length === 0;
+    E['copy-share-link'].disabled = false;
+  }
+
+  /* =====================================================================
+     5b. Clipboard & toast
+     ===================================================================== */
+
+  var toastTimer = null;
+
+  function showToast(msg) {
+    if (!E.toast) return;
+    E.toast.textContent = msg;
+    E.toast.hidden = false;
+    if (toastTimer && typeof clearTimeout === 'function') { try { clearTimeout(toastTimer); } catch (e) {} }
+    if (typeof setTimeout === 'function') {
+      toastTimer = setTimeout(function () { E.toast.hidden = true; }, 2400);
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      if (ta.style) { ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0'; }
+      document.body.appendChild(ta);
+      if (typeof ta.select === 'function') ta.select();
+      if (typeof ta.setSelectionRange === 'function') ta.setSelectionRange(0, text.length);
+      var ok = false;
+      if (typeof document.execCommand === 'function') {
+        try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      }
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text, okMsg, failMsg) {
+    function finish(ok) {
+      if (ok) showToast(okMsg);
+      else showToast(failMsg || 'Copy failed');
+    }
+    var nav = (typeof navigator !== 'undefined') ? navigator : null;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      try {
+        var p = nav.clipboard.writeText(text);
+        if (p && typeof p.then === 'function') {
+          p.then(function () { finish(true); }, function () { finish(fallbackCopy(text)); });
+          return;
+        }
+        finish(true);
+        return;
+      } catch (e) { /* fall through to execCommand fallback */ }
+    }
+    finish(fallbackCopy(text));
+  }
+
+  /* =====================================================================
+     6. Controls & events
+     ===================================================================== */
+
+  function updateAddButton(btn, inStack) {
+    if (!btn) return;
+    if (inStack) {
+      btn.classList.add('is-added');
+      btn.textContent = '✓ In stack — remove';
+    } else {
+      btn.classList.remove('is-added');
+      btn.textContent = '+ Add to stack';
+    }
+    btn.setAttribute('aria-pressed', inStack ? 'true' : 'false');
+  }
+
+  function syncCardButton(idx) {
+    if (!E.cards || !E.cards.querySelector) return;
+    var b = E.cards.querySelector('button[data-action="toggle-stack"][data-idx="' + idx + '"]');
+    if (b) updateAddButton(b, state.stack.indexOf(idx) !== -1);
+  }
+
+  function toggleStack(idx, btn) {
+    var row = MODEL.rows[idx];
+    if (!row || row.locked) return;
+    var pos = state.stack.indexOf(idx);
+    if (pos === -1) state.stack.push(idx); else state.stack.splice(pos, 1);
+    saveStack();
+    updateAddButton(btn, pos === -1);
+    renderStack();
+    syncUrlHash(false);
+  }
+
+  function removeStack(idx) {
+    var pos = state.stack.indexOf(idx);
+    if (pos !== -1) state.stack.splice(pos, 1);
+    saveStack();
+    renderStack();
+    syncCardButton(idx);
+    syncUrlHash(false);
+  }
+
+  function clearStack() {
+    state.stack = [];
+    saveStack();
+    renderStack();
+    if (E.cards && E.cards.querySelectorAll) {
+      var btns = E.cards.querySelectorAll('button[data-action="toggle-stack"].is-added');
+      for (var i = 0; i < btns.length; i++) updateAddButton(btns[i], false);
+    }
+    syncUrlHash(false);
+  }
+
+  function applyShareState(h, persist) {
+    state.cycle = h.cycle === 'annual' ? 'annual' : 'monthly';
+    state.seats = h.seats;
+    state.stack = h.stack.slice();
+    E['seats-range'].value = String(state.seats);
+    E['seats-number'].value = String(state.seats);
+    E['seats-out'].textContent = String(state.seats);
+    E['cycle-monthly'].setAttribute('aria-pressed', state.cycle === 'monthly' ? 'true' : 'false');
+    E['cycle-annual'].setAttribute('aria-pressed', state.cycle === 'annual' ? 'true' : 'false');
+    if (persist) saveStack();
+    renderCards();
+    renderStack();
+  }
+
+  function setSeats(raw, syncNumber) {
+    var v = parseInt(raw, 10);
+    if (isNaN(v)) v = state.seats;
+    if (v < 1) v = 1;
+    if (v > 50) v = 50;
+    state.seats = v;
+    E['seats-range'].value = String(v);
+    E['seats-out'].textContent = String(v);
+    if (syncNumber) E['seats-number'].value = String(v);
+    renderCards();
+    renderStack();
+    syncUrlHash(false);
+  }
+
+  function setCycle(cycle) {
+    state.cycle = cycle === 'annual' ? 'annual' : 'monthly';
+    var isMonthly = state.cycle === 'monthly';
+    E['cycle-monthly'].setAttribute('aria-pressed', isMonthly ? 'true' : 'false');
+    E['cycle-annual'].setAttribute('aria-pressed', isMonthly ? 'false' : 'true');
+    renderCards();
+    renderStack();
+    syncUrlHash(false);
+  }
+
+  function setTab(tab) {
+    state.tab = tab === 'full' ? 'full' : 'free';
+    renderTabs();
+    renderCards();
+  }
+
+  function resetFilters() {
+    state.search = '';
+    state.category = 'all';
+    state.freeOnly = false;
+    state.hideDiscontinued = true;
+    E['search'].value = '';
+    E['category'].value = 'all';
+    E['free-only'].checked = false;
+    E['hide-discontinued'].checked = true;
+    renderCards();
+  }
+
+  function bindEvents() {
+    E['search'].addEventListener('input', function () {
+      state.search = E['search'].value || '';
+      renderCards();
+    });
+    E['category'].addEventListener('change', function () {
+      state.category = E['category'].value || 'all';
+      renderCards();
+    });
+    E['sort'].addEventListener('change', function () {
+      state.sort = E['sort'].value || 'default';
+      renderCards();
+    });
+    E['free-only'].addEventListener('change', function () {
+      state.freeOnly = !!E['free-only'].checked;
+      renderCards();
+    });
+    E['hide-discontinued'].addEventListener('change', function () {
+      state.hideDiscontinued = !!E['hide-discontinued'].checked;
+      renderCards();
+    });
+    E['cycle-monthly'].addEventListener('click', function () { setCycle('monthly'); });
+    E['cycle-annual'].addEventListener('click', function () { setCycle('annual'); });
+    E['seats-range'].addEventListener('input', function () { setSeats(E['seats-range'].value, true); });
+    E['seats-number'].addEventListener('input', function () {
+      var raw = E['seats-number'].value;
+      if (raw === '' || isNaN(parseInt(raw, 10))) return;
+      setSeats(raw, true);
+    });
+    E['seats-number'].addEventListener('blur', function () {
+      E['seats-range'].value = String(state.seats);
+      E['seats-number'].value = String(state.seats);
+      E['seats-out'].textContent = String(state.seats);
+    });
+    E['tab-free'].addEventListener('click', function () { setTab('free'); });
+    E['tab-full'].addEventListener('click', function () { setTab('full'); });
+    E['open-full-tab'].addEventListener('click', function () {
+      setTab('full');
+      var r = document.getElementById('results');
+      if (r && r.scrollIntoView) r.scrollIntoView({ block: 'start' });
+    });
+    E['clear-filters'].addEventListener('click', resetFilters);
+    E['clear-stack'].addEventListener('click', clearStack);
+
+    E['copy-share-link'].addEventListener('click', function () {
+      state.shareOpen = true;
+      var url = buildShareUrl();
+      syncUrlHash(true);
+      E['share-url'].value = url;
+      E['share-url'].hidden = false;
+      copyText(url, 'Share link copied to clipboard', 'Copy failed — copy the link from the box below');
+    });
+    E['copy-summary'].addEventListener('click', function () {
+      state.shareOpen = true;
+      copyText(buildSummaryText(), 'Stack summary copied to clipboard', 'Copy failed — your browser blocked clipboard access');
+      renderStack();
+    });
+
+    E.cards.addEventListener('click', function (e) {
+      var t = e.target;
+      var btn = (t && t.closest) ? t.closest('button[data-action]') : null;
+      if (!btn) return;
+      var action = btn.getAttribute('data-action');
+      var idx = parseInt(btn.getAttribute('data-idx'), 10);
+      if (action === 'toggle-stack' && !isNaN(idx)) toggleStack(idx, btn);
+    });
+    E['stack-items'].addEventListener('click', function (e) {
+      var t = e.target;
+      var btn = (t && t.closest) ? t.closest('button[data-action]') : null;
+      if (!btn) return;
+      var action = btn.getAttribute('data-action');
+      var idx = parseInt(btn.getAttribute('data-idx'), 10);
+      if (action === 'remove-stack' && !isNaN(idx)) removeStack(idx);
+    });
+
+    if (window.addEventListener) {
+      window.addEventListener('hashchange', function () {
+        var h = parseShareHash(window.location && window.location.hash);
+        if (h) applyShareState(h, true);
+      });
+    }
+  }
+
+  function init() {
+    cacheEls();
+    applyStoreLinks();
+    populateCategories();
+    var fromHash = parseShareHash(window.location && window.location.hash);
+    if (fromHash) {
+      state.cycle = fromHash.cycle;
+      state.seats = fromHash.seats;
+      state.stack = fromHash.stack.slice();
+      saveStack();
+    } else {
+      state.stack = loadSavedStack();
+    }
+    E['hide-discontinued'].checked = state.hideDiscontinued;
+    E['seats-range'].value = String(state.seats);
+    E['seats-number'].value = String(state.seats);
+    E['seats-out'].textContent = String(state.seats);
+    E['cycle-monthly'].setAttribute('aria-pressed', state.cycle === 'monthly' ? 'true' : 'false');
+    E['cycle-annual'].setAttribute('aria-pressed', state.cycle === 'annual' ? 'true' : 'false');
+    renderStats();
+    renderTabs();
+    renderCards();
+    renderStack();
+    bindEvents();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
