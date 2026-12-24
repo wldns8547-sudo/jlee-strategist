@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume & Cover Letter Studio — Free Demo · $9 One-Time, No Subscription</title>
+<meta name="description" content="Build a one-page US resume and matching cover letter in your browser. Live preview, plain-text JD keyword mirror (no AI), one-page auto-fit, JSON backup. Nothing is uploaded. Free demo; Pro is a one-time $9 with 3 themes and clean PDF — no subscription, no account.">
+<meta name="robots" content="index,follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Ctext x='32' y='42' font-size='24' text-anchor='middle' fill='%23FAF7F0' font-family='Georgia,serif' font-weight='700'%3ERS%3C/text%3E%3C/svg%3E">
+<style id="pageStyle">@page{size:letter;margin:0}</style>
+<style>
+/* ==========================================================================
+   Resume & Cover Letter Studio — app styles
+   Free demo = built from this file with /* pro-only *\/ blocks stripped.
+   ========================================================================== */
+:root{
+  --bg:#FAF7F0;
+  --surface:#FFFFFF;
+  --surface-2:#F3EEE2;
+  --surface-3:#FCFAF5;
+  --ink:#111318;
+  --ink-2:#33373F;
+  --muted:#6B6659;
+  --line:#E6DDCD;
+  --line-2:#D3C8B3;
+  --accent:#B4472C;
+  --accent-strong:#8E3216;
+  --accent-soft:#F7EAE3;
+  --ok:#1C6440;
+  --ok-soft:#E2F0E8;
+  --warn:#8A4B08;
+  --warn-soft:#F8EAD6;
+  --danger:#9A2B2B;
+  --danger-soft:#F8E3E0;
+  --focus:#B4472C;
+  --shadow:0 1px 2px rgba(17,19,24,.05), 0 10px 30px rgba(17,19,24,.06);
+  --radius:14px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","Pretendard",sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman","Liberation Serif",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+[hidden]{display:none !important}
+h1,h2,h3,h4,p,ul{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent-strong)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{width:100%;max-width:1480px;margin:0 auto;padding:0 28px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- truth strip ---------- */
+.truth-bar{background:var(--ink);color:#EFEAE0;font-size:12.5px}
+.truth-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px 22px;min-height:34px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap}
+.truth-bar b{color:#fff;font-weight:700}
+.truth-bar .cmp{color:#A9A294}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(250,247,240,.93);backdrop-filter:saturate(1.1) blur(10px);-webkit-backdrop-filter:saturate(1.1) blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:10px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-right:6px}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--ink);color:#FAF7F0;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.01em;flex:none}
+.brand-name{font-family:var(--serif);font-size:17.5px;font-weight:700;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+.brand-sub{font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:1px;white-space:nowrap}
+.top-spacer{flex:1}
+.saved{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);white-space:nowrap}
+.saved i{width:7px;height:7px;border-radius:50%;background:#2F8B57;display:inline-block;flex:none}
+.ver-pill{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:750;border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;color:var(--muted);white-space:nowrap}
+.ver-pill.pro{border-color:var(--ink);color:var(--ink);background:var(--surface)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;border:1px solid transparent;padding:0 15px;height:38px;font-weight:650;font-size:13.5px;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+.btn-primary{background:var(--ink);color:#FAF7F0;border-color:var(--ink)}
+.btn-primary:hover{background:#262A33;border-color:#262A33}
+.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-accent:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+.btn-outline{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-outline:hover{background:var(--surface-2)}
+.btn-soft{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
+.btn-soft:hover{background:var(--surface-2)}
+.btn-sm{height:32px;padding:0 11px;font-size:12.5px;border-radius:8px}
+.btn-xs{height:28px;padding:0 9px;font-size:12px;border-radius:7px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.lbl-short{display:none}
+.danger-text:hover{color:var(--danger);border-color:#E4BEBE;background:var(--danger-soft)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,392px);gap:44px;align-items:start;padding:30px 0 22px}
+.eyebrow{font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:750;color:var(--accent-strong)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.3vw,46px);line-height:1.05;letter-spacing:-.022em;margin:10px 0 12px}
+.hero-lead{font-size:15px;color:var(--ink-2);max-width:62ch}
+.trust{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;list-style:none;padding:0}
+.trust li{font-size:12px;font-weight:600;border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:4px 10px;color:var(--ink-2)}
+.trust li::before{content:"✓ ";color:var(--ok);font-weight:800}
+
+/* ---------- price card ---------- */
+.price-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px 16px;box-shadow:var(--shadow)}
+.price-card h3{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:750}
+.price-top{display:flex;align-items:baseline;gap:9px;margin-top:6px}
+.price-num{font-family:var(--serif);font-size:42px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.price-note{font-size:12.5px;color:var(--muted);line-height:1.3}
+.price-list{list-style:none;padding:0;margin:10px 0 14px;font-size:12.8px;color:var(--ink-2);display:grid;gap:5px;line-height:1.4}
+.price-list li{display:flex;gap:8px}
+.price-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:6.5px;flex:none}
+.price-list li.pro-add::before{background:var(--ink)}
+.price-card .btn{width:100%}
+.price-fine{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.price-fine.cmp-note{border-top:1px solid var(--line);padding-top:8px}
+.pc-ok{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.pc-ok .dot{width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+
+/* ---------- workbench ---------- */
+.workbench{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:28px;align-items:start;padding:4px 0 66px}
+.editor{min-width:0}
+.mobile-switch{display:none}
+
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line-2);margin-bottom:14px;position:sticky;top:60px;z-index:25;background:var(--bg);padding-top:6px}
+.tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px 9px;font-size:13.5px;font-weight:650;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--ink);border-bottom-color:var(--accent)}
+.tab .tb{font-size:11px;font-weight:750;color:var(--accent-strong);background:var(--accent-soft);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
+
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(17,19,24,.03)}
+.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:13px 16px;font-weight:700;font-size:14.5px;user-select:none}
+.acc>summary::-webkit-details-marker{display:none}
+.acc .k{font-size:10px;letter-spacing:.13em;color:var(--accent-strong);font-weight:800;width:18px;flex:none}
+.acc .cnt{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:1px 7px;margin-left:2px}
+.acc .chev{margin-left:auto;color:var(--muted);font-size:12px;transition:transform .15s ease}
+.acc[open] .chev{transform:rotate(90deg)}
+.acc-body{padding:4px 16px 16px;border-top:1px solid var(--line)}
+.acc-body > .field:first-child{margin-top:10px}
+
+.field{display:flex;flex-direction:column;gap:5px;margin-top:12px;min-width:0}
+.field>label,.flabel{font-size:11px;font-weight:750;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.inp{width:100%;background:#FFFDF9;border:1px solid var(--line-2);border-radius:8px;padding:9px 11px;font-size:14px;line-height:1.42;transition:border-color .12s ease,box-shadow .12s ease,background-color .12s ease}
+.inp::placeholder{color:#A9A193}
+.inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(180,71,44,.13);background:#fff}
+textarea.inp{resize:vertical;min-height:70px;display:block}
+input[type="date"].inp{min-height:39px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.grid-contact{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.6fr) minmax(0,0.85fr);gap:10px}
+.hint{font-size:12px;color:var(--muted);line-height:1.48;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row .inp{flex:1;min-width:120px}
+
+.item-card{border:1px solid var(--line);background:var(--surface-3);border-radius:11px;padding:8px 12px 12px;margin-top:10px}
+.item-head{display:flex;align-items:center;justify-content:space-between;min-height:26px}
+.item-idx{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.item-tools{display:flex;gap:2px}
+.icon-btn{width:27px;height:27px;border-radius:7px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--muted);display:grid;place-items:center;font-size:12.5px;line-height:1}
+.icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+.icon-btn.danger:hover{color:var(--danger);background:var(--danger-soft)}
+.icon-btn:disabled{opacity:.3;cursor:default}
+.add-btn{width:100%;margin-top:10px;border:1px dashed var(--line-2);background:transparent;border-radius:10px;height:38px;font-weight:650;font-size:13px;color:var(--ink-2);cursor:pointer}
+.add-btn:hover{border-color:var(--accent);color:var(--accent-strong);background:var(--accent-soft)}
+
+.snap-list{display:grid;gap:6px;margin-top:10px}
+.snap{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface-3);font-size:12.5px}
+.snap b{font-size:13px;display:block;line-height:1.25;overflow-wrap:anywhere}
+.snap small{color:var(--muted);font-size:11px}
+.snap>div:first-child{flex:1;min-width:0}
+.snap .snap-empty{color:var(--muted);font-size:12.5px;padding:4px 0}
+.backup-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.file-btn{position:relative;overflow:hidden}
+
+/* ---------- JD mirror ---------- */
+.jd-results{margin-top:14px}
+.jd-empty{border:1px dashed var(--line-2);border-radius:12px;padding:14px 16px;background:var(--surface-3)}
+.jd-empty h4{font-family:var(--serif);font-size:16px;margin-bottom:4px}
+.jd-empty p{font-size:12.8px;color:var(--ink-2);line-height:1.5}
+.jd-card{border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:14px 16px 14px}
+.jd-head{display:flex;align-items:center;gap:16px}
+.jd-num{font-family:var(--serif);font-size:40px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.jd-lab{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:750;display:block;margin-top:3px}
+.jd-sum{font-size:13px;color:var(--ink-2);line-height:1.45}
+.jd-sum b{color:var(--ink)}
+.bar{height:7px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .25s ease}
+.jd-card h5{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:750;margin:14px 0 6px}
+.jd-card h5 span{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;line-height:1.3;border:1px solid transparent}
+.chip b{font-weight:700;font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+.chip.hit{background:var(--ok-soft);color:#175436;border-color:#C5E0D0}
+.chip.hit::before{content:"✓";font-weight:800}
+.chip.miss{background:var(--accent-soft);color:var(--accent-strong);border-color:#EBC9BB;cursor:pointer;font-size:12.5px}
+.chip.miss:hover{background:#F2DCD1}
+.chip.miss .plus{font-size:10.5px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;opacity:.8;border-left:1px solid #DDB6A5;padding-left:6px;margin-left:1px}
+.fineprint{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:12px;border-top:1px solid var(--line);padding-top:9px}
+.fineprint b{color:var(--ink-2)}
+
+/* ---------- preview column ---------- */
+.preview-col{position:sticky;top:74px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.pv-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pv-doc{font-family:var(--serif);font-size:19px;font-weight:700;margin-right:auto;white-space:nowrap;letter-spacing:-.01em}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;padding:2px;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:650;cursor:pointer;color:var(--muted);line-height:1.25}
+.seg button.on{background:var(--ink);color:#FAF7F0}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.pv-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);min-height:26px}
+.fit-badge{font-weight:800;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.fit-badge.warn{background:var(--warn-soft);color:var(--warn)}
+.theme-row{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.theme-row .lbl{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:750;margin-right:2px}
+.theme-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:650;cursor:pointer;color:var(--ink-2);line-height:1.3}
+.theme-chip:hover{border-color:var(--ink)}
+.theme-chip.on{border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.theme-chip .lock{font-size:10px;color:var(--accent-strong);font-weight:750}
+
+.sheet-scroll{position:relative;background:#EDE7D9;border:1px solid var(--line);border-radius:16px;padding:18px;overflow:auto;display:flex;justify-content:center;align-items:flex-start;min-height:320px;width:fit-content;max-width:100%;margin:0 auto}
+.sheet-stage{position:relative;flex:none;margin:0 auto}
+.sheet{position:absolute;top:0;left:0;transform-origin:top left;background:#fff;color:#111318;border-radius:2px;box-shadow:0 1px 3px rgba(17,19,24,.12),0 18px 48px rgba(17,19,24,.16)}
+.sheet[data-size="letter"]{width:8.5in;min-height:11in;padding:54px 58px 46px}
+.sheet[data-size="a4"]{width:210mm;min-height:297mm;padding:56px 60px 48px}
+.sheet-foot{position:absolute;left:0;right:0;bottom:13px;text-align:center;font-family:var(--sans);font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:#8D8778}
+.page-guide{position:absolute;left:0;right:0;border-top:1.5px dashed #BE3A2B;pointer-events:none}
+.page-guide span{position:absolute;right:10px;top:5px;font-family:var(--sans);font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:#BE3A2B;background:#fff;padding:2px 7px;border-radius:4px;border:1px solid #EDC5BE}
+.ats-view{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px 24px;white-space:pre-wrap;font-family:var(--mono);font-size:12px;line-height:1.62;color:#1B1E24;max-height:72vh;overflow:auto;margin:0}
+.pv-hint{font-size:11.5px;color:var(--muted);line-height:1.5}
+.pv-hint b{color:var(--ink-2)}
+
+/* ==========================================================================
+   THE PRINTED DOCUMENT (resume & cover letter)
+   ========================================================================== */
+.doc{font-family:var(--sans);font-size:var(--fs,14px);line-height:var(--lh,1.45);color:#111318;overflow-wrap:break-word}
+.doc p{margin:0}
+.doc .doc-head{margin-bottom:var(--sec,15px)}
+.doc .doc-name{font-family:var(--serif);font-size:calc(var(--fs,14px) * 2.2);line-height:1.04;font-weight:700;letter-spacing:-.015em}
+.doc .doc-title{font-size:calc(var(--fs,14px) * .82);font-weight:750;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-top:5px}
+.doc .doc-contact{margin-top:7px;font-size:calc(var(--fs,14px) * .8);color:#454A53;display:flex;flex-wrap:wrap;row-gap:1px}
+.doc .doc-contact span + span::before{content:"·";margin:0 7px;color:#9AA0A8}
+
+.doc-sec{margin-top:var(--sec,15px)}
+.doc .sec-title{font-family:var(--sans);font-size:calc(var(--fs,14px) * .78);font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding-bottom:3px;border-bottom:1px solid #111318;margin-bottom:calc(var(--item,10px) * .72)}
+.doc .sec-body{min-width:0}
+.job + .job,.edu + .edu,.proj + .proj{margin-top:var(--item,10px)}
+.job-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.job-id{min-width:0}
+.job-role{font-weight:700}
+.job-co{font-weight:600}
+.job-loc{color:#585E68}
+.job-dates{white-space:nowrap;font-size:.86em;color:#454A53;font-variant-numeric:tabular-nums;font-weight:600;flex:none}
+.bullets{list-style:none;margin:calc(var(--bul,2.6px) * 1.7) 0 0;padding:0}
+.bullets li{position:relative;padding-left:14px;margin-top:var(--bul,2.6px)}
+.bullets li::before{content:"";position:absolute;left:2px;top:.64em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.edu-detail,.proj-detail{margin-top:calc(var(--bul,2.6px) * 1.4);color:#33373F}
+.skills-line{color:#111318}
+
+/* ---------- theme: Swiss Grid (pro) ---------- */
+
+
+/* ---------- cover letter ---------- */
+.doc-letter{font-size:13.6px;line-height:1.56}
+.doc-letter .doc-head{padding-bottom:12px;border-bottom:1px solid #111318;margin-bottom:var(--item,12px) * 1.6}
+.doc-letter .doc-name{font-size:26px}
+.doc-letter .doc-contact{margin-top:6px}
+.doc-letter .lt-date{font-size:.86em;color:#454A53;margin:0 0 14px}
+.doc-letter .lt-to{font-size:.95em;line-height:1.45;margin-bottom:14px}
+.doc-letter .lt-to p:first-child{font-weight:700}
+.doc-letter .lt-re{font-weight:700;margin-bottom:14px}
+.doc-letter .lt-salut{margin-bottom:12px}
+.doc-letter .lt-p{margin-bottom:11px}
+.doc-letter .lt-sign{margin-top:20px;white-space:pre-line}
+.doc-letter[data-theme="executive"]{font-family:var(--serif)}
+.doc-letter[data-theme="executive"] .lt-date,.doc-letter[data-theme="executive"] .lt-to{font-family:var(--serif)}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:12px}
+.foot-in{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap;line-height:1.55}
+.foot b{color:var(--ink)}
+
+/* ---------- mobile bottom bar ---------- */
+.mbar{display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#FAF7F0;font-size:13px;font-weight:600;padding:10px 16px;border-radius:10px;box-shadow:0 12px 30px rgba(17,19,24,.28);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:min(92vw,520px);text-align:center;z-index:90;line-height:1.4}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- pro dialog ---------- */
+dialog.dlg{border:1px solid var(--line);border-radius:18px;padding:24px 26px 20px;max-width:460px;width:calc(100vw - 32px);background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(17,19,24,.28)}
+dialog.dlg::backdrop{background:rgba(17,19,24,.42)}
+dialog.dlg h3{font-family:var(--serif);font-size:25px;letter-spacing:-.01em;margin:0 0 4px}
+.dlg-sub{font-size:13px;color:var(--muted);margin-bottom:10px}
+.dlg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.dlg-actions .btn{flex:1;min-width:140px}
+dialog.dlg code{font-family:var(--mono);font-size:11px;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width:1180px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:28px}
+  .workbench{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px}
+}
+@media (max-width:960px){
+  .wrap{padding:0 16px}
+  .truth-bar{font-size:11.5px}
+  .truth-bar .cmp{display:none}
+  .brand-sub{display:none}
+  .saved{display:none}
+  .hero{grid-template-columns:1fr;gap:18px;padding:22px 0 16px}
+  .hero h1{font-size:clamp(28px,7.4vw,38px)}
+  .price-card{padding:16px}
+  .price-num{font-size:36px}
+  .price-card .price-list{display:none}
+  .price-card .cmp-note{display:none}
+  .price-fine{margin-top:6px}
+  body.mv-preview .hero,body.mv-preview .mobile-switch ~ .workbench .editor{display:none}
+  body.mv-preview .hero{display:none}
+  body.mv-preview .foot{display:none}
+  .workbench{display:block;padding-bottom:96px}
+  .tabs{position:static;top:auto;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-top:2px}
+  .tab{padding:9px 10px;font-size:13px}
+  .mobile-switch{display:flex;position:sticky;top:60px;z-index:30;background:var(--bg);padding:8px 0;margin-bottom:2px}
+  .mobile-switch .seg{width:100%}
+  .mobile-switch .seg button{flex:1;padding:9px 10px;font-size:13px}
+  body.mv-edit .preview-col{display:none}
+  body.mv-preview .editor{display:none}
+  .preview-col{position:static;top:auto;padding-top:4px}
+  .pv-doc{font-size:17px}
+  .theme-row{margin-left:0;width:100%}
+  .sheet-scroll{padding:10px;border-radius:12px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,247,240,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .mbar .btn{flex:1}
+  .mbar .btn-outline{flex:0 0 92px}
+  .toast{bottom:78px}
+  .foot{padding-bottom:96px}
+  .grid3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .grid2{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr 1fr}
+  .grid-contact{grid-template-columns:1fr}
+  .pv-top{gap:5px}
+  .pv-doc{font-size:16px}
+  .seg button{padding:5px 8px;font-size:11.5px}
+  .pv-meta{font-size:11.5px;gap:6px}
+  .top-in{min-height:56px;gap:6px}
+  .brand-name{font-size:15.5px}
+  .top .btn-sm{padding:0 9px;font-size:12px}
+  #topBuy{display:none}
+  .ver-pill{font-size:9.5px;padding:2px 7px}
+  .lbl-long{display:none}
+  .lbl-short{display:inline}
+  .mobile-switch{top:56px}
+  .trust li{font-size:11px;padding:3px 8px}
+}
+
+/* ==========================================================================
+   PRINT — only #printRoot is visible. @page is set by JS from page size.
+   ========================================================================== */
+@media print{
+  html,body{background:#fff !important;}
+  #app,#toast,dialog{display:none !important;}
+  #printRoot{display:block !important;}
+  #printRoot .sheet{position:static !important;transform:none !important;box-shadow:none !important;border:0 !important;border-radius:0 !important;margin:0 !important;overflow:visible !important;width:100% !important;min-height:auto !important;}
+  #printRoot .sheet[data-size="letter"]{width:8.5in !important;min-height:11in !important;padding:54px 58px 46px !important;}
+  #printRoot .sheet[data-size="a4"]{width:210mm !important;min-height:297mm !important;padding:56px 60px 48px !important;}
+  #printRoot .page-guide{display:none !important;}
+  #printRoot .job,.doc-sec,.job-head,.bullets li{break-inside:avoid;}
+}
+#printRoot{display:none;}
+
+</style>
+</head>
+<body class="mv-edit">
+<div id="app">
+
+  <!-- HONEST PRICING STRIP -->
+  <div class="truth-bar">
+    <div class="wrap">
+      <span><b>$9 one-time. No subscription. No account. No auto-renewal.</b> &nbsp;·&nbsp; Price shown before you type a word.</span>
+      <span class="cmp">Zety: $25.95 / 4 weeks &nbsp;·&nbsp; Resume.io: $29.95 / 4 weeks &nbsp;(public pricing pages, Dec 2026)</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top" aria-label="Resume Studio home">
+        <span class="brand-mark" aria-hidden="true">RS</span>
+        <span>
+          <span class="brand-name">Resume Studio</span><br>
+          <span class="brand-sub">Resume &amp; Cover Letter Studio</span>
+        </span>
+      </a>
+      <span class="top-spacer"></span>
+      <span class="saved" id="savedState"><i></i><span id="savedTime">Saved locally</span></span>
+      <span class="ver-pill" id="verPill">Free demo</span>
+      <a class="btn btn-outline btn-sm" href="https://payhip.com/b/Cdk3m" target="_blank" rel="noopener" data-buy id="topBuy">Get Pro — $9</a>
+      <button class="btn btn-primary btn-sm" id="printTop" type="button"><span class="lbl-long">Print / Save PDF</span><span class="lbl-short">PDF</span></button>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div>
+        <p class="eyebrow">Resume &amp; Cover Letter Studio</p>
+        <h1 id="heroTitle">One page. Zero uploads.<br>Nine dollars, once.</h1>
+        <p class="hero-lead">Paste the job post, type your experience, and watch the page rebuild itself. The keyword mirror shows the exact terms your resume is missing — counted in your browser, with no AI and no server. When it looks right, print it to a clean, text-based PDF.</p>
+        <ul class="trust">
+          <li>0 bytes uploaded</li>
+          <li>No AI-written text</li>
+          <li>US Letter &amp; A4</li>
+          <li>One-page auto-fit</li>
+          <li>Works offline</li>
+        </ul>
+      </div>
+
+      <aside class="price-card" id="priceCard" aria-label="Pricing">
+        <div id="pcFree">
+          <h3>Free demo · Pro is a one-time $9</h3>
+          <div class="price-top">
+            <span class="price-num">$9</span>
+            <span class="price-note">once. Not a trial.<br>No auto-renewal.</span>
+          </div>
+          <ul class="price-list">
+            <li>Free now — Editorial Classic sheet, live preview, print to PDF (one small footer line)</li>
+            <li>Free now — JD keyword mirror, one-page auto-fit, JSON backup &amp; restore</li>
+            <li class="pro-add">Pro adds — Swiss Grid &amp; Executive Serif themes</li>
+            <li class="pro-add">Pro adds — 3 matching cover-letter layouts &amp; a clean PDF with no footer line</li>
+            <li class="pro-add">Pro adds — unlimited saved versions</li>
+          </ul>
+          <a class="btn btn-accent" href="https://payhip.com/b/Cdk3m" target="_blank" rel="noopener" data-buy>Get Pro — $9 one-time</a>
+          <p class="price-fine">One payment on Payhip. You download the full Pro file. No account, no trial, no card kept on file.</p>
+          <p class="price-fine cmp-note">For comparison: Zety lists $25.95 every 4 weeks after a $1.95 trial; Resume.io lists $29.95 every 4 weeks after a $2.95 trial (their public pricing pages, checked Dec 2026).</p>
+        </div>
+        <div id="pcPro" hidden>
+          <h3>Pro · unlocked</h3>
+          <div class="price-top">
+            <span class="price-num">$9</span>
+            <span class="price-note">paid once. Thank you<br>for honest software.</span>
+          </div>
+          <ul class="price-list">
+            <li>3 themes — Editorial Classic, Swiss Grid, Executive Serif</li>
+            <li>3 matching cover-letter layouts</li>
+            <li>Clean PDF with no footer line</li>
+            <li>Unlimited saved versions</li>
+            <li>Still 100% local — zero network calls</li>
+          </ul>
+          <p class="pc-ok"><span class="dot">✓</span> Everything is unlocked.</p>
+          <p class="price-fine">This file is yours to keep. Copy it anywhere; it runs offline in any modern browser.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MOBILE EDIT / PREVIEW SWITCH -->
+    <div class="mobile-switch" role="tablist" aria-label="Edit or preview">
+      <div class="seg">
+        <button type="button" data-mv="edit" class="on" role="tab" aria-selected="true">Edit</button>
+        <button type="button" data-mv="preview" role="tab" aria-selected="false">Preview</button>
+      </div>
+    </div>
+
+    <!-- WORKBENCH -->
+    <div class="workbench">
+
+      <!-- ================= EDITOR ================= -->
+      <section class="editor" aria-label="Editor">
+
+        <div class="tabs" role="tablist" aria-label="Editor sections">
+          <button type="button" class="tab active" data-tab="resume" role="tab" aria-selected="true">Resume</button>
+          <button type="button" class="tab" data-tab="cover" role="tab" aria-selected="false">Cover letter</button>
+          <button type="button" class="tab" data-tab="jd" role="tab" aria-selected="false">JD keyword mirror <span class="tb" id="jdCoverageBadge" hidden></span></button>
+        </div>
+
+        <!-- ===== PANEL: RESUME ===== -->
+        <div class="panel" data-panel="resume">
+
+          <details class="acc" open>
+            <summary><span class="k">01</span> Contact <span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <div class="grid2">
+                <div class="field"><label for="f-name">Full name</label><input class="inp" id="f-name" data-bind="resume.name" autocomplete="off" placeholder="Jordan Avery Ellis"></div>
+                <div class="field"><label for="f-headline">Target title</label><input class="inp" id="f-headline" data-bind="resume.headline" autocomplete="off" placeholder="Senior Operations Manager"></div>
+              </div>
+              <div class="grid2">
+                <div class="field"><label for="f-email">Email</label><input class="inp" id="f-email" data-bind="resume.email" autocomplete="off" inputmode="email" placeholder="you@example.com"></div>
+                <div class="field"><label for="f-phone">Phone</label><input class="inp" id="f-phone" data-bind="resume.phone" autocomplete="off" inputmode="tel" placeholder="(312) 555-0148"></div>
+              </div>
+              <div class="grid-contact">
+                <div class="field"><label for="f-location">Location</label><input class="inp" id="f-location" data-bind="resume.location" autocomplete="off" placeholder="Chicago, IL"></div>
+                <div class="field"><label for="f-linkedin">LinkedIn</label><input class="inp" id="f-linkedin" data-bind="resume.linkedin" autocomplete="off" placeholder="linkedin.com/in/you"></div>
+                <div class="field"><label for="f-website">Website</label><input class="inp" id="f-website" data-bind="resume.website" autocomplete="off" placeholder="yoursite.com"></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="acc" open>
+            <summary><span class="k">02</span> Professional summary <span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <div class="field">
+                <label for="f-summary">2–3 lines</label>
+                <textarea class="inp" id="f-summary" data-bind="resume.summary" rows="4" placeholder="Operations leader with 8+ years…"></textarea>
+              </div>
+              <p class="hint">Title + scope + one measurable win. Drop “hardworking team player” — recruiters skip it.</p>
+            </div>
+          </details>
+
+          <details class="acc" open>
+            <summary><span class="k">03</span> Experience <span class="cnt" id="expCount">0</span><span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <div id="expList"></div>
+              <button type="button" class="add-btn" id="addExp">+ Add a role</button>
+              <p class="hint">Most recent first. One achievement per line — start with a verb and add a number where you can.</p>
+            </div>
+          </details>
+
+          <details class="acc" open>
+            <summary><span class="k">04</span> Skills <span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <div class="field">
+                <label for="skillsInput">Comma-separated</label>
+                <textarea class="inp" id="skillsInput" data-bind="resume.skills" rows="3" placeholder="SQL, Excel, Vendor Management, Forecasting"></textarea>
+              </div>
+              <p class="hint">Mirror the exact words from the job post — but only skills you can defend in an interview.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary><span class="k">05</span> Education <span class="cnt" id="eduCount">0</span><span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <div id="eduList"></div>
+              <button type="button" class="add-btn" id="addEdu">+ Add education</button>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary><span class="k">06</span> Projects &amp; certifications <span class="cnt" id="projCount">0</span><span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <div id="projList"></div>
+              <button type="button" class="add-btn" id="addProj">+ Add project or certification</button>
+              <p class="hint">Optional. Certifications, side projects, or volunteer work that back up the job post.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary><span class="k">07</span> Versions &amp; backup <span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <div class="field">
+                <label for="snapName">Save this version</label>
+                <div class="row">
+                  <input class="inp" id="snapName" autocomplete="off" placeholder="e.g. Before tailoring for Meridian">
+                  <button type="button" class="btn btn-outline btn-sm" id="saveSnap">Save version</button>
+                </div>
+              </div>
+              <div class="snap-list" id="snapList"></div>
+              <div class="backup-row">
+                <button type="button" class="btn btn-outline btn-sm" id="exportJson">Download backup (.json)</button>
+                <label class="btn btn-outline btn-sm file-btn">Import backup<input type="file" id="importJson" accept=".json,application/json" hidden></label>
+                <button type="button" class="btn btn-soft btn-sm" id="loadSample">Load sample</button>
+                <button type="button" class="btn btn-soft btn-sm danger-text" id="clearAll">Clear all</button>
+              </div>
+              <p class="hint">Everything lives in this browser’s local storage — nothing is sent anywhere. Clearing site data erases it, so keep a <b>.json</b> backup to move devices.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- ===== PANEL: COVER LETTER ===== -->
+        <div class="panel" data-panel="cover" hidden>
+          <details class="acc" open>
+            <summary><span class="k">01</span> Letter details <span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <div class="grid2">
+                <div class="field"><label for="c-recipient">Recipient</label><input class="inp" id="c-recipient" data-bind="cover.recipient" autocomplete="off" placeholder="Hiring Manager"></div>
+                <div class="field"><label for="c-company">Company</label><input class="inp" id="c-company" data-bind="cover.company" autocomplete="off" placeholder="Meridian Home Supply"></div>
+              </div>
+              <div class="grid2">
+                <div class="field"><label for="c-role">Role</label><input class="inp" id="c-role" data-bind="cover.role" autocomplete="off" placeholder="Director of Operations"></div>
+                <div class="field"><label for="c-date">Date</label><input class="inp" id="c-date" type="date" data-bind="cover.date"></div>
+              </div>
+              <div class="grid2">
+                <div class="field"><label for="c-source">Where you found it (optional)</label><input class="inp" id="c-source" data-bind="cover.source" autocomplete="off" placeholder="LinkedIn"></div>
+                <div class="field"><label for="c-salutation">Salutation</label><input class="inp" id="c-salutation" data-bind="cover.salutation" autocomplete="off" placeholder="Dear Hiring Manager,"></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="acc" open>
+            <summary><span class="k">02</span> The letter — hook, evidence, ask <span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <div class="row" style="margin-top:10px">
+                <button type="button" class="btn btn-accent btn-sm" id="draftCover">Draft from resume (template, no AI)</button>
+              </div>
+              <div class="field">
+                <label for="c-opening">Opening — the hook</label>
+                <textarea class="inp" id="c-opening" data-bind="cover.opening" rows="3" placeholder="I am applying for…"></textarea>
+              </div>
+              <div class="field">
+                <label for="c-evidence">Evidence — 2–3 proof points from your resume</label>
+                <textarea class="inp" id="c-evidence" data-bind="cover.evidence" rows="5" placeholder="At Northwind Commerce, I…"></textarea>
+              </div>
+              <div class="field">
+                <label for="c-closing">Closing — the ask</label>
+                <textarea class="inp" id="c-closing" data-bind="cover.closing" rows="3" placeholder="I would welcome the chance to…"></textarea>
+              </div>
+              <div class="field">
+                <label for="c-signoff">Sign-off</label>
+                <textarea class="inp" id="c-signoff" data-bind="cover.signoff" rows="2" placeholder="Sincerely,"></textarea>
+              </div>
+              <p class="hint">“Draft from resume” only assembles editable template sentences from your own resume text and the job post. No AI wrote them — read and rewrite every line before you send it.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary><span class="k">03</span> Template notes <span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <p class="hint" style="margin-top:10px">The cover letter uses the same template family as your resume so the package looks like one set. Switch templates in the <b>Template</b> row above the preview.</p>
+              <p class="hint">Free demo: <b>Editorial Classic</b> letter. Pro: matching <b>Swiss Grid</b> and <b>Executive Serif</b> letters as well.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- ===== PANEL: JD KEYWORD MIRROR ===== -->
+        <div class="panel" data-panel="jd" hidden>
+          <details class="acc" open>
+            <summary><span class="k">01</span> Paste the job description <span class="chev">▸</span></summary>
+            <div class="acc-body">
+              <div class="field">
+                <label for="jdText">Job posting text</label>
+                <textarea class="inp" id="jdText" rows="10" placeholder="Paste the full posting here — responsibilities, requirements, “what you’ll bring”…"></textarea>
+              </div>
+              <div class="row" style="margin-top:10px">
+                <button type="button" class="btn btn-primary btn-sm" id="jdAnalyze">Analyze keywords</button>
+                <button type="button" class="btn btn-soft btn-sm" id="jdSample">Insert sample job post</button>
+                <button type="button" class="btn btn-soft btn-sm" id="jdClear">Clear</button>
+              </div>
+              <p class="hint">Analysis runs live as you type or edit your resume. Nothing is uploaded and no AI is involved.</p>
+            </div>
+          </details>
+
+          <div class="jd-results" id="jdResults" aria-live="polite"></div>
+        </div>
+
+      </section>
+
+      <!-- ================= PREVIEW ================= -->
+      <section class="preview-col" id="previewCol" aria-label="Live preview">
+        <div class="pv-top">
+          <div class="pv-doc" id="pvDoc">Resume</div>
+          <div class="seg" id="sizeSeg" role="group" aria-label="Page size">
+            <button type="button" data-size="letter" class="on">US Letter</button>
+            <button type="button" data-size="a4">A4</button>
+          </div>
+          <div class="seg" id="viewSeg" role="group" aria-label="Preview mode">
+            <button type="button" data-view="visual" class="on">Sheet</button>
+            <button type="button" data-view="ats">ATS text</button>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="zoomBtn" aria-label="Toggle zoom">Fit</button>
+        </div>
+
+        <div class="pv-meta">
+          <span class="fit-badge" id="fitBadge">1 page</span>
+          <span id="fitInfo">Auto-fit on</span>
+          <div class="theme-row" id="themeRow" aria-label="Template"></div>
+        </div>
+
+        <div class="sheet-scroll" id="sheetScroll">
+          <div class="sheet-stage" id="sheetStage">
+            <div class="sheet" id="sheetResume" data-size="letter" data-theme="classic">
+              <div class="sheet-content" id="sheetResumeDoc"></div>
+              <div class="sheet-foot" id="footResume">Made with Resume Studio · free demo — the $9 version removes this line</div>
+              <div class="page-guide" id="guideResume" hidden><span>Page 1 ends here — content continues</span></div>
+            </div>
+            <div class="sheet" id="sheetLetter" data-size="letter" data-theme="classic" hidden>
+              <div class="sheet-content" id="sheetLetterDoc"></div>
+              <div class="sheet-foot" id="footLetter">Made with Resume Studio · free demo — the $9 version removes this line</div>
+              <div class="page-guide" id="guideLetter" hidden><span>Page 1 ends here — content continues</span></div>
+            </div>
+          </div>
+        </div>
+
+        <pre class="ats-view" id="atsView" hidden aria-label="Plain-text ATS preview"></pre>
+
+        <p class="pv-hint">Tip: <b>Print → Save as PDF</b> exports exactly what you see, at US Letter or A4 with no browser headers. Your text never leaves this browser.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p><b>Resume Studio</b> — one HTML file, runs offline. No servers, no analytics, no cookies, no accounts. <span id="footVer">Free demo · v1.0</span></p>
+      <p>Keyword coverage is a plain-text estimate, not an ATS score. We never promise interviews or job offers.</p>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM BAR -->
+  <div class="mbar" id="mbar">
+    <button type="button" class="btn btn-outline" id="mEdit">Edit</button>
+    <button type="button" class="btn btn-primary" id="mPrint">Print / Save PDF</button>
+  </div>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
+
+<dialog class="dlg" id="proDialog">
+  <h3>Pro is $9, once.</h3>
+  <p class="dlg-sub">One payment. No subscription, no account, no auto-renewal.</p>
+  <ul class="price-list">
+    <li>3 themes — Editorial Classic, Swiss Grid, Executive Serif</li>
+    <li>3 matching cover-letter layouts</li>
+    <li>Clean PDF — the footer line is removed</li>
+    <li>Unlimited saved versions</li>
+    <li>Same local-only privacy: zero network calls</li>
+  </ul>
+  <div class="dlg-actions">
+    <a class="btn btn-accent" href="https://payhip.com/b/Cdk3m" target="_blank" rel="noopener" data-buy>Get Pro — $9 one-time</a>
+    <button type="button" class="btn btn-outline" id="dlgClose">Not now</button>
+  </div>
+  <p class="price-fine">Already bought Pro? Open <code>Resume_Studio_Pro.html</code> from your Payhip download — everything is unlocked there and the footer line is gone.</p>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ==========================================================================
+   Resume & Cover Letter Studio — app logic (no frameworks, no network, no AI)
+   ========================================================================== */
+(function () {
+  const PRO = false;
+  const BUY_URL = 'https://payhip.com/b/Cdk3m'; // swap to the Payhip product URL (payhip.com/b/XXXXX) once published
+  const LS_KEY = 'resume_studio_v1';
+  const LS_SNAP = 'resume_studio_snapshots_v1';
+  const SNAP_LIMIT_FREE = 2;
+
+  // ---------- tiny helpers ----------
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  function getPath(obj, path) {
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  }
+  function setPath(obj, path, val) {
+    const keys = path.split('.');
+    let o = obj;
+    for (let i = 0; i < keys.length - 1; i++) o = o[keys[i]];
+    o[keys[keys.length - 1]] = val;
+  }
+
+  // ---------- constants ----------
+  const DENSITY = [
+    { name: 'Roomy', fs: 14.6, lh: 1.50, sec: 19, item: 12, bul: 3.4 },
+    { name: 'Standard', fs: 14.0, lh: 1.45, sec: 16, item: 10, bul: 2.8 },
+    { name: 'Cozy', fs: 13.4, lh: 1.41, sec: 13, item: 8.5, bul: 2.3 },
+    { name: 'Compact', fs: 12.8, lh: 1.37, sec: 11, item: 7, bul: 1.9 },
+    { name: 'Tight', fs: 12.2, lh: 1.33, sec: 9, item: 6, bul: 1.5 }
+  ];
+  const PAGE = {
+    letter: { w: 816, h: 1056, pt: 54, pb: 46, pl: 58, pr: 58 },
+    a4: { w: 793.7, h: 1122.5, pt: 56, pb: 48, pl: 60, pr: 60 }
+  };
+  const THEMES = [
+    { id: 'classic', name: 'Editorial Classic', desc: 'Serif name, clean rules', pro: false },
+    { id: 'swiss', name: 'Swiss Grid', desc: 'Sans-serif, label grid', pro: true },
+    { id: 'executive', name: 'Executive Serif', desc: 'Centered serif', pro: true }
+  ];
+
+  const SAMPLE_JD = [
+    'Director of Operations — Meridian Home Supply (Chicago, IL · Hybrid)',
+    '',
+    'Meridian Home Supply is hiring a Director of Operations to lead our national fulfillment network. You will own the 3PL relationship, inventory accuracy, and the last-mile delivery experience for 40,000 monthly orders.',
+    '',
+    'What you will do',
+    '- Build and track KPI dashboards that the executive team reviews every month.',
+    '- Drive continuous process improvement across warehouse operations, from receiving to returns.',
+    '- Lead cross-functional projects with customer service, product, and engineering.',
+    '- Manage vendor contracts and negotiate freight rates with regional carriers.',
+    '- Mentor a team of six operations managers and build clear career paths.',
+    '',
+    'What you bring',
+    '- 7+ years in e-commerce fulfillment or supply chain operations.',
+    '- Strong analytical skills with SQL and Excel; experience with demand forecasting and inventory management.',
+    '- Lean Six Sigma certification and a track record of measurable process improvement.',
+    '- Excellent stakeholder management and clear written communication.',
+    '- Experience owning a budget of $10M or more.'
+  ].join('\n');
+
+  // ---------- state ----------
+  function blankState() {
+    return {
+      v: 1,
+      pageSize: 'letter',
+      theme: 'classic',
+      activeTab: 'resume',
+      jd: '',
+      resume: {
+        name: '', headline: '', email: '', phone: '', location: '', linkedin: '', website: '',
+        summary: '', skills: '',
+        experience: [{ id: uid(), title: '', company: '', location: '', start: '', end: '', bullets: '' }],
+        education: [], projects: []
+      },
+      cover: {
+        recipient: 'Hiring Manager', company: '', role: '', date: todayISO(), source: '',
+        salutation: 'Dear Hiring Manager,', opening: '', evidence: '', closing: '', signoff: 'Sincerely,'
+      }
+    };
+  }
+
+  function sampleState() {
+    const s = blankState();
+    const r = s.resume;
+    r.name = 'Jordan Avery Ellis';
+    r.headline = 'Senior Operations Manager';
+    r.email = 'jordan.ellis@example.com';
+    r.phone = '(312) 555-0148';
+    r.location = 'Chicago, IL';
+    r.linkedin = 'linkedin.com/in/jordanellis';
+    r.website = '';
+    r.summary = 'Operations leader with 8+ years scaling fulfillment and customer operations for high-growth e-commerce teams. Turned a 40-person support org into a 92% CSAT operation, cut fulfillment cost per order by 18%, and built the KPI dashboards executives actually use. Known for turning messy processes into calm, measurable systems.';
+    r.experience = [
+      {
+        id: uid(), title: 'Senior Operations Manager', company: 'Northwind Commerce', location: 'Chicago, IL', start: 'Mar 2021', end: 'Present',
+        bullets: 'Owned a $14M annual fulfillment budget across 3 warehouses, cutting cost per order 18% in 18 months without lowering on-time delivery.\nRedesigned the customer-support workflow (Zendesk + macros), lifting CSAT from 78% to 92% and cutting first-response time from 9 hours to 42 minutes.\nBuilt a KPI dashboard in SQL and Looker that replaced 6 manual spreadsheets and became the weekly operating review for the executive team.\nLed a cross-functional project with Engineering and 3PL partners to launch same-day dispatch in 12 metro areas, adding $2.1M in annual repeat revenue.'
+      },
+      {
+        id: uid(), title: 'Operations Manager', company: 'Harbor & Pine Retail', location: 'Milwaukee, WI', start: 'Jun 2018', end: 'Feb 2021',
+        bullets: 'Managed a team of 24 across receiving, inventory, and fulfillment, reducing inventory shrink 31% through cycle-count standards and staff training.\nNegotiated freight contracts with 4 carriers, saving $310K annually and improving shipment accuracy to 99.4%.'
+      },
+      {
+        id: uid(), title: 'Operations Analyst', company: 'Lakefront Logistics', location: 'Milwaukee, WI', start: 'Jul 2016', end: 'May 2018',
+        bullets: 'Automated weekly reporting in Excel and SQL, saving 12 hours per week and eliminating recurring data errors.'
+      }
+    ];
+    r.skills = 'Operations Management, Fulfillment, Process Improvement, SQL, Excel, Looker, Zendesk, Vendor Management, KPI Reporting, Cross-functional Leadership, Budgeting, Forecasting, Lean Six Sigma';
+    r.education = [
+      { id: uid(), school: 'University of Wisconsin–Milwaukee', degree: 'B.B.A., Supply Chain & Operations Management', location: 'Milwaukee, WI', start: '2012', end: '2016', detail: 'Graduated cum laude · Beta Gamma Sigma' }
+    ];
+    r.projects = [
+      { id: uid(), name: 'Lean Six Sigma Green Belt', meta: '2022', detail: 'Capstone project cut pick-pack cycle time 22% at Northwind’s largest facility.' },
+      { id: uid(), name: 'Chicago Food Bank — Volunteer Scheduler', meta: '2023 – Present', detail: 'Built a free scheduling sheet that coordinates 60+ weekly volunteers.' }
+    ];
+    const c = s.cover;
+    c.recipient = 'Hiring Manager';
+    c.company = 'Meridian Home Supply';
+    c.role = 'Director of Operations';
+    c.source = 'LinkedIn';
+    c.date = todayISO();
+    c.salutation = 'Dear Hiring Manager,';
+    c.opening = 'I am applying for the Director of Operations role at Meridian Home Supply. The posting calls for someone who can make a growing fulfillment network reliable and cost-efficient — that is the exact problem I solved at Northwind Commerce, where I owned a $14M budget across three warehouses.';
+    c.evidence = 'Over the past eight years I have led operations for two high-growth retailers. At Northwind I cut cost per order 18% in 18 months, lifted CSAT from 78% to 92%, and launched same-day dispatch in 12 metro areas with Engineering and 3PL partners. Earlier, at Harbor & Pine, I managed a team of 24 and reduced inventory shrink 31%. I bring the same discipline to Meridian: clear KPIs, honest vendor partnerships, and teams that know what good looks like.';
+    c.closing = 'I would welcome the chance to discuss how I can help Meridian Home Supply scale its fulfillment network without losing the service that built it. Thank you for your time and consideration.';
+    c.signoff = 'Sincerely,\nJordan Avery Ellis';
+    return s;
+  }
+
+  function normalize(saved) {
+    const out = blankState();
+    if (!saved || typeof saved !== 'object') return out;
+    out.pageSize = saved.pageSize === 'a4' ? 'a4' : 'letter';
+    out.theme = PRO && ['classic', 'swiss', 'executive'].indexOf(saved.theme) >= 0 ? saved.theme : 'classic';
+    out.activeTab = ['resume', 'cover', 'jd'].indexOf(saved.activeTab) >= 0 ? saved.activeTab : 'resume';
+    out.jd = typeof saved.jd === 'string' ? saved.jd : '';
+    if (saved.resume && typeof saved.resume === 'object') {
+      ['name', 'headline', 'email', 'phone', 'location', 'linkedin', 'website', 'summary', 'skills'].forEach((k) => {
+        if (typeof saved.resume[k] === 'string') out.resume[k] = saved.resume[k];
+      });
+      ['experience', 'education', 'projects'].forEach((k) => {
+        if (Array.isArray(saved.resume[k])) {
+          out.resume[k] = saved.resume[k].filter((x) => x && typeof x === 'object').map((x) => Object.assign({ id: uid() }, x));
+        }
+      });
+    }
+    if (saved.cover && typeof saved.cover === 'object') {
+      Object.keys(out.cover).forEach((k) => { if (typeof saved.cover[k] === 'string') out.cover[k] = saved.cover[k]; });
+    }
+    return out;
+  }
+
+  let state;
+  let snapshots = [];
+  let viewMode = 'visual';   // 'visual' | 'ats'
+  let zoomMode = 'fit';      // 'fit' | '100'
+  let resizeRaf = 0;
+  let toastTimer = 0;
+  let fitState = { resume: { level: 1, pages: 1 }, letterPages: 1 };
+
+  // ---------- elements ----------
+  const els = {};
+  function collectEls() {
+    [
+      'savedState', 'savedTime', 'verPill', 'topBuy', 'printTop', 'priceCard', 'pcFree', 'pcPro', 'footVer',
+      'expCount', 'expList', 'addExp', 'eduCount', 'eduList', 'addEdu', 'projCount', 'projList', 'addProj',
+      'skillsInput', 'snapName', 'saveSnap', 'snapList', 'exportJson', 'importJson', 'loadSample', 'clearAll',
+      'draftCover', 'jdText', 'jdAnalyze', 'jdSample', 'jdClear', 'jdResults', 'jdCoverageBadge',
+      'pvDoc', 'sizeSeg', 'viewSeg', 'zoomBtn', 'fitBadge', 'fitInfo', 'themeRow', 'previewCol', 'sheetScroll', 'sheetStage',
+      'sheetResume', 'sheetResumeDoc', 'footResume', 'guideResume', 'sheetLetter', 'sheetLetterDoc', 'footLetter', 'guideLetter',
+      'atsView', 'printRoot', 'pageStyle', 'proDialog', 'dlgClose', 'toast', 'mEdit', 'mPrint', 'mbar'
+    ].forEach((id) => { els[id] = document.getElementById(id); });
+  }
+
+  // ---------- formatting ----------
+  function skillsList(str) {
+    return String(str || '').split(/[,\n]/).map((s) => s.trim()).filter(Boolean).join(', ');
+  }
+  function rangeText(a, b) {
+    a = String(a || '').trim(); b = String(b || '').trim();
+    if (a && b) return a + ' – ' + b;
+    return a || b || '';
+  }
+  function fmtDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso + 'T00:00:00');
+    if (isNaN(d.getTime())) return iso;
+    return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  }
+  function fmtWhen(ts) {
+    const d = new Date(ts);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  // ==========================================================================
+  //  DOCUMENT RENDERING
+  // ==========================================================================
+  function contactSpans(r) {
+    return [r.location, r.phone, r.email, r.linkedin, r.website].filter(Boolean).map((x) => '<span>' + esc(x) + '</span>').join('');
+  }
+
+  function jobHTML(j) {
+    const role = esc(j.title || '');
+    const co = j.company ? '<span class="job-co">, ' + esc(j.company) + '</span>' : '';
+    const loc = j.location ? '<span class="job-loc">' + (j.company ? ' — ' : ', ') + esc(j.location) + '</span>' : '';
+    const dates = rangeText(j.start, j.end);
+    const bullets = String(j.bullets || '').split('\n').map((s) => s.replace(/^\s*[-•*·–—]\s*/, '').trim()).filter(Boolean);
+    return '<article class="job">' +
+      '<div class="job-head"><div class="job-id"><span class="job-role">' + (role || 'Role') + '</span>' + co + loc + '</div>' +
+      (dates ? '<div class="job-dates">' + esc(dates) + '</div>' : '') + '</div>' +
+      (bullets.length ? '<ul class="bullets">' + bullets.map((b) => '<li>' + esc(b) + '</li>').join('') + '</ul>' : '') +
+      '</article>';
+  }
+
+  function eduHTML(e) {
+    const deg = esc(e.degree || '');
+    const hasHead = (e.degree || e.school || '').trim();
+    const school = e.school ? '<span class="job-co">' + (deg ? ', ' : '') + esc(e.school) + '</span>' : '';
+    const loc = e.location ? '<span class="job-loc">' + (hasHead ? ' — ' : '') + esc(e.location) + '</span>' : '';
+    const dates = rangeText(e.start, e.end);
+    return '<article class="edu">' +
+      '<div class="job-head"><div class="job-id">' + (deg ? '<span class="job-role">' + deg + '</span>' : '') + school + loc + '</div>' +
+      (dates ? '<div class="job-dates">' + esc(dates) + '</div>' : '') + '</div>' +
+      (e.detail ? '<p class="edu-detail">' + esc(e.detail) + '</p>' : '') +
+      '</article>';
+  }
+
+  function projHTML(p) {
+    return '<article class="proj">' +
+      '<div class="job-head"><div class="job-id"><span class="job-role">' + esc(p.name || '') + '</span>' +
+      (p.meta ? '<span class="job-loc"> — ' + esc(p.meta) + '</span>' : '') + '</div></div>' +
+      (p.detail ? '<p class="proj-detail">' + esc(p.detail) + '</p>' : '') +
+      '</article>';
+  }
+
+  function resumeDocHTML(r, theme) {
+    const parts = [];
+    parts.push('<header class="doc-head">' +
+      '<h1 class="doc-name">' + esc(r.name || 'Your Name') + '</h1>' +
+      (r.headline ? '<p class="doc-title">' + esc(r.headline) + '</p>' : '') +
+      (contactSpans(r) ? '<p class="doc-contact">' + contactSpans(r) + '</p>' : '') +
+      '</header>');
+    if (r.summary.trim()) {
+      parts.push('<section class="doc-sec"><h2 class="sec-title">Professional Summary</h2><div class="sec-body"><p>' + esc(r.summary.trim()).replace(/\n/g, '<br>') + '</p></div></section>');
+    }
+    const jobs = r.experience.filter((j) => (j.title || j.company || (j.bullets || '').trim()));
+    if (jobs.length) {
+      parts.push('<section class="doc-sec"><h2 class="sec-title">Experience</h2><div class="sec-body">' + jobs.map(jobHTML).join('') + '</div></section>');
+    }
+    if (r.skills.trim()) {
+      parts.push('<section class="doc-sec"><h2 class="sec-title">Skills</h2><div class="sec-body"><p class="skills-line">' + esc(skillsList(r.skills)) + '</p></div></section>');
+    }
+    const edus = r.education.filter((e) => (e.school || e.degree || e.detail));
+    if (edus.length) {
+      parts.push('<section class="doc-sec"><h2 class="sec-title">Education</h2><div class="sec-body">' + edus.map(eduHTML).join('') + '</div></section>');
+    }
+    const projs = r.projects.filter((p) => (p.name || p.detail));
+    if (projs.length) {
+      parts.push('<section class="doc-sec"><h2 class="sec-title">Projects &amp; Certifications</h2><div class="sec-body">' + projs.map(projHTML).join('') + '</div></section>');
+    }
+    return '<div class="doc doc-resume" data-theme="' + theme + '">' + parts.join('') + '</div>';
+  }
+
+  function letterDocHTML(r, c, theme) {
+    const paras = (txt) => String(txt || '').split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean)
+      .map((s) => '<p class="lt-p">' + esc(s).replace(/\n/g, '<br>') + '</p>').join('');
+    const to = [c.recipient, c.company].map((x) => String(x || '').trim()).filter(Boolean);
+    return '<div class="doc doc-letter" data-theme="' + theme + '">' +
+      '<header class="doc-head"><h1 class="doc-name">' + esc(r.name || 'Your Name') + '</h1>' +
+      (contactSpans(r) ? '<p class="doc-contact">' + contactSpans(r) + '</p>' : '') + '</header>' +
+      (c.date ? '<p class="lt-date">' + esc(fmtDate(c.date)) + '</p>' : '') +
+      (to.length ? '<div class="lt-to">' + to.map((x) => '<p>' + esc(x) + '</p>').join('') + '</div>' : '') +
+      (c.role ? '<p class="lt-re">Re: ' + esc(c.role) + '</p>' : '') +
+      (c.salutation ? '<p class="lt-salut">' + esc(c.salutation) + '</p>' : '') +
+      paras(c.opening) + paras(c.evidence) + paras(c.closing) +
+      (String(c.signoff || '').trim() ? '<p class="lt-sign">' + esc(String(c.signoff).trim()) + '</p>' : '') +
+      '</div>';
+  }
+
+  function resumeText(r) {
+    const parts = [r.name, r.headline, r.location, r.email, r.phone, r.linkedin, r.website, r.summary, r.skills];
+    r.experience.forEach((j) => parts.push(j.title, j.company, j.location, j.start, j.end, j.bullets));
+    r.education.forEach((e) => parts.push(e.school, e.degree, e.location, e.start, e.end, e.detail));
+    r.projects.forEach((p) => parts.push(p.name, p.meta, p.detail));
+    return parts.filter(Boolean).join('\n');
+  }
+
+  function resumeATS(r) {
+    const L = [];
+    L.push((r.name || 'Your Name').toUpperCase());
+    if (r.headline) L.push(r.headline);
+    const ct = [r.location, r.phone, r.email, r.linkedin, r.website].filter(Boolean).join(' | ');
+    if (ct) L.push(ct);
+    if (r.summary.trim()) { L.push('', 'PROFESSIONAL SUMMARY', r.summary.trim()); }
+    const jobs = r.experience.filter((j) => (j.title || j.company || (j.bullets || '').trim()));
+    if (jobs.length) {
+      L.push('', 'EXPERIENCE');
+      jobs.forEach((j) => {
+        L.push('');
+        L.push([j.title, j.company].filter(Boolean).join(', ') + (j.location ? ' — ' + j.location : ''));
+        const d = rangeText(j.start, j.end); if (d) L.push(d);
+        String(j.bullets || '').split('\n').map((s) => s.replace(/^\s*[-•*·–—]\s*/, '').trim()).filter(Boolean).forEach((b) => L.push('- ' + b));
+      });
+    }
+    if (r.skills.trim()) { L.push('', 'SKILLS', skillsList(r.skills)); }
+    const edus = r.education.filter((e) => (e.school || e.degree || e.detail));
+    if (edus.length) {
+      L.push('', 'EDUCATION');
+      edus.forEach((e) => {
+        L.push('');
+        L.push([e.degree, e.school].filter(Boolean).join(' — ') + (e.location ? ' | ' + e.location : ''));
+        const d = rangeText(e.start, e.end); if (d) L.push(d);
+        if (e.detail) L.push(e.detail);
+      });
+    }
+    const projs = r.projects.filter((p) => (p.name || p.detail));
+    if (projs.length) {
+      L.push('', 'PROJECTS & CERTIFICATIONS');
+      projs.forEach((p) => {
+        L.push('');
+        L.push([p.name, p.meta].filter(Boolean).join(' — '));
+        if (p.detail) L.push(p.detail);
+      });
+    }
+    return L.join('\n');
+  }
+
+  // ==========================================================================
+  //  JD KEYWORD MIRROR  (plain text statistics — no AI, no network)
+  // ==========================================================================
+  const STOP = new Set(('a about above after again against all also am an and any are as at be because been before being below between both but by can cannot could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on once only or other ought our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours yourself yourselves across ability via per within without including include includes using use used must may might shall etc').split(/\s+/));
+  const SOFT = new Set(('role roles position positions job jobs candidate candidates ideal strong excellent great good well new team teams work working works experience years year looking join help helps make makes making company companies opportunity opportunities benefits benefit salary range equal employer please apply application plus like month months monthly week weeks weekly day days daily annual annually quarterly time beyond one two three four five six seven eight nine ten build builds track tracks drive drives lead leads leading manage manages managing mentor mentors create creates creating support supports ensure ensures provide provides develop develops developing collaborate collaborate oversees own owns owning review reviews report reports coordinate coordinates deliver delivers maintain maintains monitor monitors improve improves improving execute executes clear clearly hiring hire hires written verbal knowledge understanding demonstrated proven preferred required requirement requirements responsibilities responsibility qualifications qualification degree bachelor bachelors master masters related relevant similar ability abilities exceptional solid deep record field environment including').split(/\s+/));
+  const SKILL_LEX = new Set(('sql python excel powerpoint tableau looker salesforce hubspot sap oracle quickbooks jira confluence asana trello slack figma aws azure gcp java javascript typescript react node html css git github docker kubernetes linux api rest agile scrum kanban lean six sigma pmp cpa cfa kpi okr roi csat nps forecasting budget budgeting financial accounting audit compliance risk negotiation vendor procurement inventory logistics fulfillment warehouse supply chain operations marketing seo sem crm erp analytics analytical data analysis reporting dashboard dashboards stakeholder communication leadership management project program portfolio strategy strategic planning customer service support sales revenue growth retention onboarding training coaching hiring recruiting payroll benefits scheduling quality safety process improvement automation optimization efficiency productivity relationship contract contracts pricing margin e-commerce b2b b2c saas fintech healthcare retail hospitality manufacturing construction insurance banking finance legal').split(/\s+/));
+
+  function properNounWords(text) {
+    // Title-case sequences repeated 2+ times (e.g. a company name) are dropped from keywords
+    const out = new Set();
+    const seqs = String(text || '').match(/\b[A-Z][a-z]+\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b/g) || [];
+    const counts = new Map();
+    seqs.forEach((s) => counts.set(s, (counts.get(s) || 0) + 1));
+    counts.forEach((c, s) => { if (c >= 2) s.toLowerCase().split(/\s+/).forEach((w) => out.add(w)); });
+    return out;
+  }
+
+  function tokenize(text) {
+    return (String(text || '').toLowerCase().match(/[a-z][a-z0-9+#]*/g) || []).filter((t) => t.length >= 2);
+  }
+
+  function stem(w) {
+    let s = w;
+    if (s.length <= 3) return s;
+    s = s.replace(/ies$/, 'y');
+    s = s.replace(/sses$/, 'ss');
+    if (/([^su])s$/.test(s)) s = s.slice(0, -1);
+    s = s.replace(/ization$/, 'iz');
+    s = s.replace(/ational$/, 'at');
+    s = s.replace(/tional$/, 'tion');
+    s = s.replace(/ional$/, 'ion');
+    s = s.replace(/ical$/, 'ic');
+    s = s.replace(/tion$/, 't');
+    s = s.replace(/ment$/, '');
+    s = s.replace(/ness$/, '');
+    s = s.replace(/ing$/, '');
+    s = s.replace(/ed$/, '');
+    s = s.replace(/ly$/, '');
+    if (/er$/.test(s) && s.length > 4) s = s.slice(0, -2);
+    if (/e$/.test(s) && s.length > 4) s = s.slice(0, -1);
+    return s;
+  }
+
+  function surfaceMap(text) {
+    const raw = String(text || '').match(/[A-Za-z][A-Za-z0-9+#]*/g) || [];
+    const m = new Map();
+    raw.forEach((t) => {
+      const k = t.toLowerCase();
+      let e = m.get(k);
+      if (!e) { e = { forms: {}, caps: false }; m.set(k, e); }
+      e.forms[t] = (e.forms[t] || 0) + 1;
+      if (t.length >= 2 && t.length <= 6 && t === t.toUpperCase() && /[A-Z]/.test(t)) e.caps = true;
+    });
+    return m;
+  }
+
+  function extractKeywords(jd) {
+    const toks = tokenize(jd);
+    const st = toks.map(stem);
+    const n = toks.length;
+    const proper = properNounWords(jd);
+    const uni = new Map();
+    for (let i = 0; i < n; i++) {
+      const t = toks[i];
+      if (t.length < 2 || STOP.has(t) || SOFT.has(t) || proper.has(t)) continue;
+      const s = st[i];
+      let e = uni.get(s);
+      if (!e) { e = { kind: 'uni', key: s, count: 0, surfaces: {}, first: i }; uni.set(s, e); }
+      e.count++;
+      e.surfaces[t] = (e.surfaces[t] || 0) + 1;
+    }
+    const bi = new Map();
+    for (let i = 0; i < n - 1; i++) {
+      const a = toks[i], b = toks[i + 1];
+      if (STOP.has(a) || STOP.has(b) || SOFT.has(a) || SOFT.has(b) || proper.has(a) || proper.has(b)) continue;
+      if (a.length < 3 || b.length < 3) continue;
+      if (uni.has(st[i]) && uni.has(st[i + 1])) continue; // single words already cover this phrase
+      const k = st[i] + ' ' + st[i + 1];
+      let e = bi.get(k);
+      if (!e) { e = { kind: 'bigram', key: k, count: 0, display: a + ' ' + b, first: i }; bi.set(k, e); }
+      e.count++;
+    }
+    const hy = new Map();
+    const hm = String(jd || '').toLowerCase().match(/\b[a-z][a-z0-9]*(?:-[a-z0-9]+)+\b/g) || [];
+    hm.forEach((t) => hy.set(t, (hy.get(t) || 0) + 1));
+
+    const sm = surfaceMap(jd);
+    const items = [];
+    uni.forEach((e) => {
+      const keys = Object.keys(e.surfaces).sort((x, y) => e.surfaces[y] - e.surfaces[x]);
+      e.base = keys[0];
+      const sf = sm.get(e.base);
+      e.display = sf && sf.caps ? e.base.toUpperCase() : e.base;
+      e.score = e.count + (SKILL_LEX.has(e.base) ? 0.9 : 0);
+      items.push(e);
+    });
+    bi.forEach((e) => {
+      if (e.count < 2) return;
+      e.score = e.count * 1.7 + (e.display.split(' ').every((w) => SKILL_LEX.has(w)) ? 0.9 : 0);
+      items.push(e);
+    });
+    hy.forEach((count, term) => {
+      const words = term.split('-');
+      if (words.some((w) => proper.has(w))) return;
+      items.push({
+        kind: 'hyphen', key: term, parts: words.map(stem).join(' '), count: count, display: term,
+        first: Math.max(0, String(jd).toLowerCase().indexOf(term)),
+        score: count * 1.7 + (words.every((w) => SKILL_LEX.has(w)) ? 0.9 : 0)
+      });
+    });
+    items.sort((a, b2) => b2.score - a.score || a.first - b2.first);
+    const top = items.slice(0, 18);
+    return top.map((e) => ({ kind: e.kind, key: e.key, parts: e.parts || null, count: e.count, display: e.display }));
+  }
+
+  function matchKeywords(terms, resumeStr) {
+    const rt = tokenize(resumeStr);
+    const rs = rt.map(stem);
+    const set = new Set(rs);
+    const joined = ' ' + rs.join(' ') + ' ';
+    return terms.map((t) => {
+      let hit = false;
+      if (t.kind === 'uni') hit = set.has(t.key);
+      else if (t.kind === 'bigram') hit = joined.indexOf(' ' + t.key + ' ') >= 0;
+      else if (t.kind === 'hyphen') hit = joined.indexOf(' ' + (t.parts || t.key.replace(/-/g, ' ')) + ' ') >= 0;
+      return { kind: t.kind, key: t.key, count: t.count, display: t.display, hit: hit };
+    });
+  }
+
+  function analyzeJD(jd, resumeStr) {
+    const terms = matchKeywords(extractKeywords(jd), resumeStr);
+    const matched = terms.filter((t) => t.hit).length;
+    const total = terms.length;
+    return { terms: terms, total: total, matched: matched, percent: total ? Math.round((matched / total) * 100) : 0 };
+  }
+
+  function renderJD() {
+    const jd = (state.jd || '').trim();
+    const badge = els.jdCoverageBadge;
+    if (jd.length < 40) {
+      badge.hidden = true;
+      els.jdResults.innerHTML = '<div class="jd-empty"><h4>No job post yet</h4>' +
+        '<p>Paste the posting above. You’ll see <b>keyword coverage</b> against your resume and the exact terms you’re missing — counted in this browser with plain-text statistics. No AI, no upload.</p>' +
+        '<p class="fineprint">This is an editing aid, not an ATS score. Nobody can guarantee an ATS outcome.</p></div>';
+      return;
+    }
+    const res = analyzeJD(jd, resumeText(state.resume));
+    if (!res.total) {
+      badge.hidden = true;
+      els.jdResults.innerHTML = '<div class="jd-empty"><h4>Not enough to analyze yet</h4><p>Paste a fuller posting (at least a paragraph) and the mirror will pull out the repeated terms.</p></div>';
+      return;
+    }
+    badge.hidden = false;
+    badge.textContent = res.percent + '%';
+    const miss = res.terms.filter((t) => !t.hit);
+    const hit = res.terms.filter((t) => t.hit);
+    let html = '<div class="jd-card">' +
+      '<div class="jd-head"><div><div class="jd-num">' + res.percent + '%</div><span class="jd-lab">Keyword coverage · estimate</span></div>' +
+      '<div class="jd-sum"><b>' + res.matched + ' of ' + res.total + '</b> top job-post keywords appear somewhere in your resume. ' +
+      (miss.length ? 'The <b>' + miss.length + ' missing</b> below are worth a place on your resume — if they are true for you.' : 'Nothing missing from this list. Read it once more against the posting anyway.') + '</div></div>' +
+      '<div class="bar"><i style="width:' + res.percent + '%"></i></div>';
+    if (miss.length) {
+      html += '<h5>Missing from your resume · <span>' + miss.length + '</span></h5><div class="chips">' +
+        miss.map((t) => '<button type="button" class="chip miss" data-add="' + esc(t.display) + '" title="Add this term to your Skills list">' + esc(t.display) + ' <b>×' + t.count + '</b><span class="plus">+ Skills</span></button>').join('') +
+        '</div>';
+    }
+    if (hit.length) {
+      html += '<h5>Already in your resume · <span>' + hit.length + '</span></h5><div class="chips">' +
+        hit.map((t) => '<span class="chip hit">' + esc(t.display) + ' <b>×' + t.count + '</b></span>').join('') +
+        '</div>';
+    }
+    html += '<p class="fineprint"><b>How this works:</b> common words are dropped, the rest are stemmed and counted — single terms, repeated two-word phrases, and hyphenated terms. Coverage is a plain-text match. It is <b>not an ATS score</b> and it does not predict any hiring outcome. Everything is computed in this browser: no AI, no server.</p></div>';
+    els.jdResults.innerHTML = html;
+  }
+
+  function addKeyword(term) {
+    term = String(term || '').trim();
+    if (!term) return;
+    const cur = String(state.resume.skills || '').trim();
+    const list = cur.split(/[,\n]/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+    if (list.indexOf(term.toLowerCase()) >= 0) { toast('“' + term + '” is already in your Skills.'); return; }
+    state.resume.skills = cur ? cur.replace(/[,\s]+$/, '') + ', ' + term : term;
+    els.skillsInput.value = state.resume.skills;
+    saveState(); renderPreview();
+    toast('Added “' + term + '” to Skills. Now make sure a bullet backs it up.');
+  }
+
+  // ==========================================================================
+  //  EDITOR LISTS
+  // ==========================================================================
+  function renderExp() {
+    els.expList.innerHTML = state.resume.experience.map((x, i) =>
+      '<div class="item-card" data-idx="' + i + '">' +
+      '<div class="item-head"><span class="item-idx">ROLE ' + pad2(i + 1) + '</span><div class="item-tools">' +
+      '<button type="button" class="icon-btn" data-act="up" title="Move up" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+      '<button type="button" class="icon-btn" data-act="down" title="Move down" ' + (i === state.resume.experience.length - 1 ? 'disabled' : '') + '>↓</button>' +
+      '<button type="button" class="icon-btn danger" data-act="del" title="Remove role">✕</button></div></div>' +
+      '<div class="field"><label>Job title</label><input class="inp" data-bind="resume.experience.' + i + '.title" value="' + esc(x.title) + '" placeholder="Operations Manager" autocomplete="off"></div>' +
+      '<div class="grid2"><div class="field"><label>Company</label><input class="inp" data-bind="resume.experience.' + i + '.company" value="' + esc(x.company) + '" placeholder="Northwind Commerce" autocomplete="off"></div>' +
+      '<div class="field"><label>Location</label><input class="inp" data-bind="resume.experience.' + i + '.location" value="' + esc(x.location) + '" placeholder="Chicago, IL" autocomplete="off"></div></div>' +
+      '<div class="grid2"><div class="field"><label>Start</label><input class="inp" data-bind="resume.experience.' + i + '.start" value="' + esc(x.start) + '" placeholder="Mar 2021" autocomplete="off"></div>' +
+      '<div class="field"><label>End</label><input class="inp" data-bind="resume.experience.' + i + '.end" value="' + esc(x.end) + '" placeholder="Present" autocomplete="off"></div></div>' +
+      '<div class="field"><label>Bullets — one per line</label><textarea class="inp" rows="4" data-bind="resume.experience.' + i + '.bullets" placeholder="Led …">' + esc(x.bullets) + '</textarea></div>' +
+      '</div>').join('');
+    els.expCount.textContent = String(state.resume.experience.length);
+  }
+
+  function renderEdu() {
+    els.eduList.innerHTML = state.resume.education.map((x, i) =>
+      '<div class="item-card" data-idx="' + i + '">' +
+      '<div class="item-head"><span class="item-idx">EDUCATION ' + pad2(i + 1) + '</span><div class="item-tools">' +
+      '<button type="button" class="icon-btn" data-act="up" title="Move up" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+      '<button type="button" class="icon-btn" data-act="down" title="Move down" ' + (i === state.resume.education.length - 1 ? 'disabled' : '') + '>↓</button>' +
+      '<button type="button" class="icon-btn danger" data-act="del" title="Remove">✕</button></div></div>' +
+      '<div class="grid2"><div class="field"><label>Degree</label><input class="inp" data-bind="resume.education.' + i + '.degree" value="' + esc(x.degree) + '" placeholder="B.B.A., Operations Management" autocomplete="off"></div>' +
+      '<div class="field"><label>School</label><input class="inp" data-bind="resume.education.' + i + '.school" value="' + esc(x.school) + '" placeholder="University of …" autocomplete="off"></div></div>' +
+      '<div class="grid3"><div class="field"><label>Location</label><input class="inp" data-bind="resume.education.' + i + '.location" value="' + esc(x.location) + '" placeholder="Milwaukee, WI" autocomplete="off"></div>' +
+      '<div class="field"><label>Start</label><input class="inp" data-bind="resume.education.' + i + '.start" value="' + esc(x.start) + '" placeholder="2012" autocomplete="off"></div>' +
+      '<div class="field"><label>End</label><input class="inp" data-bind="resume.education.' + i + '.end" value="' + esc(x.end) + '" placeholder="2016" autocomplete="off"></div></div>' +
+      '<div class="field"><label>Detail (optional)</label><input class="inp" data-bind="resume.education.' + i + '.detail" value="' + esc(x.detail) + '" placeholder="Graduated cum laude" autocomplete="off"></div>' +
+      '</div>').join('');
+    els.eduCount.textContent = String(state.resume.education.length);
+  }
+
+  function renderProj() {
+    els.projList.innerHTML = state.resume.projects.map((x, i) =>
+      '<div class="item-card" data-idx="' + i + '">' +
+      '<div class="item-head"><span class="item-idx">ITEM ' + pad2(i + 1) + '</span><div class="item-tools">' +
+      '<button type="button" class="icon-btn" data-act="up" title="Move up" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+      '<button type="button" class="icon-btn" data-act="down" title="Move down" ' + (i === state.resume.projects.length - 1 ? 'disabled' : '') + '>↓</button>' +
+      '<button type="button" class="icon-btn danger" data-act="del" title="Remove">✕</button></div></div>' +
+      '<div class="grid2"><div class="field"><label>Name</label><input class="inp" data-bind="resume.projects.' + i + '.name" value="' + esc(x.name) + '" placeholder="Lean Six Sigma Green Belt" autocomplete="off"></div>' +
+      '<div class="field"><label>Year / meta</label><input class="inp" data-bind="resume.projects.' + i + '.meta" value="' + esc(x.meta) + '" placeholder="2022" autocomplete="off"></div></div>' +
+      '<div class="field"><label>One-line detail</label><input class="inp" data-bind="resume.projects.' + i + '.detail" value="' + esc(x.detail) + '" placeholder="Capstone project cut cycle time 22%." autocomplete="off"></div>' +
+      '</div>').join('');
+    els.projCount.textContent = String(state.resume.projects.length);
+  }
+
+  function listAction(e, key, rerender) {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const card = btn.closest('.item-card');
+    if (!card) return;
+    const i = Number(card.dataset.idx);
+    const arr = state.resume[key];
+    const act = btn.dataset.act;
+    if (act === 'del') arr.splice(i, 1);
+    else if (act === 'up' && i > 0) { const t = arr[i - 1]; arr[i - 1] = arr[i]; arr[i] = t; }
+    else if (act === 'down' && i < arr.length - 1) { const t = arr[i + 1]; arr[i + 1] = arr[i]; arr[i] = t; }
+    else return;
+    rerender();
+    saveState(); renderPreview();
+  }
+
+  // ---------- snapshots ----------
+  function loadSnaps() {
+    try { snapshots = JSON.parse(localStorage.getItem(LS_SNAP) || '[]'); } catch (e) { snapshots = []; }
+    if (!Array.isArray(snapshots)) snapshots = [];
+  }
+  function persistSnaps() {
+    try { localStorage.setItem(LS_SNAP, JSON.stringify(snapshots)); } catch (e) { toast('Browser storage is full — delete a version first.'); }
+  }
+  function renderSnaps() {
+    if (!snapshots.length) {
+      els.snapList.innerHTML = '<div class="snap-empty">No saved versions yet.' + (PRO ? '' : ' The free demo keeps ' + SNAP_LIMIT_FREE + '.') + '</div>';
+      return;
+    }
+    els.snapList.innerHTML = snapshots.map((s) =>
+      '<div class="snap" data-snap="' + esc(s.id) + '"><div><b>' + esc(s.name) + '</b><small>' + esc(fmtWhen(s.at)) + '</small></div>' +
+      '<button type="button" class="btn btn-outline btn-xs" data-snap-act="restore">Restore</button>' +
+      '<button type="button" class="icon-btn danger" data-snap-act="del" title="Delete version">✕</button></div>').join('');
+  }
+  function saveSnapshot() {
+    if (!PRO && snapshots.length >= SNAP_LIMIT_FREE) {
+      toast('The free demo keeps ' + SNAP_LIMIT_FREE + ' versions. Pro saves unlimited versions.');
+      openProDialog();
+      return;
+    }
+    const name = String(els.snapName.value || '').trim() || ('Version ' + fmtWhen(Date.now()));
+    snapshots.unshift({ id: uid(), name: name, at: Date.now(), data: clone(state) });
+    persistSnaps(); renderSnaps();
+    els.snapName.value = '';
+    toast('Version saved in this browser.');
+  }
+
+  // ---------- sync static inputs from state ----------
+  function syncInputs() {
+    $$('[data-bind]').forEach((t) => {
+      const v = getPath(state, t.dataset.bind);
+      t.value = v == null ? '' : v;
+    });
+    els.jdText.value = state.jd || '';
+  }
+
+  // ==========================================================================
+  //  PREVIEW / LAYOUT
+  // ==========================================================================
+  function applyDensity(sheet, level) {
+    const d = DENSITY[clamp(level, 0, DENSITY.length - 1)];
+    sheet.style.setProperty('--fs', d.fs + 'px');
+    sheet.style.setProperty('--lh', String(d.lh));
+    sheet.style.setProperty('--sec', d.sec + 'px');
+    sheet.style.setProperty('--item', d.item + 'px');
+    sheet.style.setProperty('--bul', d.bul + 'px');
+  }
+
+  function measurePages(docEl, pg) {
+    if (!docEl) return 1;
+    const h = docEl.offsetHeight;
+    return Math.max(1, Math.ceil((h + pg.pt + pg.pb - 2) / pg.h));
+  }
+
+  function fitResume() {
+    const pg = PAGE[state.pageSize];
+    const avail = pg.h - pg.pt - pg.pb;
+    const docEl = els.sheetResumeDoc.firstElementChild;
+    if (!docEl) return { level: 1, pages: 1 };
+    let level = DENSITY.length - 1;
+    for (let i = 0; i < DENSITY.length; i++) {
+      applyDensity(els.sheetResume, i);
+      if (docEl.offsetHeight <= avail + 1) { level = i; break; }
+    }
+    const pages = measurePages(docEl, pg);
+    return { level: level, pages: pages };
+  }
+
+  function updateFitUI() {
+    const cover = state.activeTab === 'cover';
+    if (cover) {
+      const p = fitState.letterPages;
+      els.fitBadge.textContent = p === 1 ? '1 page' : p + ' pages';
+      els.fitBadge.classList.toggle('warn', p > 1);
+      els.fitInfo.textContent = 'Cover letter · standard spacing';
+      return;
+    }
+    const f = fitState.resume;
+    els.fitBadge.textContent = f.pages === 1 ? '1 page' : f.pages + ' pages';
+    els.fitBadge.classList.toggle('warn', f.pages > 1);
+    if (f.pages > 1) els.fitInfo.textContent = 'Auto-fit tightened to the limit — trim a bullet or two to get back to one page.';
+    else if (f.level === 0) els.fitInfo.textContent = 'Auto-fit: roomy spacing · fits page 1';
+    else if (f.level === 1) els.fitInfo.textContent = 'Auto-fit: standard spacing · fits page 1';
+    else els.fitInfo.textContent = 'Auto-fit: spacing tightened (step ' + (f.level + 1) + ' of 5) to keep one page';
+  }
+
+  function activeSheet() {
+    return state.activeTab === 'cover' ? els.sheetLetter : els.sheetResume;
+  }
+
+  function layoutSheet() {
+    const pg = PAGE[state.pageSize];
+    const sheet = activeSheet();
+    const zoomed = zoomMode === '100';
+    let scale;
+    if (zoomed) scale = 1;
+    else {
+      const availW = Math.max(240, els.previewCol.clientWidth - 42);
+      const availH = Math.max(320, window.innerHeight - 236);
+      scale = Math.min(1, availW / pg.w, availH / pg.h);
+    }
+    scale = Math.max(0.3, scale);
+    const h = Math.max(sheet.offsetHeight, pg.h);
+    els.sheetStage.style.width = Math.round(pg.w * scale) + 'px';
+    els.sheetStage.style.height = Math.round(h * scale) + 'px';
+    els.sheetResume.style.transform = 'scale(' + scale + ')';
+    els.sheetLetter.style.transform = 'scale(' + scale + ')';
+    els.zoomBtn.textContent = zoomed ? '100%' : 'Fit';
+    els.zoomBtn.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
+  }
+
+  function renderPreview() {
+    if (!PRO && state.theme !== 'classic') state.theme = 'classic';
+    state.pageSize = state.pageSize === 'a4' ? 'a4' : 'letter';
+    const cover = state.activeTab === 'cover';
+    const pg = PAGE[state.pageSize];
+
+    els.sheetResumeDoc.innerHTML = resumeDocHTML(state.resume, state.theme);
+    els.sheetLetterDoc.innerHTML = letterDocHTML(state.resume, state.cover, state.theme);
+    els.sheetResume.dataset.size = state.pageSize;
+    els.sheetResume.dataset.theme = state.theme;
+    els.sheetLetter.dataset.size = state.pageSize;
+    els.sheetLetter.dataset.theme = state.theme;
+
+    applyDensity(els.sheetLetter, 1);
+    els.guideResume.style.top = pg.h + 'px';
+    els.guideLetter.style.top = pg.h + 'px';
+
+    if (!cover) {
+      fitState.resume = fitResume();
+      els.guideResume.hidden = fitState.resume.pages <= 1;
+    } else {
+      els.guideResume.hidden = true;
+    }
+    const ldoc = els.sheetLetterDoc.firstElementChild;
+    fitState.letterPages = measurePages(ldoc, pg);
+    els.guideLetter.hidden = fitState.letterPages <= 1;
+
+    els.atsView.textContent = resumeATS(state.resume);
+    renderJD();
+    updateFitUI();
+    layoutSheet();
+  }
+
+  function applyView() {
+    $$('#viewSeg button').forEach((b) => b.classList.toggle('on', b.dataset.view === viewMode));
+    const ats = viewMode === 'ats' && state.activeTab !== 'cover';
+    els.atsView.hidden = !ats;
+    els.sheetScroll.hidden = ats;
+    if (!ats) layoutSheet();
+  }
+
+  function applyTab() {
+    const tab = state.activeTab;
+    $$('.tab').forEach((b) => {
+      const on = b.dataset.tab === tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.panel').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
+    const cover = tab === 'cover';
+    els.pvDoc.textContent = cover ? 'Cover letter' : 'Resume';
+    els.sheetResume.hidden = cover;
+    els.sheetLetter.hidden = !cover;
+    const atsBtn = els.viewSeg.querySelector('[data-view="ats"]');
+    if (atsBtn) atsBtn.disabled = cover;
+    if (cover && viewMode === 'ats') viewMode = 'visual';
+    applyView();
+    renderPreview();
+  }
+
+  function renderThemeRow() {
+    els.themeRow.innerHTML = '<span class="lbl">Template</span>' + THEMES.map((t) => {
+      const locked = t.pro && !PRO;
+      const on = state.theme === t.id;
+      return '<button type="button" class="theme-chip' + (on ? ' on' : '') + '" data-theme="' + t.id + '" title="' + esc(t.desc) + '">' +
+        esc(t.name) + (locked ? ' <span class="lock">· Pro</span>' : '') + '</button>';
+    }).join('');
+  }
+
+  function openProDialog() {
+    if (PRO) return;
+    if (els.proDialog && typeof els.proDialog.showModal === 'function') {
+      if (!els.proDialog.open) els.proDialog.showModal();
+    }
+  }
+
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => els.toast.classList.remove('show'), 3200);
+  }
+
+  function saveState() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* storage may be disabled */ }
+    const d = new Date();
+    els.savedTime.textContent = 'Saved locally · ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  let renderQueued = false;
+  function scheduleRender() {
+    if (renderQueued) return;
+    renderQueued = true;
+    requestAnimationFrame(() => { renderQueued = false; saveState(); renderPreview(); });
+  }
+
+  // ==========================================================================
+  //  COVER LETTER DRAFT (template assembly from your own text — no AI)
+  // ==========================================================================
+  function draftCover() {
+    const r = state.resume, c = state.cover;
+    const jd = (state.jd || '').trim();
+    let kws = [];
+    if (jd.length >= 40) {
+      const res = analyzeJD(jd, resumeText(r));
+      kws = res.terms.slice(0, 3).map((t) => t.display);
+    }
+    const kwText = kws.length ? kws.join(', ') : 'clear ownership, measurable results, and steady process';
+    const role = String(c.role || '').trim() || 'the open role';
+    const co = String(c.company || '').trim();
+    const recipient = String(c.recipient || '').trim() || 'Hiring Manager';
+    c.salutation = 'Dear ' + recipient + ',';
+    c.opening = 'I am applying for the ' + role + ' position' + (co ? ' at ' + co : '') + '.' +
+      (r.headline ? ' As a ' + r.headline + ', I ' : ' I ') + 'focus on what this posting asks for: ' + kwText + '.';
+    const j0 = r.experience[0] || {};
+    const bl = String(j0.bullets || '').split('\n').map((s) => s.replace(/^\s*[-•*·–—]\s*/, '').trim()).filter(Boolean);
+    const lowerFirst = (s) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+    const stripEnd = (s) => s.replace(/[.\s]+$/, '');
+    const ev = [];
+    if (bl[0]) {
+      const where = (j0.title || j0.company) ? 'In my role as ' + (j0.title || 'a manager') + (j0.company ? ' at ' + j0.company : '') : 'Most recently';
+      ev.push(where + ', I ' + lowerFirst(stripEnd(bl[0])) + '.');
+    }
+    if (bl[1]) ev.push('I also ' + lowerFirst(stripEnd(bl[1])) + '.');
+    if (!ev.length) ev.push('I bring direct experience in ' + kwText + ' and a habit of measuring what matters.');
+    c.evidence = ev.join(' ');
+    c.closing = 'I would welcome the chance to talk about how I can help ' + (co || 'your team') + ' with ' + (kws[0] || 'its next stage of growth') + '. Thank you for your time and consideration.';
+    if (!String(c.signoff || '').trim()) c.signoff = 'Sincerely,\n' + (r.name || '');
+    syncInputs(); saveState(); renderPreview();
+    toast('Draft assembled from your own resume text. Edit every line before sending.');
+  }
+
+  // ==========================================================================
+  //  BACKUP / RESTORE
+  // ==========================================================================
+  function exportJson() {
+    const payload = { app: 'Resume Studio', version: 1, exportedAt: new Date().toISOString(), data: state };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'resume-backup-' + todayISO() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+    toast('Backup downloaded — keep the .json file somewhere safe.');
+  }
+
+  function importJsonFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const d = parsed && parsed.data ? parsed.data : parsed;
+        if (!d || typeof d !== 'object' || !d.resume || !d.cover) throw new Error('bad shape');
+        state = normalize(d);
+        if (!PRO) state.theme = 'classic';
+        syncInputs(); renderExp(); renderEdu(); renderProj(); renderThemeRow(); saveState(); applyTab();
+        toast('Backup restored.');
+      } catch (err) {
+        toast('That file is not a Resume Studio backup.');
+      }
+    };
+    reader.onerror = () => toast('Could not read that file.');
+    reader.readAsText(file);
+  }
+
+  // ==========================================================================
+  //  PRINT
+  // ==========================================================================
+  function doPrint() {
+    renderPreview();
+    const cover = state.activeTab === 'cover';
+    const src = cover ? els.sheetLetter : els.sheetResume;
+    const c = src.cloneNode(true);
+    c.hidden = false;
+    c.removeAttribute('id');
+    c.style.transform = 'none';
+    const g = c.querySelector('.page-guide'); if (g) g.remove();
+    if (PRO) { const f = c.querySelector('.sheet-foot'); if (f) f.remove(); }
+    els.printRoot.innerHTML = '';
+    els.printRoot.appendChild(c);
+    els.pageStyle.textContent = '@page{size:' + (state.pageSize === 'letter' ? 'letter' : 'A4') + ';margin:0}';
+    window.print();
+  }
+
+  // ==========================================================================
+  //  MOBILE SWITCH
+  // ==========================================================================
+  function setMobileView(v) {
+    const preview = v === 'preview';
+    document.body.classList.toggle('mv-preview', preview);
+    document.body.classList.toggle('mv-edit', !preview);
+    $$('.mobile-switch button').forEach((b) => {
+      const on = b.dataset.mv === v;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    els.mEdit.textContent = preview ? 'Edit' : 'Preview';
+    if (preview) layoutSheet();
+  }
+
+  // ==========================================================================
+  //  INIT
+  // ==========================================================================
+  function bindEvents() {
+    $$('.tab').forEach((b) => b.addEventListener('click', () => { state.activeTab = b.dataset.tab; saveState(); applyTab(); }));
+
+    $$('.mobile-switch button').forEach((b) => b.addEventListener('click', () => setMobileView(b.dataset.mv)));
+    els.mEdit.addEventListener('click', () => {
+      const preview = document.body.classList.contains('mv-preview');
+      setMobileView(preview ? 'edit' : 'preview');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el === els.jdText) { state.jd = el.value; scheduleRender(); return; }
+      const t = el.closest ? el.closest('[data-bind]') : null;
+      if (t) { setPath(state, t.dataset.bind, t.value); scheduleRender(); }
+    });
+
+    els.expList.addEventListener('click', (e) => listAction(e, 'experience', renderExp));
+    els.eduList.addEventListener('click', (e) => listAction(e, 'education', renderEdu));
+    els.projList.addEventListener('click', (e) => listAction(e, 'projects', renderProj));
+
+    els.addExp.addEventListener('click', () => {
+      state.resume.experience.push({ id: uid(), title: '', company: '', location: '', start: '', end: '', bullets: '' });
+      renderExp(); saveState(); renderPreview();
+      const last = els.expList.lastElementChild; if (last) { const inp = last.querySelector('input'); if (inp) inp.focus(); }
+    });
+    els.addEdu.addEventListener('click', () => {
+      state.resume.education.push({ id: uid(), degree: '', school: '', location: '', start: '', end: '', detail: '' });
+      renderEdu(); saveState(); renderPreview();
+      const last = els.eduList.lastElementChild; if (last) { const inp = last.querySelector('input'); if (inp) inp.focus(); }
+    });
+    els.addProj.addEventListener('click', () => {
+      state.resume.projects.push({ id: uid(), name: '', meta: '', detail: '' });
+      renderProj(); saveState(); renderPreview();
+      const last = els.projList.lastElementChild; if (last) { const inp = last.querySelector('input'); if (inp) inp.focus(); }
+    });
+
+    els.saveSnap.addEventListener('click', saveSnapshot);
+    els.snapName.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); saveSnapshot(); } });
+    els.snapList.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-snap-act]');
+      if (!btn) return;
+      const row = btn.closest('.snap'); if (!row) return;
+      const id = row.dataset.snap;
+      const idx = snapshots.findIndex((s) => s.id === id);
+      if (idx < 0) return;
+      if (btn.dataset.snapAct === 'del') {
+        snapshots.splice(idx, 1); persistSnaps(); renderSnaps(); toast('Version deleted.');
+      } else if (btn.dataset.snapAct === 'restore') {
+        const tab = state.activeTab;
+        state = normalize(snapshots[idx].data); state.activeTab = tab;
+        if (!PRO) state.theme = 'classic';
+        syncInputs(); renderExp(); renderEdu(); renderProj(); renderThemeRow(); saveState(); applyTab();
+        toast('Restored “' + snapshots[idx].name + '”.');
+      }
+    });
+
+    els.exportJson.addEventListener('click', exportJson);
+    els.importJson.addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; importJsonFile(f); e.target.value = ''; });
+    els.loadSample.addEventListener('click', () => {
+      if (!window.confirm('Replace your current resume with the built-in sample?')) return;
+      state = sampleState();
+      if (!PRO) state.theme = 'classic';
+      syncInputs(); renderExp(); renderEdu(); renderProj(); renderThemeRow(); saveState(); applyTab();
+      toast('Sample loaded — edit anything.');
+    });
+    els.clearAll.addEventListener('click', () => {
+      if (!window.confirm('Clear all resume and cover letter content? Saved versions and backups stay untouched.')) return;
+      const tab = state.activeTab;
+      state = blankState(); state.activeTab = tab;
+      syncInputs(); renderExp(); renderEdu(); renderProj(); saveState(); applyTab();
+      toast('Cleared. Start fresh.');
+    });
+
+    els.draftCover.addEventListener('click', draftCover);
+
+    els.jdSample.addEventListener('click', () => { state.jd = SAMPLE_JD; els.jdText.value = SAMPLE_JD; saveState(); renderPreview(); toast('Sample job post inserted — see the keyword mirror below.'); });
+    els.jdClear.addEventListener('click', () => { state.jd = ''; els.jdText.value = ''; saveState(); renderPreview(); els.jdText.focus(); });
+    els.jdAnalyze.addEventListener('click', () => {
+      saveState(); renderPreview();
+      if ((state.jd || '').trim().length < 40) toast('Paste a job posting first.');
+      els.jdResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    els.jdResults.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-add]');
+      if (b) addKeyword(b.dataset.add);
+    });
+
+    $$('#sizeSeg button').forEach((b) => b.addEventListener('click', () => {
+      state.pageSize = b.dataset.size;
+      $$('#sizeSeg button').forEach((x) => x.classList.toggle('on', x === b));
+      saveState(); renderPreview();
+    }));
+    $$('#viewSeg button').forEach((b) => b.addEventListener('click', () => {
+      if (b.disabled) return;
+      viewMode = b.dataset.view;
+      applyView();
+    }));
+    els.zoomBtn.addEventListener('click', () => { zoomMode = zoomMode === 'fit' ? '100' : 'fit'; layoutSheet(); });
+    els.themeRow.addEventListener('click', (e) => {
+      const b = e.target.closest('.theme-chip'); if (!b) return;
+      const id = b.dataset.theme;
+      const t = THEMES.find((x) => x.id === id);
+      if (!t) return;
+      if (t.pro && !PRO) { openProDialog(); return; }
+      state.theme = id; saveState(); renderThemeRow(); renderPreview();
+    });
+
+    els.printTop.addEventListener('click', doPrint);
+    els.mPrint.addEventListener('click', doPrint);
+    window.addEventListener('afterprint', () => { els.printRoot.innerHTML = ''; });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && String(e.key).toLowerCase() === 'p') { e.preventDefault(); doPrint(); }
+      if (e.key === 'Escape' && els.proDialog && els.proDialog.open) els.proDialog.close();
+    });
+
+    els.dlgClose.addEventListener('click', () => els.proDialog.close());
+    els.proDialog.addEventListener('click', (e) => { if (e.target === els.proDialog) els.proDialog.close(); });
+
+    window.addEventListener('resize', () => {
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; layoutSheet(); });
+    });
+  }
+
+  function applyProChrome() {
+    if (PRO) {
+      els.verPill.textContent = 'Pro · unlocked';
+      els.verPill.classList.add('pro');
+      els.pcFree.hidden = true;
+      els.pcPro.hidden = false;
+      $$('[data-buy]').forEach((a) => a.remove());
+      if (els.footResume) els.footResume.remove();
+      if (els.footLetter) els.footLetter.remove();
+      els.footVer.textContent = 'Pro · v1.0';
+    } else {
+      els.verPill.textContent = 'Free demo';
+      $$('[data-buy]').forEach((a) => { a.href = BUY_URL; });
+      els.footVer.textContent = 'Free demo · v1.0';
+    }
+  }
+
+  function init() {
+    collectEls();
+    applyProChrome();
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { raw = null; }
+    state = raw ? normalize(raw) : sampleState();
+    if (!PRO) state.theme = 'classic';
+    loadSnaps();
+    syncInputs();
+    renderExp(); renderEdu(); renderProj(); renderSnaps(); renderThemeRow();
+    $$('#sizeSeg button').forEach((b) => b.classList.toggle('on', b.dataset.size === state.pageSize));
+    bindEvents();
+    applyTab();
+    setMobileView('edit');
+    saveState();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
