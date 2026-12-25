@@ -272,6 +272,9 @@ input[type="date"].inp{min-height:39px}
 .foot{border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:12px}
 .foot-in{display:flex;justify-content:space-between;gap:8px 28px;flex-wrap:wrap;line-height:1.55}
 .foot b{color:var(--ink)}
+.tip-line{margin:10px 0 0}
+.tip-line a{font-size:12.5px;font-weight:650;color:var(--accent-strong);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:2px}
+.tip-line a:hover,.tip-line a:focus-visible{text-decoration-color:currentColor}
 
 /* ---------- mobile bottom bar ---------- */
 .mbar{display:none}
@@ -360,6 +363,7 @@ dialog.dlg code{font-family:var(--mono);font-size:11px;background:var(--surface-
   #printRoot .sheet[data-size="a4"]{width:210mm !important;min-height:297mm !important;padding:56px 60px 48px !important;}
   #printRoot .page-guide{display:none !important;}
   #printRoot .job,.doc-sec,.job-head,.bullets li{break-inside:avoid;}
+  .tip-line{display:none !important;}
 }
 #printRoot{display:none;}
 
@@ -686,6 +690,9 @@ dialog.dlg code{font-family:var(--mono);font-size:11px;background:var(--surface-
     <div class="wrap foot-in">
       <p><b>Resume Studio</b> — one HTML file, runs offline. No servers, no analytics, no cookies, no accounts. <span id="footVer">Free demo · v1.0</span></p>
       <p>Keyword coverage is a plain-text estimate, not an ATS score. We never promise interviews or job offers.</p>
+    </div>
+    <div class="wrap">
+      <p class="tip-line"><a href="https://wldns8547-sudo.github.io/jlee-strategist/tip-jar/" target="_blank" rel="noopener">Saved you a few minutes or a headache? Drop a $1–$5 sticker on the honest tip wall →</a></p>
     </div>
   </footer>
 

@@ -238,6 +238,10 @@ code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);border-r
 .foot-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2);margin-bottom:10px}
 .foot-top a{margin-left:8px;font-weight:650}
 .foot .fine{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:6px;max-width:120ch}
+.foot .tip-line{margin-top:10px}
+.foot .tip-line a{font-size:12.5px;font-weight:650;color:var(--accent-strong);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:2px}
+.foot .tip-line a:hover,.foot .tip-line a:focus-visible{text-decoration-color:currentColor}
+@media print{.tip-line{display:none !important}}
 
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#FAF7F0;font-size:13px;font-weight:600;border-radius:10px;padding:10px 16px;box-shadow:0 10px 30px rgba(17,19,24,.25);z-index:80;max-width:min(92vw,560px);text-align:center;line-height:1.4}
@@ -472,6 +476,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);border-r
       </div>
       <p class="fine">Cancel Radar is a self-check tool, not a cancellation service: it does not cancel subscriptions, does not contact providers, and does not connect to your bank, cards or accounts (no Plaid, no bank login). It does not provide legal, tax, investment or financial advice. Recurring-charge matches are automated estimates from the statement file you load — always confirm the amount, the renewal date and the cancellation terms with the provider. Sample data is synthetic. Nothing you load leaves this browser tab.</p>
       <p class="fine">Comparison notes: Rocket Money Premium is listed at $7–14/month and charges 35–60% of negotiated savings (public pricing, checked Dec 2026). On Dec 10, 2026 the FTC and five states filed a proposed $27.5M settlement over cancellation and advertising claims (awaiting court approval); Rocket Money neither admits nor denies the allegations, and no court has ruled on them. Cancel Radar is not affiliated with Rocket Money.</p>
+      <p class="tip-line"><a href="https://wldns8547-sudo.github.io/jlee-strategist/tip-jar/" target="_blank" rel="noopener">Saved you a few minutes or a headache? Drop a $1–$5 sticker on the honest tip wall →</a></p>
     </div>
   </footer>
 </div>

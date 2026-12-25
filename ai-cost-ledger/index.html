@@ -238,6 +238,10 @@
   .site-footer{border-top:1px solid var(--line);background:#F3EEE3;padding:20px 0 28px}
   .footer-line{margin:0 0 6px;font-size:.84rem;color:var(--ink-2);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
   .footer-small{margin:0;font-size:.79rem;color:var(--muted);line-height:1.5}
+  .tip-line{margin:12px 0 0}
+  .tip-line a{font-size:.83rem;font-weight:650;color:var(--accent);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+  .tip-line a:hover,.tip-line a:focus-visible{color:var(--accent-2);text-decoration-color:currentColor}
+  @media print{.tip-line{display:none !important}}
 
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important}}
   @media (max-width:1120px){
@@ -447,6 +451,7 @@
   <div class="wrap">
     <p class="footer-line">Data checked: 2026-12-24 · v1.1.0 / J. Lee | Strategist / @JLeeDigitalLab / Pricing facts from official public pages; verify before purchasing.</p>
     <p class="footer-small">The AI Cost Ledger is a pricing reference compiled from official public pages on the checked date. Plans, limits and fees change; confirm current terms on each official source link before you buy.</p>
+    <p class="tip-line"><a href="https://wldns8547-sudo.github.io/jlee-strategist/tip-jar/" target="_blank" rel="noopener">Saved you a few minutes or a headache? Drop a $1–$5 sticker on the honest tip wall →</a></p>
   </div>
 </footer>
 

@@ -268,6 +268,26 @@
     font-size:16px;
     color:var(--muted);
   }
+  .tip-line{
+    margin:16px 0 0;
+    font-size:14.5px;
+    line-height:1.5;
+  }
+  .tip-line a{
+    color:var(--ink-soft);
+    font-weight:600;
+    text-decoration:underline;
+    text-decoration-color:var(--line);
+    text-decoration-thickness:1px;
+    text-underline-offset:4px;
+  }
+  .tip-line a:hover,.tip-line a:focus-visible{
+    color:var(--terra-dark);
+    text-decoration-color:var(--terra);
+  }
+  @media print{
+    .tip-line{display:none !important;}
+  }
 
   @media (min-width:560px){
     .wrap{padding:36px 24px 52px;}
@@ -369,6 +389,7 @@
       Follow @JLeeDigitalLab on X
     </a>
     <p class="fine"><strong>Not investment advice.</strong> For education only. Prices in USD; store links open on Payhip.</p>
+    <p class="tip-line"><a href="./tip-jar/">Saved you a few minutes or a headache? Drop a $1–$5 sticker on the honest tip wall →</a></p>
     <p class="copy">© 2026 J. Lee | Strategist</p>
   </footer>
 
