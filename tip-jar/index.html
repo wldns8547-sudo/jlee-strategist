@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Honest Tip Jar — J. Lee | Strategist</title>
+<meta name="description" content="A voluntary, zero-guilt tip jar for J. Lee’s free browser tools. Print your $0 Receipt of Gratitude, leave a sticker on the laptop, or toss $3 in the jar — the free tools stay free either way.">
+<meta name="theme-color" content="#FAF7F0">
+<meta property="og:title" content="The Honest Tip Jar — J. Lee | Strategist">
+<meta property="og:description" content="You paid $0. That was the plan. A voluntary tip jar for free, zero-login browser tools — no fake counters, no guilt, no paywall.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/tip-jar/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23111318'/%3E%3Ctext x='50' y='64' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='44' fill='%23E7C27A'%3EJL%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#FAF7F0;
+    --cream-2:#F1EBDE;
+    --paper:#FFFDF8;
+    --ink:#111318;
+    --ink-2:#23262D;
+    --muted:#565A62;
+    --line:#DCD3C1;
+    --line-strong:#C4B89F;
+    --terra:#B4472C;
+    --terra-dark:#8A3220;
+    --terra-soft:#F2DDD3;
+    --gold:#E7C27A;
+    --gold-ink:#6B511B;
+    --charcoal:#14161B;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman","Liberation Serif",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","FreeSans",sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono","Courier New",monospace;
+    --maxw:1060px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--terra);color:#FFF9F2}
+  a{color:inherit}
+  h1,h2,h3,p,ul,ol,dl,dd,figure{margin-top:0}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--cream);padding:8px 14px;border-radius:8px;z-index:99;font-weight:700;text-decoration:none}
+  .skip:focus{left:12px}
+  :focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(250,247,240,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .mark{width:38px;height:38px;flex:0 0 38px;display:block}
+  .brand-name{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:-.2px;white-space:nowrap}
+  .brand-name .bar{color:var(--terra);font-weight:400;margin:0 1px}
+  .nav{display:flex;align-items:center;gap:22px;font-size:14.5px;font-weight:700}
+  .nav a{text-decoration:none;color:var(--ink-2);padding:6px 0;border-bottom:2px solid transparent}
+  .nav a:hover{border-bottom-color:var(--terra);color:var(--ink)}
+  .nav .nav-jar{border:1.5px solid var(--ink);border-radius:999px;padding:6px 15px}
+  .nav .nav-jar:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+  /* ---------- Shared type ---------- */
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font-size:12.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--terra)}
+  .eyebrow .num{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 8px;border:1.5px solid currentColor;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.04em}
+  h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+  .section-lede{max-width:660px;margin:0 0 34px;color:var(--ink-2);font-size:18.5px;line-height:1.55}
+  .sub-h{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.01em;margin:0 0 8px;line-height:1.2}
+  .section{padding:72px 0 0}
+  .sec-head{border-top:1.5px solid var(--ink);padding-top:26px}
+  .fine{margin:16px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-size:17.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;padding:16px 24px;border-radius:14px;border:1.5px solid transparent;text-decoration:none;cursor:pointer;text-align:center;transition:transform .12s ease,background .15s ease,box-shadow .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--terra);color:#FFF9F2;border-color:var(--terra-dark);box-shadow:0 4px 0 var(--terra-dark)}
+  .btn-primary:hover{background:#C3512F}
+  .btn-secondary{background:transparent;color:var(--cream);border-color:rgba(250,247,240,.55)}
+  .btn-secondary:hover{background:rgba(250,247,240,.1);border-color:var(--cream)}
+  .btn-ghost{background:var(--gold);color:#1A1408;border-color:var(--gold)}
+  .btn-ghost:hover{background:#F0D08E}
+  .btn-sm{font-size:15px;padding:10px 16px;border-radius:11px;gap:6px}
+  .btn-outline{background:var(--paper);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 rgba(17,19,24,.12)}
+  .btn-outline:hover{background:var(--cream-2)}
+  .btn-text{background:none;border:none;font:inherit;font-weight:700;font-size:14.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+  .btn-text:hover{color:var(--ink)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:62px 0 54px;border-bottom:1.5px solid var(--ink)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:52px;align-items:center}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(42px,6.4vw,78px);line-height:1.0;letter-spacing:-.028em;margin:0 0 22px;text-wrap:balance}
+  h1 .accent{display:inline-block;color:var(--terra);font-style:italic;font-weight:500}
+  .lede{font-size:clamp(18px,2vw,21px);line-height:1.55;color:var(--ink-2);max-width:640px;margin:0 0 18px}
+  .hero-link{display:inline-block;font-weight:800;font-size:16px;color:var(--terra-dark);text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:1px}
+  .hero-link:hover{color:var(--ink);border-color:var(--ink)}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:24px 0 0}
+  .chips li{font-size:14px;font-weight:700;border:1.5px solid var(--line-strong);border-radius:999px;padding:5px 13px;background:rgba(255,253,248,.65)}
+  .hero-note{position:relative;background:var(--paper);border:1.5px solid var(--ink);padding:30px 24px 24px;box-shadow:10px 10px 0 rgba(17,19,24,.08);transform:rotate(-1.6deg);margin:6px 8px 14px 0}
+  .hero-note::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:22px;transform:translateX(-50%) rotate(-2deg);background:rgba(180,71,44,.2);border-left:1px dashed rgba(17,19,24,.18);border-right:1px dashed rgba(17,19,24,.18)}
+  .note-label{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+  .note-quote{font-family:var(--serif);font-style:italic;font-size:27px;line-height:1.22;letter-spacing:-.01em;margin:14px 0 12px}
+  .note-by{font-size:13.5px;color:var(--muted);margin:0}
+  .stamp{position:absolute;right:-10px;bottom:-16px;transform:rotate(-7deg);border:2px solid var(--terra);color:var(--terra);background:var(--cream);font-family:var(--mono);font-weight:800;font-size:11.5px;letter-spacing:.12em;padding:6px 10px;border-radius:6px}
+
+  /* ---------- 01 Receipt of Gratitude ---------- */
+  .receipt-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:start}
+  .tick-list{display:grid;gap:10px;border:0;margin:0;padding:0;min-width:0}
+  .tick{position:relative;display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease}
+  .tick:hover{border-color:var(--line-strong)}
+  .tick:has(input:checked){border-color:var(--terra);box-shadow:4px 4px 0 var(--terra-soft)}
+  .tick input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .tick .box{flex:0 0 24px;width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;background:var(--cream);display:grid;place-items:center;margin-top:1px;transition:background .15s ease,border-color .15s ease}
+  .tick .box::after{content:"";width:12px;height:6px;border-left:2.6px solid #FFF9F2;border-bottom:2.6px solid #FFF9F2;transform:rotate(-45deg) translateY(-1px) scale(0);transition:transform .12s ease}
+  .tick input:checked + .box{background:var(--terra);border-color:var(--terra)}
+  .tick input:checked + .box::after{transform:rotate(-45deg) translateY(-1px) scale(1)}
+  .tick input:focus-visible + .box{outline:3px solid var(--terra);outline-offset:3px}
+  .tick-text b{display:block;font-size:17px;line-height:1.35;letter-spacing:-.01em}
+  .tick-text small{display:block;font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .field{display:block;margin-top:16px}
+  .field-label{display:block;font-size:14px;font-weight:800;letter-spacing:.02em;margin-bottom:6px}
+  .field-label em{font-style:normal;font-weight:600;color:var(--muted)}
+  .field input{width:100%;font:inherit;font-size:16.5px;padding:12px 14px;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--paper);color:var(--ink)}
+  .field input::placeholder{color:#98927F}
+  .field input:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 3px var(--terra-soft)}
+
+  .receipt{position:relative;max-width:432px;margin:0 auto;filter:drop-shadow(0 14px 26px rgba(17,19,24,.14))}
+  .receipt-edge{height:9px;background-repeat:repeat-x;background-size:16px 9px}
+  .receipt-edge.top{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9'%3E%3Cpath d='M0 9 L8 0 L16 9 Z' fill='%23FFFDF8'/%3E%3C/svg%3E")}
+  .receipt-edge.bottom{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9' viewBox='0 0 16 9'%3E%3Cpath d='M0 9 L8 0 L16 9 Z' fill='%23FFFDF8'/%3E%3C/svg%3E");transform:scaleY(-1)}
+  .receipt-paper{background:var(--paper);padding:26px 26px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.5;color:#1E2026;border-left:1px solid rgba(17,19,24,.07);border-right:1px solid rgba(17,19,24,.07)}
+  .r-head{text-align:center}
+  .r-brand{margin:0;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.14em}
+  .r-brand span{color:var(--terra);margin:0 2px}
+  .r-sub{margin:3px 0 14px;font-size:9.5px;letter-spacing:.2em;color:var(--muted)}
+  .r-title{margin:0 0 14px;text-align:center;font-family:var(--mono);font-size:20px;font-weight:800;letter-spacing:.08em}
+  .r-meta{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;letter-spacing:.04em}
+  .r-meta em{font-style:normal;color:var(--muted);margin-right:4px}
+  .r-meta b{font-weight:700}
+  .r-rule{border-top:1.5px solid #1E2026;margin:12px 0}
+  .r-rule.dashed{border-top-style:dashed;border-top-width:1px;border-color:#807D74}
+  .r-from{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-size:12.5px}
+  .r-from em{font-style:normal;color:var(--muted);letter-spacing:.06em;flex:0 0 auto}
+  .r-from b{font-size:14px;letter-spacing:.03em;text-align:right;text-transform:uppercase;word-break:break-word}
+  .r-items{list-style:none;margin:0;padding:0;min-height:60px;display:grid;gap:6px}
+  .r-item{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;letter-spacing:.01em}
+  .r-item .pr{flex:0 0 auto;font-weight:700}
+  .r-item-head{font-size:10.5px;letter-spacing:.14em;color:var(--muted);border-bottom:1px dashed #B5B0A2;padding-bottom:5px}
+  .r-empty{font-size:12px;color:var(--muted);text-align:center;padding:10px 0;font-style:italic}
+  .r-totals{margin:0;display:grid;gap:4px}
+  .r-totals div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
+  .r-totals dt{letter-spacing:.04em;color:var(--muted)}
+  .r-totals dd{margin:0;font-weight:700}
+  .r-gratis dt,.r-gratis dd{color:var(--terra-dark);font-weight:800}
+  .r-stamp-row{text-align:center;margin:14px 0 4px}
+  .r-stamp{display:inline-block;transform:rotate(-2.5deg);border:2px solid var(--terra);color:var(--terra);font-weight:800;font-size:13px;letter-spacing:.14em;padding:5px 12px;border-radius:4px}
+  .r-thanks{text-align:center;font-weight:800;font-size:13.5px;letter-spacing:.08em;margin:12px 0 2px}
+  .r-thanks-sub{text-align:center;font-size:11.5px;color:var(--muted);margin:0 0 12px}
+  .r-barcode{height:34px;width:150px;margin:0 auto;background:repeating-linear-gradient(90deg,#1E2026 0 2px,transparent 2px 4px,#1E2026 4px 7px,transparent 7px 9px,#1E2026 9px 10px,transparent 10px 13px);opacity:.85}
+  .r-code{text-align:center;font-size:9px;letter-spacing:.18em;color:var(--muted);margin:5px 0 0}
+  .receipt-note{margin:16px auto 0;max-width:432px;font-size:13px;color:var(--muted);text-align:center;line-height:1.5}
+  .receipt-actions{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px}
+
+  /* ---------- Fee transparency ---------- */
+  .fee-block{margin-top:52px;background:var(--cream-2);border:1.5px solid var(--line);border-radius:22px;padding:28px 28px 24px}
+  .fee-intro{margin:0 0 22px;font-size:16px;color:var(--ink-2);max-width:780px;line-height:1.6}
+  .fee-intro b{color:var(--ink)}
+  .fee-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fee-card{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:20px 18px 16px}
+  .fee-card.best{border-color:var(--terra);box-shadow:5px 5px 0 var(--terra-soft)}
+  .fee-badge{position:absolute;top:-11px;left:16px;background:var(--terra);color:#FFF9F2;font-size:10.5px;font-weight:800;letter-spacing:.13em;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .fee-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .fee-price{font-family:var(--serif);font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1}
+  .fee-tag{font-size:10.5px;font-weight:800;letter-spacing:.11em;color:var(--muted);text-transform:uppercase}
+  .fee-bar{height:12px;border-radius:999px;background:var(--cream-2);overflow:hidden;display:flex;margin-bottom:10px;border:1px solid var(--line)}
+  .fee-bar .keep{display:block;background:var(--terra);height:100%}
+  .fee-line{margin:0;font-size:16px}
+  .fee-line b{font-weight:800}
+  .fee-pct{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-left:4px}
+  .fee-small{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.45}
+
+  /* ---------- 02 Sticker wall ---------- */
+  .wall-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:36px;align-items:start}
+  .lid-frame svg{width:100%;height:auto;border-radius:30px;box-shadow:0 24px 48px rgba(17,19,24,.2);display:block}
+  .wall-caption{margin:14px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .wall-caption b{color:var(--ink-2)}
+  .tiers{display:grid;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+  .tier{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+  .tier-price{flex:0 0 46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:19px;background:var(--cream)}
+  .tier:nth-child(2) .tier-price{background:var(--terra);color:#FFF9F2;border-color:var(--terra)}
+  .tier h3{margin:0 0 2px;font-size:16.5px;letter-spacing:-.01em;line-height:1.3}
+  .tier p{margin:0;font-size:14px;color:var(--muted);line-height:1.45}
+  .wall-rules{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+  .wall-rules li{position:relative;padding-left:18px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+  .wall-rules li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--terra)}
+
+  /* ---------- 03 The jar ---------- */
+  .jar{margin-top:72px}
+  .jar-inner{position:relative;overflow:hidden;background:var(--charcoal);color:var(--cream);border-radius:28px;padding:50px 46px 44px}
+  .jar-inner::before{content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;border:1.5px solid rgba(231,194,122,.25);pointer-events:none}
+  .jar-inner::after{content:"";position:absolute;right:-20px;top:-20px;width:200px;height:200px;border-radius:50%;border:1.5px dashed rgba(231,194,122,.2);pointer-events:none}
+  .jar .eyebrow{color:var(--gold)}
+  .jar h2{color:var(--cream);max-width:640px}
+  .jar-lede{max-width:620px;color:#C7CBD2;font-size:18px;line-height:1.55;margin:0 0 30px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+  .jar-fine{margin:20px 0 0;font-size:13px;color:#9BA1AB;line-height:1.55;max-width:640px}
+  .jar :focus-visible{outline-color:var(--gold)}
+
+  /* ---------- 04 Free tools ---------- */
+  .tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .tool{display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px 16px;text-decoration:none;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}
+  .tool:hover{border-color:var(--terra);box-shadow:6px 6px 0 var(--terra-soft);transform:translateY(-2px)}
+  .tool-tag{font-size:11px;font-weight:800;letter-spacing:.13em;color:var(--terra);margin-bottom:8px}
+  .tool h3{margin:0 0 6px;font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  .tool p{margin:0 0 12px;font-size:14.5px;color:var(--muted);line-height:1.5}
+  .tool-cta{margin-top:auto;font-size:15px;font-weight:800;color:var(--terra-dark)}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:78px;border-top:1.5px solid var(--ink);padding:26px 0 48px}
+  .foot-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .foot-brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:18px}
+  .foot-brand .mark{width:30px;height:30px;flex:0 0 30px}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;font-weight:700}
+  .foot-links a{text-decoration:underline;text-underline-offset:3px;color:var(--ink-2)}
+  .foot-links a:hover{color:var(--terra-dark)}
+  .foot-fine{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.6;max-width:860px}
+  .foot-fine strong{color:var(--ink-2)}
+  .copy{margin:14px 0 0;font-size:13px;color:var(--muted)}
+  .copy a{color:var(--ink-2);font-weight:700}
+
+  /* ---------- Toast ---------- */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--cream);padding:13px 20px;border-radius:999px;font-size:14.5px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.28);pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .hero-note{max-width:400px;margin-top:0}
+    .receipt-grid{grid-template-columns:1fr;gap:36px}
+    .wall-grid{grid-template-columns:1fr;gap:28px}
+  }
+  @media (max-width:760px){
+    .nav{gap:14px;font-size:13.5px}
+    .nav a:not(.nav-jar){display:none}
+    .brand-name{font-size:18px}
+    .hero{padding:44px 0 40px}
+    .section{padding:54px 0 0}
+    .sec-head{padding-top:20px}
+    .fee-block{padding:22px 18px 20px}
+    .fee-grid{grid-template-columns:1fr}
+    .tools-grid{grid-template-columns:1fr}
+    .jar{margin-top:54px}
+    .jar-inner{padding:34px 22px 30px;border-radius:22px}
+    .cta-row{flex-direction:column;align-items:stretch}
+    .cta-row .btn{width:100%}
+    .receipt-paper{padding:22px 18px 18px}
+    .hero-note{padding:26px 20px 22px}
+    .note-quote{font-size:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important}
+  }
+  @media print{
+    @page{margin:14mm}
+    body{background:#fff}
+    .skip,.topbar,.hero,.sec-head,.fee-block,.receipt-form,.receipt-note,.receipt-actions,.jar,#sticker-wall,#free-tools,footer,#toast,noscript{display:none !important}
+    .section{margin:0 !important;padding:0 !important}
+    .receipt-grid{display:block !important}
+    .receipt{max-width:420px;width:420px;margin:0 auto;filter:none}
+    .receipt-paper{border:0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../" aria-label="J. Lee | Strategist — back to the hub">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" fill="#111318"/>
+        <circle cx="50" cy="50" r="42.5" fill="none" stroke="#2E3138" stroke-width="1.5"/>
+        <text x="50" y="63" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="42" letter-spacing="-2" fill="#E7C27A">JL</text>
+      </svg>
+      <span class="brand-name">J. Lee <span class="bar">|</span> Strategist</span>
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#receipt">Receipt</a>
+      <a href="#sticker-wall">Sticker wall</a>
+      <a href="#free-tools">Free tools</a>
+      <a class="nav-jar" href="#tip-jar">Tip jar ☕</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">The Honest Tip Jar · 100% Voluntary</p>
+        <h1 id="hero-title">You paid $0.<br><span class="accent">That was the plan.</span></h1>
+        <p class="lede">I build small, free, zero-login tools that run right in your browser. If one of them saved you a headache, you can toss a coffee in the jar. If not, keep the tools anyway — they stay free either way.</p>
+        <a class="hero-link" href="#receipt">Start with your $0 receipt ↓</a>
+        <ul class="chips" aria-label="What this page is not">
+          <li>No account</li>
+          <li>No paywall</li>
+          <li>No fake counter</li>
+        </ul>
+      </div>
+      <aside class="hero-note" aria-label="House note">
+        <span class="note-label">HOUSE NOTE · NO. 001</span>
+        <p class="note-quote">“I paid for nothing, and I’d do it again.”</p>
+        <p class="note-by">— every visitor, right before checkout</p>
+        <span class="stamp" aria-hidden="true">ZERO OBLIGATION</span>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 01 RECEIPT OF GRATITUDE ================= -->
+  <section class="section" id="receipt" aria-labelledby="receipt-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">01</span> Receipt of Gratitude</p>
+        <h2 id="receipt-title">What did you get for $0?</h2>
+        <p class="section-lede">Tick whatever is true. A little thermal-paper receipt prints itself on the right — inside your browser only. Nothing is uploaded, counted, or saved.</p>
+      </div>
+
+      <div class="receipt-grid">
+        <div class="receipt-form">
+          <fieldset class="tick-list" aria-label="Pick what you got for free">
+            <label class="tick">
+              <input type="checkbox" name="gratitude" value="ledger" data-item="AI COST LEDGER COMPARISON">
+              <span class="box" aria-hidden="true"></span>
+              <span class="tick-text"><b>Used The AI Cost Ledger</b><small>104 AI tools, 190 plans, prices checked Dec 2026.</small></span>
+            </label>
+            <label class="tick">
+              <input type="checkbox" name="gratitude" value="resume" data-item="RESUME / COVER LETTER BUILT OFFLINE">
+              <span class="box" aria-hidden="true"></span>
+              <span class="tick-text"><b>Built a resume with zero uploads</b><small>Resume &amp; Cover Letter Studio · live preview, clean PDF export.</small></span>
+            </label>
+            <label class="tick">
+              <input type="checkbox" name="gratitude" value="radar" data-item="FORGOTTEN SUBSCRIPTIONS AUDITED">
+              <span class="box" aria-hidden="true"></span>
+              <span class="tick-text"><b>Audited forgotten subscriptions</b><small>Cancel Radar · CSV or OFX in, cancel-by dates out.</small></span>
+            </label>
+            <label class="tick">
+              <input type="checkbox" name="gratitude" value="snowball" data-item="SNOWBALL GIFT CATCH PLAYED">
+              <span class="box" aria-hidden="true"></span>
+              <span class="tick-text"><b>Played Snowball Gift Catch</b><small>45 seconds on HolyMolly. Beat the Snowman? ☃</small></span>
+            </label>
+            <label class="tick">
+              <input type="checkbox" name="gratitude" value="device" data-item="PRIVATE FILES KEPT ON-DEVICE">
+              <span class="box" aria-hidden="true"></span>
+              <span class="tick-text"><b>Kept my files on my own device</b><small>Zero-login tools that never send your data anywhere.</small></span>
+            </label>
+            <label class="tick">
+              <input type="checkbox" name="gratitude" value="minutes" data-item="5+ MINUTES SAVED">
+              <span class="box" aria-hidden="true"></span>
+              <span class="tick-text"><b>Saved 5+ minutes</b><small>Or a few dollars a month — your estimate, not ours.</small></span>
+            </label>
+            <label class="tick">
+              <input type="checkbox" name="gratitude" value="learned" data-item="LEARNED SOMETHING FOR $0">
+              <span class="box" aria-hidden="true"></span>
+              <span class="tick-text"><b>Learned something useful for $0</b><small>Plain-English charts and playbooks.</small></span>
+            </label>
+            <label class="tick">
+              <input type="checkbox" name="gratitude" value="thanks" data-item="JUST WANTED TO SAY THANKS">
+              <span class="box" aria-hidden="true"></span>
+              <span class="tick-text"><b>Just want to say thanks</b><small>No reason needed.</small></span>
+            </label>
+          </fieldset>
+
+          <label class="field" for="rInitials">
+            <span class="field-label">Name on the receipt <em>(optional)</em></span>
+            <input id="rInitials" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="e.g. Alex, @northwind — or leave blank">
+          </label>
+          <p id="receiptStatus" class="sr-only" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="receipt-col">
+          <article class="receipt" id="receiptCard" aria-label="Receipt of Gratitude preview">
+            <div class="receipt-edge top" aria-hidden="true"></div>
+            <div class="receipt-paper">
+              <div class="r-head">
+                <p class="r-brand">J. LEE <span>|</span> STRATEGIST</p>
+                <p class="r-sub">THE HONEST TIP JAR · ZERO-LOGIN TOOLS</p>
+              </div>
+              <h3 class="r-title">RECEIPT OF GRATITUDE</h3>
+              <div class="r-meta">
+                <span><em>DATE</em> <b id="rDate">—</b></span>
+                <span><em>NO.</em> <b id="rNo">—</b></span>
+              </div>
+              <div class="r-rule" aria-hidden="true"></div>
+              <p class="r-from"><em>RECEIVED FROM</em> <b id="rName">SMART VISITOR</b></p>
+              <div class="r-rule dashed" aria-hidden="true"></div>
+              <ul class="r-items" id="rItems"></ul>
+              <div class="r-rule dashed" aria-hidden="true"></div>
+              <dl class="r-totals">
+                <div><dt>Items received</dt><dd id="rCount">0</dd></div>
+                <div><dt>Total paid</dt><dd>$0.00</dd></div>
+                <div><dt>Total owed</dt><dd>$0.00</dd></div>
+                <div><dt>Guilt tax</dt><dd>$0.00</dd></div>
+                <div class="r-gratis"><dt>TIPS</dt><dd>OPTIONAL</dd></div>
+              </dl>
+              <div class="r-stamp-row" aria-hidden="true"><span class="r-stamp">PAID IN FULL · $0.00</span></div>
+              <p class="r-thanks">THANK YOU FOR PAYING NOTHING.</p>
+              <p class="r-thanks-sub">The tools stay free either way.</p>
+              <div class="r-barcode" aria-hidden="true"></div>
+              <p class="r-code" aria-hidden="true">NO BARCODE · YOU PAID $0.00</p>
+            </div>
+            <div class="receipt-edge bottom" aria-hidden="true"></div>
+          </article>
+          <p class="receipt-note">Just for you — drawn in your browser. Nothing is sent, stored, or counted. <span class="no-print">Want a copy? Hit <b>Print receipt</b> and save it as a PDF.</span></p>
+          <div class="receipt-actions no-print">
+            <button class="btn btn-outline btn-sm" id="printBtn" type="button">🖨 Print receipt</button>
+            <button class="btn-text" id="resetBtn" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fee-block" aria-labelledby="fee-title">
+        <h3 class="sub-h" id="fee-title">The real math: what Gumroad keeps</h3>
+        <p class="fee-intro">No invented “total saved” ticker — so here is a real number instead. On a direct card sale, Gumroad takes <b>12.9% + $0.80</b>: a 10% + $0.50 platform fee plus 2.9% + $0.30 card processing. On small tips, that fixed 80¢ does most of the biting.</p>
+        <div class="fee-grid">
+          <article class="fee-card">
+            <div class="fee-top"><span class="fee-price">$1</span><span class="fee-tag">mostly card fees</span></div>
+            <div class="fee-bar" role="img" aria-label="$1 tip: about $0.07 to J. Lee and $0.93 in fees"><span class="keep" style="width:7%"></span></div>
+            <p class="fee-line"><b>~$0.07</b> to J. Lee <span class="fee-pct">7%</span></p>
+            <p class="fee-small">Fees ~$0.93. Mostly card fees 😅 — thank you anyway, really.</p>
+          </article>
+          <article class="fee-card best">
+            <span class="fee-badge">SUGGESTED · SWEET SPOT</span>
+            <div class="fee-top"><span class="fee-price">$3</span><span class="fee-tag">real coffee</span></div>
+            <div class="fee-bar" role="img" aria-label="$3 tip: about $1.81 to J. Lee and $1.19 in fees"><span class="keep" style="width:60.3%"></span></div>
+            <p class="fee-line"><b>~$1.81</b> to J. Lee <span class="fee-pct">60%</span></p>
+            <p class="fee-small">Fees ~$1.19. Sweet spot — a real coffee ☕.</p>
+          </article>
+          <article class="fee-card">
+            <div class="fee-top"><span class="fee-price">$5</span><span class="fee-tag">keeps tools coming</span></div>
+            <div class="fee-bar" role="img" aria-label="$5 tip: about $3.56 to J. Lee and $1.44 in fees"><span class="keep" style="width:71.1%"></span></div>
+            <p class="fee-line"><b>~$3.56</b> to J. Lee <span class="fee-pct">71%</span></p>
+            <p class="fee-small">Fees ~$1.44. Keeps new free tools coming 🚀.</p>
+          </article>
+        </div>
+        <p class="fine">Estimates before tax, rounded to the cent. Discover-marketplace sales (30% flat) and some non-US cards can cost more. No tip is too small — and a $0 share is just as welcome.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 STICKER WALL ================= -->
+  <section class="section" id="sticker-wall" aria-labelledby="wall-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">02</span> Leave a Sticker on the Laptop</p>
+        <h2 id="wall-title">A sticker wall for people who paid nothing.</h2>
+        <p class="section-lede">Did a free tool save you a minute — or beat the Snowman? Leave a sticker on the laptop lid. Every sticker is added by hand after a tip comes in: no backend, no tracking, no bots.</p>
+      </div>
+
+      <div class="wall-grid">
+        <div>
+          <figure class="lid-frame" style="margin:0">
+            <svg viewBox="0 0 900 560" role="img" aria-labelledby="lidTitle lidDesc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, 'Liberation Sans', sans-serif">
+              <title id="lidTitle">Minimal laptop lid with example sticker placeholders</title>
+              <desc id="lidDesc">A dark laptop lid with clearly marked example stickers: a corner badge, a house note, a round icon sticker, an initials sticker, a one-liner sticker, a handle pill, and the JL house logo. None of them are real supporters.</desc>
+              <defs>
+                <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#242831"/>
+                  <stop offset=".55" stop-color="#17191F"/>
+                  <stop offset="1" stop-color="#0F1115"/>
+                </linearGradient>
+                <radialGradient id="glow" cx=".26" cy=".16" r=".85">
+                  <stop offset="0" stop-color="#454B59" stop-opacity=".5"/>
+                  <stop offset="1" stop-color="#454B59" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="ss" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity=".35"/>
+                </filter>
+              </defs>
+              <rect x="24" y="16" width="852" height="528" rx="38" fill="url(#lid)"/>
+              <rect x="24" y="16" width="852" height="528" rx="38" fill="url(#glow)"/>
+              <rect x="40" y="32" width="820" height="496" rx="26" fill="none" stroke="#333843" stroke-width="1.5"/>
+              <rect x="383" y="528" width="134" height="12" rx="6" fill="#08090B"/>
+
+              <!-- corner badge (example) -->
+              <g filter="url(#ss)" transform="rotate(-4 182 101)">
+                <rect x="58" y="48" width="252" height="106" rx="16" fill="#E7C27A"/>
+                <rect x="66" y="56" width="236" height="90" rx="11" fill="none" stroke="#111318" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <text x="78" y="80" font-size="11.5" font-weight="800" letter-spacing="1.8" fill="#6B511B">CORNER BADGE · $5 SPOT</text>
+                <text x="77" y="113" font-size="26" font-weight="800" fill="#111318">one-word motto</text>
+                <text x="78" y="136" font-size="11.5" font-weight="800" letter-spacing="1.8" fill="#6B511B">EXAMPLE PLACEHOLDER</text>
+              </g>
+
+              <!-- house note -->
+              <g filter="url(#ss)" transform="rotate(2 486 104)">
+                <rect x="322" y="50" width="336" height="108" rx="16" fill="#FAF7F0"/>
+                <text x="490" y="82" text-anchor="middle" font-size="21" font-weight="800" fill="#111318">House note:</text>
+                <text x="490" y="110" text-anchor="middle" font-size="21" font-weight="800" fill="#111318">Thanks for dropping by!</text>
+                <text x="490" y="136" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1.5" fill="#8A3220">FROM THE HOUSE · ALWAYS FREE</text>
+              </g>
+
+              <!-- round icon sticker (example) -->
+              <g filter="url(#ss)" transform="rotate(7 790 104)">
+                <circle cx="790" cy="104" r="62" fill="#B4472C"/>
+                <circle cx="790" cy="104" r="54" fill="none" stroke="#FAF7F0" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <text x="790" y="96" text-anchor="middle" font-size="34" fill="#FAF7F0">★</text>
+                <text x="790" y="124" text-anchor="middle" font-size="17" font-weight="800" fill="#FAF7F0">your icon</text>
+                <text x="790" y="144" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1.5" fill="#F3C8B9">EXAMPLE</text>
+              </g>
+
+              <!-- initials circle (example) -->
+              <g filter="url(#ss)" transform="rotate(-5 205 306)">
+                <circle cx="205" cy="306" r="104" fill="#F3ECDD" stroke="#B4472C" stroke-width="3.5" stroke-dasharray="10 8"/>
+                <text x="205" y="292" text-anchor="middle" font-size="27" font-weight="800" fill="#111318">Your initials</text>
+                <text x="205" y="325" text-anchor="middle" font-size="27" font-weight="800" fill="#111318">could go here</text>
+                <text x="205" y="356" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1.6" fill="#8A3220">EXAMPLE PLACEHOLDER</text>
+              </g>
+
+              <!-- one-liner (example) -->
+              <g filter="url(#ss)" transform="rotate(-2 600 302)">
+                <rect x="372" y="246" width="456" height="112" rx="18" fill="#B4472C"/>
+                <text x="600" y="296" text-anchor="middle" font-size="30" font-weight="800" fill="#FFF6EE">Your one-liner goes here</text>
+                <text x="600" y="328" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="1" fill="#F6D3C6">(40 characters max) · EXAMPLE PLACEHOLDER</text>
+              </g>
+
+              <!-- handle pill (example) -->
+              <g filter="url(#ss)" transform="rotate(1.5 214 478)">
+                <rect x="64" y="442" width="300" height="72" rx="36" fill="#262A32" stroke="#8B919D" stroke-width="2" stroke-dasharray="8 7"/>
+                <text x="214" y="475" text-anchor="middle" font-size="22" font-weight="800" fill="#F3EEE2">your @handle</text>
+                <text x="214" y="498" text-anchor="middle" font-size="10.5" font-weight="800" letter-spacing="1.8" fill="#A9AEBA">$1 MINI STICKER · EXAMPLE</text>
+              </g>
+
+              <!-- house logo sticker -->
+              <g filter="url(#ss)" transform="rotate(6 740 438)">
+                <circle cx="740" cy="438" r="58" fill="#FAF7F0"/>
+                <circle cx="740" cy="438" r="50" fill="none" stroke="#111318" stroke-width="1.5" stroke-dasharray="4 4" opacity=".35"/>
+                <text x="740" y="447" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'Liberation Serif', serif" font-weight="700" font-size="42" fill="#111318">JL</text>
+                <text x="740" y="469" text-anchor="middle" font-size="8.5" font-weight="800" letter-spacing="1.4" fill="#8A3220">HOUSE STICKER</text>
+              </g>
+
+              <text x="524" y="470" text-anchor="middle" font-size="19" font-style="italic" font-family="Georgia, 'Times New Roman', 'Liberation Serif', serif" fill="#7E8490">plenty of space left — for now.</text>
+            </svg>
+            <figcaption class="wall-caption"><b>Placeholders, not real supporters.</b> Real stickers replace these as tips come in — added by hand, one at a time. No fake names, no invented crowd.</figcaption>
+          </figure>
+        </div>
+
+        <div class="wall-side">
+          <h3 class="sub-h">How stickers work</h3>
+          <ul class="tiers">
+            <li class="tier">
+              <span class="tier-price" aria-hidden="true">$1</span>
+              <div><h3><span class="sr-only">$1 — </span>Mini sticker</h3><p>Your initials or handle on a small round or star sticker.</p></div>
+            </li>
+            <li class="tier">
+              <span class="tier-price" aria-hidden="true">$3</span>
+              <div><h3><span class="sr-only">$3 — </span>Icon sticker + one line</h3><p>Pick an icon — coffee ☕, cat 🐈, bolt ⚡, pencil ✏️ — plus a one-line note, 40 characters max.</p></div>
+            </li>
+            <li class="tier">
+              <span class="tier-price" aria-hidden="true">$5</span>
+              <div><h3><span class="sr-only">$5 — </span>Corner badge</h3><p>A corner badge sticker in a background color of your choice, with a one-word motto.</p></div>
+            </li>
+          </ul>
+          <ul class="wall-rules">
+            <li>After your tip, reply to your Gumroad receipt email with the text you want — or use the note field if checkout shows one.</li>
+            <li>Added by hand, usually within a few days. No backend, no tracking, no bots.</li>
+            <li>No links, ads, or spam — anything sketchy is skipped (and refunded if you’d rather).</li>
+            <li>A tip is a thank-you, not an order. Stickers are a small extra, not a paid product, and nothing is guaranteed.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 THE JAR ================= -->
+  <section class="jar" id="tip-jar" aria-labelledby="jar-title">
+    <div class="wrap">
+      <div class="jar-inner">
+        <p class="eyebrow"><span class="num">03</span> The Jar</p>
+        <h2 id="jar-title">Feeling generous? The jar is open.</h2>
+        <p class="jar-lede">This is a voluntary tip, not a purchase. Nothing unlocks, because everything is already free. No subscription, no promised reward — just coffee and a thank-you note.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://jleedigitalstudio.gumroad.com/l/buy-me-a-coffee" target="_blank" rel="noopener">Toss $3 in the Tip Jar ☕</a>
+          <a class="btn btn-secondary" href="https://jleedigitalstudio.gumroad.com/l/buy-me-a-coffee" target="_blank" rel="noopener">Support $5 🚀</a>
+          <button class="btn btn-ghost" id="shareBtn" type="button">Share for $0</button>
+        </div>
+        <p class="jar-fine">Pay what you want on Gumroad, from $1 — $3 is just the suggested coffee. One-time, opens in a new tab. Tipped already? Thank you, really — reply to your receipt email if you’d like a sticker on the laptop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 FREE TOOLS ================= -->
+  <section class="section" id="free-tools" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">04</span> The Free Tools</p>
+        <h2 id="tools-title">Still free. Still no login.</h2>
+        <p class="section-lede">The tip jar exists because of these. Use them as much as you like — no tip required, ever.</p>
+      </div>
+
+      <div class="tools-grid">
+        <a class="tool" href="../ai-cost-ledger/">
+          <span class="tool-tag">FREE DEMO · ZERO LOGIN</span>
+          <h3>AI Cost Ledger</h3>
+          <p>Compare 104 AI tools (190 plans) and see where your subscription money actually goes. Runs in your browser.</p>
+          <span class="tool-cta">Open the ledger →</span>
+        </a>
+        <a class="tool" href="../resume-studio/">
+          <span class="tool-tag">FREE DEMO · ZERO UPLOAD</span>
+          <h3>Resume &amp; Cover Letter Studio</h3>
+          <p>A one-page resume and cover letter builder with live preview and a clean PDF export. Nothing leaves your device.</p>
+          <span class="tool-cta">Open the studio →</span>
+        </a>
+        <a class="tool" href="../cancel-radar/">
+          <span class="tool-tag">FREE DEMO · NO BANK LOGIN</span>
+          <h3>Cancel Radar</h3>
+          <p>Drop in a CSV or OFX statement, spot forgotten subscriptions, and get cancel-by dates. No bank login, no upload.</p>
+          <span class="tool-cta">Open Cancel Radar →</span>
+        </a>
+        <a class="tool" href="https://studio.holymolly.ai/share/b3075b65-4dec-4df4-ac7e-743aaf1e827e" target="_blank" rel="noopener">
+          <span class="tool-tag">FREE GAME · HOLYMOLLY</span>
+          <h3>Snowball Gift Catch</h3>
+          <p>A 45-second holiday catch game. Grab the falling gifts, dodge the misses, and see if you can beat the Snowman. ☃</p>
+          <span class="tool-cta">Play on HolyMolly ↗</span>
+        </a>
+      </div>
+      <p class="fine">Free demos stay free. Tips don’t unlock anything — there is nothing to unlock.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#111318"/>
+          <text x="50" y="63" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="42" letter-spacing="-2" fill="#E7C27A">JL</text>
+        </svg>
+        <span>J. Lee <span style="color:var(--terra)">|</span> Strategist</span>
+      </div>
+      <nav class="foot-links" aria-label="Links">
+        <a href="../">All free tools &amp; playbooks ↗</a>
+        <a href="https://x.com/JLeeDigitalLab" rel="noopener">@JLeeDigitalLab</a>
+        <a href="https://jleedigitalstudio.gumroad.com/" rel="noopener">Gumroad store ↗</a>
+      </nav>
+    </div>
+    <p class="foot-fine"><strong>Voluntary tips / support only.</strong> Nothing here is a purchase or a subscription, and no reward is promised. Free tools stay free either way, provided as-is, with no guaranteed result or savings.</p>
+    <p class="foot-fine">No cookies, no analytics, no trackers, no backend — this page is a single static HTML file. Not affiliated with Gumroad, HolyMolly, or any other company or product mentioned.</p>
+    <p class="copy">© 2026 J. Lee | Strategist · J. Lee Digital Studio</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="max-width:1060px;margin:0 auto;padding:0 22px 24px;font-size:13.5px;color:#565A62">The $0 receipt needs JavaScript to tick boxes. Everything else on this page — links, buttons and the fine print — works without it.</p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var checks = Array.prototype.slice.call(document.querySelectorAll('.tick input[type="checkbox"]'));
+  var nameInput = document.getElementById('rInitials');
+  var rItems = document.getElementById('rItems');
+  var rName = document.getElementById('rName');
+  var rNo = document.getElementById('rNo');
+  var rDate = document.getElementById('rDate');
+  var rCount = document.getElementById('rCount');
+  var status = document.getElementById('receiptStatus');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  var shareBtn = document.getElementById('shareBtn');
+  var printBtn = document.getElementById('printBtn');
+  var resetBtn = document.getElementById('resetBtn');
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function makeReceiptNo() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var s = '';
+    for (var i = 0; i < 4; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+    var d = new Date();
+    return pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + s;
+  }
+
+  function todayLabel() {
+    try {
+      return new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase();
+    } catch (e) {
+      return new Date().toDateString().toUpperCase();
+    }
+  }
+
+  if (rDate) rDate.textContent = todayLabel();
+  if (rNo) rNo.textContent = makeReceiptNo();
+
+  function render() {
+    var picked = checks.filter(function (c) { return c.checked; });
+
+    while (rItems.firstChild) rItems.removeChild(rItems.firstChild);
+
+    var head = document.createElement('li');
+    head.className = 'r-item r-item-head';
+    var h1 = document.createElement('span'); h1.textContent = 'ITEM RECEIVED';
+    var h2 = document.createElement('span'); h2.className = 'pr'; h2.textContent = 'YOU PAID';
+    head.appendChild(h1); head.appendChild(h2);
+    rItems.appendChild(head);
+
+    if (picked.length === 0) {
+      var empty = document.createElement('li');
+      empty.className = 'r-empty';
+      empty.textContent = '— nothing ticked yet —';
+      rItems.appendChild(empty);
+    } else {
+      picked.forEach(function (c) {
+        var li = document.createElement('li');
+        li.className = 'r-item';
+        var a = document.createElement('span');
+        a.textContent = c.getAttribute('data-item') || 'FREE TOOL';
+        var b = document.createElement('span');
+        b.className = 'pr';
+        b.textContent = '$0.00';
+        li.appendChild(a); li.appendChild(b);
+        rItems.appendChild(li);
+      });
+    }
+
+    var nm = nameInput && nameInput.value ? nameInput.value.trim() : '';
+    rName.textContent = nm || 'SMART VISITOR';
+    rCount.textContent = String(picked.length);
+
+    if (status) {
+      status.textContent = picked.length
+        ? 'Receipt updated: ' + picked.length + ' item' + (picked.length === 1 ? '' : 's') + ' received. Total paid $0.00.'
+        : 'Receipt is empty. Tick a box to add an item. Total paid $0.00.';
+    }
+  }
+
+  checks.forEach(function (c) { c.addEventListener('change', render); });
+  if (nameInput) nameInput.addEventListener('input', render);
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', function () {
+      var url = window.location.href.split('#')[0];
+      function done(ok) {
+        if (ok) showToast('Link copied — thanks for sharing! ($0 tip accepted ☕)');
+        else showToast('Couldn’t copy automatically — copy the address bar link instead.');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(legacyCopy(url)); });
+      } else {
+        done(legacyCopy(url));
+      }
+    });
+  }
+
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      checks.forEach(function (c) { c.checked = false; });
+      if (nameInput) nameInput.value = '';
+      if (rNo) rNo.textContent = makeReceiptNo();
+      render();
+      showToast('Fresh receipt. Still $0.00.');
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
