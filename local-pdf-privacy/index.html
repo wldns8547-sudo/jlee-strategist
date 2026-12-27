@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<title>LocalPDF Studio — Offline Zero-Upload PDF &amp; Image Privacy Toolkit</title>
+<meta name="description" content="LocalPDF Studio reads and scrubs hidden metadata in JPEG, PNG and WebP images and audits PDF author fields, XMP and risky flags — entirely inside your browser tab. No upload, no account, no network calls.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/local-pdf-privacy/">
+<meta property="og:title" content="LocalPDF Studio — Offline Zero-Upload PDF &amp; Image Privacy Toolkit">
+<meta property="og:description" content="LocalPDF Studio reads and scrubs hidden metadata in JPEG, PNG and WebP images and audits PDF author fields, XMP and risky flags — entirely inside your browser tab. No upload, no account, no network calls.">
+<meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/local-pdf-privacy/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LocalPDF Studio — Offline Zero-Upload PDF &amp; Image Privacy Toolkit">
+<meta name="twitter:description" content="LocalPDF Studio reads and scrubs hidden metadata in JPEG, PNG and WebP images and audits PDF author fields, XMP and risky flags — entirely inside your browser tab. No upload, no account, no network calls.">
+<meta name="twitter:image" content="https://wldns8547-sudo.github.io/jlee-strategist/local-pdf-privacy/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F172A'/%3E%3Cpath d='M16 5l8 3v7.5c0 5-3.3 9.2-8 10.5-4.7-1.3-8-5.5-8-10.5V8z' fill='%23047857'/%3E%3Cpath d='M12 15.5l2.8 2.8L21 12' fill='none' stroke='%23FAF8F4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --bg-2: #F3EFE7;
+    --panel: #FFFFFF;
+    --ink: #0F172A;
+    --ink-2: #334155;
+    --muted: #5F6E82;
+    --line: #E6E1D7;
+    --line-2: #EFEBE3;
+    --accent: #047857;
+    --accent-dark: #065F46;
+    --accent-soft: #ECFDF5;
+    --accent-line: #A7F3D0;
+    --warn: #92400E;
+    --warn-bg: #FEF3C7;
+    --warn-line: #FCD34D;
+    --bad: #B91C1C;
+    --bad-bg: #FEF2F2;
+    --bad-line: #FECACA;
+    --slate: #0F172A;
+    --slate-ink: #F1F5F9;
+    --slate-muted: #94A3B8;
+    --radius: 14px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+    --shadow-md: 0 12px 32px rgba(15, 23, 42, .09);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font);
+    font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: var(--accent-dark); }
+  h1, h2, h3, h4 { margin: 0; letter-spacing: -.015em; }
+  :focus-visible { outline: 3px solid #0F766E; outline-offset: 2px; border-radius: 4px; }
+  .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  code, kbd { font-family: var(--mono); font-size: .92em; }
+  kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; background: #fff; }
+
+  /* ---------- Top bar ---------- */
+  .topbar { position: sticky; top: 0; z-index: 40; background: var(--slate); color: var(--slate-ink); }
+  .topbar-in { max-width: 1320px; margin: 0 auto; padding: 10px 20px; min-height: 62px; display: flex; align-items: center; gap: 16px; justify-content: space-between; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark { width: 36px; height: 36px; flex: none; border-radius: 10px; background: rgba(4, 120, 87, .22); border: 1px solid rgba(167, 243, 208, .28); display: grid; place-items: center; }
+  .brand-mark svg { width: 21px; height: 21px; display: block; }
+  .brand-txt { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+  .brand-name { font-size: 15.5px; font-weight: 750; }
+  .brand-sub { font-size: 11.5px; color: var(--slate-muted); }
+  .topbar-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; justify-content: flex-end; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 650; color: #CDEBDD; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: #34D399; flex: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid transparent; text-decoration: none; transition: background .14s, border-color .14s, color .14s; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .btn-cta { background: #10B981; color: #04231A; border-color: #10B981; white-space: nowrap; }
+  .btn-cta:hover { background: #34D399; border-color: #34D399; }
+  .btn-quiet { background: transparent; color: #E2E8F0; border-color: rgba(255, 255, 255, .2); }
+  .btn-quiet:hover { background: rgba(255, 255, 255, .09); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { background: var(--bg-2); border-color: #D8D2C6; }
+  .btn-sm { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
+
+  /* ---------- Tabs ---------- */
+  .tabbar { max-width: 1320px; margin: 0 auto; padding: 0 20px; display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+  .tab { appearance: none; background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 13px 14px 11px; font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-bottom: -1px; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { color: var(--accent-dark); border-bottom-color: var(--accent); }
+  .tab .tab-badge { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-dark); background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 999px; padding: 2px 7px; }
+
+  /* ---------- Page ---------- */
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 20px 20px 56px; }
+  .intro { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: flex-end; justify-content: space-between; padding: 4px 0 18px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .intro h1 { font-size: clamp(22px, 3.1vw, 30px); line-height: 1.16; max-width: 20ch; }
+  .intro p { margin: 7px 0 0; color: var(--ink-2); font-size: 13.5px; max-width: 62ch; }
+  .intro-meta { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  .intro-meta strong { color: var(--ink); }
+
+  .layout { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .card-h { padding: 13px 15px; border-bottom: 1px solid var(--line-2); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card-h h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .card-h h2 .num { color: var(--accent); }
+  .card-b { padding: 14px 15px; }
+  .card-b.tight { padding: 11px 13px; }
+  .hint { font-size: 11.8px; color: var(--muted); line-height: 1.5; margin: 8px 0 0; }
+  .hint strong { color: var(--ink-2); }
+
+  /* ---------- Drop zone ---------- */
+  .drop { border: 2px dashed #D5CEC0; border-radius: 12px; background: var(--bg); padding: 20px 16px; text-align: center; cursor: pointer; transition: border-color .14s, background .14s; }
+  .drop:hover, .drop:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+  .drop.is-over { border-color: var(--accent); background: var(--accent-soft); }
+  .drop-ico { width: 34px; height: 34px; margin: 0 auto 8px; color: var(--accent); display: block; }
+  .drop-title { font-size: 13.5px; font-weight: 700; }
+  .drop-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+  /* ---------- Queue ---------- */
+  .queue { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 286px; overflow-y: auto; }
+  .queue:empty::after { content: "No files yet."; display: block; font-size: 12px; color: var(--muted); padding: 6px 2px; }
+  .q-item { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; cursor: pointer; }
+  .q-item:hover { border-color: #CFC8BA; background: #FCFAF6; }
+  .q-item[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: #F6FEFB; }
+  .q-thumb { width: 34px; height: 34px; border-radius: 7px; flex: none; background: var(--bg-2) center/cover no-repeat; border: 1px solid var(--line); }
+  .q-txt { min-width: 0; flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+  .q-name { font-size: 12.3px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .q-sub { font-size: 10.8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .q-x { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 4px 5px; border-radius: 6px; font-size: 14px; line-height: 1; flex: none; }
+  .q-x:hover { background: var(--bad-bg); color: var(--bad); }
+
+  /* ---------- Badges / stats ---------- */
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; letter-spacing: .03em; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+  .badge-ok { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent-line); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
+  .badge-bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-line); }
+  .badge-neutral { background: #F1F5F9; color: #334155; border-color: #E2E8F0; }
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+  .stat dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 750; margin: 0; }
+  .stat dd { margin: 2px 0 0; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Findings ---------- */
+  .findings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .finding { display: grid; grid-template-columns: 74px 1fr; gap: 9px; align-items: start; padding: 7px 9px; border: 1px solid var(--line-2); border-left: 3px solid var(--line); border-radius: 8px; background: #fff; }
+  .finding.risk-high { border-left-color: var(--bad); }
+  .finding.risk-med { border-left-color: #D97706; }
+  .finding.risk-low { border-left-color: #0EA5A4; }
+  .finding.risk-none { border-left-color: #CBD5E1; }
+  .f-group { font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding-top: 1px; }
+  .f-body { min-width: 0; }
+  .f-label { font-size: 12.5px; font-weight: 700; }
+  .f-value { font-size: 12px; color: var(--ink-2); word-break: break-word; font-family: var(--mono); }
+  .f-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .empty-note { font-size: 12.3px; color: var(--muted); padding: 10px 2px; }
+
+  /* ---------- Forms ---------- */
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .field:last-child { margin-bottom: 0; }
+  .field > label, .field-label { font-size: 11.5px; font-weight: 700; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .field-val { font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  select, input[type="text"], input[type="number"] { width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-size: 13px; }
+  select:hover, input[type="text"]:hover { border-color: #CFC8BA; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  input[type="color"] { width: 46px; height: 32px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .inline { display: flex; align-items: center; gap: 10px; }
+  .check { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--ink-2); }
+  .check input { margin-top: 2px; accent-color: var(--accent); flex: none; width: 16px; height: 16px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .seg button { appearance: none; border: 0; background: #fff; padding: 8px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-dark); box-shadow: inset 0 0 0 1px var(--accent-line); }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-row > .btn { flex: 1 1 auto; }
+
+  /* ---------- Stage ---------- */
+  .stage-wrap { padding: 16px; }
+  .stage { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background-color: #EDE9E1; background-image: linear-gradient(45deg, #E2DCD1 25%, transparent 25%), linear-gradient(-45deg, #E2DCD1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #E2DCD1 75%), linear-gradient(-45deg, transparent 75%, #E2DCD1 75%); background-size: 18px 18px; background-position: 0 0, 0 9px, 9px -9px, -9px 0; display: grid; place-items: center; min-height: 320px; padding: 12px; }
+  .stage canvas { max-width: 100%; max-height: 62vh; height: auto; width: auto; display: block; box-shadow: 0 4px 18px rgba(15, 23, 42, .16); cursor: crosshair; touch-action: none; }
+  .stage.is-pointer canvas { cursor: default; }
+  .stage-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 10px; }
+  .stage-empty svg { width: 40px; height: 40px; display: block; margin: 0 auto 10px; color: #B9AF9C; }
+  .drag-rect { position: absolute; border: 2px dashed #047857; background: rgba(4, 120, 87, .14); pointer-events: none; border-radius: 2px; display: none; }
+  .stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 0 0 12px; }
+  .stage-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .stage-meta { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* ---------- PDF ---------- */
+  .pdf-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 18px; align-items: start; }
+  table.info { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.info th, table.info td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+  table.info th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 800; width: 122px; white-space: nowrap; }
+  table.info td { font-family: var(--mono); word-break: break-word; }
+  table.info td.empty { font-family: var(--font); color: var(--muted); }
+  .flag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .flag { display: grid; grid-template-columns: 104px 1fr; gap: 9px; font-size: 12.3px; padding: 7px 9px; border: 1px solid var(--line-2); border-radius: 8px; }
+  .flag code { font-weight: 700; color: var(--ink); }
+  .flag span { color: var(--muted); }
+  .flag.present { background: var(--warn-bg); border-color: var(--warn-line); }
+  .flag.present code { color: var(--warn); }
+  .flag.present span { color: #7C4A0A; }
+  .callout { border-radius: 11px; padding: 11px 13px; font-size: 12.3px; line-height: 1.55; border: 1px solid; }
+  .callout strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+  .callout-limit { background: var(--warn-bg); border-color: var(--warn-line); color: #78350F; }
+  .callout-info { background: #F1F5F9; border-color: #E2E8F0; color: var(--ink-2); }
+  .callout-ok { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-dark); }
+  .result-box { margin-top: 10px; }
+
+  /* ---------- Banner ---------- */
+  .banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); gap: 10px; margin: 0 0 20px; padding: 12px 14px; background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: var(--radius); }
+  .banner-item { display: flex; gap: 9px; align-items: flex-start; color: var(--accent-dark); }
+  .banner-item svg { flex: none; margin-top: 2px; }
+  .banner-item strong { display: block; font-size: 12.5px; color: #064E3B; }
+  .banner-item span { display: block; font-size: 11.6px; color: #0B5C46; line-height: 1.45; }
+  .banner-item code { background: rgba(255, 255, 255, .7); border: 1px solid var(--accent-line); border-radius: 4px; padding: 0 3px; }
+  .right-sub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 14px; }
+  @media (max-width: 720px) { .right-sub { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---------- Footer ---------- */
+  .foot { border-top: 1px solid var(--line); background: #F6F2EA; }
+  .foot-in { max-width: 1320px; margin: 0 auto; padding: 20px; display: flex; gap: 18px; justify-content: space-between; flex-wrap: wrap; font-size: 11.8px; color: var(--muted); }
+  .foot-in a { color: var(--accent-dark); }
+  .foot p { margin: 0 0 5px; max-width: 74ch; }
+
+  /* ---------- Toast ---------- */
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 14px); background: #0F172A; color: #F1F5F9; padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 650; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; z-index: 90; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); max-width: 92vw; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .pdf-grid { grid-template-columns: minmax(0, 1fr); }
+    .stage canvas { max-height: 52vh; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 13px 40px; }
+    .topbar-in { padding: 9px 13px; gap: 10px; }
+    .brand-sub { display: none; }
+    .tabbar { padding: 0 13px; }
+    .tab { padding: 12px 9px 10px; font-size: 12.6px; }
+    .card-b { padding: 12px; }
+    .stage-wrap { padding: 11px; }
+    .queue { max-height: 220px; }
+    .finding { grid-template-columns: 62px 1fr; }
+    .flag { grid-template-columns: 84px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+  }
+  @media print {
+    .topbar, .tabbar, .foot, .toast { display: none !important; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6l7.4 2.8v6.9c0 4.6-3.1 8.5-7.4 9.7-4.3-1.2-7.4-5.1-7.4-9.7V5.4z" fill="#047857"/><path d="M8.6 11.9l2.6 2.6 4.6-4.9" stroke="#FAF8F4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-txt">
+        <span class="brand-name" id="brandName">Privacy Toolkit</span>
+        <span class="brand-sub">Image &amp; PDF metadata, handled locally</span>
+      </span>
+    </div>
+    <div class="topbar-right">
+      <span class="chip"><i aria-hidden="true"></i> 100% offline · zero upload</span>
+      <a class="btn btn-cta" id="btnBuy" href="#" rel="noopener">Get full version · <span data-price-early>$12</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="tabbar" role="tablist" aria-label="Tool sections">
+  <button class="tab" id="tabImages" role="tab" aria-selected="true" aria-controls="panelImages" tabindex="0">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="10" r="1.6" fill="currentColor"/><path d="M4.5 17.5l4.8-4.4 3.4 3 2.6-2.3 4.2 3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Image inspector <span class="tab-badge">JPEG · PNG · WebP</span>
+  </button>
+  <button class="tab" id="tabPdf" role="tab" aria-selected="false" aria-controls="panelPdf" tabindex="-1">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h7.5L19 9v11.5H6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 3.5V9h5.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 13h6M9 16.5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    PDF audit &amp; cleanup
+  </button>
+</div>
+
+<main class="wrap">
+  <noscript>
+    <div class="callout callout-limit" style="margin-bottom:16px">
+      <strong>JavaScript is needed here</strong>
+      Every step — reading the file bytes, masking, auditing and exporting — happens inside this tab with JavaScript. Nothing is uploaded either way. Enable JavaScript to use the tool.
+    </div>
+  </noscript>
+  <div class="intro">
+    <div>
+      <h1>See what a file carries before you send it.</h1>
+      <p>Phone models, GPS, author names, software trails, scripts and link annotations hide inside ordinary images and PDFs. Drop a file below to read its metadata, cover what should not be seen, and save a clean copy — all inside this tab.</p>
+    </div>
+    <div class="intro-meta">
+      <span>Files processed: <strong id="statsCount">0</strong></span>
+      <span>Bytes uploaded: <strong>0</strong></span>
+      <span>Build <span id="appVersion">1.0.0</span></span>
+    </div>
+  </div>
+
+  <div class="banner" role="note">
+    <div class="banner-item">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5a8 8 0 1 1 2.6 5.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.4 4.6v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><strong>100% offline</strong><span>No server, no account, no install.</span></div>
+    </div>
+    <div class="banner-item">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2l7 2.7v6.3c0 4.4-2.9 8-7 9.2-4.1-1.2-7-4.8-7-9.2V5.9z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15.8V9.6M12 9.6l-2.2 2.2M12 9.6l2.2 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 12 12.6)"/></svg>
+      <div><strong>Zero upload</strong><span>Your files are read with the File API and never leave the device.</span></div>
+    </div>
+    <div class="banner-item">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="4" width="18.4" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M2.8 8.6h18.4M7 20.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <div><strong>Verify in DevTools</strong><span>Open <code>Network</code>, drop a file, watch it stay empty.</span></div>
+    </div>
+  </div>
+
+  <!-- ============================ IMAGES ============================ -->
+  <section id="panelImages" role="tabpanel" aria-labelledby="tabImages">
+    <div class="layout">
+      <div class="col col-left">
+        <div class="card">
+          <div class="card-h"><h2><span class="num">1</span> Add images</h2><span class="badge badge-neutral">batch</span></div>
+          <div class="card-b">
+            <div class="drop" id="imgDrop" role="button" tabindex="0" aria-label="Add JPEG, PNG or WebP images from this device">
+              <svg class="drop-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16.5V5.8M12 5.8L8 9.8M12 5.8l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15v3.2A2.3 2.3 0 0 0 6.8 20.5h10.4a2.3 2.3 0 0 0 2.3-2.3V15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              <div class="drop-title">Drop images here, or click to browse</div>
+              <div class="drop-sub">JPEG · PNG · WebP — nothing is sent anywhere</div>
+              <input type="file" id="imgInput" class="vh" aria-label="Choose image files from this device" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
+            </div>
+            <div class="btn-row" style="margin-top:10px">
+              <button class="btn btn-ghost btn-sm" id="btnSample" type="button">Load sample image</button>
+              <button class="btn btn-ghost btn-sm" id="btnClearQueue" type="button">Clear queue</button>
+            </div>
+            <ul class="queue" id="imgQueue" aria-label="Image queue" style="margin-top:10px"></ul>
+            <p class="hint">The sample is a picture drawn by this page on the fly. It is labelled <strong>“Sample Synthetic Image”</strong> and has no metadata at all, so the inspector will report zero findings — that is the honest result, not a missing feature.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2><span class="num">2</span> Before — what is inside</h2><span id="riskBadge" class="badge badge-neutral">no file</span></div>
+          <div class="card-b">
+            <dl class="stat-row" id="imgStats">
+              <div class="stat"><dt>Format</dt><dd id="stFormat">—</dd></div>
+              <div class="stat"><dt>Pixels</dt><dd id="stDims">—</dd></div>
+              <div class="stat"><dt>Size</dt><dd id="stSize">—</dd></div>
+              <div class="stat"><dt>Findings</dt><dd id="stFindings">—</dd></div>
+            </dl>
+            <div style="height:10px"></div>
+            <ul class="findings" id="findingsList" aria-live="polite"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col col-right">
+        <div class="card">
+          <div class="card-h">
+            <h2><span class="num">3</span> Mask &amp; redact</h2>
+            <div class="seg" role="group" aria-label="Canvas tool">
+              <button type="button" id="toolRect" aria-pressed="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.6" stroke="currentColor" stroke-width="1.9" stroke-dasharray="3.4 2.6"/></svg>
+                Redact
+              </button>
+              <button type="button" id="toolPointer" aria-pressed="false">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.6l12 6.8-5.1 1.4L10 18z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                Inspect only
+              </button>
+            </div>
+          </div>
+          <div class="card-b stage-wrap">
+            <div class="stage-bar">
+              <div class="stage-tools">
+                <button class="btn btn-ghost btn-sm" id="btnUndo" type="button" disabled>Undo</button>
+                <button class="btn btn-ghost btn-sm" id="btnRedo" type="button" disabled>Redo</button>
+                <button class="btn btn-ghost btn-sm" id="btnResetEdits" type="button" disabled>Reset edits</button>
+              </div>
+              <div class="stage-meta" id="stageMeta">No image loaded</div>
+            </div>
+            <div class="stage" id="stage">
+              <div class="stage-empty" id="stageEmpty">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><path d="M4.5 17.5l4.8-4.4 3.4 3 2.6-2.3 4.2 3.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Select an image from the queue, then drag a box over anything private.
+              </div>
+              <canvas id="editorCanvas" aria-label="Image editing canvas" hidden></canvas>
+              <div class="drag-rect" id="dragRect" aria-hidden="true"></div>
+            </div>
+            <p class="hint">Drag a box on the image to add a redaction. <strong>Redact</strong> mode draws boxes; <strong>Inspect only</strong> mode leaves the picture untouched so you can zoom in and read it. Boxes stay editable through Undo/Redo (up to 30 steps) until you reset.</p>
+          </div>
+        </div>
+
+        <div class="right-sub">
+          <div class="card">
+            <div class="card-h"><h2>Mask style</h2></div>
+            <div class="card-b">
+              <div class="field">
+                <label for="maskMode">Effect</label>
+                <select id="maskMode">
+                  <option value="solid">Solid box (opaque)</option>
+                  <option value="pixelate">Pixelate (mosaic)</option>
+                  <option value="blur">Light blur</option>
+                </select>
+              </div>
+              <div class="field" id="maskColorField" hidden>
+                <label for="maskColor">Box colour</label>
+                <div class="inline">
+                  <input type="color" id="maskColor" value="#000000">
+                  <span class="hint" style="margin:0">Black by default. Any colour works — only the pixels under the box change.</span>
+                </div>
+              </div>
+              <div class="field" id="maskStrengthField" hidden>
+                <label for="maskStrength">Strength <span class="field-val" id="maskStrengthVal">12</span></label>
+                <input type="range" id="maskStrength" min="2" max="40" step="1" value="12">
+              </div>
+              <p class="hint">Pixelate and blur are applied to the exported pixels, so they survive re-saving. Raise the strength until the text underneath is genuinely unreadable.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><h2>Watermark</h2><span class="badge badge-neutral" id="wmState">off</span></div>
+            <div class="card-b">
+              <label class="check" for="wmEnable"><input type="checkbox" id="wmEnable"> Add a diagonal watermark</label>
+              <div style="height:10px"></div>
+              <div id="wmFields" hidden>
+                <div class="field">
+                  <label for="wmText">Text</label>
+                  <input type="text" id="wmText" value="FOR VERIFICATION ONLY" maxlength="48" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="wmOpacity">Opacity <span class="field-val" id="wmOpacityVal">18%</span></label>
+                  <input type="range" id="wmOpacity" min="4" max="80" step="1" value="18">
+                </div>
+                <div class="field">
+                  <label for="wmAngle">Angle <span class="field-val" id="wmAngleVal">-28°</span></label>
+                  <input type="range" id="wmAngle" min="-60" max="60" step="1" value="-28">
+                </div>
+                <div class="field">
+                  <label for="wmSize">Size <span class="field-val" id="wmSizeVal">5.0%</span></label>
+                  <input type="range" id="wmSize" min="20" max="200" step="1" value="50">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2><span class="num">4</span> Clean export</h2><span class="badge badge-neutral" id="exportState">idle</span></div>
+          <div class="card-b">
+            <div class="right-sub" style="gap:14px">
+              <div>
+                <div class="field">
+                  <label for="exportFormat">Save as</label>
+                  <select id="exportFormat">
+                    <option value="image/jpeg">JPEG</option>
+                    <option value="image/png">PNG</option>
+                    <option value="image/webp">WebP</option>
+                  </select>
+                </div>
+                <div class="field" id="qualityField">
+                  <label for="exportQuality">Quality <span class="field-val" id="exportQualityVal">0.92</span></label>
+                  <input type="range" id="exportQuality" min="0.5" max="1" step="0.01" value="0.92">
+                </div>
+                <div class="field">
+                  <label for="exportName">File name</label>
+                  <input type="text" id="exportName" value="image" maxlength="60" autocomplete="off" spellcheck="false">
+                </div>
+                <label class="check" for="stripOnly" style="margin-top:4px"><input type="checkbox" id="stripOnly"> Strip metadata without re-encoding (keeps original pixels, JPEG/PNG/WebP) <em>(full version)</em></label>
+              </div>
+              <div>
+                <div class="callout callout-info">
+                  <strong>Why the badge matters</strong>
+                  Re-encoding through a canvas writes fresh pixels and leaves every metadata block behind. After saving, the toolbox re-reads its own output bytes and reports what is still inside — including the case where a browser adds a colour profile back.
+                </div>
+                <p class="hint" id="exportHint">A canvas re-encode removes EXIF, XMP, IPTC, comments and text chunks. Colour profiles are dropped too unless the browser re-inserts one.</p>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:12px">
+              <button class="btn btn-primary" id="btnExport" type="button" disabled>Save clean image</button>
+              <button class="btn btn-ghost" id="btnExportAll" type="button" disabled>Save all in queue</button>
+              <button class="btn btn-ghost" id="btnRescan" type="button" disabled>Re-scan output</button>
+            </div>
+            <div class="result-box" id="afterBox" hidden>
+              <div class="inline" style="justify-content:space-between">
+                <strong style="font-size:12.5px">After — output bytes</strong>
+                <span id="afterBadge" class="badge badge-ok">0 findings</span>
+              </div>
+              <ul class="findings" id="afterList" style="margin-top:8px"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PDF ============================== -->
+  <section id="panelPdf" role="tabpanel" aria-labelledby="tabPdf" hidden>
+    <div class="pdf-grid">
+      <div class="col">
+        <div class="card">
+          <div class="card-h"><h2><span class="num">1</span> Add a PDF</h2><span class="badge badge-neutral">stays local</span></div>
+          <div class="card-b">
+            <div class="drop" id="pdfDrop" role="button" tabindex="0" aria-label="Add a PDF file from this device">
+              <svg class="drop-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.5h7L19 9.2V20a.5.5 0 0 1-.5.5h-12A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M13.2 3.6V9.4H19" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+              <div class="drop-title">Drop a PDF, or click to browse</div>
+              <div class="drop-sub">Read in memory as bytes — no preview upload, no conversion service</div>
+              <input type="file" id="pdfInput" class="vh" aria-label="Choose a PDF file from this device" accept="application/pdf,.pdf">
+            </div>
+            <dl class="stat-row" style="margin-top:12px">
+              <div class="stat"><dt>File</dt><dd id="pdfName" style="font-size:12.5px;word-break:break-all">—</dd></div>
+              <div class="stat"><dt>Size</dt><dd id="pdfSize">—</dd></div>
+              <div class="stat"><dt>Pages</dt><dd id="pdfPages">—</dd></div>
+              <div class="stat"><dt>Version</dt><dd id="pdfVersion">—</dd></div>
+            </dl>
+            <p class="hint">Page count is an estimate taken from the page objects in the file; it matches ordinary PDFs, and can differ on heavily optimised or linearised ones.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2><span class="num">2</span> Audit report</h2><span id="pdfRisk" class="badge badge-neutral">no file</span></div>
+          <div class="card-b">
+            <h3 style="font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:7px">Document info dictionary</h3>
+            <table class="info">
+              <caption class="vh">Fields found in the PDF info dictionary</caption>
+              <tbody id="pdfInfoTable">
+                <tr><td class="empty" colspan="2">Load a PDF to read its author fields.</td></tr>
+              </tbody>
+            </table>
+            <h3 style="font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:16px 0 7px">XMP metadata stream</h3>
+            <div id="pdfXmp"><p class="empty-note">Not checked yet.</p></div>
+            <h3 style="font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:16px 0 7px">Risk flags</h3>
+            <ul class="flag-list" id="pdfFlags"><li class="empty-note">Not checked yet.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <div class="card-h"><h2><span class="num">3</span> Safe same-length cleanup</h2></div>
+          <div class="card-b">
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <label class="check" for="chkScrubXmp"><input type="checkbox" id="chkScrubXmp" checked> Blank the XMP metadata packet</label>
+              <label class="check" for="chkScrubInfo"><input type="checkbox" id="chkScrubInfo" checked> Blank the author fields in the info dictionary</label>
+            </div>
+            <div class="btn-row" style="margin-top:12px">
+              <button class="btn btn-primary" id="btnScrub" type="button" disabled>Save cleaned PDF</button>
+            </div>
+            <div class="result-box" id="scrubBox" hidden>
+              <div class="inline" style="justify-content:space-between">
+                <strong style="font-size:12.5px">Cleanup result</strong>
+                <span id="scrubBadge" class="badge badge-ok">—</span>
+              </div>
+              <ul class="findings" id="scrubList" style="margin-top:8px"></ul>
+            </div>
+            <div class="callout callout-limit" style="margin-top:14px">
+              <strong>What this cleanup can and cannot do</strong>
+              Text is replaced by spaces of the exact same byte length, so every object offset, the cross-reference table and the page structure stay exactly where they were. Nothing is re-written, re-compressed or re-signed.
+              It does <strong>not</strong> redact visible body text, text inside compressed (<code>FlateDecode</code>) streams, encrypted files, embedded files, or metadata inside embedded images. Those need a different tool.
+            </div>
+            <p class="hint">If a PDF must lose its visible text too, the reliable local route is to print it to a new PDF with “save as image” / “flatten” enabled in the print dialog, or to screenshot the pages — that rebuilds the file as pixels instead of editable text.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h2><span class="num">4</span> Keep the report</h2></div>
+          <div class="card-b">
+            <p class="hint" style="margin-top:0">A plain record of what was found, useful for a client file or a before/after note. Both formats are generated in the tab and downloaded directly.</p>
+            <div class="btn-row" style="margin-top:10px">
+              <button class="btn btn-ghost" id="btnReportJson" type="button" disabled>Download .json</button>
+              <button class="btn btn-ghost" id="btnReportTxt" type="button" disabled>Download .txt</button>
+            </div>
+            <div class="callout callout-info" style="margin-top:14px">
+              <strong>Reading the flags</strong>
+              <code>/JavaScript</code>, <code>/JS</code>, <code>/OpenAction</code> and <code>/AA</code> mean the file can run script when opened. <code>/URI</code> means it carries clickable links, <code>/AcroForm</code> means it has form fields, <code>/Encrypt</code> means it is encrypted. None of them are automatically malicious — they are simply things to know before forwarding.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p><strong>Honest scope:</strong> this page reads file bytes with the browser File API and Canvas. It does not prove a file is anonymous, and it is not a legal, medical or security certification. Always open the saved copy and check the result yourself before sending it on.</p>
+      <p>No network calls, no cookies, no analytics. Opening DevTools → Network and dropping a file is the fastest way to confirm that for yourself.</p>
+      <p id="editionNote"><strong>Free preview:</strong> exported images carry a diagonal "FREE PREVIEW" watermark, the queue holds up to 2 images at once, and the lossless strip-only option is part of the full version. The full version ($12, regular $19) removes the watermark, lifts the queue limit and adds lossless stripping. PDF audit, same-length cleanup and reports are fully available here.</p>
+    </div>
+    <div>
+      <p><a id="tipLink" href="#" rel="noopener">Buy the author a $3 coffee</a></p>
+      <p>Build <span id="appVersionFoot">1.0.0</span> · <span id="brandFoot">LocalPDF Studio</span> · J. Lee | Strategist</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="vh" id="srStatus" role="status" aria-live="polite"></div>
+<script>
+  /* ============================================================
+     APP CONFIG - the only place you edit before publishing.
+     1) gumroadUrl  : your checkout link for the full toolkit.
+     2) tipUrl      : optional "buy me a coffee" link (can be empty).
+     3) prices      : shown in the header and in the footer.
+     4) brandName   : your product name, used in the header and footer.
+     5) maxHistory  : redaction undo depth (default 30).
+     If a URL still contains REPLACE-WITH, the page shows an inline
+     note instead of sending anyone to a dead checkout page.
+     ============================================================ */
+  window.APP_CONFIG = {
+    version: "1.0.0",
+    brandName: "LocalPDF Studio",
+    earlyBirdPrice: "$12",
+    regularPrice: "$19",
+    payhipUrl: "https://payhip.com/b/apgU8",
+    gumroadUrl: "https://jleedigitalstudio.gumroad.com/l/local-pdf-privacy",
+    tipUrl: "https://wldns8547-sudo.github.io/jlee-strategist/tip-jar/",
+    tipAmount: "$3",
+    watermarkDefault: "FOR VERIFICATION ONLY",
+    maxHistory: 30,
+    previewBuild: true
+  };
+</script>
+<script>
+/* ============================================================================
+   CORE - pure functions, no DOM. Everything below runs identically in a
+   browser tab and in Node, which is what makes it testable outside the page.
+   Exposed as window.PrivacyCore.
+   ============================================================================ */
+(function (root) {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  /* ------------------------------------------------------------------ bytes */
+  function toLatin1(bytes) {
+    var out = '', chunk = 0x4000, i;
+    for (i = 0; i < bytes.length; i += chunk) {
+      var part = bytes.subarray ? bytes.subarray(i, i + chunk) : Array.prototype.slice.call(bytes, i, i + chunk);
+      out += String.fromCharCode.apply(null, part);
+    }
+    return out;
+  }
+  function u16be(b, o) { return (b[o] << 8) | b[o + 1]; }
+  function u32be(b, o) { return b[o] * 16777216 + b[o + 1] * 65536 + b[o + 2] * 256 + b[o + 3]; }
+  function u16le(b, o) { return b[o] | (b[o + 1] << 8); }
+  function u32le(b, o) { return b[o] + b[o + 1] * 256 + b[o + 2] * 65536 + b[o + 3] * 16777216; }
+  function startsWithAscii(b, o, s) {
+    if (o + s.length > b.length) return false;
+    for (var i = 0; i < s.length; i++) if (b[o + i] !== s.charCodeAt(i)) return false;
+    return true;
+  }
+  function decodeUtf8(b, start, end) {
+    var out = '', i = start;
+    while (i < end) {
+      var c = b[i++];
+      if (c < 0x80) { out += String.fromCharCode(c); }
+      else if (c >= 0xC0 && c < 0xE0 && i < end) { out += String.fromCharCode(((c & 0x1F) << 6) | (b[i++] & 0x3F)); }
+      else if (c >= 0xE0 && c < 0xF0 && i + 1 < end) {
+        var c2 = b[i++], c3 = b[i++];
+        out += String.fromCharCode(((c & 0x0F) << 12) | ((c2 & 0x3F) << 6) | (c3 & 0x3F));
+      } else if (c >= 0xF0 && i + 2 < end) {
+        var d2 = b[i++], d3 = b[i++], d4 = b[i++];
+        var cp = ((c & 0x07) << 18) | ((d2 & 0x3F) << 12) | ((d3 & 0x3F) << 6) | (d4 & 0x3F);
+        if (cp > 0xFFFF) {
+          cp -= 0x10000;
+          out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF));
+        } else out += String.fromCharCode(cp);
+      } else { out += String.fromCharCode(c === 0 ? 32 : c); }
+    }
+    return out;
+  }
+  function cleanText(s) {
+    return String(s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function formatBytes(n) {
+    if (!isFinite(n) || n < 0) return '0 B';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + ' KB';
+    return (n / (1024 * 1024)).toFixed(n < 10 * 1024 * 1024 ? 1 : 0) + ' MB';
+  }
+  var RISK_ORDER = { none: 0, low: 1, med: 2, high: 3 };
+  function worstRisk(findings) {
+    var w = 'none';
+    for (var i = 0; i < findings.length; i++) {
+      if ((RISK_ORDER[findings[i].risk] || 0) > (RISK_ORDER[w] || 0)) w = findings[i].risk;
+    }
+    return w;
+  }
+  function finding(group, label, value, risk, note) {
+    return { group: group, label: label, value: value == null ? '' : String(value), risk: risk || 'low', note: note || '' };
+  }
+
+  /* ------------------------------------------------------------- detection */
+  function detectFormat(b) {
+    if (!b || b.length < 4) return null;
+    if (b[0] === 0xFF && b[1] === 0xD8) return 'jpeg';
+    if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) return 'png';
+    if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b.length > 12 &&
+        b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return 'webp';
+    if (startsWithAscii(b, 0, '%PDF')) return 'pdf';
+    var head = '';
+    for (var i = 0; i < Math.min(64, b.length); i++) head += String.fromCharCode(b[i]);
+    if (head.indexOf('%PDF-') > 0) return 'pdf';
+    return null;
+  }
+
+  /* ---------------------------------------------------------- EXIF / TIFF */
+  var EXIF_TAGS = {
+    0x010E: { name: 'Image description', group: 'EXIF', risk: 'med' },
+    0x010F: { name: 'Camera make', group: 'EXIF', risk: 'med' },
+    0x0110: { name: 'Camera model', group: 'EXIF', risk: 'med' },
+    0x0112: { name: 'Orientation', group: 'EXIF', risk: 'low' },
+    0x011A: { name: 'X resolution', group: 'EXIF', risk: 'low' },
+    0x011B: { name: 'Y resolution', group: 'EXIF', risk: 'low' },
+    0x0131: { name: 'Software', group: 'EXIF', risk: 'med' },
+    0x0132: { name: 'Date and time', group: 'EXIF', risk: 'med' },
+    0x013B: { name: 'Artist', group: 'EXIF', risk: 'high' },
+    0x8298: { name: 'Copyright', group: 'EXIF', risk: 'med' },
+    0x9003: { name: 'Date original', group: 'EXIF', risk: 'med' },
+    0x9004: { name: 'Date digitised', group: 'EXIF', risk: 'med' },
+    0x9286: { name: 'User comment', group: 'EXIF', risk: 'high' },
+    0x9C9B: { name: 'Windows title', group: 'EXIF', risk: 'med' },
+    0x9C9D: { name: 'Windows author', group: 'EXIF', risk: 'high' },
+    0x9C9E: { name: 'Windows subject', group: 'EXIF', risk: 'med' },
+    0x9C9F: { name: 'Windows comment', group: 'EXIF', risk: 'med' },
+    0xA430: { name: 'Camera owner', group: 'EXIF', risk: 'high' },
+    0xA431: { name: 'Body serial number', group: 'EXIF', risk: 'high' }
+  };
+  var GPS_TAGS = {
+    0x0000: 'GPS version', 0x0001: 'Latitude ref', 0x0002: 'Latitude', 0x0003: 'Longitude ref',
+    0x0004: 'Longitude', 0x0005: 'Altitude ref', 0x0006: 'Altitude', 0x0007: 'Time stamp',
+    0x0012: 'Map datum', 0x001D: 'Date stamp'
+  };
+
+  function parseTiff(bytes, start, end) {
+    if (start < 0 || end > bytes.length || end - start < 8) return null;
+    var le = bytes[start] === 0x49 && bytes[start + 1] === 0x49;
+    var be = bytes[start] === 0x4D && bytes[start + 1] === 0x4D;
+    if (!le && !be) return null;
+    function u16(o) { return le ? (bytes[o] | (bytes[o + 1] << 8)) : ((bytes[o] << 8) | bytes[o + 1]); }
+    function u32(o) { return le ? (bytes[o] + bytes[o + 1] * 256 + bytes[o + 2] * 65536 + bytes[o + 3] * 16777216) : u32be(bytes, o); }
+    if (u16(start + 2) !== 42) return null;
+    var entries = [], gpsEntries = [], exifEntries = [], guard = 0;
+
+    function readIfd(offset) {
+      var list = [];
+      if (offset <= start || offset + 2 > end || guard++ > 8) return list;
+      var count = u16(offset);
+      if (count > 400) count = 400;
+      for (var i = 0; i < count; i++) {
+        var e = offset + 2 + i * 12;
+        if (e + 12 > end) break;
+        var tag = u16(e), type = u16(e + 2), cnt = u32(e + 4);
+        var size = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 6: 1, 7: 1, 8: 2, 9: 4, 10: 8, 11: 4, 12: 8 }[type] || 1;
+        var total = size * cnt;
+        var valueAt = total <= 4 ? e + 8 : start + u32(e + 8);
+        if (valueAt < start || valueAt > end) continue;
+        var value = null;
+        if (type === 2) {
+          var s = '';
+          for (var k = 0; k < Math.min(cnt, end - valueAt); k++) {
+            var ch = bytes[valueAt + k];
+            if (ch === 0) break;
+            s += String.fromCharCode(ch);
+          }
+          value = cleanText(s);
+        } else if (type === 3 && cnt === 1) { value = u16(valueAt); }
+        else if (type === 4 && cnt === 1) { value = u32(valueAt); }
+        else if (type === 5) {
+          var ratios = [];
+          for (var r = 0; r < Math.min(cnt, 8); r++) {
+            var o = valueAt + r * 8;
+            if (o + 8 > end) break;
+            var num = u32(o), den = u32(o + 4);
+            ratios.push({ num: num, den: den, v: den ? num / den : 0 });
+          }
+          value = ratios;
+        } else if (type === 7) { value = '(binary, ' + cnt + ' bytes)'; }
+        list.push({ tag: tag, type: type, count: cnt, value: value });
+      }
+      return list;
+    }
+
+    var ifd0 = start + u32(start + 4);
+    entries = readIfd(ifd0);
+    var exifPtr = null, gpsPtr = null;
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].tag === 0x8769 && typeof entries[i].value === 'number') exifPtr = entries[i].value;
+      if (entries[i].tag === 0x8825 && typeof entries[i].value === 'number') gpsPtr = entries[i].value;
+    }
+    if (exifPtr) exifEntries = readIfd(start + exifPtr);
+    if (gpsPtr) gpsEntries = readIfd(start + gpsPtr);
+    return { entries: entries, exif: exifEntries, gps: gpsEntries, endian: le ? 'little' : 'big' };
+  }
+
+  function exifFindings(tiff) {
+    var out = [];
+    if (!tiff) return out;
+    var seen = {};
+    function add(tag, val) {
+      var meta = EXIF_TAGS[tag];
+      if (!meta) return;
+      if (seen[tag]) return;
+      seen[tag] = 1;
+      var text = '';
+      if (val == null) text = '';
+      else if (Array.isArray(val)) text = val.map(function (r) { return r.v.toFixed(r.v < 10 ? 4 : 2).replace(/\.?0+$/, ''); }).join(' / ');
+      else text = String(val);
+      out.push(finding(meta.group, meta.name, text, meta.risk));
+    }
+    tiff.entries.forEach(function (e) { if (e.tag !== 0x8769 && e.tag !== 0x8825) add(e.tag, e.value); });
+    (tiff.exif || []).forEach(function (e) { add(e.tag, e.value); });
+    if (tiff.gps && tiff.gps.length) {
+      var g = {}, names = [];
+      tiff.gps.forEach(function (e) {
+        g[e.tag] = e.value;
+        var label = GPS_TAGS[e.tag];
+        if (label) names.push(label);
+      });
+      var lat = g[0x0002], lon = g[0x0004];
+      var coord = '';
+      if (Array.isArray(lat) && Array.isArray(lon) && lat.length >= 3 && lon.length >= 3) {
+        var la = lat[0].v + lat[1].v / 60 + lat[2].v / 3600;
+        var lo = lon[0].v + lon[1].v / 60 + lon[2].v / 3600;
+        coord = (g[0x0001] === 'S' ? -la : la).toFixed(6) + ', ' + (g[0x0003] === 'W' ? -lo : lo).toFixed(6);
+      }
+      out.push(finding('GPS', 'Location tags', coord || (names.length + ' GPS tags'), 'high',
+        'Where the picture was taken. Coordinates included when the file stores readable values.'));
+      if (g[0x0007]) {
+        var t = g[0x0007];
+        if (Array.isArray(t)) {
+          out.push(finding('GPS', 'GPS time', t.map(function (r) { return Math.round(r.v); }).join(':') + (g[0x001D] ? ' on ' + g[0x001D] : ''), 'med'));
+        }
+      }
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------- IPTC (APP13) */
+  var IPTC_LABELS = {
+    5: 'Object name', 25: 'Keywords', 55: 'Date created', 80: 'By-line', 85: 'By-line title',
+    90: 'City', 92: 'Sub-location', 95: 'Province or state', 101: 'Country', 105: 'Headline',
+    110: 'Credit', 115: 'Source', 116: 'Copyright notice', 120: 'Caption', 122: 'Writer'
+  };
+  function parseIptc(bytes, start, end) {
+    var out = [];
+    var i = start;
+    while (i < end - 16) {
+      if (bytes[i] === 0x38 && bytes[i + 1] === 0x42 && bytes[i + 2] === 0x49 && bytes[i + 3] === 0x4D) {
+        var id = u16be(bytes, i + 4);
+        var p = i + 6;
+        var nameLen = bytes[p];
+        p += 1 + nameLen;
+        if ((1 + nameLen) % 2 === 1) p += 1;
+        if (p + 4 > end) break;
+        var size = u32be(bytes, p);
+        var dataStart = p + 4;
+        var dataEnd = Math.min(dataStart + size, end);
+        if (id === 0x0404) {
+          var q = dataStart;
+          while (q + 5 <= dataEnd) {
+            if (bytes[q] !== 0x1C) { q++; continue; }
+            var record = bytes[q + 1], dataset = bytes[q + 2];
+            var dlen = u16be(bytes, q + 3);
+            var dStart = q + 5, dEnd = Math.min(dStart + dlen, dataEnd);
+            if (record === 2) {
+              var label = IPTC_LABELS[dataset];
+              if (label) {
+                var text = cleanText(decodeUtf8(bytes, dStart, dEnd));
+                if (text) out.push(finding('IPTC', label, text, dataset === 80 || dataset === 90 || dataset === 120 ? 'high' : 'med'));
+              }
+            }
+            q = dEnd;
+          }
+        }
+        i = dataEnd;
+      } else i++;
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ JPEG */
+  function parseJpeg(bytes) {
+    var res = { ok: true, format: 'jpeg', width: 0, height: 0, findings: [], notes: [], segments: [] };
+    var i = 2;
+    while (i < bytes.length - 1) {
+      if (bytes[i] !== 0xFF) { i++; continue; }
+      var marker = bytes[i + 1];
+      if (marker === 0xFF) { i++; continue; }
+      if (marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { i += 2; continue; }
+      if (marker === 0xD9) break;
+      if (marker === 0xDA) { res.notes.push('Pixel data begins after the start-of-scan marker.'); break; }
+      var len = u16be(bytes, i + 2);
+      if (!len || len < 2) break;
+      var ps = i + 4, pe = Math.min(i + 2 + len, bytes.length);
+      handleJpegSegment(bytes, marker, ps, pe, res);
+      i = i + 2 + len;
+    }
+    if (res.segments.indexOf('JFIF') === -1 && res.segments.indexOf('Exif') === -1 &&
+        res.segments.indexOf('XMP') === -1 && res.segments.indexOf('IPTC') === -1 && !res.findings.length) {
+      res.notes.push('No metadata segments were found in this JPEG.');
+    }
+    return res;
+  }
+  function handleJpegSegment(bytes, marker, ps, pe, res) {
+    if (marker === 0xE0) {
+      if (startsWithAscii(bytes, ps, 'JFIF\0')) { res.segments.push('JFIF'); return; }
+      res.segments.push('APP0');
+      return;
+    }
+    if (marker === 0xE1) {
+      if (startsWithAscii(bytes, ps, 'Exif\0\0')) {
+        res.segments.push('Exif');
+        var tiff = parseTiff(bytes, ps + 6, pe);
+        if (tiff) res.findings = res.findings.concat(exifFindings(tiff));
+        else res.notes.push('An Exif block is present but its header could not be read.');
+        return;
+      }
+      if (startsWithAscii(bytes, ps, 'http://ns.adobe.com/xap/1.0/\0')) {
+        res.segments.push('XMP');
+        var xmlStart = ps + 29, xmlEnd = pe;
+        var xml = toLatin1(bytes.subarray(xmlStart, xmlEnd));
+        var d = {};
+        [['xmp:CreatorTool', 'Tool'], ['pdf:Producer', 'Producer'], ['dc:creator', 'Creator'], ['dc:title', 'Title'], ['xmp:CreateDate', 'Created'], ['photoshop:City', 'City'], ['photoshop:Country', 'Country']].forEach(function (pair) {
+          var v = xmpField(xml, pair[0]);
+          if (v) d[pair[1]] = v;
+        });
+        var picked = Object.keys(d).map(function (k) { return k + ': ' + d[k]; });
+        res.findings.push(finding('XMP', 'XMP packet', picked.length ? picked.join(' | ') : (pe - ps) + ' bytes', 'med',
+          'Extensible metadata written by editors and some cameras. Often carries tool names and edit history.'));
+        return;
+      }
+      if (startsWithAscii(bytes, ps, 'http://ns.adobe.com/xmp/extension/\0')) {
+        res.segments.push('Extended XMP');
+        res.findings.push(finding('XMP', 'Extended XMP', (pe - ps) + ' bytes', 'med', 'A continuation packet for large XMP blocks.'));
+        return;
+      }
+      res.segments.push('APP1');
+      return;
+    }
+    if (marker === 0xE2) {
+      if (startsWithAscii(bytes, ps, 'ICC_PROFILE\0')) {
+        res.segments.push('ICC');
+        res.findings.push(finding('ICC', 'Colour profile', (pe - ps) + ' bytes', 'low',
+          'Not personal data, but some profiles name a device or software. A canvas re-encode drops it.'));
+      } else res.segments.push('APP2');
+      return;
+    }
+    if (marker === 0xED) {
+      res.segments.push('APP13');
+      if (startsWithAscii(bytes, ps, 'Photoshop 3.0\0')) {
+        res.segments.push('IPTC');
+        var iptc = parseIptc(bytes, ps, pe);
+        if (iptc.length) res.findings = res.findings.concat(iptc);
+        else res.findings.push(finding('IPTC', 'Photoshop resource block', (pe - ps) + ' bytes', 'low',
+          'Present, with no readable caption, by-line or location fields.'));
+      } else {
+        res.findings.push(finding('IPTC', 'APP13 segment', (pe - ps) + ' bytes', 'low'));
+      }
+      return;
+    }
+    if (marker === 0xEC) {
+      res.segments.push('APP12');
+      res.findings.push(finding('JPEG', 'APP12 block', (pe - ps) + ' bytes', 'low', 'A non-standard block, usually a Ducky tag or a save-for-web note.'));
+      return;
+    }
+    if (marker === 0xFE) {
+      res.segments.push('COM');
+      var text = cleanText(decodeUtf8(bytes, ps, pe));
+      res.findings.push(finding('Comment', 'JPEG comment', text || '(empty)', 'med',
+        'A free-text comment field. Whatever the software or a person wrote there is stored verbatim.'));
+      return;
+    }
+    if (marker >= 0xC0 && marker <= 0xCF && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC) {
+      if (pe - ps >= 5) { res.height = u16be(bytes, ps + 1); res.width = u16be(bytes, ps + 3); }
+      return;
+    }
+    if (marker >= 0xE3 && marker <= 0xEF) {
+      res.segments.push('APP' + (marker - 0xE0));
+      res.findings.push(finding('JPEG', 'APP' + (marker - 0xE0) + ' block', (pe - ps) + ' bytes', 'low'));
+    }
+  }
+
+  /* ------------------------------------------------------------------- PNG */
+  function parsePng(bytes) {
+    var res = { ok: true, format: 'png', width: 0, height: 0, findings: [], notes: [], segments: [] };
+    var i = 8;
+    while (i + 8 <= bytes.length) {
+      var len = u32be(bytes, i);
+      var type = '';
+      for (var k = 0; k < 4; k++) type += String.fromCharCode(bytes[i + 4 + k]);
+      var ds = i + 8, de = ds + len;
+      if (de > bytes.length) { res.notes.push('The file ends early, so the last chunk could not be read completely.'); break; }
+      res.segments.push(type);
+      if (type === 'IHDR' && len >= 8) { res.width = u32be(bytes, ds); res.height = u32be(bytes, ds + 4); }
+      else if (type === 'tEXt') {
+        var z = ds;
+        while (z < de && bytes[z] !== 0) z++;
+        var keyword = toLatin1(bytes.subarray(ds, z));
+        var text = cleanText(decodeUtf8(bytes, z + 1, de));
+        res.findings.push(finding('PNG', 'tEXt: ' + (keyword || 'unnamed'), text || '(empty)', 'high',
+          'Uncompressed text chunk. Common carriers of author, description and software notes.'));
+      } else if (type === 'zTXt') {
+        var z2 = ds;
+        while (z2 < de && bytes[z2] !== 0) z2++;
+        var kw2 = toLatin1(bytes.subarray(ds, z2));
+        res.findings.push(finding('PNG', 'zTXt: ' + (kw2 || 'unnamed'), 'compressed text, ' + Math.max(0, de - z2 - 2) + ' bytes', 'high',
+          'Compressed text chunk. Readable by most tools; dropped on re-encode.'));
+      } else if (type === 'iTXt') {
+        var z3 = ds;
+        while (z3 < de && bytes[z3] !== 0) z3++;
+        var kw3 = toLatin1(bytes.subarray(ds, z3));
+        var comp = bytes[z3 + 1] === 1;
+        var p3 = z3 + 3;
+        var lang = '';
+        while (p3 < de && bytes[p3] !== 0) { lang += String.fromCharCode(bytes[p3]); p3++; }
+        p3++;
+        var trans = '';
+        while (p3 < de && bytes[p3] !== 0) { trans += String.fromCharCode(bytes[p3]); p3++; }
+        p3++;
+        var itext = comp ? 'compressed text' : cleanText(decodeUtf8(bytes, p3, de));
+        res.findings.push(finding('PNG', 'iTXt: ' + (kw3 || 'unnamed'), (lang ? '[' + lang + '] ' : '') + (itext || '(empty)'), 'high',
+          'International text chunk, often an XMP copy.'));
+      } else if (type === 'eXIf') {
+        var tiff = parseTiff(bytes, ds, de);
+        if (tiff) {
+          var f = exifFindings(tiff);
+          res.findings = res.findings.concat(f);
+          if (!f.length) res.findings.push(finding('EXIF', 'eXIf chunk', (de - ds) + ' bytes', 'med', 'An Exif chunk without readable text tags.'));
+        } else {
+          res.findings.push(finding('EXIF', 'eXIf chunk', (de - ds) + ' bytes', 'med', 'An Exif chunk whose header could not be read.'));
+        }
+      } else if (type === 'tIME' && len >= 7) {
+        var year = u16be(bytes, ds), mo = bytes[ds + 2], da = bytes[ds + 3], hh = bytes[ds + 4], mi = bytes[ds + 5], ss = bytes[ds + 6];
+        res.findings.push(finding('PNG', 'tIME (last modified)', year + '-' + pad2(mo) + '-' + pad2(da) + ' ' + pad2(hh) + ':' + pad2(mi) + ':' + pad2(ss), 'med',
+          'When the file was last saved, in UTC.'));
+      } else if (type === 'iCCP') {
+        var z4 = ds;
+        while (z4 < de && bytes[z4] !== 0) z4++;
+        var profile = toLatin1(bytes.subarray(ds, z4));
+        res.findings.push(finding('ICC', 'Colour profile', profile || '(unnamed)', 'low', 'Not personal data; dropped on re-encode.'));
+      }
+      if (type === 'IEND') break;
+      i = de + 4;
+    }
+    return res;
+  }
+
+  /* ------------------------------------------------------------------ WebP */
+  function parseWebp(bytes) {
+    var res = { ok: true, format: 'webp', width: 0, height: 0, findings: [], notes: [], segments: [] };
+    var i = 12;
+    while (i + 8 <= bytes.length) {
+      var cc = '';
+      for (var k = 0; k < 4; k++) cc += String.fromCharCode(bytes[i + k]);
+      var len = u32le(bytes, i + 4);
+      var ds = i + 8, de = Math.min(ds + len, bytes.length);
+      res.segments.push(cc);
+      if (cc === 'VP8X' && len >= 10) {
+        res.width = (bytes[ds + 4] | (bytes[ds + 5] << 8) | (bytes[ds + 6] << 16)) + 1;
+        res.height = (bytes[ds + 7] | (bytes[ds + 8] << 8) | (bytes[ds + 9] << 16)) + 1;
+        var flags = bytes[ds];
+        res.flags = flags;
+        if (flags & 0x20) res.notes.push('An ICC colour profile is flagged in the file header.');
+        if (flags & 0x08) res.notes.push('Exif data is flagged in the file header.');
+        if (flags & 0x04) res.notes.push('XMP data is flagged in the file header.');
+      } else if (cc === 'VP8 ' && len >= 10) {
+        if (!res.width && bytes[ds + 3] === 0x9D && bytes[ds + 4] === 0x01 && bytes[ds + 5] === 0x2A) {
+          res.width = u16le(bytes, ds + 6) & 0x3FFF;
+          res.height = u16le(bytes, ds + 8) & 0x3FFF;
+        }
+      } else if (cc === 'VP8L' && len >= 5) {
+        if (bytes[ds] === 0x2F) {
+          var b0 = bytes[ds + 1], b1 = bytes[ds + 2], b2 = bytes[ds + 3], b3 = bytes[ds + 4];
+          var w = 1 + (((b1 & 0x3F) << 8) | b0);
+          var h = 1 + (((b3 & 0x0F) << 10) | (b2 << 2) | ((b1 & 0xC0) >> 6));
+          if (!res.width) { res.width = w; res.height = h; }
+        }
+      } else if (cc === 'EXIF') {
+        var tiffStart = ds;
+        if (startsWithAscii(bytes, ds, 'Exif\0\0')) tiffStart = ds + 6;
+        var tiff = parseTiff(bytes, tiffStart, de);
+        if (tiff) {
+          var f = exifFindings(tiff);
+          res.findings = res.findings.concat(f);
+          if (!f.length) res.findings.push(finding('EXIF', 'EXIF chunk', (de - ds) + ' bytes', 'med'));
+        } else {
+          res.findings.push(finding('EXIF', 'EXIF chunk', (de - ds) + ' bytes', 'med', 'Present, header not readable.'));
+        }
+      } else if (cc === 'XMP ') {
+        var xml = toLatin1(bytes.subarray(ds, de));
+        var tool = xmpField(xml, 'xmp:CreatorTool');
+        res.findings.push(finding('XMP', 'XMP packet', tool || ((de - ds) + ' bytes'), 'med',
+          'Text metadata chunk written by editors.'));
+      } else if (cc === 'ICCP') {
+        res.findings.push(finding('ICC', 'Colour profile', (de - ds) + ' bytes', 'low', 'Not personal data; dropped on re-encode.'));
+      }
+      i = ds + len + (len % 2);
+    }
+    return res;
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* Reads one XMP field, whether it is written as an element
+     (<xmp:CreatorTool>Lightroom</xmp:CreatorTool>) or as an attribute
+     (xmp:CreatorTool="Lightroom"). Both styles are common in the wild. */
+  function xmpField(xml, name) {
+    var esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var el = new RegExp('<' + esc + '\\b[^>]*>([\\s\\S]{0,300}?)<\\/' + esc + '>');
+    var m = el.exec(xml);
+    if (m) return cleanText(m[1].replace(/<[^>]+>/g, ' '));
+    var attr = new RegExp('(?:^|[\\s<])' + esc + '\\s*=\\s*"([^"]{0,300})"');
+    m = attr.exec(xml);
+    if (m) return cleanText(m[1]);
+    return '';
+  }
+
+  function parseImage(bytes) {
+    var fmt = detectFormat(bytes);
+    var res;
+    if (fmt === 'jpeg') res = parseJpeg(bytes);
+    else if (fmt === 'png') res = parsePng(bytes);
+    else if (fmt === 'webp') res = parseWebp(bytes);
+    else return { ok: false, format: fmt || 'unknown', findings: [], notes: ['This is not a JPEG, PNG or WebP file. The image inspector only reads those three formats.'], width: 0, height: 0, segments: [] };
+    res.bytes = bytes.length;
+    res.risk = worstRisk(res.findings);
+    res.count = res.findings.length;
+    return res;
+  }
+
+  /* -------------------------------------------------- metadata-only strip */
+  function stripImageMetadata(bytes) {
+    var fmt = detectFormat(bytes);
+    if (fmt === 'jpeg') return stripJpeg(bytes);
+    if (fmt === 'png') return stripPng(bytes);
+    if (fmt === 'webp') return stripWebp(bytes);
+    return { ok: false, format: fmt || 'unknown', bytes: bytes, removed: [], notes: ['Unsupported format.'] };
+  }
+  function stripJpeg(bytes) {
+    var out = [], removed = [], i = 2;
+    out.push(0xFF, 0xD8);
+    while (i < bytes.length - 1) {
+      if (bytes[i] !== 0xFF) { i++; continue; }
+      var marker = bytes[i + 1];
+      if (marker === 0xFF) { i++; continue; }
+      if (marker === 0xD8) { i += 2; continue; }
+      if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { out.push(bytes[i], bytes[i + 1]); i += 2; continue; }
+      if (marker === 0xD9) { out.push(0xFF, 0xD9); i += 2; break; }
+      var len = u16be(bytes, i + 2);
+      if (!len || len < 2) break;
+      var segEnd = i + 2 + len;
+      if (marker === 0xDA) {
+        for (var k = i; k < bytes.length; k++) out.push(bytes[k]);
+        i = bytes.length;
+        break;
+      }
+      var drop = (marker >= 0xE1 && marker <= 0xEF) || marker === 0xFE;
+      if (drop) removed.push(segmentLabel(bytes, marker, i + 4, Math.min(segEnd, bytes.length)));
+      else for (var j = i; j < segEnd && j < bytes.length; j++) out.push(bytes[j]);
+      i = segEnd;
+    }
+    return { ok: true, format: 'jpeg', bytes: new Uint8Array(out), removed: removed, notes: ['Start-of-image and gain tables are kept; every APPn block and comment is dropped byte-for-byte.'] };
+  }
+  function segmentLabel(bytes, marker, ps, pe) {
+    if (marker === 0xE1) {
+      if (startsWithAscii(bytes, ps, 'Exif\0\0')) return 'APP1 Exif';
+      if (startsWithAscii(bytes, ps, 'http://ns.adobe.com/xap/1.0/\0')) return 'APP1 XMP';
+      if (startsWithAscii(bytes, ps, 'http://ns.adobe.com/xmp/extension/\0')) return 'APP1 extended XMP';
+      return 'APP1';
+    }
+    if (marker === 0xE2) return startsWithAscii(bytes, ps, 'ICC_PROFILE\0') ? 'APP2 ICC profile' : 'APP2';
+    if (marker === 0xED) return 'APP13 (IPTC / Photoshop)';
+    if (marker === 0xFE) return 'COM comment';
+    if (marker === 0xEC) return 'APP12';
+    return 'APP' + (marker - 0xE0);
+  }
+  function stripPng(bytes) {
+    var kill = { tEXt: 1, zTXt: 1, iTXt: 1, eXIf: 1, tIME: 1, iCCP: 1 };
+    var out = [], removed = [], i = 8, k;
+    for (k = 0; k < 8; k++) out.push(bytes[k]);
+    while (i + 8 <= bytes.length) {
+      var len = u32be(bytes, i);
+      var type = '';
+      for (k = 0; k < 4; k++) type += String.fromCharCode(bytes[i + 4 + k]);
+      var end = i + 8 + len + 4;
+      if (end > bytes.length) end = bytes.length;
+      if (kill[type]) removed.push(type + ' chunk');
+      else for (var j = i; j < end; j++) out.push(bytes[j]);
+      if (type === 'IEND') break;
+      i = i + 8 + len + 4;
+    }
+    return { ok: true, format: 'png', bytes: new Uint8Array(out), removed: removed, notes: ['Text, Exif, colour-profile and time chunks are dropped. Image, palette, transparency and animation chunks are untouched.'] };
+  }
+  function stripWebp(bytes) {
+    var out = [], removed = [], chunks = [], i = 12, k;
+    for (k = 0; k < 12; k++) out.push(bytes[k]);
+    var flagsCleared = 0;
+    while (i + 8 <= bytes.length) {
+      var cc = '';
+      for (k = 0; k < 4; k++) cc += String.fromCharCode(bytes[i + k]);
+      var len = u32le(bytes, i + 4);
+      var ds = i + 8, de = Math.min(ds + len, bytes.length);
+      var pad = len % 2;
+      if (cc === 'EXIF' || cc === 'XMP ' || cc === 'ICCP') {
+        removed.push(cc.trim() + ' chunk');
+        if (cc === 'EXIF') flagsCleared |= 0x08;
+        if (cc === 'XMP ') flagsCleared |= 0x04;
+        if (cc === 'ICCP') flagsCleared |= 0x20;
+      } else {
+        chunks.push({ cc: cc, data: bytes.subarray(i, Math.min(de + pad, bytes.length)) });
+      }
+      i = ds + len + pad;
+    }
+    var total = 4;
+    chunks.forEach(function (c) { total += c.data.length; });
+    var header = [0x52, 0x49, 0x46, 0x46, total & 0xFF, (total >> 8) & 0xFF, (total >> 16) & 0xFF, (total >> 24) & 0xFF, 0x57, 0x45, 0x42, 0x50];
+    out = header;
+    chunks.forEach(function (c) {
+      var data = c.data;
+      if (c.cc === 'VP8X' && flagsCleared && data.length >= 9) {
+        data = new Uint8Array(data);
+        data[8] = data[8] & ~flagsCleared;
+      }
+      for (var j = 0; j < data.length; j++) out.push(data[j]);
+    });
+    return { ok: true, format: 'webp', bytes: new Uint8Array(out), removed: removed, notes: ['Exif, XMP and colour-profile chunks are dropped and the RIFF size and header flags are corrected.'] };
+  }
+
+  /* ------------------------------------------------------------------- PDF */
+  var PDF_INFO_KEYS = ['Title', 'Author', 'Subject', 'Keywords', 'Creator', 'Producer', 'CreationDate', 'ModDate'];
+  var PDF_FLAGS = [
+    { key: '/JavaScript', re: /\/JavaScript\b/g, label: 'JavaScript action', why: 'The document can run script when opened.' },
+    { key: '/JS', re: /\/JS(?![A-Za-z0-9])/g, label: 'Script string', why: 'A script body is attached to an action.' },
+    { key: '/OpenAction', re: /\/OpenAction\b/g, label: 'Open action', why: 'Something happens as soon as the file opens.' },
+    { key: '/AA', re: /\/AA\b/g, label: 'Additional action', why: 'Actions are bound to page or field events.' },
+    { key: '/URI', re: /\/URI\b/g, label: 'Link annotation', why: 'Clickable links, which can point anywhere.' },
+    { key: '/AcroForm', re: /\/AcroForm\b/g, label: 'Form fields', why: 'Typed answers may still be stored in the file.' },
+    { key: '/Encrypt', re: /\/Encrypt\b/g, label: 'Encryption', why: 'The file is encrypted; this reader cannot look inside encrypted streams.' },
+    { key: '/EmbeddedFile', re: /\/EmbeddedFile\b/g, label: 'Embedded file', why: 'Another file is carried inside the PDF.' },
+    { key: '/Launch', re: /\/Launch\b/g, label: 'Launch action', why: 'The document can ask the reader to open another program or file.' }
+  ];
+
+  function pdfInfoRange(s) {
+    var m = s.match(/\/Info\s+(\d+)\s+(\d+)\s+R/);
+    if (!m) return null;
+    var num = m[1], gen = m[2];
+    var re = new RegExp('(?:^|[\\r\\n\\s])(' + num + ')\\s+' + gen + '\\s+obj\\b', 'g');
+    var hit = re.exec(s);
+    if (!hit) return null;
+    var start = hit.index + (hit[0].length - hit[0].replace(/^[\r\n\s]/, '').length);
+    var end = s.indexOf('endobj', start);
+    if (end === -1) end = Math.min(s.length, start + 4000);
+    return { start: start, end: end, num: num, gen: gen };
+  }
+  function decodePdfString(raw) {
+    if (raw.charAt(0) === '<') {
+      var hex = raw.slice(1, -1).replace(/[^0-9A-Fa-f]/g, '');
+      if (hex.length % 2) hex += '0';
+      var out = '';
+      for (var i = 0; i < hex.length; i += 2) {
+        var c = parseInt(hex.substr(i, 2), 16);
+        out += c >= 32 && c < 127 ? String.fromCharCode(c) : '';
+      }
+      return out;
+    }
+    var s = raw.slice(1, -1), res = '';
+    for (var j = 0; j < s.length; j++) {
+      var ch = s.charAt(j);
+      if (ch !== '\\') { res += ch; continue; }
+      var nx = s.charAt(++j);
+      if (nx === 'n') res += '\n';
+      else if (nx === 'r') res += '\r';
+      else if (nx === 't') res += '\t';
+      else if (nx === '(' || nx === ')' || nx === '\\') res += nx;
+      else if (nx >= '0' && nx <= '7') {
+        var oct = nx;
+        for (var k = 0; k < 2 && s.charAt(j + 1) >= '0' && s.charAt(j + 1) <= '7'; k++) oct += s.charAt(++j);
+        res += String.fromCharCode(parseInt(oct, 8));
+      } else res += nx;
+    }
+    return res;
+  }
+  function parsePdfInfo(s, range) {
+    var fields = [], found = {};
+    if (!range) return fields;
+    var body = s.slice(range.start, range.end);
+    PDF_INFO_KEYS.forEach(function (key) {
+      var re = new RegExp('\\/' + key + '\\s*(\\((?:\\\\.|[^\\\\()])*\\)|<[0-9A-Fa-f\\s]*>)');
+      var m = body.match(re);
+      if (!m) return;
+      var value = cleanText(decodePdfString(m[1]));
+      found[key] = value;
+      fields.push({ key: key, value: value, raw: m[1], length: m[1].length });
+    });
+    return fields;
+  }
+  function parsePdf(bytes) {
+    var s = toLatin1(bytes);
+    var res = {
+      ok: true, format: 'pdf', bytes: bytes.length, version: '', pages: 0,
+      info: { fields: [], range: null }, xmp: { present: false, length: 0 }, enc: false,
+      flags: [], findings: [], notes: []
+    };
+    var vm = s.match(/%PDF-(\d+\.\d+)/);
+    res.version = vm ? vm[1] : 'unknown';
+    var range = pdfInfoRange(s);
+    res.info.range = range ? { num: range.num, gen: range.gen, length: range.end - range.start } : null;
+    res.info.fields = parsePdfInfo(s, range);
+    if (!range) res.notes.push('No /Info reference was found in the trailer. Author fields may be absent, stored inline, or inside an object stream.');
+    res.info.fields.forEach(function (f) {
+      res.findings.push(finding('Info', f.key, f.value || '(empty)', f.value ? 'high' : 'low'));
+    });
+    var xi = s.indexOf('<x:xmpmeta');
+    if (xi !== -1) {
+      var xe = s.indexOf('</x:xmpmeta>', xi);
+      var xEnd = xe === -1 ? -1 : xe + '</x:xmpmeta>'.length;
+      res.xmp.present = true;
+      res.xmp.length = xEnd === -1 ? 0 : xEnd - xi;
+      res.xmp.start = xi;
+      res.xmp.end = xEnd;
+      var packet = s.slice(xi, xEnd === -1 ? Math.min(s.length, xi + 20000) : xEnd);
+      var picked = [];
+      [['xmp:CreatorTool', 'Creator tool'], ['pdf:Producer', 'Producer'], ['dc:creator', 'Creator'], ['dc:title', 'Title'], ['xmp:CreateDate', 'Created']].forEach(function (pair) {
+        var v = xmpField(packet, pair[0]);
+        if (v) picked.push(pair[1] + ': ' + v);
+      });
+      res.findings.push(finding('XMP', 'XMP packet', picked.join(' | ') || (res.xmp.length + ' bytes'), 'med',
+        'A second metadata store, separate from the info dictionary. It survives most edits and often names the tools used.'));
+      res.xmp.fields = picked;
+    } else {
+      res.notes.push('No plain-text XMP packet was found. A compressed packet would not be visible to this reader.');
+    }
+    PDF_FLAGS.forEach(function (def) {
+      var matches = s.match(def.re);
+      var n = matches ? matches.length : 0;
+      res.flags.push({ key: def.key, label: def.label, why: def.why, count: n });
+      if (n > 0) res.findings.push(finding('Flag', def.label, n + ' occurrence' + (n === 1 ? '' : 's'), def.key === '/Encrypt' || def.key === '/JavaScript' || def.key === '/OpenAction' ? 'med' : 'low', def.why));
+      if (def.key === '/Encrypt' && n > 0) res.enc = true;
+    });
+    var pageRe = /\/Type\s*\/Page(?![A-Za-z])/g, pm, pages = 0;
+    while ((pm = pageRe.exec(s))) pages++;
+    res.pages = pages;
+    if (!pages) res.notes.push('No page objects were counted. Pages may live inside compressed object streams.');
+    res.risk = worstRisk(res.findings);
+    res.count = res.findings.length;
+    return res;
+  }
+
+  function scrubPdf(bytes, opts) {
+    opts = opts || {};
+    var doXmp = opts.xmp !== false, doInfo = opts.info !== false;
+    var s = toLatin1(bytes);
+    var out = new Uint8Array(bytes.length);
+    out.set(bytes);
+    var result = { bytes: out, sameLength: true, xmpMasked: false, infoMasked: [], hexMasked: [], notes: [] };
+    if (doXmp) {
+      var xi = s.indexOf('<x:xmpmeta');
+      if (xi !== -1) {
+        var xe = s.indexOf('</x:xmpmeta>', xi);
+        var end = xe === -1 ? s.length : xe + '</x:xmpmeta>'.length;
+        for (var i = xi; i < end; i++) out[i] = 0x20;
+        result.xmpMasked = true;
+        result.xmpLength = end - xi;
+      }
+    }
+    if (doInfo) {
+      var range = pdfInfoRange(s);
+      if (range) {
+        var body = s.slice(range.start, range.end);
+        PDF_INFO_KEYS.forEach(function (key) {
+          var re = new RegExp('\\/' + key + '\\s*(\\((?:\\\\.|[^\\\\()])*\\)|<[0-9A-Fa-f\\s]*>)');
+          var m = body.match(re);
+          if (!m) return;
+          var raw = m[1];
+          var at = range.start + m.index + m[0].length - raw.length;
+          if (raw.charAt(0) === '(') {
+            for (var p = at + 1; p < at + raw.length - 1; p++) {
+              if (s.charAt(p) === '\\') { p++; continue; }
+              out[p] = 0x20;
+            }
+            result.infoMasked.push(key);
+          } else {
+            for (var q = at + 1; q < at + raw.length - 1; q++) {
+              var ch = s.charAt(q);
+              if (/[0-9A-Fa-f]/.test(ch)) out[q] = 0x30;
+            }
+            result.hexMasked.push(key);
+          }
+        });
+      } else {
+        result.notes.push('No /Info object was found, so there were no author fields to blank.');
+      }
+    }
+    if (result.xmpMasked) result.notes.push('The XMP packet was replaced by spaces of the same length.');
+    if (result.infoMasked.length) result.notes.push('Info fields were replaced by spaces of the same length: ' + result.infoMasked.join(', ') + '.');
+    if (result.hexMasked.length) result.notes.push('Hex-encoded Info fields were replaced by zero digits of the same length: ' + result.hexMasked.join(', ') + '.');
+    if (!result.xmpMasked && !result.infoMasked.length && !result.hexMasked.length) result.notes.push('Nothing matched, so no byte was changed.');
+    return result;
+  }
+
+  function checkXref(bytes) {
+    var s = toLatin1(bytes);
+    var re = /startxref\s+(\d+)/g, m, last = null;
+    while ((m = re.exec(s))) last = m;
+    if (!last) return { style: 'none', ok: null, entries: [], bad: [], startxref: null };
+    var offset = parseInt(last[1], 10);
+    var head = s.substr(offset, 8);
+    var entries = [], bad = [];
+    if (head.indexOf('xref') === 0) {
+      var trailerAt = s.indexOf('trailer', offset);
+      var block = s.slice(offset + 4, trailerAt === -1 ? Math.min(s.length, offset + 20000) : trailerAt);
+      var lines = block.split(/\r?\n/);
+      var startNum = 0, idx = 0;
+      for (var li = 0; li < lines.length; li++) {
+        var line = lines[li].trim();
+        if (!line) continue;
+        var sub = line.match(/^(\d+)\s+(\d+)$/);
+        if (sub) { startNum = parseInt(sub[1], 10); idx = 0; continue; }
+        var entry = line.match(/^(\d{10})\s+(\d{5})\s+([nf])/);
+        if (entry) {
+          entries.push({ num: startNum + idx, offset: parseInt(entry[1], 10), type: entry[3] });
+          idx++;
+        }
+      }
+      entries.forEach(function (e) {
+        if (e.type !== 'n') return;
+        var at = s.substr(e.offset, 24);
+        if (!/^\s*\d+\s+\d+\s+obj/.test(at)) bad.push(e);
+      });
+      return { style: 'table', ok: bad.length === 0 && entries.length > 0, entries: entries, bad: bad, startxref: offset };
+    }
+    if (head.indexOf('obj') !== -1 || /\d+\s+\d+\s+obj/.test(s.substr(offset, 24))) {
+      return { style: 'stream', ok: null, entries: [], bad: [], startxref: offset };
+    }
+    return { style: 'unknown', ok: false, entries: [], bad: [], startxref: offset };
+  }
+
+  /* ------------------------------------------------------------- geometry */
+  function clampRect(r, w, h) {
+    if (!r || !(w > 0) || !(h > 0)) return { x: 0, y: 0, w: 1, h: 1 };
+    var x = Math.round(r.x), y = Math.round(r.y);
+    x = Math.max(0, Math.min(w - 1, x));
+    y = Math.max(0, Math.min(h - 1, y));
+    var ww = Math.round(r.w), hh = Math.round(r.h);
+    ww = Math.max(1, Math.min(w - x, ww));
+    hh = Math.max(1, Math.min(h - y, hh));
+    return { x: x, y: y, w: ww, h: hh };
+  }
+  function rectFromPoints(a, b) {
+    return { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) };
+  }
+
+  /* ---------------------------------------------------------- pixel effects */
+  function pixelateRegion(data, w, h, rect, block) {
+    var r = clampRect(rect, w, h);
+    var bs = Math.max(2, Math.round(block) || 2);
+    for (var by = r.y; by < r.y + r.h; by += bs) {
+      for (var bx = r.x; bx < r.x + r.w; bx += bs) {
+        var ex = Math.min(bx + bs, r.x + r.w), ey = Math.min(by + bs, r.y + r.h);
+        var sr = 0, sg = 0, sb = 0, sa = 0, n = 0, x, y, i;
+        for (y = by; y < ey; y++) {
+          for (x = bx; x < ex; x++) {
+            i = (y * w + x) * 4;
+            sr += data[i]; sg += data[i + 1]; sb += data[i + 2]; sa += data[i + 3]; n++;
+          }
+        }
+        if (!n) continue;
+        var ar = Math.round(sr / n), ag = Math.round(sg / n), ab = Math.round(sb / n), aa = Math.round(sa / n);
+        for (y = by; y < ey; y++) {
+          for (x = bx; x < ex; x++) {
+            i = (y * w + x) * 4;
+            data[i] = ar; data[i + 1] = ag; data[i + 2] = ab; data[i + 3] = aa;
+          }
+        }
+      }
+    }
+    return { x: r.x, y: r.y, w: r.w, h: r.h };
+  }
+  function boxPass(src, dst, rw, rh, rad, horizontal) {
+    var len = horizontal ? rw : rh, lines = horizontal ? rh : rw;
+    var pref = new Float64Array(len + 1);
+    for (var l = 0; l < lines; l++) {
+      for (var c = 0; c < 4; c++) {
+        pref[0] = 0;
+        var i;
+        for (i = 0; i < len; i++) {
+          var idx = horizontal ? (l * rw + i) * 4 + c : (i * rw + l) * 4 + c;
+          pref[i + 1] = pref[i] + src[idx];
+        }
+        for (i = 0; i < len; i++) {
+          var a = i - rad < 0 ? 0 : i - rad;
+          var b = i + rad > len - 1 ? len - 1 : i + rad;
+          var sum = pref[b + 1] - pref[a];
+          var out = horizontal ? (l * rw + i) * 4 + c : (i * rw + l) * 4 + c;
+          dst[out] = Math.round(sum / (b - a + 1));
+        }
+      }
+    }
+  }
+  function blurRegion(data, w, h, rect, radius) {
+    var r = clampRect(rect, w, h);
+    var rad = Math.max(1, Math.round(radius) || 1);
+    var rw = r.w, rh = r.h, x, y;
+    var src = new Uint8ClampedArray(rw * rh * 4);
+    var tmp = new Uint8ClampedArray(rw * rh * 4);
+    for (y = 0; y < rh; y++) {
+      for (x = 0; x < rw; x++) {
+        var si = ((r.y + y) * w + (r.x + x)) * 4, di = (y * rw + x) * 4;
+        src[di] = data[si]; src[di + 1] = data[si + 1]; src[di + 2] = data[si + 2]; src[di + 3] = data[si + 3];
+      }
+    }
+    boxPass(src, tmp, rw, rh, rad, true);
+    boxPass(tmp, src, rw, rh, rad, false);
+    for (y = 0; y < rh; y++) {
+      for (x = 0; x < rw; x++) {
+        var si2 = ((r.y + y) * w + (r.x + x)) * 4, di2 = (y * rw + x) * 4;
+        data[si2] = src[di2]; data[si2 + 1] = src[di2 + 1]; data[si2 + 2] = src[di2 + 2]; data[si2 + 3] = src[di2 + 3];
+      }
+    }
+    return { x: r.x, y: r.y, w: rw, h: rh, radius: rad };
+  }
+
+  /* --------------------------------------------------------------- history */
+  function cloneOps(ops) {
+    return JSON.parse(JSON.stringify(ops || []));
+  }
+  function createHistory(limit, initial) {
+    var cap = Math.max(1, Math.round(limit || 30)) + 1;
+    var stack = [cloneOps(initial)];
+    var index = 0;
+    return {
+      limit: cap - 1,
+      capacity: cap,
+      size: function () { return stack.length; },
+      index: function () { return index; },
+      current: function () { return cloneOps(stack[index]); },
+      push: function (ops) {
+        stack = stack.slice(0, index + 1);
+        stack.push(cloneOps(ops));
+        while (stack.length > cap) stack.shift();
+        index = stack.length - 1;
+        return this.current();
+      },
+      undo: function () {
+        if (index <= 0) return null;
+        index -= 1;
+        return this.current();
+      },
+      redo: function () {
+        if (index >= stack.length - 1) return null;
+        index += 1;
+        return this.current();
+      },
+      canUndo: function () { return index > 0; },
+      canRedo: function () { return index < stack.length - 1; },
+      reset: function () { stack = [cloneOps([])]; index = 0; return this.current(); }
+    };
+  }
+
+  /* ------------------------------------------------------------- watermark */
+  function watermarkLayout(w, h, opts) {
+    opts = opts || {};
+    var pct = Math.max(1, Math.min(20, numberOr(opts.sizePct, 5)));
+    var raw = opts.text == null ? 'FOR VERIFICATION ONLY' : String(opts.text);
+    return {
+      text: raw.slice(0, 48),
+      fontPx: Math.max(9, Math.round(w * pct / 100)),
+      angle: (numberOr(opts.angle, -28)) * Math.PI / 180,
+      opacity: Math.max(0.02, Math.min(1, numberOr(opts.opacity, 18) / 100)),
+      cx: w / 2,
+      cy: h / 2
+    };
+  }
+  function numberOr(v, d) {
+    var n = typeof v === 'number' ? v : parseFloat(v);
+    return isFinite(n) ? n : d;
+  }
+
+  function sanitizeName(name, fallback) {
+    var base = String(name == null ? '' : name).replace(/\.[A-Za-z0-9]{1,5}$/, '');
+    base = base.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^[-.]+|[-.]+$/g, '');
+    if (!base) base = fallback || 'file';
+    return base.slice(0, 60);
+  }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var EXTENSIONS = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'application/pdf': 'pdf' };
+
+  /* ------------------------------------------------------- draw pipeline */
+  // Applies redaction boxes to a real 2D context, in the order they were made.
+  // Kept here (rather than in the UI) so the exact composition can be tested
+  // against a recording context outside a browser.
+  function applyOpsToContext(ctx, ops, w, h) {
+    var applied = [];
+    (ops || []).forEach(function (op) {
+      var r = clampRect(op.rect, w, h);
+      if (op.mode === 'solid') {
+        ctx.save();
+        ctx.fillStyle = op.color || '#000000';
+        ctx.fillRect(r.x, r.y, r.w, r.h);
+        ctx.restore();
+        applied.push({ type: 'solid', rect: r });
+        return;
+      }
+      var img = ctx.getImageData(r.x, r.y, r.w, r.h);
+      if (op.mode === 'pixelate') {
+        pixelateRegion(img.data, r.w, r.h, { x: 0, y: 0, w: r.w, h: r.h }, Math.max(2, Math.round(op.strength)));
+        applied.push({ type: 'pixelate', rect: r });
+      } else {
+        blurRegion(img.data, r.w, r.h, { x: 0, y: 0, w: r.w, h: r.h }, Math.max(1, Math.round(op.strength / 4)));
+        applied.push({ type: 'blur', rect: r });
+      }
+      ctx.putImageData(img, r.x, r.y);
+    });
+    return applied;
+  }
+  function drawWatermarkOnContext(ctx, w, h, opts) {
+    var L = watermarkLayout(w, h, opts);
+    if (!L.text) return L;
+    ctx.save();
+    ctx.globalAlpha = L.opacity;
+    ctx.fillStyle = '#111827';
+    ctx.font = '700 ' + L.fontPx + 'px ' + (opts && opts.fontStack ? opts.fontStack : 'sans-serif');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.translate(L.cx, L.cy);
+    ctx.rotate(L.angle);
+    var textW = ctx.measureText(L.text).width;
+    var stepX = textW + L.fontPx * 2.4;
+    var stepY = L.fontPx * 3.4;
+    var reach = Math.sqrt(w * w + h * h) / 2 + Math.max(stepX, stepY);
+    var drawn = 0;
+    for (var y = -reach; y <= reach; y += stepY) {
+      for (var x = -reach; x <= reach; x += stepX) {
+        ctx.fillText(L.text, x, y);
+        drawn++;
+      }
+    }
+    ctx.restore();
+    L.drawn = drawn;
+    return L;
+  }
+
+  root.PrivacyCore = {
+    VERSION: VERSION,
+    detectFormat: detectFormat,
+    parseImage: parseImage,
+    stripImageMetadata: stripImageMetadata,
+    parseTiff: parseTiff,
+    parsePdf: parsePdf,
+    scrubPdf: scrubPdf,
+    checkXref: checkXref,
+    clampRect: clampRect,
+    rectFromPoints: rectFromPoints,
+    pixelateRegion: pixelateRegion,
+    blurRegion: blurRegion,
+    applyOpsToContext: applyOpsToContext,
+    drawWatermarkOnContext: drawWatermarkOnContext,
+    createHistory: createHistory,
+    watermarkLayout: watermarkLayout,
+    sanitizeName: sanitizeName,
+    formatBytes: formatBytes,
+    escapeHtml: escapeHtml,
+    worstRisk: worstRisk,
+    toLatin1: toLatin1,
+    EXTENSIONS: EXTENSIONS,
+    PDF_INFO_KEYS: PDF_INFO_KEYS,
+    PDF_FLAGS: PDF_FLAGS
+  };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>
+/* ============================================================================
+   UI - everything that touches the document. Skipped entirely when this file
+   is loaded outside a browser (the test harness only needs the core).
+   ============================================================================ */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  var C = window.PrivacyCore;
+  var cfg = window.APP_CONFIG || {};
+  var PREVIEW_BUILD = cfg.previewBuild === true;
+  var FREE_QUEUE_MAX = 2;
+  var FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif';
+  var MAX_HISTORY = parseInt(cfg.maxHistory, 10) || 30;
+  var IMAGE_MIME = { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+  var DELAY = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  function $(id) { return document.getElementById(id); }
+  function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
+  function isPlaceholder(url) { return !url || /REPLACE-WITH/i.test(url); }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3200);
+  }
+  function announce(msg) { $('srStatus').textContent = msg; }
+
+  /* ------------------------------------------------------------ branding */
+  var brand = cfg.brandName || 'LocalPDF Studio';
+  $('brandName').textContent = brand;
+  $('brandFoot').textContent = brand;
+  $('appVersion').textContent = cfg.version || '1.0.0';
+  $('appVersionFoot').textContent = cfg.version || '1.0.0';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-price-early]'), function (el) {
+    el.textContent = cfg.earlyBirdPrice || '$12';
+  });
+  var buyBtn = $('btnBuy');
+  var ctaUrl = (typeof cfg.payhipUrl === 'string' && cfg.payhipUrl.trim()) ? cfg.payhipUrl.trim() : (typeof cfg.gumroadUrl === 'string' ? cfg.gumroadUrl.trim() : '');
+  if (buyBtn) {
+    buyBtn.href = isPlaceholder(ctaUrl) ? '#' : ctaUrl;
+    on(buyBtn, 'click', function (e) {
+      if (isPlaceholder(ctaUrl)) {
+        e.preventDefault();
+        toast('Checkout link is not configured in this copy. Set payhipUrl or gumroadUrl in window.APP_CONFIG.');
+      }
+    });
+  }
+  var tipLink = $('tipLink');
+  tipLink.textContent = 'Buy the author a ' + (cfg.tipAmount || '$3') + ' coffee';
+  tipLink.href = isPlaceholder(cfg.tipUrl) ? '#' : cfg.tipUrl;
+  on(tipLink, 'click', function (e) {
+    if (isPlaceholder(cfg.tipUrl)) { e.preventDefault(); toast('Tip link is not configured in this copy.'); }
+  });
+
+  /* ---------------------------------------------------------------- tabs */
+  var tabs = [
+    { btn: $('tabImages'), panel: $('panelImages') },
+    { btn: $('tabPdf'), panel: $('panelPdf') }
+  ];
+  function selectTab(idx, silent) {
+    tabs.forEach(function (t, i) {
+      var active = i === idx;
+      t.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      t.btn.tabIndex = active ? 0 : -1;
+      t.panel.hidden = !active;
+    });
+    if (!silent) announce((idx === 0 ? 'Image inspector' : 'PDF audit') + ' section shown.');
+  }
+  tabs.forEach(function (t, i) {
+    on(t.btn, 'click', function () { selectTab(i); });
+    on(t.btn, 'keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        selectTab(next);
+        tabs[next].btn.focus();
+      }
+    });
+  });
+
+  /* -------------------------------------------------------------- helpers */
+  function readBytes(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(new Uint8Array(fr.result)); };
+      fr.onerror = function () { reject(fr.error || new Error('read failed')); };
+      fr.readAsArrayBuffer(file);
+    });
+  }
+  function decodeBitmap(blob) {
+    if (window.createImageBitmap) {
+      return window.createImageBitmap(blob).then(function (bmp) {
+        return { source: bmp, width: bmp.width, height: bmp.height };
+      }, function () { return imageFallback(blob); });
+    }
+    return imageFallback(blob);
+  }
+  function imageFallback(blob) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () { resolve({ source: img, width: img.naturalWidth, height: img.naturalHeight, url: url }); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('This file could not be decoded as an image.')); };
+      img.src = url;
+    });
+  }
+  function download(bytes, name, mime) {
+    var blob = new Blob([bytes], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 8000);
+  }
+  function riskClass(risk) {
+    return risk === 'high' ? 'badge-bad' : risk === 'med' ? 'badge-warn' : risk === 'low' ? 'badge-neutral' : 'badge-ok';
+  }
+  function riskWord(risk) {
+    return risk === 'high' ? 'high' : risk === 'med' ? 'medium' : risk === 'low' ? 'low' : 'none';
+  }
+  function findingEl(f) {
+    var li = document.createElement('li');
+    li.className = 'finding risk-' + (f.risk === 'high' ? 'high' : f.risk === 'med' ? 'med' : f.risk === 'low' ? 'low' : 'none');
+    var g = document.createElement('span');
+    g.className = 'f-group';
+    g.textContent = f.group;
+    var body = document.createElement('div');
+    body.className = 'f-body';
+    var label = document.createElement('div');
+    label.className = 'f-label';
+    label.textContent = f.label;
+    body.appendChild(label);
+    if (f.value) {
+      var val = document.createElement('div');
+      val.className = 'f-value';
+      val.textContent = f.value;
+      body.appendChild(val);
+    }
+    if (f.note) {
+      var note = document.createElement('div');
+      note.className = 'f-note';
+      note.textContent = f.note;
+      body.appendChild(note);
+    }
+    li.appendChild(g);
+    li.appendChild(body);
+    return li;
+  }
+
+  /* ---------------------------------------------------------- image queue */
+  var queue = [];
+  var selected = null;
+  var seq = 0;
+  var processedCount = 0;
+  var tool = 'rect';
+  var drag = null;
+
+  function readWm() {
+    if (PREVIEW_BUILD) {
+      return { enabled: true, text: 'FREE PREVIEW', opacity: 18, angle: -28, sizePct: 5 };
+    }
+    return {
+      enabled: $('wmEnable').checked,
+      text: $('wmText').value,
+      opacity: parseInt($('wmOpacity').value, 10),
+      angle: parseInt($('wmAngle').value, 10),
+      sizePct: parseInt($('wmSize').value, 10) / 10
+    };
+  }
+  function setTool(next) {
+    tool = next;
+    $('toolRect').setAttribute('aria-pressed', next === 'rect' ? 'true' : 'false');
+    $('toolPointer').setAttribute('aria-pressed', next === 'pointer' ? 'true' : 'false');
+    $('stage').classList.toggle('is-pointer', next === 'pointer');
+  }
+  on($('toolRect'), 'click', function () { setTool('rect'); });
+  on($('toolPointer'), 'click', function () { setTool('pointer'); });
+
+  function ingest(entries) {
+    var chain = Promise.resolve();
+    entries.forEach(function (entry) {
+      chain = chain.then(function () { return ingestOne(entry); });
+    });
+    return chain;
+  }
+  function ingestOne(entry) {
+    if (PREVIEW_BUILD && queue.length >= FREE_QUEUE_MAX) {
+      toast('Free preview holds up to ' + FREE_QUEUE_MAX + ' images in the queue at once. Remove one, or get the full version for an unlimited batch.');
+      return Promise.resolve(null);
+    }
+    var bytes = entry.bytes;
+    var fmt = C.detectFormat(bytes);
+    if (['jpeg', 'png', 'webp'].indexOf(fmt) === -1) {
+      toast('"' + entry.name + '" is not a JPEG, PNG or WebP file, so it was skipped.');
+      return Promise.resolve(null);
+    }
+    var blob = entry.blob || new Blob([bytes], { type: IMAGE_MIME[fmt] });
+    return decodeBitmap(blob).then(function (bmp) {
+      var report = C.parseImage(bytes);
+      var w = bmp.width || report.width || 0;
+      var h = bmp.height || report.height || 0;
+      if (!w || !h) { toast('"' + entry.name + '": the pixel size could not be read.'); return null; }
+      var item = {
+        id: ++seq,
+        name: entry.name || ('image-' + seq + '.' + fmt),
+        size: bytes.length,
+        bytes: bytes,
+        format: fmt,
+        report: report,
+        source: bmp.source,
+        width: w,
+        height: h,
+        ops: [],
+        history: C.createHistory(MAX_HISTORY, []),
+        after: null,
+        thumb: makeThumb(bmp, w, h)
+      };
+      queue.push(item);
+      processedCount++;
+      $('statsCount').textContent = String(processedCount);
+      if (!selected) selectItem(item);
+      else renderQueue();
+      return item;
+    }).catch(function (err) {
+      toast('"' + entry.name + '": ' + (err && err.message ? err.message : 'could not be opened.'));
+      return null;
+    });
+  }
+  function makeThumb(bmp, w, h) {
+    try {
+      var cv = document.createElement('canvas');
+      cv.width = 68; cv.height = 68;
+      var ctx = cv.getContext('2d');
+      var scale = Math.max(68 / w, 68 / h);
+      var dw = w * scale, dh = h * scale;
+      ctx.drawImage(bmp.source, (68 - dw) / 2, (68 - dh) / 2, dw, dh);
+      return cv.toDataURL('image/jpeg', 0.72);
+    } catch (e) { return ''; }
+  }
+  function renderQueue() {
+    var ul = $('imgQueue');
+    ul.textContent = '';
+    queue.forEach(function (item) {
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-item';
+      if (selected && selected.id === item.id) btn.setAttribute('aria-current', 'true');
+      var thumb = document.createElement('span');
+      thumb.className = 'q-thumb';
+      if (item.thumb) thumb.style.backgroundImage = 'url(' + item.thumb + ')';
+      var txt = document.createElement('span');
+      txt.className = 'q-txt';
+      var name = document.createElement('span');
+      name.className = 'q-name';
+      name.textContent = item.name;
+      var sub = document.createElement('span');
+      sub.className = 'q-sub';
+      sub.textContent = item.width + 'x' + item.height + ' - ' + C.formatBytes(item.size) + ' - ' + item.report.count + ' finding' + (item.report.count === 1 ? '' : 's');
+      txt.appendChild(name);
+      txt.appendChild(sub);
+      var x = document.createElement('span');
+      x.className = 'q-x';
+      x.textContent = '\u00d7';
+      x.setAttribute('role', 'button');
+      x.setAttribute('aria-label', 'Remove ' + item.name + ' from the queue');
+      x.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        removeItem(item);
+      });
+      btn.appendChild(thumb);
+      btn.appendChild(txt);
+      btn.appendChild(x);
+      btn.addEventListener('click', function () { selectItem(item); });
+      li.appendChild(btn);
+      ul.appendChild(li);
+    });
+    $('btnExportAll').disabled = queue.length === 0;
+    $('btnClearQueue').disabled = queue.length === 0;
+  }
+  function removeItem(item) {
+    var idx = -1;
+    for (var i = 0; i < queue.length; i++) if (queue[i].id === item.id) idx = i;
+    if (idx === -1) return;
+    if (item.source && item.source.close) { try { item.source.close(); } catch (e) {} }
+    if (item.source && item.source.url) URL.revokeObjectURL(item.source.url);
+    queue.splice(idx, 1);
+    if (selected && selected.id === item.id) {
+      selected = queue.length ? queue[Math.min(idx, queue.length - 1)] : null;
+      if (selected) selectItem(selected);
+      else clearStage();
+    } else renderQueue();
+  }
+  function clearStage() {
+    $('editorCanvas').hidden = true;
+    $('stageEmpty').hidden = false;
+    $('riskBadge').className = 'badge badge-neutral';
+    $('riskBadge').textContent = 'no file';
+    $('stFormat').textContent = '—';
+    $('stDims').textContent = '—';
+    $('stSize').textContent = '—';
+    $('stFindings').textContent = '—';
+    $('findingsList').textContent = '';
+    $('stageMeta').textContent = 'No image loaded';
+    $('btnExport').disabled = true;
+    $('btnRescan').disabled = true;
+    $('afterBox').hidden = true;
+    $('exportState').className = 'badge badge-neutral';
+    $('exportState').textContent = 'idle';
+    updateUndoButtons();
+  }
+  function selectItem(item) {
+    selected = item;
+    renderQueue();
+    $('stageEmpty').hidden = true;
+    var cv = $('editorCanvas');
+    cv.hidden = false;
+    renderItemTo(item, cv);
+    renderFindings(item);
+    $('exportName').value = C.sanitizeName(item.name, 'image');
+    $('btnExport').disabled = false;
+    $('btnRescan').disabled = !item.after;
+    $('exportState').className = 'badge badge-neutral';
+    $('exportState').textContent = item.after ? 'output checked' : 'idle';
+    renderAfter(item);
+    updateUndoButtons();
+    updateStageMeta();
+    announce(item.name + ' selected, ' + item.report.count + ' metadata findings.');
+  }
+  function updateStageMeta() {
+    if (!selected) { $('stageMeta').textContent = 'No image loaded'; return; }
+    var n = selected.ops.length;
+    $('stageMeta').textContent = selected.width + ' \u00d7 ' + selected.height + ' px \u00b7 ' + n + ' redaction' + (n === 1 ? '' : 's');
+  }
+  function updateUndoButtons() {
+    var h = selected ? selected.history : null;
+    $('btnUndo').disabled = !h || !h.canUndo();
+    $('btnRedo').disabled = !h || !h.canRedo();
+    $('btnResetEdits').disabled = !selected || selected.ops.length === 0;
+  }
+
+  /* ------------------------------------------------------- canvas render */
+  function renderItemTo(item, canvas) {
+    canvas.width = item.width;
+    canvas.height = item.height;
+    var ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(item.source, 0, 0, item.width, item.height);
+    C.applyOpsToContext(ctx, item.ops, canvas.width, canvas.height);
+    var wm = readWm();
+    if (wm.enabled) {
+      wm.fontStack = FONT;
+      C.drawWatermarkOnContext(ctx, canvas.width, canvas.height, wm);
+    }
+  }
+
+  /* ------------------------------------------------------------- findings */
+  function renderFindings(item) {
+    var report = item.report;
+    $('stFormat').textContent = report.format.toUpperCase();
+    $('stDims').textContent = item.width + ' \u00d7 ' + item.height;
+    $('stSize').textContent = C.formatBytes(item.size);
+    $('stFindings').textContent = String(report.count);
+    var badge = $('riskBadge');
+    badge.className = 'badge ' + (report.count ? riskClass(report.risk) : 'badge-ok');
+    badge.textContent = report.count ? (report.count + ' found \u00b7 ' + riskWord(report.risk) + ' risk') : 'nothing found';
+    var list = $('findingsList');
+    list.textContent = '';
+    if (!report.findings.length) {
+      var li = document.createElement('li');
+      li.className = 'empty-note';
+      li.textContent = 'No EXIF, XMP, IPTC, comment or text-chunk data was found in this file.';
+      list.appendChild(li);
+    } else {
+      report.findings.forEach(function (f) { list.appendChild(findingEl(f)); });
+    }
+    (report.notes || []).forEach(function (n) {
+      var li = document.createElement('li');
+      li.className = 'f-note';
+      li.style.padding = '2px 2px 0';
+      li.textContent = n;
+      list.appendChild(li);
+    });
+  }
+
+  /* --------------------------------------------------------------- drag */
+  function canvasPoint(ev) {
+    var cv = $('editorCanvas');
+    var r = cv.getBoundingClientRect();
+    var sx = cv.width / r.width, sy = cv.height / r.height;
+    return {
+      x: Math.max(0, Math.min(cv.width, (ev.clientX - r.left) * sx)),
+      y: Math.max(0, Math.min(cv.height, (ev.clientY - r.top) * sy))
+    };
+  }
+  function updateDragRect() {
+    if (!drag) { $('dragRect').style.display = 'none'; return; }
+    var cv = $('editorCanvas'), stage = $('stage');
+    var cr = cv.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    var rect = C.rectFromPoints(drag.start, drag.cur);
+    var sx = cr.width / cv.width, sy = cr.height / cv.height;
+    var el = $('dragRect');
+    var left = cr.left - sr.left + rect.x * sx;
+    var top = cr.top - sr.top + rect.y * sy;
+    if (rect.w * sx < 2 || rect.h * sy < 2) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    el.style.left = left + 'px';
+    el.style.top = top + 'px';
+    el.style.width = (rect.w * sx) + 'px';
+    el.style.height = (rect.h * sy) + 'px';
+  }
+  function commitDrag() {
+    var current = drag;
+    drag = null;
+    $('dragRect').style.display = 'none';
+    if (!current || !selected) return;
+    var rect = C.rectFromPoints(current.start, current.cur);
+    var cv = $('editorCanvas');
+    var minSide = Math.max(3, Math.min(cv.width, cv.height) * 0.01);
+    if (rect.w < minSide || rect.h < minSide) return;
+    var op = {
+      id: Date.now(),
+      rect: C.clampRect(rect, selected.width, selected.height),
+      mode: $('maskMode').value,
+      color: $('maskColor').value,
+      strength: parseInt($('maskStrength').value, 10)
+    };
+    selected.ops = selected.history.push(selected.ops.concat([op]));
+    refreshStage();
+    announce('Redaction added.');
+  }
+  function refreshStage() {
+    if (!selected) return;
+    renderItemTo(selected, $('editorCanvas'));
+    updateStageMeta();
+    updateUndoButtons();
+    renderQueue();
+    if (selected.after) {
+      selected.after = null;
+      $('afterBox').hidden = true;
+      $('btnRescan').disabled = true;
+      $('exportState').className = 'badge badge-neutral';
+      $('exportState').textContent = 'idle';
+    }
+  }
+  (function wireCanvas() {
+    var cv = $('editorCanvas');
+    on(cv, 'pointerdown', function (ev) {
+      if (!selected || tool !== 'rect' || ev.button !== 0) return;
+      ev.preventDefault();
+      var p = canvasPoint(ev);
+      drag = { start: p, cur: p, id: ev.pointerId };
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      updateDragRect();
+    });
+    on(cv, 'pointermove', function (ev) {
+      if (!drag || ev.pointerId !== drag.id) return;
+      drag.cur = canvasPoint(ev);
+      updateDragRect();
+    });
+    on(cv, 'pointerup', function (ev) {
+      if (!drag || ev.pointerId !== drag.id) return;
+      drag.cur = canvasPoint(ev);
+      commitDrag();
+    });
+    on(cv, 'pointercancel', function () { drag = null; $('dragRect').style.display = 'none'; });
+  })();
+  on($('btnUndo'), 'click', function () {
+    if (!selected) return;
+    var next = selected.history.undo();
+    if (next === null) { toast('Nothing left to undo.'); return; }
+    selected.ops = next;
+    refreshStage();
+  });
+  on($('btnRedo'), 'click', function () {
+    if (!selected) return;
+    var next = selected.history.redo();
+    if (next === null) { toast('Nothing left to redo.'); return; }
+    selected.ops = next;
+    refreshStage();
+  });
+  on($('btnResetEdits'), 'click', function () {
+    if (!selected) return;
+    selected.history.reset();
+    selected.ops = [];
+    refreshStage();
+    toast('Edits cleared.');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!(e.metaKey || e.ctrlKey) || (e.key !== 'z' && e.key !== 'Z')) return;
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    e.preventDefault();
+    if (e.shiftKey) $('btnRedo').click(); else $('btnUndo').click();
+  });
+
+  /* ------------------------------------------------------------- controls */
+  function syncMaskFields() {
+    var mode = $('maskMode').value;
+    $('maskColorField').hidden = mode !== 'solid';
+    $('maskStrengthField').hidden = mode === 'solid';
+    $('maskStrength').min = mode === 'blur' ? '3' : '4';
+    $('maskStrengthVal').textContent = $('maskStrength').value;
+  }
+  on($('maskMode'), 'change', function () {
+    $('maskStrength').value = this.value === 'blur' ? '12' : '16';
+    syncMaskFields();
+  });
+  on($('maskStrength'), 'input', function () { $('maskStrengthVal').textContent = this.value; });
+  on($('wmEnable'), 'change', function () {
+    if (this.checked && !$('wmText').value.trim()) $('wmText').value = cfg.watermarkDefault || 'FOR VERIFICATION ONLY';
+    $('wmFields').hidden = !this.checked;
+    $('wmState').className = 'badge ' + (this.checked ? 'badge-ok' : 'badge-neutral');
+    $('wmState').textContent = this.checked ? 'on' : 'off';
+    if (selected) refreshStage();
+  });
+  on($('wmText'), 'input', function () { if (selected) refreshStage(); });
+  on($('wmOpacity'), 'input', function () {
+    $('wmOpacityVal').textContent = this.value + '%';
+    if (selected) refreshStage();
+  });
+  on($('wmAngle'), 'input', function () {
+    $('wmAngleVal').textContent = this.value + '\u00b0';
+    if (selected) refreshStage();
+  });
+  on($('wmSize'), 'input', function () {
+    $('wmSizeVal').textContent = (this.value / 10).toFixed(1) + '%';
+    if (selected) refreshStage();
+  });
+  on($('exportFormat'), 'change', function () {
+    $('qualityField').hidden = this.value === 'image/png';
+  });
+  on($('exportQuality'), 'input', function () {
+    $('exportQualityVal').textContent = Number(this.value).toFixed(2);
+  });
+  on($('stripOnly'), 'change', function () {
+    $('exportHint').textContent = this.checked
+      ? 'Byte-level strip: the original pixels are kept untouched and only metadata segments are removed. Best for archival copies. Redactions and watermarks need the re-encode path.'
+      : 'A canvas re-encode removes EXIF, XMP, IPTC, comments and text chunks. Colour profiles are dropped too unless the browser re-inserts one.';
+  });
+
+  /* --------------------------------------------------------------- export */
+  function canvasToBytes(canvas, mime, quality) {
+    return new Promise(function (resolve, reject) {
+      function finish(blob) {
+        if (!blob) { reject(new Error('The browser could not encode this image.')); return; }
+        blob.arrayBuffer().then(function (buf) {
+          resolve({ bytes: new Uint8Array(buf), mime: blob.type || mime });
+        }, reject);
+      }
+      try {
+        if (canvas.toBlob) canvas.toBlob(finish, mime, quality);
+        else finish(null);
+      } catch (e) { reject(e); }
+    });
+  }
+  function exportOne(item, opts) {
+    opts = opts || {};
+    if (!item) return Promise.resolve(null);
+    var fmt = opts.format || $('exportFormat').value;
+    var quality = opts.quality != null ? opts.quality : parseFloat($('exportQuality').value);
+    var base = C.sanitizeName(opts.baseName || $('exportName').value || item.name, 'image');
+    var wm = readWm();
+    var stripOnly = !PREVIEW_BUILD && $('stripOnly').checked && !opts.forceReencode;
+
+    if (stripOnly && (item.ops.length || wm.enabled)) {
+      if (!opts.batch) toast('Redactions or a watermark need a re-encode. Uncheck the strip-only option, or reset the edits.');
+      return Promise.resolve(null);
+    }
+    if (stripOnly) {
+      var stripped = C.stripImageMetadata(item.bytes);
+      if (!stripped.ok) { toast('This file could not be stripped in place.'); return Promise.resolve(null); }
+      var ext = C.EXTENSIONS[IMAGE_MIME[stripped.format]] || stripped.format || 'bin';
+      var mime = IMAGE_MIME[stripped.format] || 'application/octet-stream';
+      var report = C.parseImage(stripped.bytes);
+      download(stripped.bytes, base + '-clean.' + ext, mime);
+      item.after = { report: report, bytes: stripped.bytes, removed: stripped.removed, mode: 'strip' };
+      if (!opts.batch) { renderAfter(item); $('btnRescan').disabled = false; }
+      return Promise.resolve(item.after);
+    }
+    var canvas = document.createElement('canvas');
+    renderItemTo(item, canvas);
+    return canvasToBytes(canvas, fmt, quality).then(function (out) {
+      var ext = C.EXTENSIONS[out.mime] || 'png';
+      var report = C.parseImage(out.bytes);
+      if (out.mime !== fmt && !opts.batch) {
+        toast('This browser cannot encode ' + fmt.replace('image/', '').toUpperCase() + ', so the file was saved as ' + ext.toUpperCase() + ' instead.');
+      }
+      download(out.bytes, base + '-clean.' + ext, out.mime);
+      item.after = { report: report, bytes: out.bytes, removed: [], mode: 'reencode', mime: out.mime };
+      if (!opts.batch) { renderAfter(item); $('btnRescan').disabled = false; }
+      return item.after;
+    }).catch(function (err) {
+      toast(err && err.message ? err.message : 'Export failed.');
+      return null;
+    });
+  }
+  function renderAfter(item) {
+    var box = $('afterBox');
+    if (!item || !item.after) { box.hidden = true; return; }
+    box.hidden = false;
+    var report = item.after.report;
+    var badge = $('afterBadge');
+    var list = $('afterList');
+    list.textContent = '';
+    var personal = report.findings.filter(function (f) { return f.risk !== 'low'; });
+    badge.className = 'badge ' + (report.findings.length === 0 ? 'badge-ok' : personal.length ? 'badge-warn' : 'badge-neutral');
+    badge.textContent = report.findings.length === 0
+      ? '0 findings'
+      : (report.findings.length + ' block' + (report.findings.length === 1 ? '' : 's') + ' left');
+    if (!report.findings.length) {
+      var li = document.createElement('li');
+      li.className = 'empty-note';
+      li.textContent = 'Re-read of the saved bytes: no metadata blocks remain.';
+      list.appendChild(li);
+    } else {
+      report.findings.forEach(function (f) { list.appendChild(findingEl(f)); });
+    }
+    if (item.after.removed && item.after.removed.length) {
+      var rm = document.createElement('li');
+      rm.className = 'empty-note';
+      rm.textContent = 'Removed: ' + item.after.removed.join(', ') + '.';
+      list.appendChild(rm);
+    }
+    $('exportState').className = 'badge ' + (report.findings.length === 0 ? 'badge-ok' : 'badge-warn');
+    $('exportState').textContent = report.findings.length === 0 ? 'output checked' : 'check output';
+  }
+  on($('btnExport'), 'click', function () {
+    if (!selected) return;
+    $('exportState').className = 'badge badge-neutral';
+    $('exportState').textContent = 'working';
+    exportOne(selected, {}).then(function (res) {
+      if (res) { toast('Saved locally. Nothing left this device.'); announce('Clean copy saved.'); }
+      else if (!selected.after) { $('exportState').textContent = 'idle'; }
+    });
+  });
+  on($('btnExportAll'), 'click', function () {
+    if (!queue.length) return;
+    var items = queue.slice();
+    var ok = 0, skipped = 0;
+    var chain = Promise.resolve();
+    items.forEach(function (item) {
+      chain = chain.then(function () {
+        return exportOne(item, { batch: true, baseName: C.sanitizeName(item.name, 'image') }).then(function (res) {
+          if (res) ok++; else skipped++;
+          return DELAY(450);
+        });
+      });
+    });
+    chain.then(function () {
+      var msg = 'Saved ' + ok + ' of ' + items.length + ' images.';
+      if (skipped) msg += ' ' + skipped + ' skipped: redactions need the re-encode path, so clear the strip-only option and try again.';
+      toast(msg);
+      announce(ok + ' clean images saved.');
+    });
+  });
+  on($('btnRescan'), 'click', function () {
+    if (!selected || !selected.after) return;
+    selected.after.report = C.parseImage(selected.after.bytes);
+    renderAfter(selected);
+    toast('Output bytes re-read.');
+  });
+  on($('btnClearQueue'), 'click', function () {
+    queue.forEach(function (it) {
+      if (it.source && it.source.close) { try { it.source.close(); } catch (e) {} }
+      if (it.source && it.source.url) URL.revokeObjectURL(it.source.url);
+    });
+    queue = [];
+    selected = null;
+    renderQueue();
+    clearStage();
+  });
+
+  /* --------------------------------------------------------------- drops */
+  function wireDrop(zoneId, inputId, accept) {
+    var zone = $(zoneId), input = $(inputId);
+    on(zone, 'click', function (e) {
+      if (e.target === input) return;
+      input.click();
+    });
+    on(zone, 'keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); input.click(); }
+    });
+    on(input, 'change', function () {
+      if (input.files && input.files.length) accept(input.files);
+      input.value = '';
+    });
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      on(zone, ev, function (e) { e.preventDefault(); e.stopPropagation(); zone.classList.add('is-over'); });
+    });
+    ['dragleave', 'dragend'].forEach(function (ev) {
+      on(zone, ev, function () { zone.classList.remove('is-over'); });
+    });
+    on(zone, 'drop', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      zone.classList.remove('is-over');
+      var dt = e.dataTransfer;
+      if (dt && dt.files && dt.files.length) accept(dt.files);
+    });
+  }
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); });
+
+  function filesToEntries(files) {
+    return Array.prototype.map.call(files, function (f) { return { file: f, name: f.name }; });
+  }
+  wireDrop('imgDrop', 'imgInput', function (files) {
+    var chain = Promise.resolve();
+    var routed = 0;
+    filesToEntries(files).forEach(function (entry) {
+      chain = chain.then(function () {
+        return readBytes(entry.file).then(function (bytes) {
+          if (C.detectFormat(bytes) === 'pdf') {
+            routed++;
+            selectTab(1);
+            loadPdf(entry.file, bytes);
+            return null;
+          }
+          return ingest([{ name: entry.name, bytes: bytes, blob: entry.file }]);
+        });
+      });
+    });
+    chain.then(function () {
+      renderQueue();
+      if (routed) toast('A PDF was opened in the PDF audit tab.');
+    });
+  });
+
+  /* ---------------------------------------------------------- sample image */
+  on($('btnSample'), 'click', function () {
+    var cv = document.createElement('canvas');
+    cv.width = 1200; cv.height = 800;
+    var ctx = cv.getContext('2d');
+    var bg = ctx.createLinearGradient(0, 0, 1200, 800);
+    bg.addColorStop(0, '#FAF8F4');
+    bg.addColorStop(1, '#EFE8DA');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1200, 800);
+    ctx.strokeStyle = '#D9D2C4';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(48, 48, 1104, 704);
+    ctx.fillStyle = '#0F172A';
+    ctx.font = '700 34px ' + FONT;
+    ctx.fillText('Sample Synthetic Image', 84, 120);
+    ctx.fillStyle = '#64748B';
+    ctx.font = '18px ' + FONT;
+    ctx.fillText('Generated by this page on the fly. It carries no metadata at all.', 84, 154);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = '#E2DCCF';
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(84, 196, 520, 300, 14) : ctx.rect(84, 196, 520, 300);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#94A3B8';
+    ctx.beginPath();
+    ctx.arc(184, 306, 56, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#0F172A';
+    ctx.font = '700 26px ' + FONT;
+    ctx.fillText('A. Sample Person', 268, 292);
+    ctx.fillStyle = '#475569';
+    ctx.font = '18px ' + FONT;
+    ctx.fillText('Member since 2019', 268, 322);
+    ctx.fillText('ID 0000-0000-0000', 268, 350);
+    ctx.fillText('12 Example Street, Springfield', 268, 378);
+    ctx.fillStyle = '#475569';
+    ctx.font = '16px ' + FONT;
+    ctx.fillText('Everything on this card is made up. Drag a box over it to try the redaction tools.', 84, 548);
+    ctx.fillStyle = '#F1F5F9';
+    ctx.fillRect(84, 580, 1032, 130);
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '15px ' + FONT;
+    for (var i = 0; i < 6; i++) ctx.fillText('Redacted text placeholder line ' + (i + 1) + ' of the sample document body.', 104, 606 + i * 18);
+    cv.toBlob(function (blob) {
+      if (!blob) { toast('The sample could not be generated in this browser.'); return; }
+      blob.arrayBuffer().then(function (buf) {
+        return ingest([{ name: 'sample-synthetic-image.png', bytes: new Uint8Array(buf), blob: blob }]);
+      }).then(function () {
+        renderQueue();
+        toast('Sample loaded. It has no metadata, so the inspector correctly reports zero findings.');
+        announce('Sample image added.');
+      });
+    }, 'image/png');
+  });
+
+  /* ------------------------------------------------------------------ PDF */
+  var pdfState = { name: '', bytes: null, report: null, scrub: null };
+
+  function renderPdf() {
+    var r = pdfState.report;
+    var has = !!r;
+    $('pdfName').textContent = has ? pdfState.name : '—';
+    $('pdfSize').textContent = has ? C.formatBytes(pdfState.bytes.length) : '—';
+    $('pdfPages').textContent = has ? String(r.pages) + (r.pages === 1 ? ' page' : ' pages') : '—';
+    $('pdfVersion').textContent = has ? r.version : '—';
+    $('btnScrub').disabled = !has;
+    $('btnReportJson').disabled = !has;
+    $('btnReportTxt').disabled = !has;
+    $('scrubBox').hidden = true;
+    var badge = $('pdfRisk');
+    badge.className = 'badge ' + (has ? (r.count ? riskClass(r.risk) : 'badge-ok') : 'badge-neutral');
+    badge.textContent = has ? (r.count ? r.count + ' item' + (r.count === 1 ? '' : 's') + ' \u00b7 ' + riskWord(r.risk) + ' risk' : 'nothing found') : 'no file';
+
+    var tbody = $('pdfInfoTable');
+    tbody.textContent = '';
+    if (!has) {
+      tbody.innerHTML = '<tr><td class="empty" colspan="2">Load a PDF to read its author fields.</td></tr>';
+    } else {
+      var byKey = {};
+      r.info.fields.forEach(function (f) { byKey[f.key] = f.value; });
+      C.PDF_INFO_KEYS.forEach(function (key) {
+        var tr = document.createElement('tr');
+        var th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = key;
+        var td = document.createElement('td');
+        if (byKey[key]) td.textContent = byKey[key];
+        else { td.className = 'empty'; td.textContent = 'not set'; }
+        tr.appendChild(th);
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      });
+      if (!r.info.range) {
+        var tr2 = document.createElement('tr');
+        var td2 = document.createElement('td');
+        td2.colSpan = 2;
+        td2.className = 'empty';
+        td2.textContent = 'No /Info reference was found in the trailer. The fields above could not be located.';
+        tr2.appendChild(td2);
+        tbody.appendChild(tr2);
+      }
+    }
+
+    var xmp = $('pdfXmp');
+    xmp.textContent = '';
+    var callout = document.createElement('div');
+    if (!has) {
+      callout.className = 'callout callout-info';
+      callout.textContent = 'Not checked yet.';
+    } else if (r.xmp.present) {
+      callout.className = 'callout callout-limit';
+      var strong = document.createElement('strong');
+      strong.textContent = 'XMP packet present (' + C.formatBytes(r.xmp.length) + ')';
+      callout.appendChild(strong);
+      var p = document.createElement('div');
+      p.textContent = (r.xmp.fields && r.xmp.fields.length) ? r.xmp.fields.join(' | ') : 'Readable, with no creator or tool fields in plain text.';
+      callout.appendChild(p);
+    } else {
+      callout.className = 'callout callout-ok';
+      var st = document.createElement('strong');
+      st.textContent = 'No plain-text XMP packet';
+      callout.appendChild(st);
+      var p2 = document.createElement('div');
+      p2.textContent = 'Nothing matched the XMP signature in the raw bytes. A compressed packet would not be visible here.';
+      callout.appendChild(p2);
+    }
+    xmp.appendChild(callout);
+
+    var flags = $('pdfFlags');
+    flags.textContent = '';
+    if (!has) {
+      var fe = document.createElement('li');
+      fe.className = 'empty-note';
+      fe.textContent = 'Not checked yet.';
+      flags.appendChild(fe);
+    } else {
+      r.flags.forEach(function (f) {
+        var li = document.createElement('li');
+        li.className = 'flag' + (f.count ? ' present' : '');
+        var code = document.createElement('code');
+        code.textContent = f.key + (f.count ? ' \u00d7' + f.count : '');
+        var span = document.createElement('span');
+        span.textContent = f.count ? f.label + ' — ' + f.why : f.label + ' — none found';
+        li.appendChild(code);
+        li.appendChild(span);
+        flags.appendChild(li);
+      });
+    }
+  }
+  function loadPdf(file, ready) {
+    if (!file) return;
+    if (file.size > 80 * 1024 * 1024) { toast('This PDF is larger than 80 MB, which is too heavy to hold in a tab.'); return; }
+    var source = ready ? Promise.resolve(ready) : readBytes(file);
+    source.then(function (bytes) {
+      if (C.detectFormat(bytes) !== 'pdf') { toast('That file does not start with a PDF header.'); return; }
+      pdfState = { name: file.name, bytes: bytes, report: C.parsePdf(bytes), scrub: null };
+      renderPdf();
+      announce('PDF audited: ' + pdfState.report.count + ' items.');
+    }).catch(function () { toast('The PDF could not be read.'); });
+  }
+  wireDrop('pdfDrop', 'pdfInput', function (files) {
+    if (files && files.length) loadPdf(files[0]);
+  });
+
+  function scrubListRow(label, value, cls) {
+    var li = document.createElement('li');
+    li.className = 'finding ' + (cls || 'risk-none');
+    var g = document.createElement('span');
+    g.className = 'f-group';
+    g.textContent = 'cleanup';
+    var body = document.createElement('div');
+    body.className = 'f-body';
+    var l = document.createElement('div');
+    l.className = 'f-label';
+    l.textContent = label;
+    body.appendChild(l);
+    if (value) {
+      var v = document.createElement('div');
+      v.className = 'f-value';
+      v.textContent = value;
+      body.appendChild(v);
+    }
+    li.appendChild(g);
+    li.appendChild(body);
+    return li;
+  }
+  on($('btnScrub'), 'click', function () {
+    if (!pdfState.bytes || !pdfState.report) return;
+    var opts = { xmp: $('chkScrubXmp').checked, info: $('chkScrubInfo').checked };
+    if (!opts.xmp && !opts.info) { toast('Tick at least one cleanup option.'); return; }
+    var before = pdfState.bytes;
+    var res = C.scrubPdf(before, opts);
+    var after = C.parsePdf(res.bytes);
+    var xrefBefore = C.checkXref(before);
+    var xrefAfter = C.checkXref(res.bytes);
+    var sameLength = res.bytes.length === before.length;
+    var xrefKept = xrefAfter.startxref === xrefBefore.startxref && (xrefAfter.ok === null || xrefAfter.ok === true);
+    pdfState.scrub = {
+      opts: opts, sameLength: sameLength, xrefKept: xrefKept,
+      xref: xrefAfter, beforeFields: pdfState.report.info.fields.length, afterFields: after.info.fields.length,
+      xmpBefore: pdfState.report.xmp.present, xmpAfter: after.xmp.present,
+      after: after, removed: res
+    };
+    download(res.bytes, C.sanitizeName(pdfState.name, 'document') + '-clean.pdf', 'application/pdf');
+    var list = $('scrubList');
+    list.textContent = '';
+    list.appendChild(scrubListRow('File length unchanged', before.length + ' bytes before and after', sameLength ? 'risk-low' : 'risk-high'));
+    list.appendChild(scrubListRow('Cross-reference start intact', 'startxref at byte ' + xrefAfter.startxref + ' (was ' + xrefBefore.startxref + ')' + (xrefAfter.style === 'table' ? ', ' + xrefAfter.entries.length + ' entries checked' : ''), xrefKept ? 'risk-low' : 'risk-high'));
+    list.appendChild(scrubListRow('XMP packet', res.xmpMasked ? 'blanked with spaces, ' + C.formatBytes(res.xmpLength) : 'not present', res.xmpMasked ? 'risk-low' : 'risk-none'));
+    list.appendChild(scrubListRow('Info fields blanked', res.infoMasked.concat(res.hexMasked).length ? res.infoMasked.concat(res.hexMasked).join(', ') : 'none', res.infoMasked.length || res.hexMasked.length ? 'risk-low' : 'risk-none'));
+    list.appendChild(scrubListRow('Remaining readable Info fields', String(after.info.fields.filter(function (f) { return f.value; }).length), after.info.fields.filter(function (f) { return f.value; }).length === 0 ? 'risk-low' : 'risk-med'));
+    list.appendChild(scrubListRow('XMP after cleanup', after.xmp.present ? 'still readable' : 'gone from the raw bytes', after.xmp.present ? 'risk-high' : 'risk-low'));
+    (res.notes || []).forEach(function (n) { list.appendChild(scrubListRow('Note', n, 'risk-none')); });
+    $('scrubBox').hidden = false;
+    var badge = $('scrubBadge');
+    badge.className = 'badge ' + (sameLength && xrefKept ? 'badge-ok' : 'badge-warn');
+    badge.textContent = sameLength && xrefKept ? 'structure preserved' : 'check structure';
+    toast('Cleaned copy saved. Open it once to confirm it still renders.');
+    announce('Cleaned PDF saved with the same byte length.');
+  });
+
+  /* --------------------------------------------------------- PDF reports */
+  function reportObject() {
+    var r = pdfState.report;
+    var out = {
+      tool: brand,
+      toolVersion: cfg.version || '1.0.0',
+      generatedAt: new Date().toISOString(),
+      file: {
+        name: pdfState.name,
+        bytes: pdfState.bytes.length,
+        pdfVersion: r.version,
+        pagesEstimated: r.pages,
+        encrypted: r.enc
+      },
+      infoFields: r.info.fields.map(function (f) { return { field: f.key, value: f.value }; }),
+      xmp: { present: r.xmp.present, bytes: r.xmp.length, fields: r.xmp.fields || [] },
+      riskFlags: r.flags.map(function (f) { return { flag: f.key, label: f.label, occurrences: f.count }; }),
+      notes: r.notes,
+      cleanup: null
+    };
+    if (pdfState.scrub) {
+      var s = pdfState.scrub;
+      out.cleanup = {
+        options: s.opts,
+        lengthUnchanged: s.sameLength,
+        xrefStartIntact: s.xrefKept,
+        infoFieldsBefore: s.beforeFields,
+        readableInfoFieldsAfter: s.after.info.fields.filter(function (f) { return f.value; }).length,
+        xmpBefore: s.xmpBefore,
+        xmpAfter: s.xmpAfter
+      };
+    }
+    return out;
+  }
+  on($('btnReportJson'), 'click', function () {
+    if (!pdfState.report) return;
+    var text = JSON.stringify(reportObject(), null, 2);
+    download(new TextEncoder().encode(text), C.sanitizeName(pdfState.name, 'document') + '-audit.json', 'application/json');
+    toast('Report saved as JSON.');
+  });
+  on($('btnReportTxt'), 'click', function () {
+    if (!pdfState.report) return;
+    var r = pdfState.report;
+    var lines = [];
+    lines.push('PDF METADATA AUDIT');
+    lines.push('==================');
+    lines.push('Tool: ' + brand + ' ' + (cfg.version || '1.0.0'));
+    lines.push('Generated: ' + new Date().toString());
+    lines.push('');
+    lines.push('FILE');
+    lines.push('  Name: ' + pdfState.name);
+    lines.push('  Size: ' + pdfState.bytes.length + ' bytes');
+    lines.push('  PDF version: ' + r.version);
+    lines.push('  Pages (estimated): ' + r.pages);
+    lines.push('  Encrypted: ' + (r.enc ? 'yes' : 'no'));
+    lines.push('');
+    lines.push('INFO DICTIONARY');
+    if (!r.info.fields.length) lines.push('  (no readable fields)');
+    r.info.fields.forEach(function (f) { lines.push('  ' + f.key + ': ' + (f.value || '(empty)')); });
+    lines.push('');
+    lines.push('XMP');
+    lines.push('  Plain-text packet: ' + (r.xmp.present ? 'present, ' + r.xmp.length + ' bytes' : 'not found'));
+    (r.xmp.fields || []).forEach(function (f) { lines.push('  ' + f); });
+    lines.push('');
+    lines.push('RISK FLAGS');
+    r.flags.forEach(function (f) {
+      lines.push('  ' + f.key + ' (' + f.label + '): ' + f.count + (f.count ? ' found' : ''));
+    });
+    lines.push('');
+    if (pdfState.scrub) {
+      var s = pdfState.scrub;
+      lines.push('CLEANUP');
+      lines.push('  Length unchanged: ' + (s.sameLength ? 'yes' : 'no'));
+      lines.push('  Cross-reference start intact: ' + (s.xrefKept ? 'yes' : 'no'));
+      lines.push('  XMP before: ' + (s.xmpBefore ? 'present' : 'absent') + ' / after: ' + (s.xmpAfter ? 'present' : 'absent'));
+      lines.push('  Readable info fields after: ' + s.after.info.fields.filter(function (f) { return f.value; }).length);
+      lines.push('');
+    }
+    (r.notes || []).forEach(function (n) { lines.push('NOTE: ' + n); });
+    lines.push('');
+    lines.push('This report describes metadata only. It is not a security or legal certification.');
+    download(new TextEncoder().encode(lines.join('\n')), C.sanitizeName(pdfState.name, 'document') + '-audit.txt', 'text/plain');
+    toast('Report saved as text.');
+  });
+
+  /* ---------------------------------------------------------------- init */
+  if (PREVIEW_BUILD) {
+    $('wmEnable').checked = true;
+    $('wmEnable').disabled = true;
+    $('wmText').value = 'FREE PREVIEW';
+    $('wmText').disabled = true;
+    $('wmFields').hidden = false;
+    $('wmState').className = 'badge badge-ok';
+    $('wmState').textContent = 'on (free preview)';
+    var soEl = $('stripOnly');
+    soEl.disabled = true;
+    soEl.checked = false;
+  }
+  selectTab(0, true);
+  syncMaskFields();
+  setTool('rect');
+  renderQueue();
+  clearStage();
+  renderPdf();
+  announce('LocalPDF Studio ready. Files are processed inside this tab only.');
+})();
+</script>
+</body>
+</html>
