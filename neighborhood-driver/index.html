@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101623">
+<title>우리동네 드라이버 — 울산 북구 중산초등학교</title>
+<meta name="description" content="울산 북구 중산초등학교 동네를 실제 OpenStreetMap 지도 그대로 3D로 달리는 웹 드라이빙 데모. 3분 체크포인트 미션과 자유 주행.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="우리동네 드라이버">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver/">
+<meta property="og:title" content="우리동네 드라이버 — 울산 북구 중산초등학교 3D 주행 데모">
+<meta property="og:description" content="실제 OpenStreetMap 지도 그대로 만든 중산초등학교 동네를 3분 체크포인트 미션으로 달려 보세요. 낮·노을·밤 3가지 테마.">
+<meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="노을 진 중산초등학교 운동장과 동네를 내려다본 3D 주행 화면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="우리동네 드라이버 — 울산 북구 중산초등학교 3D 주행 데모">
+<meta name="twitter:description" content="실제 OpenStreetMap 지도 그대로 만든 중산초등학교 동네를 3분 체크포인트 미션으로 달려 보세요. 낮·노을·밤 3가지 테마.">
+<meta name="twitter:image" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver/og-image.png">
+<style>
+  @font-face { font-family: 'Pretendard'; src: url('vendor/fonts/Pretendard-Medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Pretendard'; src: url('vendor/fonts/Pretendard-SemiBold.otf') format('opentype'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Pretendard'; src: url('vendor/fonts/Pretendard-Bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; color: #f7f4ee;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif; user-select: none; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .hidden { display: none !important; }
+
+  /* ---------- HUD 공통 ---------- */
+  #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+  #hud > * { pointer-events: none; }
+  .card { background: rgba(13, 18, 32, 0.55); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 26px rgba(0,0,0,0.28); }
+
+  #brand { position: absolute; left: 18px; top: 16px; padding: 10px 14px; }
+  #brand .brand-title { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+  #brand .brand-sub { margin-top: 2px; font-size: 12px; font-weight: 500; color: rgba(247,244,238,0.72); }
+
+  #missionBar { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
+    padding: 8px 18px 8px 20px; border-radius: 999px; }
+  #timer { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; line-height: 1; }
+  #timer.warn { color: #ff8b6b; }
+  #cpBadge { font-size: 15px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(125,240,255,0.16); color: #9df3ff; }
+  #cpBadge small { font-size: 11px; opacity: 0.8; margin-left: 2px; letter-spacing: 0.06em; }
+
+  #toasts { position: absolute; left: 50%; top: 76px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .toast { opacity: 0; transform: translateY(-6px); transition: opacity .28s ease, transform .28s ease; padding: 9px 16px; border-radius: 999px;
+    font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.cp { background: rgba(16, 60, 72, 0.82); color: #b9f6ff; border: 1px solid rgba(125,240,255,0.55); font-size: 15.5px; }
+  .toast.cp b { color: #fff; margin-right: 6px; }
+  .toast.lm { background: rgba(22, 20, 34, 0.72); color: #ffe7bd; border: 1px solid rgba(255, 196, 110, 0.4); font-size: 13.5px; padding: 7px 14px; }
+  .toast.lm::before { content: '📍 '; }
+  .toast.road { background: rgba(22, 20, 34, 0.6); color: rgba(240,240,245,0.85); font-size: 12.5px; padding: 5px 12px; }
+  .toast.road::before { content: '🛣 '; }
+
+  #introCaption { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); text-align: center; opacity: 0; transition: opacity .4s ease;
+    background: rgba(13,18,32,0.62); padding: 12px 26px 13px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; }
+  #introCaption.show { opacity: 1; }
+  #introCaption .big { font-size: 23px; font-weight: 700; text-shadow: 0 2px 18px rgba(0,0,0,0.55); }
+  #introCaption .small { margin-top: 4px; font-size: 14px; font-weight: 600; color: #ffe1a8; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+
+  #rightCol { position: absolute; right: 16px; top: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  #minimapCard { position: relative; width: 196px; height: 196px; padding: 0; overflow: hidden; }
+  #minimap { width: 100%; height: 100%; display: block; border-radius: 16px; }
+  #cpArrow { position: absolute; left: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(13,18,32,0.72); border: 1px solid rgba(125,240,255,0.5); display: flex; align-items: center; justify-content: center; }
+  #cpArrow svg { width: 24px; height: 24px; transition: transform .12s linear; }
+  #cpDist { position: absolute; right: 10px; bottom: 12px; font-size: 13px; font-weight: 700; color: #b9f6ff; text-shadow: 0 1px 6px rgba(0,0,0,0.7); font-variant-numeric: tabular-nums; }
+  #btns { display: flex; gap: 6px; pointer-events: auto; }
+  #btns button { border: 1px solid rgba(255,255,255,0.18); background: rgba(13,18,32,0.6); color: #f7f4ee; border-radius: 999px; height: 34px; padding: 0 12px;
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  #btns button:hover { background: rgba(30, 40, 62, 0.8); }
+  #btns button:active { transform: scale(0.96); }
+
+  #speedo { position: absolute; right: 20px; bottom: 22px; padding: 10px 18px 9px; display: flex; align-items: baseline; gap: 6px; }
+  #speedVal { font-size: 42px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  #speedo small { font-size: 13px; font-weight: 600; color: rgba(247,244,238,0.65); }
+
+  #attribution { position: absolute; left: 18px; bottom: 16px; font-size: 11.5px; font-weight: 500; color: rgba(247,244,238,0.78);
+    background: rgba(13,18,32,0.42); padding: 5px 10px; border-radius: 999px; }
+  #attribution a { color: #ffd58a; text-decoration: none; pointer-events: auto; }
+
+  /* ---------- 모바일 터치 ---------- */
+  #touch { position: absolute; left: 0; right: 0; bottom: 0; display: none; justify-content: space-between; padding: 0 16px 18px; }
+  body.touch #touch { display: flex; }
+  #touch .tleft, #touch .tright { display: flex; gap: 10px; align-items: flex-end; pointer-events: auto; }
+  #touch button { width: 68px; height: 68px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(13,18,32,0.5); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); touch-action: none; }
+  #touch button.accel { width: 84px; height: 84px; background: rgba(255, 159, 28, 0.55); border-color: rgba(255,210,140,0.7); font-size: 15px; }
+  #touch button:active { background: rgba(255,255,255,0.3); }
+  #touch button[data-k="boost"] { background: rgba(125,240,255,0.28); border-color: rgba(125,240,255,0.6); }
+  body.touch #speedo { bottom: 112px; }
+  body.touch #attribution { bottom: 108px; }
+
+  /* ---------- 오버레이 ---------- */
+  .overlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(120% 90% at 70% 20%, rgba(60, 34, 74, 0.55), rgba(7, 10, 22, 0.86)); padding: 22px; }
+  .overlay .panel { width: min(560px, 94vw); max-height: 94vh; overflow: auto; padding: 30px 30px 24px; border-radius: 26px;
+    background: rgba(16, 21, 36, 0.72); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #ffc46e; }
+  .panel h1 { margin: 10px 0 8px; font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+  .panel .lead { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: rgba(247,244,238,0.86); font-weight: 500; }
+  .panel .lead b { color: #ffd58a; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .facts > div { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 12px 10px; }
+  .facts b { display: block; font-size: 19px; font-weight: 700; color: #9df3ff; }
+  .facts span { display: block; margin-top: 2px; font-size: 12px; color: rgba(247,244,238,0.72); font-weight: 500; }
+  .cta { display: flex; gap: 10px; }
+  .cta button { flex: 1; height: 54px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.2); font-family: inherit; font-size: 16.5px; font-weight: 700;
+    cursor: pointer; background: rgba(255,255,255,0.08); color: #f7f4ee; }
+  .cta button.primary { background: linear-gradient(135deg, #ff9f1c, #ff6b3d); border: none; color: #1c1305; box-shadow: 0 10px 30px rgba(255,130,50,0.35); }
+  .cta button:active { transform: scale(0.98); }
+  .hint { margin: 16px 0 0; font-size: 12.5px; line-height: 1.6; color: rgba(247,244,238,0.62); }
+  .later { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: rgba(159, 236, 255, 0.8); }
+  .attr { margin: 14px 0 0; font-size: 12px; color: rgba(247,244,238,0.55); }
+  .attr a { color: #ffd58a; }
+
+  #resultOverlay .panel { text-align: center; }
+  #resultOverlay .result-time { font-size: 54px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin: 8px 0 2px; }
+  #resultOverlay .result-sub { font-size: 15px; color: rgba(247,244,238,0.8); margin-bottom: 18px; }
+  #resultOverlay .splits { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  #resultOverlay .splits span { font-size: 12.5px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #ffe1a8; }
+
+  @media (max-width: 640px) {
+    #brand { left: 10px; top: 10px; padding: 8px 11px; }
+    #brand .brand-title { font-size: 14px; }
+    #brand .brand-sub { font-size: 10.5px; }
+    #missionBar { top: 58px; padding: 6px 14px; }
+    #timer { font-size: 24px; }
+    #toasts { top: 106px; }
+    #rightCol { right: 10px; top: 10px; }
+    #minimapCard { width: 128px; height: 128px; }
+    #minimapCard { border-radius: 14px; }
+    #btns button { height: 30px; padding: 0 9px; font-size: 12px; }
+    #speedVal { font-size: 32px; }
+    #attribution { left: 10px; bottom: 10px; font-size: 10px; }
+    .panel h1 { font-size: 30px; }
+    .facts { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .facts b { font-size: 15px; }
+    .facts span { font-size: 10.5px; }
+    .cta { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="brand" class="card">
+    <div class="brand-title">우리동네 드라이버</div>
+    <div class="brand-sub">샘플 동네 · 울산 북구 중산초등학교</div>
+  </div>
+
+  <div id="missionBar" class="card">
+    <div id="timer">03:00</div>
+    <div id="cpBadge"><span id="cpNow">0</span>/<span id="cpTotal">5</span><small>CP</small></div>
+  </div>
+
+  <div id="toasts">
+    <div id="cpToast" class="toast cp"></div>
+    <div id="lmToast" class="toast lm"></div>
+    <div id="roadToast" class="toast road"></div>
+  </div>
+
+  <div id="introCaption"><div class="big">울산 북구 중산초등학교 정문</div><div class="small" id="introSmall">↓ 첫 체크포인트 방향으로 출발!</div></div>
+
+  <div id="rightCol">
+    <div id="minimapCard" class="card">
+      <canvas id="minimap" width="392" height="392"></canvas>
+      <div id="cpArrow"><svg viewBox="0 0 24 24"><path d="M12 2 L20 20 L12 15.6 L4 20 Z" fill="#9df3ff"/></svg></div>
+      <div id="cpDist">--</div>
+    </div>
+    <div id="btns">
+      <button id="btnTheme" title="조명 전환 (T)">노을</button>
+      <button id="btnView" title="시점 전환 (V)">추적</button>
+      <button id="btnSound" title="소리 켜기/끄기 (M)">🔊</button>
+      <button id="btnRestart" title="다시 시작 (R)">↻</button>
+    </div>
+  </div>
+
+  <div id="speedo" class="card"><span id="speedVal">0</span><small>km/h</small></div>
+
+  <div id="attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0</div>
+
+  <div id="touch">
+    <div class="tleft">
+      <button data-k="left">◀</button>
+      <button data-k="right">▶</button>
+    </div>
+    <div class="tright">
+      <button data-k="boost">부스트</button>
+      <button data-k="brake">브레이크</button>
+      <button data-k="up" class="accel">액셀</button>
+    </div>
+  </div>
+</div>
+
+<div id="startOverlay" class="overlay">
+  <div class="panel">
+    <div class="kicker">OPENSTREETMAP 실제 동네 · 3D 주행 MVP</div>
+    <h1>우리동네 드라이버</h1>
+    <p class="lead">우리 집 앞 골목을 진짜 지도 그대로 달린다.<br>지금은 <b>울산 북구 중산초등학교</b> 동네로 출발!</p>
+    <div class="facts">
+      <div><b>3분</b><span>체크포인트 5곳 완주</span></div>
+      <div><b>OSM</b><span>실측 도로·건물·운동장</span></div>
+      <div><b>3 테마</b><span>낮 · 노을 · 밤</span></div>
+    </div>
+    <div class="cta">
+      <button id="btnStartMission" class="primary">🚗 3분 미션 출발</button>
+      <button id="btnStartFree">자유 주행</button>
+    </div>
+    <p class="hint">PC: 방향키/WASD · Shift(부스트·드리프트) · Space(브레이크) · V(시점) · T(조명) · R(재시작)<br>모바일: 화면 하단 버튼</p>
+    <p class="later">다른 동네 확장 예정 — 주소·좌표만 바꾸면 전국 어디든 똑같은 방식으로 3D 동네가 생성됩니다. (이번 버전은 중산초 샘플)</p>
+    <p class="attr">지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0</p>
+  </div>
+</div>
+
+<div id="resultOverlay" class="overlay hidden">
+  <div class="panel">
+    <div class="kicker" id="resultKicker">MISSION COMPLETE</div>
+    <h1 id="resultTitle">완주!</h1>
+    <div class="result-time" id="resultTime">02:14.3</div>
+    <div class="result-sub" id="resultSub">베스트 기록 02:14.3</div>
+    <div class="splits" id="resultSplits"></div>
+    <div class="cta">
+      <button id="btnRetry" class="primary">↻ 다시 달리기</button>
+      <button id="btnFreeFromResult">자유 주행</button>
+    </div>
+    <p class="attr">© OpenStreetMap contributors · ODbL 1.0</p>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="data/jungsan_osm.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/world.js"></script>
+<script src="js/car.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
