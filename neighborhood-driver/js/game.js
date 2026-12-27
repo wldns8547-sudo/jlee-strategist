@@ -4,6 +4,9 @@
  * ========================================================================== */
 (function () {
   'use strict';
+  async function __boot() {
+  // 한글 간판 아틀라스(Pretendard)를 굽기 전에 웹폰트 로드를 기다린다
+  try { await Promise.all([document.fonts.load('700 64px Pretendard', '중산초등학교 카페'), document.fonts.load('600 64px Pretendard', '가나다'), document.fonts.load('500 64px Pretendard', '가나다')]); } catch (e) {}
   const DATA = window.__JUNGSAN_OSM__;
   const THREE = window.THREE;
   const $ = (id) => document.getElementById(id);
@@ -24,12 +27,34 @@
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.3, 4200);
+  const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.5, 4200);
 
   // ------------------------------------------------------------ 월드/차량
   const world = World.build(scene, renderer, DATA);
   world.setCamera(camera);
   const car = Car.makeCar(scene, world.envTex);
+
+  // ------------------------------------------------------------ 외부 영상 없음(v3: 벡터 도로) — 호환 스텁
+  const sat = {
+    state: { provider: 'vector', loaded: 0, queued: 0, active: 0 },
+    attribution: () => '© OpenStreetMap contributors · 벡터 도로·건물',
+    snapshot: () => ({ provider: 'vector', loaded: 0, queued: 0, active: 0, vworld: { requested: 0, loaded: 0, failed: 0 }, esri: { requested: 0, loaded: 0, failed: 0 } }),
+    update: () => {}, setTheme: () => {}, setPhotoHandler: () => {}, isPhoto: () => false,
+  };
+  world.setSatellite(sat);
+  let attribStr = '';
+  function updateAttribution() {
+    const el = $('attribution'); if (!el) return;
+    const txt = sat.attribution();
+    if (txt === attribStr) return;
+    attribStr = txt;
+    el.textContent = txt;
+    el.title = '절차적 벡터 도로·건물 — © OpenStreetMap contributors (ODbL 1.0)';
+    const sa = $('startAttr'), ra = $('resultAttr');
+    if (sa) sa.textContent = '© OpenStreetMap contributors · ODbL 1.0 — 도로·건물·POI 데이터';
+    if (ra) ra.textContent = '© OpenStreetMap contributors · ODbL 1.0';
+  }
+  sat.setPhotoHandler(() => {});
 
   const route = DATA.route;
   const START = route.start, FINISH = route.finish;
@@ -135,7 +160,8 @@
     const k = KEYMAP[e.code];
     if (k) { input[k] = true; e.preventDefault(); }
     if (e.repeat) return;
-    if (e.code === 'KeyR') restartCurrent();
+    if (e.code === 'KeyR') toggleGear();
+    else if (e.code === 'Backspace') { e.preventDefault(); restartCurrent(); }
     else if (e.code === 'KeyV') toggleView();
     else if (e.code === 'KeyT') cycleTheme();
     else if (e.code === 'KeyM') toggleSound();
@@ -147,6 +173,19 @@
   // 모바일 터치 버튼
   if (window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints || 0) > 0)) document.body.classList.add('touch');
   document.querySelectorAll('#touch button').forEach((b) => {
+    if (b.dataset.k === 'rev') {
+      // 전용 후진(R) 버튼: 누를 때마다 기어 D ↔ R 토글
+      const onRev = (e) => {
+        e.preventDefault(); onFirstInput();
+        const ok = car.toggleGear();
+        b.classList.toggle('revOn', car.state.gear === 'R');
+        if (!ok) showToast($('lmToast'), '기어 전환은 정지 또는 저속에서', 1400);
+        updateHud(true);
+      };
+      b.addEventListener('pointerdown', onRev);
+      b.addEventListener('contextmenu', (e) => e.preventDefault());
+      return;
+    }
     const k = b.dataset.k === 'boost' ? 'shift' : b.dataset.k;
     const on = (e) => { e.preventDefault(); onFirstInput(); input[k] = true; try { b.setPointerCapture(e.pointerId); } catch (err) {} };
     const off = (e) => { input[k] = false; };
@@ -345,7 +384,7 @@
     const m = Math.floor(t / 60), s = Math.floor(t % 60);
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
-  const elTimer = $('timer'), elCpNow = $('cpNow'), elSpeed = $('speedVal'), elDist = $('cpDist'), elArrow = document.querySelector('#cpArrow svg');
+  const elTimer = $('timer'), elCpNow = $('cpNow'), elSpeed = $('speedVal'), elDist = $('cpDist'), elArrow = document.querySelector('#cpArrow svg'), elGear = $('gearVal');
   $('cpTotal').textContent = String(cps.length);
   function currentTarget() {
     if (G.cpIndex < cps.length) return { x: cps[G.cpIndex].cp.x, z: cps[G.cpIndex].cp.z, label: cps[G.cpIndex].cp.label, i: G.cpIndex + 1, isFinish: false };
@@ -366,7 +405,15 @@
     elTimer.textContent = G.mode === 'mission' ? fmtClock(Math.ceil(G.timeLeft)) : (G.mode === 'free' ? '∞' : '--:--');
     elTimer.classList.toggle('warn', G.mode === 'mission' && G.timeLeft < 30);
     elCpNow.textContent = String(G.cpIndex);
-    elSpeed.textContent = String(Math.round(s.speed * 3.6));
+    elSpeed.textContent = String(Math.round(Math.abs(s.vF || 0) * 3.6));
+    const gear = s.gear || 'D';
+    if (elGear) {
+      if (elGear.textContent !== gear) elGear.textContent = gear;
+      elGear.classList.toggle('rev', gear === 'R');
+    }
+    const rb = document.getElementById('btnRev');
+    if (rb) rb.classList.toggle('revOn', gear === 'R');
+    updateAttribution();
     // 다음 목표 방향/거리
     if (G.mode === 'mission' || G.mode === 'free') {
       const tg = currentTarget();
@@ -386,9 +433,9 @@
   let camShake = 0;
   function chaseTarget(outPos, outLook) {
     const s = car.state; const fx = Math.sin(s.yaw), fz = -Math.cos(s.yaw);
-    const dist = 9.4 + Math.min(2.2, s.speed * 0.07); const h = 4.2 + Math.min(0.9, s.speed * 0.02);
+    const dist = 8.6 + Math.min(1.8, s.speed * 0.06); const h = 3.5 + Math.min(0.7, s.speed * 0.018);
     outPos.set(s.x - fx * dist, h, s.z - fz * dist);
-    outLook.set(s.x + fx * (4.2 + s.speed * 0.13), 1.35, s.z + fz * (4.2 + s.speed * 0.13));
+    outLook.set(s.x + fx * (5.2 + s.speed * 0.13), 2.05, s.z + fz * (5.2 + s.speed * 0.13));
   }
   function updateCamera(dt) {
     const s = car.state;
@@ -495,6 +542,10 @@
   }
 
   // ------------------------------------------------------------ 버튼
+  function toggleGear() {
+    if (G.mode !== 'mission' && G.mode !== 'free') return;
+    if (car.toggleGear()) updateHud(true);
+  }
   function cycleTheme() {
     G.themeIdx = (G.themeIdx + 1) % G.themeOrder.length;
     const name = G.themeOrder[G.themeIdx];
@@ -527,21 +578,30 @@
   // ------------------------------------------------------------ 상태 훅
   const STATE = {
     ready: false, mode: 'menu', theme: 'sunset', view: 'chase',
-    car: { x: 0, z: 0, yaw: 0, yaw_deg: 0, speed_ms: 0, speed_kmh: 0 },
+    gear: 'D', speed: 0, speed_kmh: 0,
+    car: { x: 0, z: 0, yaw: 0, yaw_deg: 0, speed: 0, speed_ms: 0, speed_kmh: 0, gear: 'D', reversing: false, brakeLight: false, reverseLight: false },
     checkpointsPassed: 0, checkpointsTotal: cps.length,
     nextCheckpoint: null, timeLeft: MISSION_TIME, elapsed: 0,
     collisions: 0, intro: false, frame: 0, simulate_time: 0,
     lastCheckpointToast: '', lastLandmarkToast: '', lastRoadToast: '',
     landmarkCount: landmarks.length, audioReady: false, muted: false,
+    photoMode: false, attribution: '',
     world: { roads: DATA.meta.counts.roads, buildings: DATA.meta.counts.buildings, landmarks: DATA.meta.counts.landmarks, trees: world.treeCount, lamps: world.lampCount },
   };
   window.__DRIVER_STATE__ = STATE;
 
   function syncState() {
     const s = car.state;
+    const vF = s.vF || 0;
     STATE.mode = G.mode; STATE.theme = world.getTheme(); STATE.view = G.view;
+    STATE.gear = s.gear || 'D';
+    STATE.speed = +vF.toFixed(2);
+    STATE.speed_kmh = +(vF * 3.6).toFixed(1);
     STATE.car.x = +s.x.toFixed(2); STATE.car.z = +s.z.toFixed(2); STATE.car.yaw = +s.yaw.toFixed(4); STATE.car.yaw_deg = +((s.yaw * 180 / Math.PI) % 360).toFixed(1);
-    STATE.car.speed_ms = +s.speed.toFixed(2); STATE.car.speed_kmh = +(s.speed * 3.6).toFixed(1);
+    STATE.car.speed = +vF.toFixed(2);
+    STATE.car.speed_ms = +vF.toFixed(2); STATE.car.speed_kmh = +(vF * 3.6).toFixed(1);
+    STATE.car.gear = STATE.gear; STATE.car.reversing = vF < -0.05;
+    STATE.car.brakeLight = !!s.braking; STATE.car.reverseLight = !!s.reverseLights;
     STATE.car.drifting = s.drifting; STATE.car.boost = s.boost;
     STATE.checkpointsPassed = G.cpIndex; STATE.timeLeft = +G.timeLeft.toFixed(2); STATE.elapsed = +G.elapsed.toFixed(2);
     STATE.collisions = s.collisions; STATE.intro = G.introActive; STATE.frame = G.frame; STATE.simulate_time = +G.clock.toFixed(2);
@@ -550,6 +610,9 @@
     STATE.lastCheckpointToast = G.lastCpToast; STATE.lastLandmarkToast = G.lastLmToast; STATE.lastRoadToast = G.lastRoadToast;
     STATE.audioReady = Sound.ready; STATE.muted = Sound.isMuted();
     STATE.fov = +camera.fov.toFixed(1);
+    STATE.photoMode = !!world.photoMode;
+    STATE.attribution = sat.attribution();
+    STATE.tiles = sat.snapshot();
   }
 
   // ------------------------------------------------------------ STEP / DRAW
@@ -587,6 +650,9 @@
     // 카메라/월드/오디오
     updateCamera(dt);
     world.update(dt, G.clock, { x: car.state.x, z: car.state.z });
+    // 실사 위성 타일 스트리밍(초점 주변 LOD)
+    sat.update(G.mode === 'menu' ? { x: 18, z: 8 } : { x: car.state.x, z: car.state.z },
+      G.mode === 'menu' ? 'menu' : (G.view === 'top' ? 'top' : 'chase'));
     // 인트로: 차 위에 첫 체크포인트 방향을 가리키는 3D 화살표
     if (G.introActive && G.mode === 'mission') {
       const tg = currentTarget();
@@ -635,6 +701,8 @@
   }, false);
   // 초기 화면(메뉴): 차량은 정문에 대기
   car.reset(START.x, START.z, START.heading_deg * Math.PI / 180);
+  sat.update({ x: 18, z: 8 }, 'menu');
+  updateAttribution();
   camPos.set(10 + Math.sin(0.35) * 185, 92, 5 + Math.cos(0.35) * 185); camLook.set(18, 0, 8);
   updateCheckpointVisuals();
   window.addEventListener('resize', () => { /* handled above */ });
@@ -644,14 +712,16 @@
 
   // ------------------------------------------------------------ 디버그/검수 훅
   window.__DRIVER_DEBUG__ = {
-    step: (dt) => step(dt),
-    setPaused: (v) => { paused = !!v; last = performance.now(); },
+    step: (dt) => step(dt),    setPaused: (v) => { paused = !!v; last = performance.now(); },
     advance: (seconds) => { let left = Math.max(0, seconds); let n = 0; while (left > 1e-6 && n < 20000) { const d = Math.min(1 / 60, left); step(d); left -= d; n++; } draw(); syncState(); return JSON.parse(JSON.stringify(STATE)); },
     draw: () => draw(),
     setPose: (x, z, yawDeg) => { car.reset(x, z, (yawDeg || 0) * Math.PI / 180); G.introActive = false; $('introCaption').classList.remove('show'); chaseTarget(camPos, camLook); syncState(); },
     setInput: (obj) => { for (const k in input) if (k in obj) input[k] = !!obj[k]; },
     clearInput: () => { for (const k in input) input[k] = false; },
+    toggleGear: () => car.toggleGear(), setGear: (m) => car.setGear(m), satellite: () => sat,
     startMission, startFree, restartCurrent, cycleTheme, setTheme, toggleView, toggleSound, finishMission, failMission,
     renderer: () => renderer, scene: () => scene, camera: () => camera, world: () => world, car: () => car,
   };
+  } // __boot
+  __boot().catch((err) => { console.error('boot failed', err); try { window.__DRIVER_STATE__ = window.__DRIVER_STATE__ || {}; window.__DRIVER_BOOT_ERROR__ = String(err && err.stack || err); } catch (e) {} });
 })();

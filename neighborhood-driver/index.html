@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#101623">
 <title>우리동네 드라이버 — 울산 북구 중산초등학교</title>
-<meta name="description" content="울산 북구 중산초등학교 동네를 실제 OpenStreetMap 지도 그대로 3D로 달리는 웹 드라이빙 데모. 3분 체크포인트 미션과 자유 주행.">
+<meta name="description" content="울산 북구 중산초등학교 동네를 절차적 벡터 도로(PBR 아스팔트·연석·인도·어린이보호구역)와 실제 OpenStreetMap 건물·한국형 LED 간판으로 달리는 3D 웹 드라이빙 데모. 후진 기어(R)·3분 체크포인트 미션·자유 주행.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우리동네 드라이버">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver/">
 <meta property="og:title" content="우리동네 드라이버 — 울산 북구 중산초등학교 3D 주행 데모">
-<meta property="og:description" content="실제 OpenStreetMap 지도 그대로 만든 중산초등학교 동네를 3분 체크포인트 미션으로 달려 보세요. 낮·노을·밤 3가지 테마.">
+<meta property="og:description" content="절차적 벡터 도로와 한국형 상가 간판으로 만든 중산초등학교 동네를 3분 체크포인트 미션으로 달려 보세요. 낮·노을·밤 3가지 테마.">
 <meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="노을 진 중산초등학교 운동장과 동네를 내려다본 3D 주행 화면">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="우리동네 드라이버 — 울산 북구 중산초등학교 3D 주행 데모">
-<meta name="twitter:description" content="실제 OpenStreetMap 지도 그대로 만든 중산초등학교 동네를 3분 체크포인트 미션으로 달려 보세요. 낮·노을·밤 3가지 테마.">
+<meta name="twitter:description" content="절차적 벡터 도로와 한국형 상가 간판으로 만든 중산초등학교 동네를 3분 체크포인트 미션으로 달려 보세요. 낮·노을·밤 3가지 테마.">
 <meta name="twitter:image" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver/og-image.png">
 <style>
   @font-face { font-family: 'Pretendard'; src: url('vendor/fonts/Pretendard-Medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
@@ -79,25 +79,34 @@
   #btns button:hover { background: rgba(30, 40, 62, 0.8); }
   #btns button:active { transform: scale(0.96); }
 
-  #speedo { position: absolute; right: 20px; bottom: 22px; padding: 10px 18px 9px; display: flex; align-items: baseline; gap: 6px; }
+  #speedo { position: absolute; right: 20px; bottom: 22px; padding: 10px 18px 9px 14px; display: flex; align-items: baseline; gap: 6px; }
+  #gearVal { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 11px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24); font-size: 21px; font-weight: 700; line-height: 1; align-self: center; }
+  #gearVal.rev { background: linear-gradient(135deg, #ffb347, #ff6b3d); color: #231404; border-color: #ffe1b0; box-shadow: 0 0 16px rgba(255,150,60,0.8); }
   #speedVal { font-size: 42px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   #speedo small { font-size: 13px; font-weight: 600; color: rgba(247,244,238,0.65); }
 
-  #attribution { position: absolute; left: 18px; bottom: 16px; font-size: 11.5px; font-weight: 500; color: rgba(247,244,238,0.78);
-    background: rgba(13,18,32,0.42); padding: 5px 10px; border-radius: 999px; }
+  #attribution { position: absolute; right: 20px; bottom: 96px; font-size: 11.5px; font-weight: 500; color: rgba(247,244,238,0.86);
+    background: rgba(13,18,32,0.52); padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); }
   #attribution a { color: #ffd58a; text-decoration: none; pointer-events: auto; }
 
   /* ---------- 모바일 터치 ---------- */
-  #touch { position: absolute; left: 0; right: 0; bottom: 0; display: none; justify-content: space-between; padding: 0 16px 18px; }
+  #touch { position: absolute; left: 0; right: 0; bottom: 0; display: none; justify-content: space-between; align-items: flex-end; padding: 0 10px 16px; }
   body.touch #touch { display: flex; }
-  #touch .tleft, #touch .tright { display: flex; gap: 10px; align-items: flex-end; pointer-events: auto; }
-  #touch button { width: 68px; height: 68px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28);
-    background: rgba(13,18,32,0.5); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); touch-action: none; }
-  #touch button.accel { width: 84px; height: 84px; background: rgba(255, 159, 28, 0.55); border-color: rgba(255,210,140,0.7); font-size: 15px; }
+  #touch .tleft, #touch .tright { display: flex; gap: 8px; align-items: flex-end; pointer-events: auto; }
+  #touch .tleft { flex-direction: column; align-items: flex-start; gap: 8px; }
+  #touch .steerRow { display: flex; gap: 8px; }
+  #touch button { width: 62px; height: 62px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(13,18,32,0.52); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); touch-action: none; }
+  #touch button.accel { width: 80px; height: 80px; background: rgba(255, 159, 28, 0.58); border-color: rgba(255,210,140,0.75); font-size: 15px; }
   #touch button:active { background: rgba(255,255,255,0.3); }
   #touch button[data-k="boost"] { background: rgba(125,240,255,0.28); border-color: rgba(125,240,255,0.6); }
-  body.touch #speedo { bottom: 112px; }
-  body.touch #attribution { bottom: 108px; }
+  #touch button.revBtn { width: 86px; height: 40px; border-radius: 14px; font-size: 13px; background: rgba(13,18,32,0.6); border-color: rgba(255,255,255,0.3); }
+  #touch button.revBtn.revOn { background: linear-gradient(135deg, #ffb347, #ff6b3d); color: #231404; border-color: #ffe1b0; box-shadow: 0 0 14px rgba(255,150,60,0.75); }
+  body.touch #speedo { bottom: 158px; padding: 8px 12px 7px 10px; right: 12px; }
+  body.touch #gearVal { width: 30px; height: 30px; font-size: 18px; }
+  body.touch #speedVal { font-size: 30px; }
+  body.touch #attribution { left: 10px; right: auto; top: 106px; bottom: auto; max-width: 58vw; font-size: 9px; line-height: 1.35; border-radius: 12px; padding: 4px 8px; white-space: normal; }
 
   /* ---------- 오버레이 ---------- */
   .overlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
@@ -141,11 +150,11 @@
     #minimapCard { border-radius: 14px; }
     #btns button { height: 30px; padding: 0 9px; font-size: 12px; }
     #speedVal { font-size: 32px; }
-    #attribution { left: 10px; bottom: 10px; font-size: 10px; }
+    #attribution { right: 10px; bottom: 92px; font-size: 9.5px; max-width: 70vw; white-space: normal; line-height: 1.35; }
     #introCaption { max-width: calc(100vw - 24px); white-space: normal; padding: 10px 16px 11px; }
     #introCaption .big { font-size: 19px; }
     #introCaption .small { font-size: 12.5px; }
-    body.touch #introCaption { bottom: 128px; }
+    body.touch #introCaption { bottom: 186px; }
     .panel h1 { font-size: 30px; }
     .facts { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .facts b { font-size: 15px; }
@@ -190,14 +199,17 @@
     </div>
   </div>
 
-  <div id="speedo" class="card"><span id="speedVal">0</span><small>km/h</small></div>
+  <div id="speedo" class="card"><b id="gearVal">D</b><span id="speedVal">0</span><small>km/h</small></div>
 
-  <div id="attribution">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0</div>
+  <div id="attribution">© OpenStreetMap contributors · 벡터 도로·건물</div>
 
   <div id="touch">
     <div class="tleft">
-      <button data-k="left">◀</button>
-      <button data-k="right">▶</button>
+      <button data-k="rev" id="btnRev" class="revBtn">후진 R</button>
+      <div class="steerRow">
+        <button data-k="left">◀</button>
+        <button data-k="right">▶</button>
+      </div>
     </div>
     <div class="tright">
       <button data-k="boost">부스트</button>
@@ -209,21 +221,21 @@
 
 <div id="startOverlay" class="overlay">
   <div class="panel">
-    <div class="kicker">OPENSTREETMAP 실제 동네 · 3D 주행 MVP</div>
+    <div class="kicker">벡터 도로 × 한국형 LED 간판 × OSM 실제 건물</div>
     <h1>우리동네 드라이버</h1>
-    <p class="lead">우리 집 앞 골목을 진짜 지도 그대로 달린다.<br>지금은 <b>울산 북구 중산초등학교</b> 동네로 출발!</p>
+    <p class="lead">아스팔트·연석·인도·횡단보도·어린이보호구역까지<br>지도 그대로 만든 <b>울산 북구 중산초등학교</b> 동네를 달린다!</p>
     <div class="facts">
-      <div><b>3분</b><span>체크포인트 5곳 완주</span></div>
-      <div><b>OSM</b><span>실측 도로·건물·운동장</span></div>
-      <div><b>3 테마</b><span>낮 · 노을 · 밤</span></div>
+      <div><b>벡터 도로</b><span>아스팔트·연석·인도</span></div>
+      <div><b>한국 간판</b><span>실제 상호 LED 간판</span></div>
+      <div><b>후진 R</b><span>전용 기어 · 후진등</span></div>
     </div>
     <div class="cta">
       <button id="btnStartMission" class="primary">🚗 3분 미션 출발</button>
       <button id="btnStartFree">자유 주행</button>
     </div>
-    <p class="hint">PC: 방향키/WASD · Shift(부스트·드리프트) · Space(브레이크) · V(시점) · T(조명) · R(재시작)<br>모바일: 화면 하단 버튼</p>
-    <p class="later">다른 동네 확장 예정 — 주소·좌표만 바꾸면 전국 어디든 똑같은 방식으로 3D 동네가 생성됩니다. (이번 버전은 중산초 샘플)</p>
-    <p class="attr">지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0</p>
+    <p class="hint">PC: 방향키/WASD · Shift(부스트·드리프트) · Space(브레이크) · <b>R(후진 기어 D↔R)</b> · V(시점) · T(조명) · Backspace(재시작)<br>모바일: 하단 버튼(◀ ▶ / 액셀 / 브레이크 / 부스트 / <b>후진 R</b>)</p>
+    <p class="later">학교 앞은 어린이보호구역(암적색 포장·30 표시·지그재그선)으로 그렸습니다. 다른 동네 확장 예정 — 주소·좌표만 바꾸면 전국 어디든 같은 방식으로 3D 동네가 생성됩니다. (이번 버전은 중산초 샘플)</p>
+    <p class="attr" id="startAttr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0 — 도로·건물·POI 데이터</p>
   </div>
 </div>
 
@@ -238,7 +250,7 @@
       <button id="btnRetry" class="primary">↻ 다시 달리기</button>
       <button id="btnFreeFromResult">자유 주행</button>
     </div>
-    <p class="attr">© OpenStreetMap contributors · ODbL 1.0</p>
+    <p class="attr" id="resultAttr">© OpenStreetMap contributors · ODbL 1.0</p>
   </div>
 </div>
 
