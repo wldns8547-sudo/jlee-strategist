@@ -363,49 +363,7 @@
   };
 
   // ------------------------------------------------------------ 간판 생성 규칙
-  const SHOP_CATS = [
-    { suffix: '공인중개사', style: 'realestate', sub: '부동산', short: '부동산', kind: 'shop' },
-    { suffix: '부동산', style: 'realestate', sub: '매매·전세', short: '부동산', kind: 'shop' },
-    { suffix: '미용실', style: 'hair', sub: '헤어', short: '미용실', kind: 'shop' },
-    { suffix: '헤어샵', style: 'hair', sub: '펌·염색', short: '헤어', kind: 'shop' },
-    { suffix: '네일', style: 'hair', sub: '네일아트', short: '네일', kind: 'shop' },
-    { suffix: '약국', style: 'pharmacy', sub: '조제·상담', short: '약국', kind: 'pharmacy' },
-    { suffix: '의원', style: 'clinic', sub: '내과·소아과', short: '의원', kind: 'doctors' },
-    { suffix: '치과', style: 'clinic', sub: '치과', short: '치과', kind: 'dentist' },
-    { suffix: '한의원', style: 'clinic', sub: '한방', short: '한의원', kind: 'doctors' },
-    { suffix: '학원', style: 'academy', sub: '수학·영어', short: '학원', kind: 'academy' },
-    { suffix: '교습소', style: 'academy2', sub: '국어·논술', short: '교습소', kind: 'academy' },
-    { suffix: '태권도', style: 'academy2', sub: '체육관', short: '태권도', kind: 'academy' },
-    { suffix: '피아노', style: 'academy', sub: '음악학원', short: '피아노', kind: 'academy' },
-    { suffix: '마트', style: 'mart', sub: '식품·잡화', short: '마트', kind: 'shop' },
-    { suffix: '슈퍼', style: 'mart', sub: '24시', short: '슈퍼', kind: 'shop' },
-    { suffix: '편의점', style: 'convenience', sub: '24시간', short: '편의점', kind: 'convenience' },
-    { suffix: '카페', style: 'cafe', sub: 'COFFEE', short: '카페', kind: 'cafe' },
-    { suffix: '커피', style: 'cafe', sub: 'TAKE OUT', short: '커피', kind: 'cafe' },
-    { suffix: '베이커리', style: 'bakery', sub: '빵·케이크', short: '베이커리', kind: 'bakery' },
-    { suffix: '식당', style: 'restaurant', sub: '한식', short: '식당', kind: 'restaurant' },
-    { suffix: '분식', style: 'restaurant2', sub: '김밥·떡볶이', short: '분식', kind: 'restaurant' },
-    { suffix: '김밥', style: 'restaurant', sub: '분식', short: '김밥', kind: 'restaurant' },
-    { suffix: '치킨', style: 'chicken', sub: '호프·배달', short: '치킨', kind: 'restaurant' },
-    { suffix: '통닭', style: 'chicken', sub: '옛날통닭', short: '통닭', kind: 'restaurant' },
-    { suffix: '족발', style: 'restaurant', sub: '보쌈·냉채', short: '족발', kind: 'restaurant' },
-    { suffix: '호프', style: 'restaurant2', sub: '생맥주', short: '호프', kind: 'restaurant' },
-    { suffix: '국밥', style: 'restaurant', sub: '순대·수육', short: '국밥', kind: 'restaurant' },
-    { suffix: '세탁', style: 'general', sub: '크리닝', short: '세탁', kind: 'shop' },
-    { suffix: '철물', style: 'general', sub: '공구·페인트', short: '철물', kind: 'shop' },
-    { suffix: '문구', style: 'general', sub: '문구·복사', short: '문구', kind: 'shop' },
-    { suffix: '꽃집', style: 'general', sub: '꽃·화분', short: '꽃집', kind: 'shop' },
-    { suffix: 'PC방', style: 'academy2', sub: '24시', short: 'PC방', kind: 'shop' },
-    { suffix: '당구장', style: 'golf', sub: '당구', short: '당구장', kind: 'shop' },
-    { suffix: '스크린골프', style: 'golf', sub: '골프', short: '골프', kind: 'golf_course' },
-    { suffix: '사우나', style: 'sauna', sub: '찜질방', short: '사우나', kind: 'sauna' },
-    { suffix: '인테리어', style: 'building', sub: '도배·장판', short: '인테리어', kind: 'shop' },
-    { suffix: '반찬', style: 'restaurant', sub: '집밥', short: '반찬', kind: 'restaurant' },
-    { suffix: '정육', style: 'chicken', sub: '한우·돼지', short: '정육', kind: 'restaurant' },
-    { suffix: '꽈배기', style: 'cafe', sub: '간식', short: '꽈배기', kind: 'cafe' },
-  ];
-  const SHOP_PREFIX = ['매곡', '중산', '신천', '신기', '농소', '행복', '한우리', '우리', '정성', '만수', '대성', '제일', '프라임', '365', '24시', '새봄', '푸른', '해맑은', '다정', '미소'];
-  const SHOP_PREFIX_FORMAL = ['매곡', '중산', '신천', '신기', '농소', '행복', '한우리', '우리', '정성', '만수', '대성', '제일', '새봄', '푸른', '해맑은', '다정', '미소'];
+  // 절차 생성(가짜) 상호 목록은 2026-12-28 제거 — 실제 상호 데이터(data/jungsan_real_signs.js)만 사용
   const KIND_STYLE = {
     cafe: 'cafe', bakery: 'bakery', restaurant: 'restaurant', fast_food: 'fastfood', convenience: 'convenience',
     pharmacy: 'pharmacy', dentist: 'clinic', doctors: 'clinic', bank: 'bank', post_office: 'post', books: 'books',
@@ -916,31 +874,7 @@
     const hSignReqs = [], vSignReqs = [], labelReqs = [];
     W.buildingInfo = { styles: {}, audited: 0 };
 
-    // POI·랜드마크 → 가장 가까운 건물 매핑
-    const bldCentroids = DATA.buildings.map(b => b.c || polyCentroid(b.pts));
-    const poiByBld = new Map();
-    function assignToNearestBuilding(item, isPoi) {
-      let best = -1, bestD = 1e9;
-      for (let i = 0; i < DATA.buildings.length; i++) {
-        const d = Math.hypot(bldCentroids[i][0] - item.x, bldCentroids[i][1] - item.z);
-        if (d < bestD) { bestD = d; best = i; }
-      }
-      if (best < 0 || bestD > (isPoi ? 45 : 40)) return;
-      const b = DATA.buildings[best];
-      // 너무 큰 건물(아파트 단지)에 아니면 반경 안 건물 중 작은 것: 중심이 가장 가까운 것으로 간단 처리
-      if (!poiByBld.has(best)) poiByBld.set(best, []);
-      poiByBld.get(best).push(item);
-    }
-    for (const p of DATA.pois) assignToNearestBuilding({ name: p.name, kind: p.kind, x: p.x, z: p.z }, true);
-    const SHOP_LM = new Set(['restaurant', 'cafe', 'convenience', 'bank', 'dentist', 'doctors', 'pharmacy', 'post_office', 'bakery', 'fast_food', 'books', 'sauna', 'golf_course', 'library', 'commercial', 'public', 'yes', 'playground']);
-    for (const l of DATA.landmarks) {
-      if (!SHOP_LM.has(l.kind)) continue;
-      // 이미 건물명·POI에 같은 이름이 있으면 중복 스킵
-      const dupB = DATA.buildings.some(b => b.name && b.name === l.name);
-      const dupP = DATA.pois.some(p => p.name === l.name);
-      if (dupB || dupP) continue;
-      assignToNearestBuilding({ name: l.name, kind: l.kind, x: l.x, z: l.z }, false);
-    }
+    // (절차적 POI 매핑 제거 → 실제 상호는 data/jungsan_real_signs.js의 좌표를 건물 폴리곤에 직접 배정)
 
     // 건물별 정의(스타일·정면 모서리·간판 텍스트)
     // 미션 경로(정문→CP1..CP5→정문)까지 거리 — 간판 밀집 우선순위용
@@ -998,75 +932,136 @@
       return { b, bi, pts, E, style, h, name, isDong, rng, front, gap, road: frontRoad, cen, distC, routeDist, gateDist, prio };
     });
 
-    // 간판 자동 생성 후보: 경로·학교 주변 우선순위 상위 N개 건물만 (아틀라스 메모리/성능 관리)
-    {
-      const cands = defs.filter(D => D && D.front && D.h >= 5.2 && D.gap <= 9.0 && !(D.name && !D.isDong)
-        && (D.style === 'commercial' || (D.style === 'house' && D.h <= 20 && D.gap <= 6.6)));
-      // 1순위: 중산초 정문 190m 내 건물(최대 45동) → 2순위: 미션 경로 주변(합계 190동)
-      const chosen = new Set();
-      const nearSchool = cands.filter(D => D.gateDist < 190).sort((a, b) => (a.gateDist + Math.max(0, a.gap) * 5) - (b.gateDist + Math.max(0, b.gap) * 5));
-      nearSchool.slice(0, 45).forEach(D => chosen.add(D));
-      cands.sort((a, b) => a.prio - b.prio);
-      const GEN_CAP = 190;
-      for (const D of cands) { if (chosen.size >= GEN_CAP) break; chosen.add(D); }
-      let slot = 0;
-      for (const D of cands) D.genSlot = chosen.has(D) ? slot++ : -1;
+    // ---------- 실제 상호(간판) 배정 — 절차 생성 상호 없음 ----------
+    const REAL_SIGN_DATA = (window.__JUNGSAN_REAL_SIGNS__ && window.__JUNGSAN_REAL_SIGNS__.places) || [];
+    const REAL_APT_DATA = (window.__JUNGSAN_REAL_SIGNS__ && window.__JUNGSAN_REAL_SIGNS__.apartments) || [];
+    const realSignMeta = { source: REAL_SIGN_DATA.length, attached: 0, skipped: 0, buildings: 0 };
+    W.realSignMeta = realSignMeta;
+
+    function polyDistInside(x, z, pts) {
+      let inside = pointInPoly(x, z, pts), best = 1e9;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const ax = pts[j][0], az = pts[j][1], bx = pts[i][0], bz = pts[i][1];
+        const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz || 1e-9;
+        const t = clamp(((x - ax) * dx + (z - az) * dz) / l2, 0, 1);
+        const dd = Math.hypot(x - (ax + dx * t), z - (az + dz * t));
+        if (dd < best) best = dd;
+      }
+      return { d: inside ? 0 : best, inside };
     }
-    // 간판 텍스트 결정
+    function segDistT(x, z, e) {
+      const dx = e.c[0] - e.a[0], dz = e.c[1] - e.a[1], l2 = dx * dx + dz * dz || 1e-9;
+      const t = clamp(((x - e.a[0]) * dx + (z - e.a[1]) * dz) / l2, 0, 1);
+      return { d: Math.hypot(x - (e.a[0] + dx * t), z - (e.a[1] + dz * t)), t };
+    }
+    const bldBoxes = defs.map(D => D ? bboxOf(D.pts) : null);
+    const attached = new Map();
+    for (const p of REAL_SIGN_DATA) {
+      let best = null, bestNonSchool = null;
+      for (let bi = 0; bi < defs.length; bi++) {
+        const D = defs[bi]; if (!D) continue;
+        const bb = bldBoxes[bi];
+        if (p.x < bb[0] - 85 || p.x > bb[1] + 85 || p.z < bb[2] - 85 || p.z > bb[3] + 85) continue;
+        const r = polyDistInside(p.x, p.z, D.pts);
+        if (!best || r.d < best.d) best = { bi, d: r.d, inside: r.inside };
+        if (D.style !== 'school' && (!bestNonSchool || r.d < bestNonSchool.d)) bestNonSchool = { bi, d: r.d, inside: r.inside };
+      }
+      const pick = (bestNonSchool && bestNonSchool.d <= 80) ? bestNonSchool : null;
+      if (pick) {
+        if (!attached.has(pick.bi)) attached.set(pick.bi, []);
+        attached.get(pick.bi).push({ name: p.name, style: p.style || styleFromName(p.name), sub: p.sub || '', kind: p.kind, short: p.short || '', x: p.x, z: p.z, id: p.id, real: true });
+      } else realSignMeta.skipped++;
+    }
+    // 건물별 간판 슬롯 배치 (가로형: 도로를 바라보는 실제 입면, 1층 상단 y=3.95, 겹침 없음)
     for (const D of defs) {
       if (!D) continue;
-      const { b, bi, style, h, name, isDong, rng, front, gap } = D;
-      D.signs = []; D.vsign = null; D.dongLabel = null;
-      // 동 번호 라벨 (아파트)
-      if (isDong && front && h >= 8 && front.len >= 4) {
-        D.dongLabel = { text: name.replace(/\s+/g, ''), style: 'dong' };
-      }
-      if (!front || h < 5.0 || gap > 9.5) continue;
-      if (style === 'industrial' || style === 'school') continue; // 학교·공장은 간판 별도
+      D.signSlots = []; D.vsign = null; D.dongLabel = null;
+      // 동 번호 라벨 (아파트 — OSM 실제 동번호만)
+      if (D.isDong && D.front && D.h >= 8 && D.front.len >= 4) D.dongLabel = { text: D.name.replace(/\s+/g, ''), style: 'dong' };
+      if (D.style === 'industrial' || D.style === 'school') continue; // 학교·공장은 간판 별도
+      if (D.h < 5.0) continue;
       const items = [];
-      if (name && !isDong) {
-        const st = /빌라|주택|맨션|타운|하이츠/.test(name) ? 'building' : (styleFromName(name));
-        items.push({ name, style: st, sub: '' , kind: 'named' });
+      if (D.name && !D.isDong) {
+        const st = /빌라|주택|맨션|타운|하이츠/.test(D.name) ? 'building' : styleFromName(D.name);
+        items.push({ name: D.name, style: st, sub: '', kind: 'named', short: '' });
       }
-      const pois = poiByBld.get(bi) || [];
-      for (const p of pois) {
-        if (p.name === name) continue;
-        const st = KIND_STYLE[p.kind] || styleFromName(p.name);
-        items.push({ name: p.name, style: st, sub: KIND_SUB[p.kind] || '', kind: p.kind, short: KIND_SHORT[p.kind] });
-      }
-      // 일반 상가: 자동 상호 생성 (경로·학교 주변 우선순위 상위 건물만)
-      const allowGen = (D.genSlot !== undefined && D.genSlot >= 0)
-        && (style === 'commercial' ? (items.length === 0 || (D.genSlot < 70 && gap <= 6.5))
-          : (D.genSlot < 115 && gap <= 6.2 && h >= 6 && h <= 20));
-      if (allowGen && items.length < 2) {
-        const cat = SHOP_CATS[Math.floor(rng() * SHOP_CATS.length)];
-        const noNum = ['치과', '의원', '한의원', '약국', '학원', '교습소', '부동산', '미용실', '헤어', '네일', '피아노', '태권도', '베이커리', '스크린골프'].includes(cat.short);
-        const pool = noNum ? SHOP_PREFIX_FORMAL : SHOP_PREFIX;
-        const pre = pool[Math.floor(rng() * pool.length)];
-        let nm = pre + cat.suffix;
-        if (nm.length > 8) nm = pre.slice(0, 4) + cat.suffix;
-        items.push({ name: nm, style: cat.style, sub: cat.sub, kind: cat.kind, short: cat.short, generated: true });
-        D.generated = true;
+      for (const p of (attached.get(D.bi) || [])) {
+        if (p.name === D.name) continue;
+        if (items.some(it => it.name === p.name)) continue;
+        items.push(p);
       }
       if (!items.length) continue;
-      // 최대 2개 (한 정면에 분할 배치)
-      D.signs = items.slice(0, 2);
-      // 세로 돌출 간판 후보
-      if (gap <= 7.0 && h >= 8 && rng() < 0.62) {
-        const first = D.signs[0];
-        let vt = first.short;
-        if (!vt) vt = Array.from(first.name).slice(-3).join('').replace(/^[0-9]+동?$/, '');
-        if (!vt || vt.length < 2) vt = Array.from(first.name).slice(0, 3).join('');
-        D.vsign = { text: Array.from(vt).slice(0, 4).join(''), style: first.style };
+      // 입면 후보: 도로 경계까지 12m 이내(도로를 바라보는 면) 우선, 길이 2.6m 이상
+      const fac = [];
+      for (const e of D.E.edges) {
+        if (e.len < 2.0) continue;
+        const g = roadGapAt(e.mx + e.nx * 0.6, e.mz + e.nz * 0.6, undefined, 1);
+        fac.push({ e, gap: g.gap });
+      }
+      fac.sort((a, b) => a.gap - b.gap);
+      let usable = fac.filter(f => f.e.len >= 2.6 && f.gap <= 12.0).slice(0, 4);
+      let minW = 2.0;
+      const capOf = (list, mw) => list.reduce((s, f) => s + Math.max(1, Math.floor((f.e.len - 0.4) / (mw + 0.15))), 0);
+      if (capOf(usable, minW) < items.length) { minW = 1.5; if (capOf(usable, minW) < items.length) usable = fac.slice(0, 6); }
+      if (!usable.length) continue;
+      const capEach = usable.map(f => Math.max(1, Math.floor((f.e.len - 0.4) / (minW + 0.15))));
+      const buckets = usable.map(() => []);
+      for (const it of items) {
+        const ord = usable.map((f, i) => { const st = segDistT(it.x, it.z, f.e); return { i, d: st.d, t: st.t }; }).sort((a, b) => a.d - b.d);
+        let placed = false;
+        for (const o of ord) {
+          if (buckets[o.i].length < capEach[o.i]) { buckets[o.i].push({ it, t: o.t }); placed = true; break; }
+        }
+        if (!placed) buckets[ord[0].i].push({ it, t: ord[0].t }); // 용량 초과 시 가장 가까운 입면에 추가(폭을 줄여 겹침 방지)
+      }
+      for (let i = 0; i < usable.length; i++) {
+        const list = buckets[i]; if (!list.length) continue;
+        const e = usable[i].e;
+        list.sort((a, b) => a.t - b.t);
+        const n = list.length;
+        const segW = (e.len - 0.4) / n;
+        const w = clamp(segW - 0.18, 1.25, 6.2);
+        for (let k = 0; k < n; k++) {
+          const sC = 0.2 + segW * (k + 0.5);
+          D.signSlots.push({ item: list[k].it, edge: e, sC, w });
+        }
+        realSignMeta.attached += list.filter(x => x.it.real === true).length;
+      }
+      realSignMeta.buildings++;
+      // 돌출 세로 간판 후보: 실제 상호의 업종 라벨(또는 이름 앞 3글자)
+      if (D.gap <= 7.0 && D.h >= 8 && D.signSlots.length) {
+        const first = D.signSlots[0].item;
+        let vt = first.short || '';
+        if (!vt) vt = Array.from(first.name).slice(0, 3).join('');
+        vt = Array.from(vt).slice(0, 4).join('');
+        if (vt.length >= 1) {
+          const ve = D.signSlots[0].edge;
+          const vsC = (hashF(D.b.id * 0.37) < 0.5) ? Math.min(0.55, ve.len * 0.18) : Math.max(ve.len - 0.55, ve.len * 0.82);
+          D.vsign = { text: vt, style: first.style, edge: ve, sC: vsC };
+        }
       }
     }
-
     // 세로 돌출 간판: 우선순위 상위 96개만 유지 / 동 번호 라벨: 반경 430m 내만
     {
       const vc = defs.filter(D => D && D.vsign);
       vc.sort((a, b) => a.prio - b.prio);
       vc.forEach((D, i) => { if (i >= 96) D.vsign = null; });
       for (const D of defs) { if (D && D.dongLabel && D.distC > 430) D.dongLabel = null; }
+    }
+    // 아파트 단지명(실측: OSM landuse + Kakao/Google) → 단지 내 아파트 동 하나에 단지명 라벨
+    {
+      const taken = new Set();
+      for (const a of REAL_APT_DATA) {
+        let best = null;
+        for (const D of defs) {
+          if (!D || taken.has(D.bi)) continue;
+          if (D.style !== 'apartment' && !D.isDong) continue;
+          if (!D.front || D.front.len < 4 || D.h < 10) continue;
+          const d = Math.hypot(D.cen[0] - a.x, D.cen[1] - a.z);
+          if (d < 150 && (!best || d < best.d)) best = { D, d };
+        }
+        if (best) { best.D.complexLabel = { text: a.name, style: 'building' }; taken.add(best.D.bi); }
+      }
     }
     // 건물 지오메트리 + 간판 요청 생성
     const colorVariants = {};
@@ -1274,24 +1269,27 @@
           }
         }
         // 1층: 간판이 있으면 작은 동네 상가(쇼윈도+어닝), 없으면 현관문
-        if (front && front.len > 2.5) {
-          if (D.signs && D.signs.length) {
-            const s0 = Math.max(0.45, front.len * 0.15), s1 = Math.min(front.len - 0.45, front.len * 0.85);
-            if (s1 - s0 > 1.6) {
-              const b1 = 0.66 + rng() * 0.3;
-              wallQuad(B.lit, front, s0, s1, 0.42, 2.6, 0.035, new THREE.Color(b1, b1 * 0.88, b1 * 0.66), 1);
-              const fc = C('#e8e5de');
-              wallQuad(B.frame, front, s0 - 0.06, s1 + 0.06, 2.6, 2.72, 0.046, fc, 1);
-              wallQuad(B.frame, front, s0 - 0.06, s1 + 0.06, 0.36, 0.44, 0.046, fc, 1);
-              const nm = Math.max(1, Math.round((s1 - s0) / 1.5));
-              for (let m = 0; m <= nm; m++) { const sm = s0 + (s1 - s0) * m / nm; wallQuad(B.frame, front, sm - 0.04, sm + 0.04, 0.42, 2.6, 0.046, fc, 1); }
-              const awCol = C(['#b23a3a', '#2f6b4f', '#26456e', '#7a3b2e', '#c79a3a', '#3d3f44'][Math.floor(rng() * 6)]);
-              addAwning(B.awning, front, s0 - 0.1, s1 + 0.1, 3.04, 0.95, 0.20, awCol);
+        {
+          const sf = (D.signSlots && D.signSlots.length) ? D.signSlots[0].edge : front;
+          if (sf && sf.len > 2.5) {
+            if (D.signSlots && D.signSlots.length) {
+              const s0 = Math.max(0.45, sf.len * 0.15), s1 = Math.min(sf.len - 0.45, sf.len * 0.85);
+              if (s1 - s0 > 1.6) {
+                const b1 = 0.66 + rng() * 0.3;
+                wallQuad(B.lit, sf, s0, s1, 0.42, 2.6, 0.035, new THREE.Color(b1, b1 * 0.88, b1 * 0.66), 1);
+                const fc = C('#e8e5de');
+                wallQuad(B.frame, sf, s0 - 0.06, s1 + 0.06, 2.6, 2.72, 0.046, fc, 1);
+                wallQuad(B.frame, sf, s0 - 0.06, s1 + 0.06, 0.36, 0.44, 0.046, fc, 1);
+                const nm = Math.max(1, Math.round((s1 - s0) / 1.5));
+                for (let m = 0; m <= nm; m++) { const sm = s0 + (s1 - s0) * m / nm; wallQuad(B.frame, sf, sm - 0.04, sm + 0.04, 0.42, 2.6, 0.046, fc, 1); }
+                const awCol = C(['#b23a3a', '#2f6b4f', '#26456e', '#7a3b2e', '#c79a3a', '#3d3f44'][Math.floor(rng() * 6)]);
+                addAwning(B.awning, sf, s0 - 0.1, s1 + 0.1, 3.04, 0.95, 0.20, awCol);
+              }
+            } else {
+              const s0 = Math.min(sf.len * 0.35, 1.2), s1 = s0 + 1.0;
+              wallQuad(B.frame, sf, s0 - 0.08, s1 + 0.08, 0.0, 2.25, 0.03, C('#d8d4cc'), 1);
+              wallQuad(B.frame, sf, s0, s1, 0.06, 2.15, 0.042, C(rng() < 0.5 ? '#4a3326' : '#33424e'), 1);
             }
-          } else {
-            const s0 = Math.min(front.len * 0.35, 1.2), s1 = s0 + 1.0;
-            wallQuad(B.frame, front, s0 - 0.08, s1 + 0.08, 0.0, 2.25, 0.03, C('#d8d4cc'), 1);
-            wallQuad(B.frame, front, s0, s1, 0.06, 2.15, 0.042, C(rng() < 0.5 ? '#4a3326' : '#33424e'), 1);
           }
         }
         // 힙 루프
@@ -1358,49 +1356,58 @@
         }
       }
 
-      // ----- 가로형 간판 (1층 상단 y ≈ 3.6~4.2m)
-      if (D.signs && D.signs.length && front && front.len >= 3.0) {
-        const n = D.signs.length;
-        const usable = front.len - 0.5;
-        const segW = usable / n;
-        const signH = 0.92;
-        let yC = Math.min(3.95, h - 0.55 - signH / 2);
-        yC = Math.max(3.68, yC);
+      // ----- 아파트 단지명 라벨 (실측 단지명만)
+      if (D.complexLabel && front && front.len >= 4 && h >= 10) {
+        const lw = Math.min(Math.max(3.2, front.len * 0.46), 6.0), lh = 1.15;
+        const yC = Math.min(6.2, h - 3.6);
+        if (yC - lh / 2 > 4.65 && yC + lh / 2 < h - 1.0) {
+          const off = 0.058, p = wallPoint(front, front.len * 0.5, yC, off);
+          labelReqs.push({
+            text: D.complexLabel.text, style: 'building', sub: '', w: lw, h: lh,
+            cx: p[0], cy: yC, cz: p[2], n: [front.nx, front.nz], t: [front.tx, front.tz],
+            kind: 'label', labelType: 'complex', buildingId: b.id, anchored: true, wallGap: off,
+          });
+        }
+      }
+
+      // ----- 가로형 간판: 실제 상호 1:1 (1층 상단 y ≈ 3.6~4.2m, 입면 밀착·겹침 없음)
+      if (D.signSlots && D.signSlots.length) {
+        const signH = 0.92, yC = 3.95, off = 0.085;
         if (yC - signH / 2 >= 3.2 && yC + signH / 2 <= h + 0.05) {
-          for (let k = 0; k < n; k++) {
-            const sC = 0.25 + segW * (k + 0.5);
-            const w = Math.min(6.2, segW - 0.25); if (w < 2.0) continue;
-            const off = 0.085;
-            const p = wallPoint(front, sC, yC, off);
+          for (const sl of D.signSlots) {
+            const e = sl.edge;
+            const p = wallPoint(e, sl.sC, yC, off);
             const req = {
-              text: D.signs[k].name, sub: D.signs[k].sub || '', style: D.signs[k].style || 'general',
-              w, h: signH, cx: p[0], cy: yC, cz: p[2], n: [front.nx, front.nz], t: [front.tx, front.tz],
+              text: sl.item.name, sub: sl.item.sub || '', style: sl.item.style || 'general',
+              w: sl.w, h: signH, cx: p[0], cy: yC, cz: p[2], n: [e.nx, e.nz], t: [e.tx, e.tz],
               kind: 'horizontal', buildingId: b.id, anchored: true, wallGap: off, buildingName: D.name || '',
+              real: sl.item.real === true,
             };
             hSignReqs.push(req);
             // 간판 프레임(어두운 박스)
-            addBoxTN(B.signFrame, p[0] - front.nx * 0.052, yC, p[2] - front.nz * 0.052, [front.tx, front.tz], [front.nx, front.nz], w + 0.12, signH + 0.1, 0.07, C('#20242a'));
+            addBoxTN(B.signFrame, p[0] - e.nx * 0.052, yC, p[2] - e.nz * 0.052, [e.tx, e.tz], [e.nx, e.nz], sl.w + 0.12, signH + 0.1, 0.07, C('#20242a'));
           }
         }
       }
 
-      // ----- 돌출형 세로 간판
-      if (D.vsign && front && front.len >= 3.2 && D.signs && D.signs.length) {
+      // ----- 돌출형 세로 간판 (실제 상호 업종 라벨)
+      if (D.vsign && D.vsign.edge) {
+        const fe = D.vsign.edge;
         const vh = 2.05, faceW = 0.62, thick = 0.14;
-        const sC = (hashF(b.id * 0.37) < 0.5) ? Math.min(0.55, front.len * 0.18) : Math.max(front.len - 0.55, front.len * 0.82);
+        const sC = D.vsign.sC;
         const yC = clamp(Math.min(h - 1.2, 6.35), 4.75, 7.0);
         const distOut = 0.13 + faceW / 2;
-        const p = wallPoint(front, sC, yC, distOut);
+        const p = wallPoint(fe, sC, yC, distOut);
         const req = {
           text: D.vsign.text, style: D.vsign.style, sub: '', w: faceW, h: vh,
-          cx: p[0], cy: yC, cz: p[2], n: [front.nx, front.nz], t: [front.tx, front.tz],
+          cx: p[0], cy: yC, cz: p[2], n: [fe.nx, fe.nz], t: [fe.tx, fe.tz],
           kind: 'vertical', buildingId: b.id, anchored: true, wallGap: distOut - faceW / 2, thick,
         };
         vSignReqs.push(req);
         // 프레임 박스(간판 본체: t 방향 두께, n 방향 깊이) + 벽 브래킷
-        addBoxTN(B.signFrame, p[0], yC, p[2], [front.tx, front.tz], [front.nx, front.nz], thick + 0.03, vh + 0.05, faceW + 0.04, C('#23262b'));
-        const bp = wallPoint(front, sC, yC + vh / 2 - 0.15, 0.08);
-        addBoxTN(B.signFrame, bp[0], bp[1], bp[2], [front.tx, front.tz], [front.nx, front.nz], 0.06, 0.1, 0.22, C('#2c3036'));
+        addBoxTN(B.signFrame, p[0], yC, p[2], [fe.tx, fe.tz], [fe.nx, fe.nz], thick + 0.03, vh + 0.05, faceW + 0.04, C('#23262b'));
+        const bp = wallPoint(fe, sC, yC + vh / 2 - 0.15, 0.08);
+        addBoxTN(B.signFrame, bp[0], bp[1], bp[2], [fe.tx, fe.tz], [fe.nx, fe.nz], 0.06, 0.1, 0.22, C('#2c3036'));
       }
     }
     // ---------- 간판 아틀라스 → 메시 ----------
@@ -1454,7 +1461,7 @@
     buildAtlasMeshes(vSignReqs, { cellW: 80, cellH: 256, cols: 8, rows: 6, chunk: 48, vertical: true }, signMatVert);
 
     function pushSignRecord(r) {
-      signList.push({ text: r.text, style: r.style, kind: r.kind, labelType: r.labelType || null, x: +r.cx.toFixed(2), y: +r.cy.toFixed(2), z: +r.cz.toFixed(2), yMin: +(r.cy - r.h / 2).toFixed(2), yMax: +(r.cy + r.h / 2).toFixed(2), w: +r.w.toFixed(2), h: r.h, nx: r.n[0], nz: r.n[1], wallGap: +(r.wallGap || 0).toFixed(3), buildingId: r.buildingId, anchored: true });
+      signList.push({ text: r.text, style: r.style, sub: r.sub || '', kind: r.kind, labelType: r.labelType || null, x: +r.cx.toFixed(2), y: +r.cy.toFixed(2), z: +r.cz.toFixed(2), yMin: +(r.cy - r.h / 2).toFixed(2), yMax: +(r.cy + r.h / 2).toFixed(2), w: +r.w.toFixed(2), h: r.h, nx: r.n[0], nz: r.n[1], wallGap: +(r.wallGap || 0).toFixed(3), buildingId: r.buildingId, anchored: true, real: r.real === true });
     }
     for (const r of hSignReqs) pushSignRecord(r);
     for (const r of vSignReqs) pushSignRecord(r);
@@ -1465,7 +1472,9 @@
       W.signInfo = {
         horizontal: hSignReqs.length, vertical: vSignReqs.length, labels,
         total: signList.length, atlases: { shop: signMatShop.length, label: signMatLabel.length, vertical: signMatVert.length },
-        generated: hSignReqs.filter(r => !r.buildingName).length,
+        generated: 0, real: hSignReqs.filter(r => r.real === true).length,
+        realSource: REAL_SIGN_DATA.length, realAttached: realSignMeta.attached, realSkipped: realSignMeta.skipped,
+        realBuildings: realSignMeta.buildings, apartments: REAL_APT_DATA.length,
       };
     };
     W._refreshSignInfo();
