@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Ledgerline — Quote &amp; Invoice Studio (100% local)</title>
+<meta name="description" content="Ledgerline is a local-first invoice, quote and receipt studio for freelancers. Clean editorial billing layouts inspired by modern fintech design. No sign-up, no uploads, nothing leaves your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/ledgerline/">
+<meta property="og:title" content="Ledgerline — Quote &amp; Invoice Studio (100% local)">
+<meta property="og:description" content="Ledgerline is a local-first invoice, quote and receipt studio for freelancers. Clean editorial billing layouts inspired by modern fintech design. No sign-up, no uploads, nothing leaves your browser.">
+<meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/ledgerline/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ledgerline — Quote &amp; Invoice Studio (100% local)">
+<meta name="twitter:description" content="Ledgerline is a local-first invoice, quote and receipt studio for freelancers. Clean editorial billing layouts inspired by modern fintech design. No sign-up, no uploads, nothing leaves your browser.">
+<meta name="twitter:image" content="https://wldns8547-sudo.github.io/jlee-strategist/ledgerline/og-image.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAaklEQVR42mNgGOyAX1zrPyV4QCylyDG0spwoR9DacryOoJflOB0xsh1AjIbf+1VQMEz8x68/WDFJjhh1wJB2AFUS4qgDRh0w6oAh6QBi8KgDho4DRltEg8IBA94sHxQdk0HRNRsUnVN6AgDu5xDchGzozQAAAABJRU5ErkJggg==">
+<style id="pageStyle">@page { size: A4; margin: 12mm; }</style>
+<style>
+  :root {
+    --bg: #F4F6FA;
+    --bg-2: #E7ECF3;
+    --panel: #FFFFFF;
+    --ink: #0F172A;
+    --ink-2: #334155;
+    --muted: #526175;
+    --line: #DDE3EC;
+    --line-2: #E9EEF5;
+    --field-line: #C6D0DF;
+    --accent: #1D4ED8;
+    --accent-dark: #1E40AF;
+    --accent-soft: #EFF6FF;
+    --accent-line: #BFDBFE;
+    --ok: #065F46;
+    --ok-bg: #D1FAE5;
+    --warn: #92400E;
+    --warn-bg: #FEF3C7;
+    --bad: #B91C1C;
+    --bad-bg: #FEE2E2;
+    --top: #0F172A;
+    --top-ink: #F8FAFC;
+    --top-muted: #CBD5E1;
+    --cta: #FBBF24;
+    --cta-ink: #0F172A;
+    --cta-sub: #3B2F04;
+    --radius: 14px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+    --shadow-paper: 0 18px 40px rgba(15, 23, 42, .16);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font);
+    font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: var(--accent-dark); }
+  h1, h2, h3, h4 { margin: 0; letter-spacing: -.015em; }
+  :focus-visible { outline: 3px solid #1D4ED8; outline-offset: 2px; }
+  .vh { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip { position: absolute; left: 10px; top: -44px; z-index: 60; background: #FFFFFF; color: #0F172A; padding: 8px 12px; border-radius: 8px; font-weight: 700; text-decoration: none; border: 2px solid #1D4ED8; }
+  .skip:focus { top: 10px; }
+
+  /* ---------- top bar ---------- */
+  .topbar { background: var(--top); color: var(--top-ink); }
+  .topbar-inner { max-width: 1560px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 9px; background: #1E293B; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -.01em; color: var(--top-ink); }
+  .brand-sub { font-size: 11.5px; color: var(--top-muted); }
+  .chip { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: #A7F3D0; border: 1px solid #2DD4BF66; background: #0B2C26; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: #34D399; display: inline-block; }
+  .top-spacer { flex: 1 1 auto; }
+  .cta { display: inline-flex; align-items: baseline; gap: 8px; background: var(--cta); color: var(--cta-ink); text-decoration: none; font-weight: 800; font-size: 14px; padding: 8px 14px; border-radius: 10px; white-space: nowrap; }
+  .cta:hover { background: #FCD34D; }
+  .cta .cta-reg { font-weight: 600; font-size: 12px; color: var(--cta-sub); }
+  .cta .cta-flag { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; background: #0F172A; color: #FDE68A; padding: 2px 6px; border-radius: 5px; }
+
+  /* ---------- studio layout ---------- */
+  .studio { max-width: 1560px; margin: 0 auto; padding: 16px 20px 24px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .seg { display: inline-flex; background: #FFFFFF; border: 1px solid var(--field-line); border-radius: 11px; padding: 3px; gap: 2px; }
+  .seg button { border: 0; background: transparent; padding: 7px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+  .seg button:hover { background: #F1F5F9; }
+  .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-dark); box-shadow: inset 0 0 0 1px var(--accent-line); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--field-line); background: #FFFFFF; color: var(--ink); border-radius: 10px; padding: 7px 12px; font-weight: 600; font-size: 13.5px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .btn:hover { background: #F1F5F9; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-soft { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-dark); }
+  .btn-sm { padding: 4px 9px; font-size: 12.5px; border-radius: 8px; }
+  .icon-btn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--field-line); background: #FFFFFF; border-radius: 8px; cursor: pointer; font-size: 13px; line-height: 1; }
+  .icon-btn:hover { background: #F1F5F9; }
+  .icon-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .icon-btn.danger:hover { background: var(--bad-bg); border-color: #FCA5A5; color: var(--bad); }
+  .save-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12.5px; color: var(--muted); }
+  .save-line #saveState { font-weight: 600; color: var(--ink-2); }
+
+  .mobile-switch { display: none; }
+
+  .panes { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .editor-pane { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .preview-pane { min-width: 0; position: sticky; top: 12px; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px 14px; box-shadow: var(--shadow-sm); }
+  .card > summary { cursor: pointer; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 3px 0; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card > summary::-webkit-details-marker { display: none; }
+  .card > summary::after { content: "+"; font-size: 16px; line-height: 1; color: var(--muted); font-weight: 700; }
+  .card[open] > summary::after { content: "\2212"; }
+  .card-body { display: flex; flex-direction: column; gap: 10px; padding-top: 10px; }
+
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: #3B4A5E; font-weight: 700; min-width: 0; }
+  .field input, .field select, .field textarea { border: 1px solid var(--field-line); border-radius: 9px; padding: 8px 10px; background: #FFFFFF; font-weight: 500; color: var(--ink); font-size: 14px; width: 100%; min-width: 0; }
+  .field textarea { resize: vertical; min-height: 64px; line-height: 1.45; }
+  .field input::placeholder, .field textarea::placeholder { color: #7C8BA0; }
+  .field-hint { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 92px 104px minmax(0, 1fr); gap: 8px; }
+  .chk { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+  .chk input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+  .inline-chk { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .hint-box { background: var(--accent-soft); border: 1px solid var(--accent-line); color: #1E3A8A; border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.45; }
+  .warn-box { background: var(--warn-bg); border: 1px solid #FCD34D; color: var(--warn); border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.45; }
+
+  .item-row { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; background: #FBFCFE; display: flex; flex-direction: column; gap: 8px; }
+  .item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .item-num { font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .item-tools { display: flex; gap: 4px; }
+  .item-flags { display: flex; gap: 16px; flex-wrap: wrap; }
+  .item-disc { border-top: 1px dashed var(--line); padding-top: 8px; }
+  .items-empty { font-size: 12.5px; color: var(--muted); }
+
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: #FBFCFE; flex-wrap: wrap; }
+  .list .li-main { min-width: 0; display: flex; flex-direction: column; }
+  .list .li-name { font-weight: 700; font-size: 13.5px; overflow-wrap: anywhere; }
+  .list .li-meta { font-size: 11.5px; color: var(--muted); }
+  .list .li-tools { display: flex; gap: 4px; flex-wrap: wrap; }
+  .list-empty { font-size: 12.5px; color: var(--muted); }
+  .totals-line { margin: 0; font-size: 12.5px; color: var(--ink-2); background: #F6F8FB; border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px; font-variant-numeric: tabular-nums; }
+  .fallback-box { border-top: 1px dashed var(--line); padding-top: 10px; }
+
+  /* ---------- preview ---------- */
+  .preview-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .preview-bar .pb-title { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: auto; }
+  .preview-bar label { font-size: 12.5px; color: var(--ink-2); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .preview-bar select { border: 1px solid var(--field-line); border-radius: 9px; padding: 6px 8px; background: #FFFFFF; font-size: 13px; font-weight: 600; }
+  .paper-wrap { background: var(--bg-2); border-radius: 16px; padding: 22px; overflow: auto; }
+
+  .paper {
+    --p-bg: #FFFFFF; --p-ink: #0F172A; --p-muted: #475569; --p-line: #E2E8F0;
+    --p-accent: #1D4ED8; --p-accent-soft: #EFF6FF; --p-on-accent: #FFFFFF;
+    --p-ok-ink: #065F46; --p-ok-bg: #D1FAE5;
+    background: var(--p-bg); color: var(--p-ink);
+    width: 100%; max-width: 794px; min-height: 1040px; margin: 0 auto; padding: 42px 46px 38px;
+    box-shadow: var(--shadow-paper); border-radius: 3px; font-size: 13px; line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .paper.size-letter { max-width: 816px; }
+  .paper.theme-minimal { --p-bg: #FFFFFF; --p-ink: #111111; --p-muted: #4B5563; --p-line: #D1D5DB; --p-accent: #111111; --p-accent-soft: #F3F4F6; --p-on-accent: #FFFFFF; }
+  .paper.theme-warm { --p-bg: #FBF6EC; --p-ink: #2B221B; --p-muted: #5A4B3F; --p-line: #E0D3BE; --p-accent: #9A3412; --p-accent-soft: #FDEEE0; --p-on-accent: #FFFFFF; }
+  .paper.theme-indigo { --p-bg: #FFFFFF; --p-ink: #1E1B4B; --p-muted: #4B5563; --p-line: #DDE3FF; --p-accent: #3730A3; --p-accent-soft: #EEF2FF; --p-on-accent: #FFFFFF; border-left: 8px solid var(--p-accent); }
+
+  .p-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--p-line); margin-bottom: 18px; }
+  .theme-classic .p-head { border-bottom: 2px solid var(--p-ink); }
+  .theme-warm .p-head { border-bottom: 2px solid var(--p-accent); }
+  .theme-indigo .p-head { border-bottom: 2px solid var(--p-accent); }
+  .theme-minimal .p-head { border-bottom: 1px solid var(--p-ink); }
+  .p-brand { display: flex; align-items: flex-start; gap: 14px; min-width: 0; }
+  .p-logo { display: block; max-height: 64px; max-width: 160px; object-fit: contain; }
+  .p-from { min-width: 0; }
+  .p-sender { font-weight: 700; font-size: 16px; line-height: 1.25; }
+  .p-line { color: var(--p-muted); font-size: 12px; line-height: 1.5; }
+  .p-pre { white-space: pre-line; }
+  .p-titlebox { text-align: right; flex-shrink: 0; }
+  .p-doc-title { font-size: 30px; font-weight: 800; letter-spacing: .04em; line-height: 1.05; text-transform: uppercase; color: var(--p-ink); }
+  .theme-warm .p-doc-title, .theme-indigo .p-doc-title { color: var(--p-accent); }
+  .theme-minimal .p-doc-title { font-weight: 500; letter-spacing: .2em; font-size: 26px; }
+  .theme-classic .p-doc-title { letter-spacing: .02em; }
+  .p-doc-num { font-family: var(--mono); font-size: 12.5px; color: var(--p-muted); margin-top: 5px; }
+  .p-badge { display: inline-block; margin-top: 10px; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .p-badge-open { background: var(--p-accent-soft); color: var(--p-accent); }
+  .p-badge-ok { background: var(--p-ok-bg); color: var(--p-ok-ink); }
+  .theme-minimal .p-badge { border-radius: 0; border: 1px solid var(--p-ink); background: transparent; color: var(--p-ink); }
+  .theme-minimal .p-badge-ok { background: var(--p-ink); color: #FFFFFF; }
+
+  .p-meta { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 22px; flex-wrap: wrap; }
+  .p-billto { min-width: 0; flex: 1 1 240px; }
+  .p-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; color: var(--p-muted); margin-bottom: 4px; }
+  .p-client { font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .p-dates { display: flex; gap: 26px; text-align: right; flex-shrink: 0; }
+  .p-date span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; color: var(--p-muted); margin-bottom: 2px; }
+  .p-date strong { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+  .p-items { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+  .p-items th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--p-muted); text-align: left; padding: 0 0 8px; border-bottom: 1.5px solid var(--p-ink); font-weight: 800; }
+  .p-items th.p-num { text-align: right; }
+  .p-items td { padding: 10px 0; border-bottom: 1px solid var(--p-line); vertical-align: top; font-size: 12.5px; }
+  .p-td-desc { padding-right: 14px; }
+  .p-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .p-item-name { font-weight: 600; }
+  .p-item-sub { color: var(--p-muted); font-size: 11px; margin-top: 2px; }
+  .p-strong { font-weight: 700; }
+  .p-items-empty { color: var(--p-muted); font-style: italic; }
+  .theme-warm .p-items th { border-bottom-color: var(--p-accent); }
+  .theme-indigo .p-items th { border-bottom-color: var(--p-accent); }
+  .theme-minimal .p-items th { border-bottom-color: var(--p-ink); }
+
+  .p-summary { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; margin-bottom: 22px; }
+  .p-payment { flex: 1 1 55%; min-width: 0; }
+  .p-payment p { margin: 0; font-size: 12px; color: var(--p-muted); }
+  .p-totals { flex: 0 0 262px; }
+  .p-row { display: flex; justify-content: space-between; gap: 16px; font-size: 12.5px; padding: 5px 0; }
+  .p-row-l { color: var(--p-muted); }
+  .p-row-v { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+  .p-row-total { border-top: 1px solid var(--p-line); margin-top: 4px; padding-top: 8px; }
+  .p-row-total .p-row-l, .p-row-total .p-row-v { color: var(--p-ink); font-weight: 800; font-size: 13.5px; }
+  .p-row-due { margin-top: 6px; padding: 9px 12px; background: var(--p-accent-soft); border-radius: 8px; }
+  .p-row-due .p-row-l, .p-row-due .p-row-v { color: var(--p-accent); font-weight: 800; font-size: 14px; }
+  .theme-minimal .p-row-due { background: transparent; border: 1px solid var(--p-ink); border-radius: 0; }
+  .theme-minimal .p-row-due .p-row-l, .theme-minimal .p-row-due .p-row-v { color: var(--p-ink); }
+
+  .p-notes { border-top: 1px solid var(--p-line); padding-top: 14px; margin-bottom: 18px; }
+  .p-notes p { margin: 0; font-size: 12px; color: var(--p-muted); }
+  .p-foot { text-align: center; font-size: 12px; color: var(--p-muted); padding-top: 12px; border-top: 1px solid var(--p-line); }
+  .p-preview-mark { margin-top: 16px; padding-top: 10px; border-top: 1px dashed var(--p-line); text-align: center; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--p-muted); font-weight: 700; }
+
+  /* ---------- footer ---------- */
+  .site-foot { border-top: 1px solid var(--line); margin-top: 26px; background: #FFFFFF; }
+  .site-foot-inner { max-width: 1560px; margin: 0 auto; padding: 16px 20px 26px; color: var(--muted); font-size: 12.5px; display: flex; flex-direction: column; gap: 6px; }
+  .site-foot strong { color: var(--ink-2); }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px); background: #0F172A; color: #F8FAFC; padding: 10px 16px; border-radius: 10px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; max-width: min(92vw, 560px); z-index: 50; box-shadow: 0 10px 30px rgba(2, 6, 23, .3); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1180px) {
+    .panes { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
+    .paper { padding: 32px 30px 30px; }
+  }
+  @media (max-width: 980px) {
+    .panes { display: block; }
+    .preview-pane { position: static; }
+    .mobile-switch { display: inline-flex; background: #FFFFFF; border: 1px solid var(--field-line); border-radius: 11px; padding: 3px; gap: 2px; margin-bottom: 10px; }
+    .mobile-switch button { border: 0; background: transparent; padding: 7px 18px; border-radius: 8px; font-weight: 700; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+    .mobile-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-dark); box-shadow: inset 0 0 0 1px var(--accent-line); }
+    #studio:not(.mobile-preview) .preview-pane { display: none; }
+    #studio.mobile-preview .editor-pane { display: none; }
+    .paper { min-height: 0; }
+  }
+  @media (max-width: 620px) {
+    .topbar-inner, .studio, .site-foot-inner { padding-left: 12px; padding-right: 12px; }
+    .paper { padding: 22px 18px 22px; }
+    .paper-wrap { padding: 10px; border-radius: 12px; }
+    .p-head, .p-meta, .p-summary { flex-direction: column; }
+    .p-titlebox { text-align: left; }
+    .p-dates { text-align: left; }
+    .p-date span { text-align: left; }
+    .p-totals { flex-basis: auto; width: 100%; }
+    .grid2 { grid-template-columns: 1fr; }
+    .grid3 { grid-template-columns: 1fr 1fr; }
+    .grid3 .field:last-child { grid-column: 1 / -1; }
+    .cta { font-size: 13px; }
+  }
+
+  /* ---------- print ---------- */
+  @media print {
+    html, body { background: #FFFFFF !important; }
+    .topbar, .toolbar, .save-line, .mobile-switch, .editor-pane, .preview-bar, .site-foot, .toast, .skip, .no-print { display: none !important; }
+    .studio { max-width: none; margin: 0; padding: 0; }
+    .panes { display: block; }
+    .preview-pane { position: static; }
+    #studio .preview-pane { display: block !important; }
+    .paper-wrap { background: none !important; padding: 0 !important; border-radius: 0; overflow: visible; }
+    .paper, .paper * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .paper { box-shadow: none !important; border-radius: 0 !important; max-width: none !important; width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+    .paper.theme-indigo { border-left: 8px solid var(--p-accent); padding-left: 24px !important; }
+    .theme-warm .p-notes, .theme-warm .p-foot { border-top-color: var(--p-line); }
+    .p-head, .p-meta, .p-summary, .p-notes, .p-foot, .p-row, .p-items tr { break-inside: avoid; }
+    .p-items thead { display: table-header-group; }
+    .p-items tr { page-break-inside: avoid; }
+    a[href]::after { content: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#editorPane">Skip to editor form</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4.5v15h12" stroke="#FBBF24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 6.5h5v3.2h-5z" fill="#F8FAFC"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name" id="brandName">Ledgerline</span>
+        <span class="brand-sub">Quote &amp; Invoice Studio</span>
+      </span>
+    </div>
+    <span class="chip"><i aria-hidden="true"></i>100% Local · No Sign-up · Nothing Leaves Your Browser</span>
+    <span class="top-spacer"></span>
+    <a class="cta" id="btnBuy" href="#" rel="noopener noreferrer"><span class="cta-flag">Early</span><span>Get full version — <span id="priceEarly">$9</span></span><s class="cta-reg">reg. <span id="priceReg">$12</span></s></a>
+  </div>
+</header>
+
+<main id="studio" class="studio">
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Document type">
+      <button type="button" id="modeInvoice" aria-pressed="true">Invoice</button>
+      <button type="button" id="modeQuote" aria-pressed="false">Quote</button>
+      <button type="button" id="modeReceipt" aria-pressed="false">Receipt</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="btnSampleQuote">Load Sample Quote</button>
+      <button type="button" class="btn" id="btnSampleInvoice">Load Sample Invoice</button>
+      <button type="button" class="btn" id="btnNew">New</button>
+      <button type="button" class="btn btn-primary" id="btnSave">Save</button>
+      <button type="button" class="btn" id="btnPrint">Print / PDF</button>
+      <button type="button" class="btn" id="btnCopySummary">Copy Summary</button>
+      <button type="button" class="btn" id="btnExportCsv">Export CSV</button>
+    </div>
+  </div>
+  <div class="save-line">
+    <span id="saveState" role="status" aria-live="polite">Draft saved · stays in this browser</span>
+    <span>·</span>
+    <span>Everything is stored in this browser tab only. Nothing is uploaded.</span>
+  </div>
+
+  <div class="mobile-switch" role="group" aria-label="Switch view">
+    <button type="button" id="mobileEdit" aria-pressed="true">Edit</button>
+    <button type="button" id="mobilePreview" aria-pressed="false">Preview</button>
+  </div>
+
+  <div class="panes">
+    <section class="editor-pane" id="editorPane" aria-label="Document editor">
+
+      <details class="card" open>
+        <summary>Document &amp; dates</summary>
+        <div class="card-body">
+          <div class="grid2">
+            <label class="field" for="docNumber"><span>Document number</span>
+              <input type="text" id="docNumber" maxlength="40" autocomplete="off" spellcheck="false" placeholder="INV-1001">
+            </label>
+            <label class="chk" for="autoNumber" style="align-self:end;padding-bottom:8px">
+              <input type="checkbox" id="autoNumber" checked>
+              <span>Auto-increment on new / save</span>
+            </label>
+          </div>
+          <p class="field-hint" id="numberHint">Next invoice number: INV-1001</p>
+          <div class="grid2">
+            <label class="field" for="issueDate"><span id="issueLabel">Issue Date</span>
+              <input type="date" id="issueDate">
+            </label>
+            <label class="field" for="netTerms"><span>Payment terms</span>
+              <select id="netTerms">
+                <option value="7">Net 7</option>
+                <option value="14" selected>Net 14</option>
+                <option value="30">Net 30</option>
+                <option value="custom">Custom date</option>
+              </select>
+            </label>
+          </div>
+          <div id="dueField">
+            <label class="field" for="dueDate"><span id="dueLabel">Due Date</span>
+              <input type="date" id="dueDate">
+            </label>
+          </div>
+          <label class="field" for="currencySelect"><span>Currency</span>
+            <select id="currencySelect">
+              <option value="USD" selected>USD — US Dollar ($)</option>
+              <option value="EUR">EUR — Euro (€)</option>
+              <option value="GBP">GBP — British Pound (£)</option>
+              <option value="KRW">KRW — South Korean Won (₩)</option>
+              <option value="JPY">JPY — Japanese Yen (¥)</option>
+              <option value="CAD">CAD — Canadian Dollar (CA$)</option>
+              <option value="AUD">AUD — Australian Dollar (A$)</option>
+            </select>
+          </label>
+        </div>
+      </details>
+
+      <details class="card" open>
+        <summary>From — your details</summary>
+        <div class="card-body">
+          <div class="grid2">
+            <label class="field" for="fromName"><span>Name</span>
+              <input type="text" id="fromName" maxlength="120" autocomplete="off" placeholder="Alex Rivera">
+            </label>
+            <label class="field" for="fromCompany"><span>Business / studio</span>
+              <input type="text" id="fromCompany" maxlength="120" autocomplete="off" placeholder="Rivera Design Studio">
+            </label>
+          </div>
+          <div class="grid2">
+            <label class="field" for="fromEmail"><span>Email</span>
+              <input type="text" id="fromEmail" maxlength="160" autocomplete="off" inputmode="email" placeholder="hello@yourstudio.example">
+            </label>
+            <label class="field" for="fromPhone"><span>Phone</span>
+              <input type="text" id="fromPhone" maxlength="60" autocomplete="off" inputmode="tel" placeholder="(555) 010-0100">
+            </label>
+          </div>
+          <label class="field" for="fromAddress"><span>Address</span>
+            <textarea id="fromAddress" rows="2" maxlength="240" placeholder="Street, city, state, ZIP"></textarea>
+          </label>
+          <div class="grid2">
+            <label class="field" for="fromTaxId"><span>Tax ID / VAT (optional)</span>
+              <input type="text" id="fromTaxId" maxlength="60" autocomplete="off" placeholder="Optional">
+            </label>
+            <div class="field" style="justify-content:center">
+              <span>Logo (optional, max 400 KB)</span>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                <label class="btn btn-sm" for="logoInput">Upload logo</label>
+                <button type="button" class="btn btn-sm" id="btnRemoveLogo" disabled>Remove</button>
+                <input type="file" id="logoInput" class="vh" accept="image/png,image/jpeg,image/webp,image/gif">
+              </div>
+            </div>
+          </div>
+          <p class="field-hint" id="logoStatus">No logo added. PNG, JPEG, WebP or GIF — the image is read locally as a data URL.</p>
+        </div>
+      </details>
+
+      <details class="card" open>
+        <summary>Bill To — client</summary>
+        <div class="card-body">
+          <div class="grid2">
+            <label class="field" for="clientName"><span>Contact name</span>
+              <input type="text" id="clientName" maxlength="120" autocomplete="off" placeholder="Jordan Lee">
+            </label>
+            <label class="field" for="clientCompany"><span>Company</span>
+              <input type="text" id="clientCompany" maxlength="120" autocomplete="off" placeholder="Brightline Co.">
+            </label>
+          </div>
+          <div class="grid2">
+            <label class="field" for="clientEmail"><span>Email</span>
+              <input type="text" id="clientEmail" maxlength="160" autocomplete="off" inputmode="email" placeholder="billing@client.example">
+            </label>
+            <label class="field" for="clientAddress" style="grid-column:1/-1"><span>Address</span>
+              <textarea id="clientAddress" rows="2" maxlength="240" placeholder="Street, city, state, ZIP"></textarea>
+            </label>
+          </div>
+          <div class="inline-chk">
+            <span class="field-hint">Save this client for reuse in this browser.</span>
+            <button type="button" class="btn btn-sm" id="btnSaveClient">Save client preset</button>
+          </div>
+          <ul class="list" id="clientsList" aria-label="Saved client presets"></ul>
+          <p class="list-empty" id="clientsEmpty">No saved clients yet.</p>
+        </div>
+      </details>
+
+      <details class="card" open>
+        <summary>Line items</summary>
+        <div class="card-body">
+          <div id="itemsList" style="display:flex;flex-direction:column;gap:10px"></div>
+          <p class="items-empty" id="itemsEmpty" hidden>No line items. Add one to start building this document.</p>
+          <button type="button" class="btn btn-soft" id="btnAddItem">+ Add line item</button>
+        </div>
+      </details>
+
+      <details class="card" open>
+        <summary>Discount, tax &amp; deposit</summary>
+        <div class="card-body">
+          <div class="grid2">
+            <label class="field" for="docDiscountType"><span>Document discount</span>
+              <select id="docDiscountType">
+                <option value="none" selected>No discount</option>
+                <option value="percent">Percent (%)</option>
+                <option value="fixed">Fixed amount</option>
+              </select>
+            </label>
+            <label class="field" id="docDiscountField" for="docDiscountValue" hidden><span>Discount value</span>
+              <input type="text" id="docDiscountValue" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="10">
+            </label>
+          </div>
+          <div class="grid2">
+            <label class="field" for="taxRate"><span>Tax rate (%)</span>
+              <input type="text" id="taxRate" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="0">
+            </label>
+            <label class="field" for="deposit"><span id="depositLabel">Already Paid</span>
+              <input type="text" id="deposit" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="0">
+            </label>
+          </div>
+          <p class="totals-line" id="totalsLine">Subtotal — · Amount Due —</p>
+        </div>
+      </details>
+
+      <details class="card" open>
+        <summary>Payment details</summary>
+        <div class="card-body">
+          <label class="field" for="paymentMethod"><span>Payment method</span>
+            <select id="paymentMethod">
+              <option value="bank" selected>Bank transfer (ACH)</option>
+              <option value="wire">Wire / IBAN</option>
+              <option value="paypal">PayPal</option>
+              <option value="stripe">Stripe payment link</option>
+              <option value="other">Other / check</option>
+              <option value="none">No payment details</option>
+            </select>
+          </label>
+          <label class="field" for="paymentDetails"><span>Payment instructions (memo shown on the document)</span>
+            <textarea id="paymentDetails" rows="4" maxlength="2000" placeholder="Bank name, account, reference…"></textarea>
+          </label>
+          <p class="field-hint">Choose a method to insert a template, then replace the bracketed placeholders. Templates are plain text — no payment links are opened or verified.</p>
+        </div>
+      </details>
+
+      <details class="card" open>
+        <summary>Notes &amp; terms</summary>
+        <div class="card-body">
+          <label class="field" for="notesPreset"><span>Notes preset</span>
+            <select id="notesPreset">
+              <option value="none" selected>No preset</option>
+              <option value="net-due">Due on terms</option>
+              <option value="late-fee">Net 14 + late fee</option>
+              <option value="deposit">50% deposit</option>
+              <option value="thank-you">Thank-you note</option>
+              <option value="custom">Custom text</option>
+            </select>
+          </label>
+          <label class="field" for="notes"><span>Notes / terms on the document</span>
+            <textarea id="notes" rows="3" maxlength="2000" placeholder="Payment terms, scope notes…"></textarea>
+          </label>
+          <label class="field" for="footerNote"><span>Footer line</span>
+            <input type="text" id="footerNote" maxlength="120" autocomplete="off" placeholder="Thank you for your business.">
+          </label>
+          <div class="fallback-box" id="summaryBox" hidden>
+            <label class="field" for="summaryText"><span>Manual copy — clipboard was blocked by the browser</span>
+              <textarea id="summaryText" rows="8" readonly aria-label="Plain-text summary for manual copy"></textarea>
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <details class="card" open>
+        <summary>Saved documents &amp; backup</summary>
+        <div class="card-body">
+          <div class="grid2">
+            <label class="field" for="docName"><span>Document name</span>
+              <input type="text" id="docName" maxlength="80" autocomplete="off" placeholder="Acme Co. — Website redesign">
+            </label>
+            <div class="field" style="justify-content:center">
+              <span>Saved in this browser (<span id="savedCount">0</span>)</span>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                <button type="button" class="btn btn-sm" id="btnSaveDoc">Save document</button>
+                <button type="button" class="btn btn-sm" id="btnExportJson">Export JSON backup</button>
+                <label class="btn btn-sm" for="importInput">Import JSON</label>
+                <input type="file" id="importInput" class="vh" accept="application/json,.json">
+              </div>
+            </div>
+          </div>
+          <ul class="list" id="savedList" aria-label="Saved documents"></ul>
+          <p class="list-empty" id="savedEmpty">No saved documents yet. Use "Save document" to keep a copy here.</p>
+          <p class="field-hint">Backups are plain JSON files you download. Imports are validated before anything is loaded, and only ever read locally.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>About this tool</summary>
+        <div class="card-body">
+          <p class="hint-box">Ledgerline is an informational formatting tool — verify tax/legal requirements with a qualified professional. It does not file taxes, send email, or collect payment.</p>
+          <p class="field-hint">Built as one static HTML file. No account, no server, no analytics, no fonts or scripts loaded from the internet.</p>
+          <p class="field-hint"><strong>Free preview:</strong> printed documents carry a small preview line, 2 of 4 themes are included, and this browser keeps up to 3 saved documents and 3 client presets. The full version ($9) removes the line, adds Warm Paper and Indigo Edge, and raises both limits to 60.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="preview-pane" aria-label="Live preview">
+      <div class="preview-bar">
+        <span class="pb-title">Live preview</span>
+        <label for="themeSelect">Theme
+          <select id="themeSelect">
+            <option value="classic" selected>Classic Slate</option>
+            <option value="minimal">Minimal Ink</option>
+            <option value="warm">Warm Paper</option>
+            <option value="indigo">Indigo Edge</option>
+          </select>
+        </label>
+        <label for="paperSelect">Paper
+          <select id="paperSelect">
+            <option value="a4" selected>A4</option>
+            <option value="letter">US Letter</option>
+          </select>
+        </label>
+      </div>
+      <div class="paper-wrap">
+        <article id="paper" class="paper theme-classic size-a4" aria-label="Document preview"></article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span><strong id="brandFoot">Ledgerline</strong> · Quote &amp; Invoice Studio · v<span id="appVersionFoot">1.0.0</span> · <span id="appVersion">1.0.0</span> · Clean editorial billing layouts, inspired by modern fintech design.</span>
+    <span>Informational formatting tool — verify tax/legal requirements with a qualified professional. Independent tool; not affiliated with or endorsed by any payment provider named in the payment presets.</span>
+    <span>100% local: your document, saved items and drafts live in this browser's storage only and are never sent anywhere.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="vh" id="srStatus" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- configuration ---------- */
+window.APP_CONFIG = {
+  version: "1.0.0",
+  brandName: "Ledgerline",
+  productName: "Ledgerline — Quote & Invoice Studio",
+  tagline: "Inspired by clean modern billing layouts",
+  earlyBirdPrice: "$9",
+  regularPrice: "$12",
+  payhipUrl: "https://payhip.com/b/JatNM",
+  gumroadUrl: "https://jleedigitalstudio.gumroad.com/l/ledgerline",
+  tipUrl: "https://wldns8547-sudo.github.io/jlee-strategist/tip-jar/",
+  tipAmount: "$3",
+  storagePrefix: "ledgerline.v1",
+  maxLogoBytes: 409600,
+  maxLogoChars: 700000,
+  previewBuild: true,
+  maxSavedDocuments: 3,
+  maxClients: 3,
+  maxBackupChars: 5242880
+};
+</script>
+<script>
+(function (root) {
+  'use strict';
+
+  var VERSION = '1.0.0';
+
+  var CURRENCIES = {
+    USD: { symbol: '$', decimals: 2 },
+    EUR: { symbol: '\u20AC', decimals: 2 },
+    GBP: { symbol: '\u00A3', decimals: 2 },
+    KRW: { symbol: '\u20A9', decimals: 0 },
+    JPY: { symbol: '\u00A5', decimals: 0 },
+    CAD: { symbol: 'CA$', decimals: 2 },
+    AUD: { symbol: 'A$', decimals: 2 }
+  };
+  var CURRENCY_CODES = ['USD', 'EUR', 'GBP', 'KRW', 'JPY', 'CAD', 'AUD'];
+  var THEMES = ['classic', 'minimal', 'warm', 'indigo'];
+  var PAPER_SIZES = ['a4', 'letter'];
+  var UNITS = ['', 'hr', 'day', 'unit', 'project'];
+  var MODES = {
+    invoice: {
+      key: 'invoice', title: 'Invoice', prefix: 'INV', billToLabel: 'Bill To',
+      issueLabel: 'Issue Date', dueLabel: 'Due Date', badgeOpen: 'Payment Due', badgeSettled: 'Paid',
+      depositLabel: 'Already Paid', finalOpen: 'Amount Due', finalSettled: 'Amount Due', showDue: true
+    },
+    quote: {
+      key: 'quote', title: 'Quote', prefix: 'QTE', billToLabel: 'Prepared For',
+      issueLabel: 'Issue Date', dueLabel: 'Valid Until', badgeOpen: 'Estimate', badgeSettled: 'Paid in Full',
+      depositLabel: 'Deposit Received', finalOpen: 'Estimated Total', finalSettled: 'Paid in Full', showDue: true
+    },
+    receipt: {
+      key: 'receipt', title: 'Receipt', prefix: 'RCP', billToLabel: 'Received From',
+      issueLabel: 'Payment Date', dueLabel: 'Paid On', badgeOpen: 'Paid', badgeSettled: 'Paid',
+      depositLabel: 'Amount Paid', finalOpen: 'Balance Due', finalSettled: 'Paid in Full', showDue: false
+    }
+  };
+  var PAYMENT_PRESETS = {
+    bank: { label: 'Bank transfer (ACH)', memo: 'Bank: [Bank name]\nAccount name: [Your name]\nRouting (ACH): [Routing number]\nAccount: [Account number]\nReference: [Invoice number]' },
+    wire: { label: 'Wire / IBAN', memo: 'Account name: [Your name]\nIBAN: [IBAN]\nSWIFT / BIC: [BIC]\nReference: [Invoice number]' },
+    paypal: { label: 'PayPal', memo: 'PayPal: [your-paypal-email]\nPlease send as "Goods & Services" and include the document number in the note.' },
+    stripe: { label: 'Stripe payment link', memo: 'Pay online: [paste your payment link here]' },
+    other: { label: 'Other / check', memo: 'Make checks payable to [Your name]\nMail to: [Address]' },
+    none: { label: 'No payment details', memo: '' }
+  };
+  var NOTE_PRESETS = {
+    none: '',
+    'net-due': 'Payment is due within the terms shown on this document. Please include the document number with your payment.',
+    'late-fee': 'Payment is due within 14 days of the issue date. A 1.5% monthly late fee applies to past-due balances where permitted by law.',
+    deposit: 'A 50% deposit reserves the project start date; the balance is due on delivery.',
+    'thank-you': 'Thank you for your business!',
+    custom: null
+  };
+
+  var MAX_AMOUNT_MINOR = 999999999999;          // per-value cap (about $9.99B in cents)
+  var MAX_TOTAL_MINOR = 9999999999999;          // subtotal / total cap
+  var MAX_QTY = 1000000;
+  var MAX_ITEMS = 100;
+  var MAX_TEXT = 240;
+  var MAX_TEXTAREA = 2000;
+  var MAX_LOGO_CHARS = 700000;
+  var MAX_BACKUP_CHARS = 5242880;
+
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function isIntLike(v) { return typeof v === 'number' && isFinite(v) && Math.floor(v) === v; }
+
+  /* ------------------------------------------------------------------ *
+   * Exact decimal parsing (string based, round half up, no float drift)
+   * ------------------------------------------------------------------ */
+  function parseDecimalParts(v) {
+    if (v === null || v === undefined) return { ok: false };
+    var s;
+    if (typeof v === 'number') {
+      if (!isFinite(v)) return { ok: false };
+      s = String(v);
+      if (/e/i.test(s)) return { ok: false };
+    } else {
+      s = String(v);
+    }
+    s = s.trim().replace(/[\s,_]/g, '');
+    if (!s) return { ok: false };
+    s = s.replace(/^(CA\$|A\$|\$|\u20AC|\u00A3|\u20A9|\u00A5)/, '');
+    s = s.replace(/^(USD|EUR|GBP|KRW|JPY|CAD|AUD)/i, '');
+    var neg = false;
+    if (s.charAt(0) === '-') { neg = true; s = s.slice(1); }
+    else if (s.charAt(0) === '+') { s = s.slice(1); }
+    if (!/^\d*\.?\d*$/.test(s) || s === '' || s === '.') return { ok: false };
+    var bits = s.split('.');
+    var intPart = bits[0] || '0';
+    var fracPart = bits.length > 1 ? bits[1] : '';
+    intPart = intPart.replace(/^0+(?=\d)/, '');
+    return { ok: true, neg: neg, int: intPart, frac: fracPart };
+  }
+
+  // Returns the decimal value scaled by 10^decimals as an integer (round half up).
+  // Sign is preserved; callers clamp negatives. Invalid input yields { ok: false, value: 0 }.
+  function scaledInt(input, decimals) {
+    var dec = Math.max(0, Math.min(8, Math.floor(decimals) || 0));
+    var p = parseDecimalParts(input);
+    if (!p.ok) return { ok: false, value: 0, negative: false };
+    if (p.int.length > 16) return { ok: true, value: p.neg ? -MAX_TOTAL_MINOR * 10 : MAX_TOTAL_MINOR * 10, negative: p.neg };
+    var val;
+    if (p.frac.length <= dec) {
+      var padded = p.frac + new Array(dec - p.frac.length + 1).join('0');
+      val = Number(p.int + padded);
+    } else {
+      var kept = p.frac.slice(0, dec);
+      var nextDigit = p.frac.charCodeAt(dec) - 48;
+      val = Number(p.int + kept);
+      if (nextDigit >= 5) val = val + 1;
+    }
+    if (!isFinite(val)) val = MAX_TOTAL_MINOR * 10;
+    return { ok: true, value: p.neg ? -val : val, negative: p.neg };
+  }
+
+  function decimalsFor(code) {
+    var c = CURRENCIES[code];
+    return c ? c.decimals : 2;
+  }
+
+  function toMinor(input, code) {
+    var r = scaledInt(input, decimalsFor(code));
+    if (!r.ok || r.negative) return 0;
+    if (r.value > MAX_AMOUNT_MINOR) return MAX_AMOUNT_MINOR;
+    if (r.value < 0) return 0;
+    return r.value;
+  }
+
+  function parseQtyMilli(input) {
+    var r = scaledInt(input, 3);
+    if (!r.ok || r.negative) return 0;
+    var max = MAX_QTY * 1000;
+    return r.value > max ? max : r.value;
+  }
+
+  // Percent as basis points (8.25% -> 825), clamped to 0..100%.
+  function parseRateBp(input) {
+    var r = scaledInt(input, 2);
+    if (!r.ok || r.negative) return 0;
+    return r.value > 10000 ? 10000 : r.value;
+  }
+
+  // Exact round-half-up of (a * b) / d for non-negative integers.
+  function mulDivRound(a, b, d) {
+    a = Math.round(Number(a)); b = Math.round(Number(b)); d = Math.round(Number(d));
+    if (!isFinite(a) || !isFinite(b) || !isFinite(d) || d <= 0 || a <= 0 || b <= 0) return 0;
+    if (typeof BigInt === 'function') {
+      var big = BigInt;
+      var prod = big(a) * big(b);
+      var den = big(d);
+      var q = prod / den;
+      var r = prod % den;
+      if (r * big(2) >= den) q = q + big(1);
+      var out = Number(q);
+      return isFinite(out) ? out : Number.MAX_SAFE_INTEGER;
+    }
+    return Math.floor((a * b + Math.floor(d / 2)) / d);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Display formatting
+   * ------------------------------------------------------------------ */
+  function groupDigits(str) {
+    return str.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function padFrac(v, dec) {
+    var s = String(v);
+    while (s.length < dec) s = '0' + s;
+    return s;
+  }
+  function amountParts(minor, code) {
+    var dec = decimalsFor(code);
+    var n = Math.round(Number(minor) || 0);
+    var neg = n < 0;
+    var a = Math.abs(n);
+    var base = Math.pow(10, dec);
+    var whole = Math.floor(a / base);
+    var frac = a % base;
+    return { neg: neg, whole: String(whole), frac: dec ? padFrac(frac, dec) : '' };
+  }
+  function formatMoney(minor, code) {
+    var cur = CURRENCIES[code] || CURRENCIES.USD;
+    var p = amountParts(minor, code);
+    return (p.neg ? '-' : '') + cur.symbol + groupDigits(p.whole) + (p.frac ? '.' + p.frac : '');
+  }
+  function formatAmountPlain(minor, code) {
+    var p = amountParts(minor, code);
+    return (p.neg ? '-' : '') + p.whole + (p.frac ? '.' + p.frac : '');
+  }
+  function formatQtyMilli(milli) {
+    var n = Math.round(Number(milli) || 0);
+    if (n < 0) n = 0;
+    var whole = Math.floor(n / 1000);
+    var frac = n % 1000;
+    if (!frac) return String(whole);
+    return whole + '.' + padFrac(frac, 3).replace(/0+$/, '');
+  }
+  function trimNum(v) {
+    var p = parseDecimalParts(v);
+    if (!p.ok) return '0';
+    var frac = p.frac.replace(/0+$/, '');
+    return (p.neg ? '-' : '') + p.int + (frac ? '.' + frac : '');
+  }
+  function rateText(bp) {
+    var n = Math.max(0, Math.round(Number(bp) || 0));
+    var whole = Math.floor(n / 100);
+    var frac = n % 100;
+    if (!frac) return String(whole);
+    return whole + '.' + pad2(frac).replace(/0+$/, '');
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Dates
+   * ------------------------------------------------------------------ */
+  function isValidIsoDate(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    var y = +s.slice(0, 4), m = +s.slice(5, 7), d = +s.slice(8, 10);
+    if (y < 1900 || y > 2200 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+  function todayIso() {
+    var n = new Date();
+    return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate());
+  }
+  function addDaysIso(iso, days) {
+    if (!isValidIsoDate(iso)) return '';
+    var y = +iso.slice(0, 4), m = +iso.slice(5, 7), d = +iso.slice(8, 10);
+    var n = Math.round(Number(days) || 0);
+    var dt = new Date(Date.UTC(y, m - 1, d) + n * 86400000);
+    return dt.getUTCFullYear() + '-' + pad2(dt.getUTCMonth() + 1) + '-' + pad2(dt.getUTCDate());
+  }
+  function formatDate(iso) {
+    if (!isValidIsoDate(iso)) return '\u2014';
+    return MONTHS[+iso.slice(5, 7) - 1] + ' ' + (+iso.slice(8, 10)) + ', ' + iso.slice(0, 4);
+  }
+  function applyNetTerms(issueIso, net) {
+    if (net !== '7' && net !== '14' && net !== '30') return null;
+    if (!isValidIsoDate(issueIso)) return null;
+    return addDaysIso(issueIso, parseInt(net, 10));
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Document shape and sanitising (also the import validator)
+   * ------------------------------------------------------------------ */
+  function emptyItem(id) {
+    return {
+      id: typeof id === 'string' && id ? id.slice(0, 40) : '',
+      description: '', qty: '1', unit: '', unitPrice: '',
+      discountOn: false, discountType: 'percent', discountValue: '', taxExempt: false
+    };
+  }
+  function emptyFrom() { return { name: '', company: '', email: '', address: '', phone: '', taxId: '' }; }
+  function emptyClient() { return { name: '', company: '', email: '', address: '' }; }
+
+  function defaultDocument(iso, mode, number) {
+    var m = MODES[mode] ? mode : 'invoice';
+    var date = isValidIsoDate(iso) ? iso : todayIso();
+    return {
+      schema: 'ledgerline.doc.v1',
+      mode: m,
+      number: typeof number === 'string' && number ? number : MODES[m].prefix + '-1001',
+      issueDate: date,
+      dueDate: addDaysIso(date, 14),
+      netTerms: '14',
+      currency: 'USD',
+      theme: 'classic',
+      paper: 'a4',
+      logoDataUrl: '', logoName: '',
+      from: emptyFrom(),
+      client: emptyClient(),
+      items: [emptyItem('item-1')],
+      discount: { type: 'none', value: '' },
+      taxRate: '',
+      deposit: '',
+      paymentMethod: 'bank',
+      paymentDetails: PAYMENT_PRESETS.bank.memo,
+      notesPreset: 'none',
+      notes: '',
+      footerNote: 'Thank you for your business.'
+    };
+  }
+
+  function clampString(v, max) {
+    if (typeof v === 'string') return v.replace(/\u0000/g, '').slice(0, max);
+    if (typeof v === 'number' && isFinite(v)) return String(v).slice(0, max);
+    return '';
+  }
+  function clampBlock(v, max) {
+    if (typeof v === 'string') return v.replace(/\u0000/g, '').replace(/\r\n?/g, '\n').slice(0, max);
+    if (typeof v === 'number' && isFinite(v)) return String(v).slice(0, max);
+    return '';
+  }
+  function isPlainObject(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+
+  function sanitizeLogoDataUrl(v) {
+    if (typeof v !== 'string') return '';
+    if (!v || v.length > MAX_LOGO_CHARS) return '';
+    if (!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+=*$/.test(v)) return '';
+    return v;
+  }
+
+  function sanitizeClient(raw) {
+    var c = emptyClient();
+    if (!isPlainObject(raw)) return c;
+    c.name = clampString(raw.name, 120);
+    c.company = clampString(raw.company, 120);
+    c.email = clampString(raw.email, 160);
+    c.address = clampBlock(raw.address, 240);
+    return c;
+  }
+
+  function sanitizeItem(raw, index) {
+    var it = emptyItem('item-' + (index + 1));
+    if (!isPlainObject(raw)) return it;
+    it.id = clampString(raw.id, 40) || ('item-' + (index + 1));
+    it.description = clampBlock(raw.description, 300);
+    var qty = scaledInt(raw.qty, 3);
+    it.qty = qty.ok && !qty.negative ? formatQtyMilli(Math.min(qty.value, MAX_QTY * 1000)) : '0';
+    it.unit = UNITS.indexOf(raw.unit) >= 0 ? raw.unit : '';
+    it.unitPrice = clampString(raw.unitPrice, 24);
+    it.discountOn = raw.discountOn === true;
+    it.discountType = raw.discountType === 'fixed' ? 'fixed' : 'percent';
+    it.discountValue = clampString(raw.discountValue, 24);
+    it.taxExempt = raw.taxExempt === true;
+    return it;
+  }
+
+  function sanitizeDocument(raw) {
+    var fallback = defaultDocument(todayIso(), 'invoice', 'INV-1001');
+    if (!isPlainObject(raw)) return fallback;
+    var mode = MODES[raw.mode] ? raw.mode : 'invoice';
+    var doc = defaultDocument(todayIso(), mode, '');
+    doc.number = clampString(raw.number, 40).trim() || (MODES[mode].prefix + '-1001');
+    doc.issueDate = isValidIsoDate(raw.issueDate) ? raw.issueDate : todayIso();
+    var terms = raw.netTerms;
+    if (terms !== '7' && terms !== '14' && terms !== '30' && terms !== 'custom') terms = '14';
+    doc.netTerms = terms;
+    doc.dueDate = isValidIsoDate(raw.dueDate) ? raw.dueDate : (applyNetTerms(doc.issueDate, terms) || addDaysIso(doc.issueDate, 14));
+    doc.currency = CURRENCIES[raw.currency] ? raw.currency : 'USD';
+    doc.theme = THEMES.indexOf(raw.theme) >= 0 ? raw.theme : 'classic';
+    doc.paper = raw.paper === 'letter' ? 'letter' : 'a4';
+    doc.logoDataUrl = sanitizeLogoDataUrl(raw.logoDataUrl);
+    doc.logoName = doc.logoDataUrl ? clampString(raw.logoName, 80) : '';
+    if (isPlainObject(raw.from)) {
+      doc.from.name = clampString(raw.from.name, 120);
+      doc.from.company = clampString(raw.from.company, 120);
+      doc.from.email = clampString(raw.from.email, 160);
+      doc.from.phone = clampString(raw.from.phone, 60);
+      doc.from.address = clampBlock(raw.from.address, 240);
+      doc.from.taxId = clampString(raw.from.taxId, 60);
+    }
+    doc.client = sanitizeClient(raw.client);
+    if (Array.isArray(raw.items)) {
+      var limit = Math.min(raw.items.length, MAX_ITEMS);
+      doc.items = [];
+      for (var i = 0; i < limit; i++) doc.items.push(sanitizeItem(raw.items[i], i));
+    }
+    if (!doc.items.length) doc.items = [emptyItem('item-1')];
+    if (isPlainObject(raw.discount)) {
+      var dt = raw.discount.type === 'percent' || raw.discount.type === 'fixed' ? raw.discount.type : 'none';
+      doc.discount = { type: dt, value: dt === 'none' ? '' : clampString(raw.discount.value, 24) };
+    }
+    doc.taxRate = clampString(raw.taxRate, 12);
+    doc.deposit = clampString(raw.deposit, 24);
+    doc.paymentMethod = Object.prototype.hasOwnProperty.call(PAYMENT_PRESETS, raw.paymentMethod) ? raw.paymentMethod : 'bank';
+    doc.paymentDetails = clampBlock(raw.paymentDetails, MAX_TEXTAREA);
+    doc.notesPreset = Object.prototype.hasOwnProperty.call(NOTE_PRESETS, raw.notesPreset) ? raw.notesPreset : 'none';
+    doc.notes = clampBlock(raw.notes, MAX_TEXTAREA);
+    doc.footerNote = clampBlock(raw.footerNote, 120);
+    return doc;
+  }
+
+  function sanitizeSavedEntries(raw) {
+    var out = [];
+    if (!Array.isArray(raw)) return out;
+    var limit = Math.min(raw.length, 200);
+    for (var i = 0; i < limit; i++) {
+      var e = raw[i];
+      if (!isPlainObject(e) || !isPlainObject(e.document)) continue;
+      out.push({
+        id: clampString(e.id, 60) || ('doc-' + i),
+        name: clampString(e.name, 80) || 'Untitled document',
+        savedAt: clampString(e.savedAt, 40),
+        document: sanitizeDocument(e.document)
+      });
+    }
+    return out;
+  }
+
+  function sanitizeClientEntries(raw) {
+    var out = [];
+    if (!Array.isArray(raw)) return out;
+    var limit = Math.min(raw.length, 200);
+    for (var i = 0; i < limit; i++) {
+      var e = raw[i];
+      if (!isPlainObject(e) || !isPlainObject(e.client)) continue;
+      out.push({
+        id: clampString(e.id, 60) || ('client-' + i),
+        name: clampString(e.name, 120) || 'Unnamed client',
+        savedAt: clampString(e.savedAt, 40),
+        client: sanitizeClient(e.client)
+      });
+    }
+    return out;
+  }
+
+  function sanitizeSettings(raw) {
+    var out = { counters: { INV: 1000, QTE: 1000, RCP: 1000 }, autoNumber: true };
+    if (!isPlainObject(raw)) return out;
+    if (isPlainObject(raw.counters)) {
+      ['INV', 'QTE', 'RCP'].forEach(function (k) {
+        var n = Number(raw.counters[k]);
+        if (isFinite(n) && n >= 0) out.counters[k] = Math.min(Math.floor(n), 99999999);
+      });
+    }
+    if (typeof raw.autoNumber === 'boolean') out.autoNumber = raw.autoNumber;
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Totals
+   * ------------------------------------------------------------------ */
+  function calcTotals(doc) {
+    var d = isPlainObject(doc) ? doc : {};
+    var code = CURRENCIES[d.currency] ? d.currency : 'USD';
+    var items = Array.isArray(d.items) ? d.items : [];
+    var lines = [];
+    var subtotal = 0, lineDiscountTotal = 0, taxableBeforeDoc = 0;
+    for (var i = 0; i < items.length; i++) {
+      var it = isPlainObject(items[i]) ? items[i] : {};
+      var qtyMilli = parseQtyMilli(it.qty);
+      var unitMinor = toMinor(it.unitPrice, code);
+      var gross = mulDivRound(unitMinor, qtyMilli, 1000);
+      if (gross > MAX_AMOUNT_MINOR) gross = MAX_AMOUNT_MINOR;
+      var disc = 0;
+      if (it.discountOn) {
+        if (it.discountType === 'fixed') disc = toMinor(it.discountValue, code);
+        else disc = mulDivRound(gross, parseRateBp(it.discountValue), 10000);
+        if (disc > gross) disc = gross;
+      }
+      var net = gross - disc;
+      var exempt = it.taxExempt === true;
+      lines.push({ qtyMilli: qtyMilli, unitMinor: unitMinor, gross: gross, discount: disc, total: net, taxable: !exempt });
+      subtotal += net;
+      lineDiscountTotal += disc;
+      if (!exempt) taxableBeforeDoc += net;
+    }
+    if (subtotal > MAX_TOTAL_MINOR) subtotal = MAX_TOTAL_MINOR;
+    if (taxableBeforeDoc > MAX_TOTAL_MINOR) taxableBeforeDoc = MAX_TOTAL_MINOR;
+
+    var docDiscount = 0;
+    var dtype = isPlainObject(d.discount) ? d.discount.type : 'none';
+    if (dtype === 'percent') docDiscount = mulDivRound(subtotal, parseRateBp(d.discount.value), 10000);
+    else if (dtype === 'fixed') docDiscount = toMinor(d.discount.value, code);
+    if (docDiscount > MAX_TOTAL_MINOR) docDiscount = MAX_TOTAL_MINOR;
+    if (docDiscount > subtotal) docDiscount = subtotal;
+
+    var discounted = subtotal - docDiscount;
+    var taxableBase = taxableBeforeDoc;
+    if (docDiscount > 0 && subtotal > 0) {
+      var taxableShare = mulDivRound(docDiscount, taxableBeforeDoc, subtotal);
+      if (taxableShare > taxableBase) taxableShare = taxableBase;
+      taxableBase -= taxableShare;
+    }
+    if (taxableBase > discounted) taxableBase = discounted;
+
+    var taxBp = parseRateBp(d.taxRate);
+    var tax = mulDivRound(taxableBase, taxBp, 10000);
+    var total = discounted + tax;
+    if (total > MAX_TOTAL_MINOR) total = MAX_TOTAL_MINOR;
+    var deposit = toMinor(d.deposit, code);
+    if (deposit > total) deposit = total;
+    var amountDue = total - deposit;
+
+    return {
+      currency: code,
+      lines: lines,
+      subtotal: subtotal,
+      lineDiscountTotal: lineDiscountTotal,
+      discount: docDiscount,
+      discounted: discounted,
+      taxableBase: taxableBase,
+      taxRateBp: taxBp,
+      tax: tax,
+      total: total,
+      deposit: deposit,
+      amountDue: amountDue
+    };
+  }
+
+  function statusFor(doc, totals) {
+    var d = isPlainObject(doc) ? doc : {};
+    var m = MODES[d.mode] || MODES.invoice;
+    var t = totals || calcTotals(d);
+    var settled = t.total > 0 && t.amountDue <= 0;
+    var badge, tone, finalLabel;
+    if (m.key === 'receipt') {
+      badge = 'Paid';
+      tone = 'ok';
+      finalLabel = settled ? 'Paid in Full' : 'Balance Due';
+    } else if (m.key === 'quote') {
+      badge = settled ? m.badgeSettled : m.badgeOpen;
+      tone = settled ? 'ok' : 'open';
+      finalLabel = settled ? m.finalSettled : (t.deposit > 0 ? 'Balance Due' : m.finalOpen);
+    } else {
+      badge = settled ? m.badgeSettled : m.badgeOpen;
+      tone = settled ? 'ok' : 'open';
+      finalLabel = 'Amount Due';
+    }
+    return {
+      title: m.title,
+      badge: badge,
+      tone: tone,
+      finalLabel: finalLabel,
+      depositLabel: m.depositLabel,
+      billToLabel: m.billToLabel,
+      issueLabel: m.issueLabel,
+      dueLabel: m.dueLabel,
+      showDue: m.showDue
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Document numbers
+   * ------------------------------------------------------------------ */
+  function makeNumber(mode, n) {
+    var m = MODES[mode] || MODES.invoice;
+    var num = Math.max(1, Math.floor(Number(n) || 1));
+    var s = String(Math.min(num, 99999999));
+    while (s.length < 4) s = '0' + s;
+    return m.prefix + '-' + s;
+  }
+  function parseDocNumber(str) {
+    var mm = /^([A-Z]{2,4})-(\d{1,8})$/.exec(String(str || '').trim().toUpperCase());
+    if (!mm) return null;
+    return { prefix: mm[1], num: parseInt(mm[2], 10) };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * CSV export
+   * ------------------------------------------------------------------ */
+  function csvEscape(value) {
+    var s = value === null || value === undefined ? '' : String(value);
+    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  // Neutralise spreadsheet formula triggers in free-text fields.
+  function csvSafeText(value) {
+    var s = value === null || value === undefined ? '' : String(value);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return s;
+  }
+  function buildCsv(doc) {
+    var d = sanitizeDocument(doc);
+    var t = calcTotals(d);
+    var st = statusFor(d, t);
+    var head = ['Document Type', 'Document Number', 'Issue Date', 'Due Date', 'Currency', 'Line', 'Description',
+      'Quantity', 'Unit', 'Unit Price', 'Line Discount', 'Line Total', 'Tax Exempt'];
+    var rows = [head];
+    for (var i = 0; i < d.items.length; i++) {
+      var it = d.items[i];
+      var ln = t.lines[i];
+      rows.push([
+        st.title, d.number, d.issueDate, st.showDue ? d.dueDate : '', t.currency, i + 1,
+        csvSafeText(it.description), formatQtyMilli(ln.qtyMilli), it.unit,
+        formatAmountPlain(ln.unitMinor, t.currency),
+        formatAmountPlain(ln.discount, t.currency),
+        formatAmountPlain(ln.total, t.currency),
+        it.taxExempt ? 'Yes' : 'No'
+      ]);
+    }
+    function summary(label, amount) {
+      return ['', '', '', '', t.currency, '', csvSafeText(label), '', '', '', '', formatAmountPlain(amount, t.currency), ''];
+    }
+    rows.push(summary('Subtotal', t.subtotal));
+    if (t.discount > 0) {
+      var dLabel = 'Discount';
+      if (d.discount.type === 'percent') dLabel += ' (' + trimNum(d.discount.value) + '%)';
+      else if (d.discount.type === 'fixed') dLabel += ' (fixed)';
+      rows.push(summary(dLabel, -t.discount));
+    }
+    if (t.tax > 0) rows.push(summary('Tax (' + rateText(t.taxRateBp) + '%)', t.tax));
+    rows.push(summary('Total', t.total));
+    if (t.deposit > 0) rows.push(summary(st.depositLabel, -t.deposit));
+    rows.push(summary(st.finalLabel, t.amountDue));
+    return rows.map(function (r) { return r.map(csvEscape).join(','); }).join('\r\n') + '\r\n';
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Plain-text summary
+   * ------------------------------------------------------------------ */
+  function joinNonEmpty(parts) {
+    return parts.filter(function (p) { return typeof p === 'string' && p.trim() !== ''; }).join(' · ');
+  }
+  function oneLine(text) {
+    return String(text || '').replace(/\s*\n\s*/g, ', ').trim();
+  }
+  function buildSummaryText(doc) {
+    var d = sanitizeDocument(doc);
+    var t = calcTotals(d);
+    var st = statusFor(d, t);
+    var cur = t.currency;
+    var L = [];
+    L.push(st.title.toUpperCase() + ' ' + d.number);
+    var fromLine = joinNonEmpty([d.from.name, d.from.company, d.from.email, oneLine(d.from.address)]);
+    if (fromLine) L.push('From: ' + fromLine);
+    var toLine = joinNonEmpty([d.client.company, d.client.name, d.client.email, oneLine(d.client.address)]);
+    L.push(st.billToLabel + ': ' + (toLine || '(not set)'));
+    L.push(st.issueLabel + ': ' + formatDate(d.issueDate));
+    if (st.showDue) L.push(st.dueLabel + ': ' + formatDate(d.dueDate));
+    L.push('');
+    L.push('Line items:');
+    for (var i = 0; i < d.items.length; i++) {
+      var it = d.items[i];
+      var ln = t.lines[i];
+      var desc = oneLine(it.description) || '(untitled item)';
+      var bits = [];
+      bits.push(formatQtyMilli(ln.qtyMilli) + (it.unit ? ' ' + it.unit : ''));
+      bits.push('x ' + formatMoney(ln.unitMinor, cur));
+      if (ln.discount > 0) bits.push('less ' + formatMoney(ln.discount, cur) + ' discount');
+      if (it.taxExempt) bits.push('tax exempt');
+      L.push((i + 1) + '. ' + desc + ' — ' + bits.join(' ') + ' = ' + formatMoney(ln.total, cur));
+    }
+    L.push('');
+    L.push('Subtotal: ' + formatMoney(t.subtotal, cur));
+    if (t.discount > 0) {
+      var dl = 'Discount';
+      if (d.discount.type === 'percent') dl += ' (' + trimNum(d.discount.value) + '%)';
+      L.push(dl + ': -' + formatMoney(t.discount, cur));
+    }
+    if (t.tax > 0) L.push('Tax (' + rateText(t.taxRateBp) + '%): ' + formatMoney(t.tax, cur));
+    L.push('Total: ' + formatMoney(t.total, cur));
+    if (t.deposit > 0) L.push(st.depositLabel + ': -' + formatMoney(t.deposit, cur));
+    L.push(st.finalLabel + ': ' + formatMoney(t.amountDue, cur));
+    L.push('Status: ' + st.badge);
+    if (d.paymentDetails.trim()) {
+      L.push('');
+      L.push('Payment Details:');
+      L.push(d.paymentDetails.trim());
+    }
+    if (d.notes.trim()) {
+      L.push('');
+      L.push('Notes & Terms:');
+      L.push(d.notes.trim());
+    }
+    if (d.footerNote.trim()) {
+      L.push('');
+      L.push(d.footerNote.trim());
+    }
+    return L.join('\n');
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Backup (JSON export / validated import)
+   * ------------------------------------------------------------------ */
+  function buildBackup(doc, saved, clients, nowIso) {
+    return {
+      schema: 'ledgerline.backup.v1',
+      app: 'Ledgerline',
+      version: VERSION,
+      exportedAt: typeof nowIso === 'string' && nowIso ? nowIso : new Date().toISOString(),
+      document: sanitizeDocument(doc),
+      saved: sanitizeSavedEntries(saved),
+      clients: sanitizeClientEntries(clients)
+    };
+  }
+  function validateBackup(raw) {
+    if (!isPlainObject(raw)) return { ok: false, error: 'Backup must be a JSON object.' };
+    if (raw.schema !== 'ledgerline.backup.v1') return { ok: false, error: 'Unrecognized backup format (expected ledgerline.backup.v1).' };
+    if (!isPlainObject(raw.document)) return { ok: false, error: 'Backup has no document.' };
+    return {
+      ok: true,
+      document: sanitizeDocument(raw.document),
+      saved: sanitizeSavedEntries(raw.saved),
+      clients: sanitizeClientEntries(raw.clients)
+    };
+  }
+  function parseBackupText(text) {
+    if (typeof text !== 'string' || !text.trim()) return { ok: false, error: 'The file is empty.' };
+    if (text.length > MAX_BACKUP_CHARS) return { ok: false, error: 'The file is too large (5 MB limit).' };
+    var raw;
+    try { raw = JSON.parse(text); } catch (e) { return { ok: false, error: "That file isn't valid JSON." }; }
+    return validateBackup(raw);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Sample documents (clearly fictional)
+   * ------------------------------------------------------------------ */
+  var SAMPLE_FROM = {
+    name: 'Mara Ellison', company: 'Mara Ellison Design (Sample Studio)', email: 'hello@maraellison.example',
+    address: '1420 Alder St, Suite 3\nAustin, TX 78701', phone: '(512) 555-0142', taxId: ''
+  };
+  var SAMPLE_BANK = 'Sample details only — replace with your own.\nBank: Sample National Bank\nRouting (ACH): 000000000\nAccount: 000123456789\nReference: document number';
+
+  function sampleQuote(iso) {
+    var date = isValidIsoDate(iso) ? iso : todayIso();
+    return sanitizeDocument({
+      mode: 'quote', number: 'QTE-1001', issueDate: date, dueDate: addDaysIso(date, 30), netTerms: '30',
+      currency: 'USD', theme: 'classic', paper: 'a4',
+      from: SAMPLE_FROM,
+      client: {
+        name: 'Dana Whitfield', company: 'Bluebird Bakery (Sample Client)',
+        email: 'dana@bluebirdbakery.example', address: '88 Market Lane\nAustin, TX 78702'
+      },
+      items: [
+        { id: 'sq-1', description: 'Brand identity discovery workshop', qty: '1', unit: 'project', unitPrice: '1800' },
+        { id: 'sq-2', description: 'Logo suite — three concepts with two revision rounds', qty: '1', unit: 'project', unitPrice: '2400' },
+        { id: 'sq-3', description: 'Additional design hours (estimated)', qty: '6', unit: 'hr', unitPrice: '95' },
+        { id: 'sq-4', description: 'Print-ready stationery templates', qty: '1', unit: 'unit', unitPrice: '450', discountOn: true, discountType: 'percent', discountValue: '10' }
+      ],
+      discount: { type: 'percent', value: '5' },
+      taxRate: '8.25', deposit: '1000', paymentMethod: 'bank', paymentDetails: SAMPLE_BANK,
+      notesPreset: 'deposit',
+      notes: 'Quote valid for 30 days from the issue date. A 50% deposit reserves the project start date; the balance is due on delivery. Sample terms for demonstration only.',
+      footerNote: 'Thank you for considering Mara Ellison Design.'
+    });
+  }
+
+  function sampleInvoice(iso) {
+    var date = isValidIsoDate(iso) ? iso : todayIso();
+    return sanitizeDocument({
+      mode: 'invoice', number: 'INV-1001', issueDate: date, dueDate: addDaysIso(date, 14), netTerms: '14',
+      currency: 'USD', theme: 'classic', paper: 'a4',
+      from: SAMPLE_FROM,
+      client: {
+        name: 'Theo Marsh', company: 'Harborline Studio (Sample Client)',
+        email: 'billing@harborline.example', address: '220 Water Ave\nAustin, TX 78701'
+      },
+      items: [
+        { id: 'si-1', description: 'Website UI design — phase 1 (home, pricing, contact)', qty: '32', unit: 'hr', unitPrice: '110' },
+        { id: 'si-2', description: 'Design system handoff and documentation', qty: '1', unit: 'project', unitPrice: '1200' },
+        { id: 'si-3', description: 'Stock photography licence (pass-through cost)', qty: '1', unit: 'unit', unitPrice: '180', taxExempt: true }
+      ],
+      discount: { type: 'fixed', value: '200' },
+      taxRate: '8.25', deposit: '1500', paymentMethod: 'bank', paymentDetails: SAMPLE_BANK,
+      notesPreset: 'late-fee',
+      notes: 'Payment is due within 14 days of the issue date. A 1.5% monthly late fee applies to past-due balances where permitted by law. Sample terms for demonstration only.',
+      footerNote: 'Thank you for your business.'
+    });
+  }
+
+  root.LedgerCore = {
+    VERSION: VERSION,
+    CURRENCIES: CURRENCIES,
+    CURRENCY_CODES: CURRENCY_CODES,
+    THEMES: THEMES,
+    PAPER_SIZES: PAPER_SIZES,
+    UNITS: UNITS,
+    MODES: MODES,
+    PAYMENT_PRESETS: PAYMENT_PRESETS,
+    NOTE_PRESETS: NOTE_PRESETS,
+    MAX_AMOUNT_MINOR: MAX_AMOUNT_MINOR,
+    MAX_TOTAL_MINOR: MAX_TOTAL_MINOR,
+    MAX_ITEMS: MAX_ITEMS,
+    MAX_LOGO_CHARS: MAX_LOGO_CHARS,
+    decimalsFor: decimalsFor,
+    toMinor: toMinor,
+    parseQtyMilli: parseQtyMilli,
+    parseRateBp: parseRateBp,
+    mulDivRound: mulDivRound,
+    formatMoney: formatMoney,
+    formatAmountPlain: formatAmountPlain,
+    formatQtyMilli: formatQtyMilli,
+    trimNum: trimNum,
+    rateText: rateText,
+    isValidIsoDate: isValidIsoDate,
+    todayIso: todayIso,
+    addDaysIso: addDaysIso,
+    formatDate: formatDate,
+    applyNetTerms: applyNetTerms,
+    emptyItem: emptyItem,
+    emptyClient: emptyClient,
+    defaultDocument: defaultDocument,
+    sanitizeLogoDataUrl: sanitizeLogoDataUrl,
+    sanitizeClient: sanitizeClient,
+    sanitizeDocument: sanitizeDocument,
+    sanitizeSavedEntries: sanitizeSavedEntries,
+    sanitizeClientEntries: sanitizeClientEntries,
+    sanitizeSettings: sanitizeSettings,
+    calcTotals: calcTotals,
+    statusFor: statusFor,
+    makeNumber: makeNumber,
+    parseDocNumber: parseDocNumber,
+    csvEscape: csvEscape,
+    csvSafeText: csvSafeText,
+    buildCsv: buildCsv,
+    buildSummaryText: buildSummaryText,
+    buildBackup: buildBackup,
+    validateBackup: validateBackup,
+    parseBackupText: parseBackupText,
+    sampleQuote: sampleQuote,
+    sampleInvoice: sampleInvoice
+  };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+  var cfg = window.APP_CONFIG || {};
+  var C = window.LedgerCore;
+  if (!C) return;
+
+  var brand = cfg.brandName || 'Ledgerline';
+  var PREFIX = cfg.storagePrefix || 'ledgerline.v1';
+  var MAX_LOGO_BYTES = Number(cfg.maxLogoBytes) || 409600;
+  var MAX_SAVED = Number(cfg.maxSavedDocuments) || 60;
+  var MAX_CLIENTS = Number(cfg.maxClients) || 60;
+  var LOGO_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+
+  /* full version vs free preview boundary */
+  var PREVIEW_BUILD = cfg.previewBuild === true;
+  var FREE_THEMES = ['classic', 'minimal'];
+  function effectiveTheme(t) { return (!PREVIEW_BUILD || FREE_THEMES.indexOf(t) !== -1) ? t : 'classic'; }
+
+  function $(id) { return document.getElementById(id); }
+  function on(el, evt, fn) { if (el) el.addEventListener(evt, fn); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function setPressed(id, flag) { var b = $(id); if (b) b.setAttribute('aria-pressed', flag ? 'true' : 'false'); }
+
+  /* ---------------------------------------------------------------- storage */
+  var store = (function () {
+    try {
+      var ls = window.localStorage;
+      if (!ls) return null;
+      var probe = PREFIX + '.probe';
+      ls.setItem(probe, '1');
+      ls.removeItem(probe);
+      return ls;
+    } catch (e) { return null; }
+  })();
+  var mem = {};
+  function readStore(key) {
+    try {
+      if (store) {
+        var raw = store.getItem(key);
+        if (raw === null || raw === undefined) return null;
+        return JSON.parse(raw);
+      }
+    } catch (e) { return null; }
+    if (Object.prototype.hasOwnProperty.call(mem, key)) return mem[key];
+    return null;
+  }
+  function writeStore(key, val) {
+    mem[key] = val;
+    try {
+      if (store) { store.setItem(key, JSON.stringify(val)); return true; }
+      return false;
+    } catch (e) { return false; }
+  }
+
+  var state = {
+    doc: null,
+    saved: [],
+    clients: [],
+    settings: { counters: { INV: 1000, QTE: 1000, RCP: 1000 }, autoNumber: true },
+    docName: '',
+    currentSavedId: null,
+    storageOk: !!store,
+    itemSeq: 0
+  };
+
+  /* ---------------------------------------------------------------- feedback */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); toastTimer = null; }, 3200);
+  }
+  function announce(msg) { var s = $('srStatus'); if (s) s.textContent = msg; }
+
+  /* ---------------------------------------------------------------- config */
+  function applyConfig() {
+    if ($('brandName')) $('brandName').textContent = brand;
+    if ($('brandFoot')) $('brandFoot').textContent = brand;
+    var v = cfg.version || C.VERSION || '1.0.0';
+    if ($('appVersion')) $('appVersion').textContent = v;
+    if ($('appVersionFoot')) $('appVersionFoot').textContent = v;
+    if ($('priceEarly')) $('priceEarly').textContent = cfg.earlyBirdPrice || '$9';
+    if ($('priceReg')) $('priceReg').textContent = cfg.regularPrice || '$12';
+    var cta = $('btnBuy');
+    if (cta) {
+      var url = (typeof cfg.payhipUrl === 'string' && cfg.payhipUrl.trim()) ? cfg.payhipUrl.trim() : (typeof cfg.gumroadUrl === 'string' ? cfg.gumroadUrl.trim() : '');
+      var placeholder = !url || /REPLACE-WITH/i.test(url);
+      cta.setAttribute('href', placeholder ? '#' : url);
+      cta.setAttribute('data-placeholder', placeholder ? 'true' : 'false');
+    }
+    if (PREVIEW_BUILD) {
+      var ts = $('themeSelect');
+      if (ts) {
+        Array.prototype.forEach.call(ts.options, function (o) {
+          if (FREE_THEMES.indexOf(o.value) === -1) {
+            o.disabled = true;
+            o.textContent = o.textContent + ' (full version)';
+          }
+        });
+      }
+    }
+  }
+  function onBuyClick(ev) {
+    var cta = $('btnBuy');
+    if (cta && cta.getAttribute('data-placeholder') === 'true') {
+      if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+      toast('Checkout link is not configured in this copy. Set payhipUrl or gumroadUrl in window.APP_CONFIG.');
+    }
+  }
+
+  /* ---------------------------------------------------------------- state io */
+  function nextItemId() {
+    state.itemSeq += 1;
+    return 'it-' + Date.now().toString(36) + '-' + state.itemSeq;
+  }
+  function newId(prefix) {
+    return prefix + '-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 1e6).toString(36);
+  }
+  function loadState() {
+    state.settings = C.sanitizeSettings(readStore(PREFIX + '.settings'));
+    state.saved = C.sanitizeSavedEntries(readStore(PREFIX + '.docs')).slice(0, MAX_SAVED);
+    state.clients = C.sanitizeClientEntries(readStore(PREFIX + '.clients')).slice(0, MAX_CLIENTS);
+    var draft = readStore(PREFIX + '.draft');
+    if (draft) {
+      state.doc = C.sanitizeDocument(draft);
+    } else {
+      state.doc = C.defaultDocument(C.todayIso(), 'invoice', C.makeNumber('invoice', state.settings.counters.INV + 1));
+    }
+    if (!state.doc.items.length) state.doc.items = [C.emptyItem(nextItemId())];
+  }
+  function updateSaveState() {
+    var s = $('saveState');
+    if (!s) return;
+    s.textContent = state.storageOk ? 'Draft saved · stays in this browser' : 'Storage unavailable — changes stay in this tab only';
+  }
+  function persistDraft() {
+    var ok = writeStore(PREFIX + '.draft', state.doc);
+    if (!ok) state.storageOk = false;
+    updateSaveState();
+  }
+  function persistSettings() { writeStore(PREFIX + '.settings', state.settings); }
+  function persistLibrary() {
+    writeStore(PREFIX + '.docs', state.saved);
+    writeStore(PREFIX + '.clients', state.clients);
+  }
+
+  /* ---------------------------------------------------------------- sync UI */
+  function counterFor(mode) {
+    var m = C.MODES[mode] || C.MODES.invoice;
+    var n = state.settings.counters[m.prefix];
+    return isFinite(n) ? n : 1000;
+  }
+  function syncLogoUi() {
+    var d = state.doc;
+    var has = !!d.logoDataUrl;
+    if ($('btnRemoveLogo')) $('btnRemoveLogo').disabled = !has;
+    if ($('logoStatus')) {
+      if (has) {
+        var kb = Math.max(1, Math.round((d.logoDataUrl.length * 0.75) / 1024));
+        $('logoStatus').textContent = 'Logo added' + (d.logoName ? ' — ' + d.logoName : '') + ' (about ' + kb + ' KB). Stored locally as a data URL.';
+      } else {
+        $('logoStatus').textContent = 'No logo added. PNG, JPEG, WebP or GIF — the image is read locally as a data URL.';
+      }
+    }
+  }
+  function syncEditor() {
+    var d = state.doc;
+    $('docNumber').value = d.number;
+    $('autoNumber').checked = !!state.settings.autoNumber;
+    $('issueDate').value = d.issueDate;
+    $('netTerms').value = d.netTerms;
+    $('dueDate').value = d.dueDate;
+    $('currencySelect').value = d.currency;
+    $('themeSelect').value = effectiveTheme(d.theme);
+    $('paperSelect').value = d.paper;
+    $('fromName').value = d.from.name;
+    $('fromCompany').value = d.from.company;
+    $('fromEmail').value = d.from.email;
+    $('fromPhone').value = d.from.phone;
+    $('fromAddress').value = d.from.address;
+    $('fromTaxId').value = d.from.taxId;
+    $('clientName').value = d.client.name;
+    $('clientCompany').value = d.client.company;
+    $('clientEmail').value = d.client.email;
+    $('clientAddress').value = d.client.address;
+    $('docDiscountType').value = d.discount.type;
+    $('docDiscountValue').value = d.discount.value;
+    $('taxRate').value = d.taxRate;
+    $('deposit').value = d.deposit;
+    $('paymentMethod').value = d.paymentMethod;
+    $('paymentDetails').value = d.paymentDetails;
+    $('notesPreset').value = d.notesPreset;
+    $('notes').value = d.notes;
+    $('footerNote').value = d.footerNote;
+    $('docName').value = state.docName;
+    syncLogoUi();
+  }
+  function syncModeUi() {
+    var d = state.doc;
+    var m = C.MODES[d.mode] || C.MODES.invoice;
+    var st = C.statusFor(d, C.calcTotals(d));
+    setPressed('modeInvoice', d.mode === 'invoice');
+    setPressed('modeQuote', d.mode === 'quote');
+    setPressed('modeReceipt', d.mode === 'receipt');
+    $('issueLabel').textContent = m.issueLabel;
+    $('dueLabel').textContent = m.dueLabel;
+    $('dueField').hidden = !m.showDue;
+    $('depositLabel').textContent = st.depositLabel;
+    $('netTerms').disabled = !m.showDue;
+    $('docDiscountField').hidden = !(d.discount.type === 'percent' || d.discount.type === 'fixed');
+    $('numberHint').textContent = 'Next ' + m.title.toLowerCase() + ' number: ' + C.makeNumber(d.mode, counterFor(d.mode) + 1);
+  }
+  function applyPageStyle() {
+    var ps = $('pageStyle');
+    if (!ps) return;
+    ps.textContent = '@page { size: ' + (state.doc.paper === 'letter' ? 'letter' : 'A4') + '; margin: 12mm; }';
+  }
+  function syncAll() {
+    syncEditor();
+    renderItems();
+    syncModeUi();
+    applyPageStyle();
+    renderPreview();
+    renderLibrary();
+    renderClients();
+    updateSaveState();
+  }
+  function afterDocChange(full) {
+    if (full) {
+      syncEditor();
+      renderItems();
+    }
+    syncModeUi();
+    applyPageStyle();
+    renderPreview();
+    persistDraft();
+  }
+
+  /* ---------------------------------------------------------------- line items */
+  function renderItems() {
+    var list = $('itemsList');
+    if (!list) return;
+    list.textContent = '';
+    var items = state.doc.items;
+    if ($('itemsEmpty')) $('itemsEmpty').hidden = items.length > 0;
+    for (var i = 0; i < items.length; i++) list.appendChild(buildItemRow(items[i], i));
+  }
+  function buildItemRow(item, i) {
+    var row = el('div', 'item-row');
+    row.setAttribute('data-item-index', String(i));
+
+    var head = el('div', 'item-head');
+    head.appendChild(el('span', 'item-num', 'Item ' + (i + 1)));
+    var tools = el('div', 'item-tools');
+
+    var btnUp = el('button', 'icon-btn', '\u2191');
+    btnUp.setAttribute('type', 'button');
+    btnUp.setAttribute('aria-label', 'Move item ' + (i + 1) + ' up');
+    btnUp.setAttribute('title', 'Move up');
+    btnUp.disabled = i === 0;
+    on(btnUp, 'click', function () { moveItem(i, -1); });
+
+    var btnDown = el('button', 'icon-btn', '\u2193');
+    btnDown.setAttribute('type', 'button');
+    btnDown.setAttribute('aria-label', 'Move item ' + (i + 1) + ' down');
+    btnDown.setAttribute('title', 'Move down');
+    btnDown.disabled = i === state.doc.items.length - 1;
+    on(btnDown, 'click', function () { moveItem(i, 1); });
+
+    var btnDel = el('button', 'icon-btn danger', '\u2715');
+    btnDel.setAttribute('type', 'button');
+    btnDel.setAttribute('aria-label', 'Remove item ' + (i + 1));
+    btnDel.setAttribute('title', 'Remove item');
+    on(btnDel, 'click', function () { removeItem(i); });
+
+    tools.appendChild(btnUp);
+    tools.appendChild(btnDown);
+    tools.appendChild(btnDel);
+    head.appendChild(tools);
+    row.appendChild(head);
+
+    var fDesc = el('label', 'field');
+    fDesc.appendChild(el('span', '', 'Description'));
+    var inDesc = document.createElement('input');
+    inDesc.setAttribute('type', 'text');
+    inDesc.setAttribute('maxlength', '300');
+    inDesc.setAttribute('autocomplete', 'off');
+    inDesc.setAttribute('aria-label', 'Item ' + (i + 1) + ' description');
+    inDesc.value = item.description;
+    on(inDesc, 'input', function () { item.description = inDesc.value; afterDocChange(false); });
+    fDesc.appendChild(inDesc);
+    row.appendChild(fDesc);
+
+    var g3 = el('div', 'grid3');
+    var fQty = el('label', 'field');
+    fQty.appendChild(el('span', '', 'Qty'));
+    var inQty = document.createElement('input');
+    inQty.setAttribute('type', 'text');
+    inQty.setAttribute('inputmode', 'decimal');
+    inQty.setAttribute('maxlength', '14');
+    inQty.setAttribute('autocomplete', 'off');
+    inQty.setAttribute('aria-label', 'Item ' + (i + 1) + ' quantity');
+    inQty.value = item.qty;
+    on(inQty, 'input', function () { item.qty = inQty.value; afterDocChange(false); });
+    fQty.appendChild(inQty);
+    g3.appendChild(fQty);
+
+    var fUnit = el('label', 'field');
+    fUnit.appendChild(el('span', '', 'Unit'));
+    var selUnit = document.createElement('select');
+    selUnit.setAttribute('aria-label', 'Item ' + (i + 1) + ' unit');
+    C.UNITS.forEach(function (u) {
+      var o = document.createElement('option');
+      o.value = u;
+      o.textContent = u || '\u2014';
+      selUnit.appendChild(o);
+    });
+    selUnit.value = item.unit;
+    on(selUnit, 'change', function () { item.unit = selUnit.value; afterDocChange(false); });
+    fUnit.appendChild(selUnit);
+    g3.appendChild(fUnit);
+
+    var fPrice = el('label', 'field');
+    fPrice.appendChild(el('span', '', 'Unit price'));
+    var inPrice = document.createElement('input');
+    inPrice.setAttribute('type', 'text');
+    inPrice.setAttribute('inputmode', 'decimal');
+    inPrice.setAttribute('maxlength', '24');
+    inPrice.setAttribute('autocomplete', 'off');
+    inPrice.setAttribute('aria-label', 'Item ' + (i + 1) + ' unit price');
+    inPrice.value = item.unitPrice;
+    on(inPrice, 'input', function () { item.unitPrice = inPrice.value; afterDocChange(false); });
+    fPrice.appendChild(inPrice);
+    g3.appendChild(fPrice);
+    row.appendChild(g3);
+
+    var flags = el('div', 'item-flags');
+    var discBox = el('div', 'grid2 item-disc');
+    discBox.hidden = !item.discountOn;
+
+    var lDisc = el('label', 'chk');
+    var chkDisc = document.createElement('input');
+    chkDisc.setAttribute('type', 'checkbox');
+    chkDisc.setAttribute('aria-label', 'Item ' + (i + 1) + ' line discount');
+    chkDisc.checked = !!item.discountOn;
+    on(chkDisc, 'change', function () {
+      item.discountOn = !!chkDisc.checked;
+      discBox.hidden = !item.discountOn;
+      afterDocChange(false);
+    });
+    lDisc.appendChild(chkDisc);
+    lDisc.appendChild(el('span', '', 'Line discount'));
+    flags.appendChild(lDisc);
+
+    var lEx = el('label', 'chk');
+    var chkEx = document.createElement('input');
+    chkEx.setAttribute('type', 'checkbox');
+    chkEx.setAttribute('aria-label', 'Item ' + (i + 1) + ' tax exempt');
+    chkEx.checked = !!item.taxExempt;
+    on(chkEx, 'change', function () { item.taxExempt = !!chkEx.checked; afterDocChange(false); });
+    lEx.appendChild(chkEx);
+    lEx.appendChild(el('span', '', 'Tax exempt'));
+    flags.appendChild(lEx);
+    row.appendChild(flags);
+
+    var fDType = el('label', 'field');
+    fDType.appendChild(el('span', '', 'Discount type'));
+    var selDType = document.createElement('select');
+    selDType.setAttribute('aria-label', 'Item ' + (i + 1) + ' discount type');
+    [['percent', 'Percent (%)'], ['fixed', 'Fixed amount']].forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p[0];
+      o.textContent = p[1];
+      selDType.appendChild(o);
+    });
+    selDType.value = item.discountType === 'fixed' ? 'fixed' : 'percent';
+    on(selDType, 'change', function () { item.discountType = selDType.value; afterDocChange(false); });
+    fDType.appendChild(selDType);
+    discBox.appendChild(fDType);
+
+    var fDVal = el('label', 'field');
+    fDVal.appendChild(el('span', '', 'Discount value'));
+    var inDVal = document.createElement('input');
+    inDVal.setAttribute('type', 'text');
+    inDVal.setAttribute('inputmode', 'decimal');
+    inDVal.setAttribute('maxlength', '24');
+    inDVal.setAttribute('autocomplete', 'off');
+    inDVal.setAttribute('aria-label', 'Item ' + (i + 1) + ' discount value');
+    inDVal.value = item.discountValue;
+    on(inDVal, 'input', function () { item.discountValue = inDVal.value; afterDocChange(false); });
+    fDVal.appendChild(inDVal);
+    discBox.appendChild(fDVal);
+    row.appendChild(discBox);
+
+    return row;
+  }
+  function addItem() {
+    state.doc.items.push(C.emptyItem(nextItemId()));
+    afterDocChange(true);
+    toast('Line item added.');
+    announce('Line item added. ' + state.doc.items.length + ' item' + (state.doc.items.length === 1 ? '' : 's') + ' total.');
+  }
+  function moveItem(i, dir) {
+    var items = state.doc.items;
+    var j = i + dir;
+    if (j < 0 || j >= items.length) return;
+    var tmp = items[i];
+    items[i] = items[j];
+    items[j] = tmp;
+    afterDocChange(true);
+    announce('Item moved to position ' + (j + 1) + '.');
+  }
+  function removeItem(i) {
+    var items = state.doc.items;
+    if (i < 0 || i >= items.length) return;
+    items.splice(i, 1);
+    if (!items.length) items.push(C.emptyItem(nextItemId()));
+    afterDocChange(true);
+    toast('Line item removed.');
+    announce('Line item removed. ' + items.length + ' item' + (items.length === 1 ? '' : 's') + ' remaining.');
+  }
+
+  /* ---------------------------------------------------------------- preview */
+  function dateCell(label, iso) {
+    var c = el('div', 'p-date');
+    c.appendChild(el('span', '', label));
+    c.appendChild(el('strong', '', C.formatDate(iso)));
+    return c;
+  }
+  function totalRow(label, value, cls) {
+    var r = el('div', 'p-row' + (cls ? ' ' + cls : ''));
+    r.appendChild(el('span', 'p-row-l', label));
+    r.appendChild(el('span', 'p-row-v', value));
+    return r;
+  }
+  function renderPreview() {
+    var d = state.doc;
+    var t = C.calcTotals(d);
+    var st = C.statusFor(d, t);
+    var paper = $('paper');
+    if (!paper) return;
+    paper.className = 'paper theme-' + effectiveTheme(d.theme) + ' size-' + d.paper;
+    paper.setAttribute('aria-label', st.title + ' preview — ' + (d.number || 'no number'));
+    paper.textContent = '';
+
+    var head = el('div', 'p-head');
+    var brandBox = el('div', 'p-brand');
+    if (d.logoDataUrl) {
+      var img = document.createElement('img');
+      img.className = 'p-logo';
+      img.setAttribute('src', d.logoDataUrl);
+      img.setAttribute('alt', (d.from.company || d.from.name || 'Sender') + ' logo');
+      brandBox.appendChild(img);
+    }
+    var fromBox = el('div', 'p-from');
+    fromBox.appendChild(el('div', 'p-sender', d.from.name || d.from.company || 'Your Name'));
+    if (d.from.name && d.from.company) fromBox.appendChild(el('div', 'p-line', d.from.company));
+    if (d.from.email) fromBox.appendChild(el('div', 'p-line', d.from.email));
+    if (d.from.phone) fromBox.appendChild(el('div', 'p-line', d.from.phone));
+    if (d.from.address) fromBox.appendChild(el('div', 'p-line p-pre', d.from.address));
+    if (d.from.taxId) fromBox.appendChild(el('div', 'p-line', 'Tax ID: ' + d.from.taxId));
+    brandBox.appendChild(fromBox);
+    head.appendChild(brandBox);
+
+    var titleBox = el('div', 'p-titlebox');
+    titleBox.appendChild(el('div', 'p-doc-title', st.title));
+    titleBox.appendChild(el('div', 'p-doc-num', '#' + (d.number || '\u2014')));
+    titleBox.appendChild(el('div', 'p-badge ' + (st.tone === 'ok' ? 'p-badge-ok' : 'p-badge-open'), st.badge));
+    head.appendChild(titleBox);
+    paper.appendChild(head);
+
+    var meta = el('div', 'p-meta');
+    var bill = el('div', 'p-billto');
+    bill.appendChild(el('div', 'p-lbl', st.billToLabel));
+    bill.appendChild(el('div', 'p-client', d.client.company || d.client.name || 'Client name'));
+    if (d.client.company && d.client.name) bill.appendChild(el('div', 'p-line', 'Attn: ' + d.client.name));
+    if (d.client.email) bill.appendChild(el('div', 'p-line', d.client.email));
+    if (d.client.address) bill.appendChild(el('div', 'p-line p-pre', d.client.address));
+    meta.appendChild(bill);
+    var dates = el('div', 'p-dates');
+    dates.appendChild(dateCell(st.issueLabel, d.issueDate));
+    if (st.showDue) dates.appendChild(dateCell(st.dueLabel, d.dueDate));
+    meta.appendChild(dates);
+    paper.appendChild(meta);
+
+    var table = el('table', 'p-items');
+    var thead = el('thead');
+    var htr = el('tr');
+    [['Description', 'p-th-desc'], ['Qty', 'p-num'], ['Unit Price', 'p-num'], ['Amount', 'p-num']].forEach(function (h) {
+      var th = el('th', h[1], h[0]);
+      th.setAttribute('scope', 'col');
+      htr.appendChild(th);
+    });
+    thead.appendChild(htr);
+    table.appendChild(thead);
+    var tbody = el('tbody');
+    if (!d.items.length) {
+      var emptyTr = el('tr');
+      var emptyTd = el('td', 'p-items-empty', 'No line items yet.');
+      emptyTd.setAttribute('colspan', '4');
+      emptyTr.appendChild(emptyTd);
+      tbody.appendChild(emptyTr);
+    }
+    for (var i = 0; i < d.items.length; i++) {
+      var it = d.items[i];
+      var ln = t.lines[i];
+      var tr = el('tr');
+      var tdDesc = el('td', 'p-td-desc');
+      tdDesc.appendChild(el('div', 'p-item-name', it.description || 'Item description'));
+      var bits = [];
+      if (ln.discount > 0) {
+        bits.push('Discount ' + (it.discountType === 'fixed' ? C.formatMoney(ln.discount, t.currency) : C.trimNum(it.discountValue) + '%'));
+      }
+      if (it.taxExempt) bits.push('Tax exempt');
+      if (bits.length) tdDesc.appendChild(el('div', 'p-item-sub', bits.join(' \u00B7 ')));
+      tr.appendChild(tdDesc);
+      tr.appendChild(el('td', 'p-num', C.formatQtyMilli(ln.qtyMilli) + (it.unit ? ' ' + it.unit : '')));
+      tr.appendChild(el('td', 'p-num', C.formatMoney(ln.unitMinor, t.currency)));
+      tr.appendChild(el('td', 'p-num p-strong', C.formatMoney(ln.total, t.currency)));
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    paper.appendChild(table);
+
+    var sum = el('div', 'p-summary');
+    var pay = el('div', 'p-payment');
+    pay.appendChild(el('div', 'p-lbl', 'Payment Details'));
+    if (d.paymentDetails.trim()) pay.appendChild(el('p', 'p-pre', d.paymentDetails));
+    else pay.appendChild(el('p', '', 'No payment instructions added.'));
+    sum.appendChild(pay);
+
+    var tot = el('div', 'p-totals');
+    tot.appendChild(totalRow('Subtotal', C.formatMoney(t.subtotal, t.currency)));
+    if (t.discount > 0) {
+      var dl = 'Discount';
+      if (d.discount.type === 'percent') dl += ' (' + C.trimNum(d.discount.value) + '%)';
+      tot.appendChild(totalRow(dl, '-' + C.formatMoney(t.discount, t.currency)));
+    }
+    if (t.tax > 0) tot.appendChild(totalRow('Tax (' + C.rateText(t.taxRateBp) + '%)', C.formatMoney(t.tax, t.currency)));
+    tot.appendChild(totalRow('Total', C.formatMoney(t.total, t.currency), 'p-row-total'));
+    if (t.deposit > 0) tot.appendChild(totalRow(st.depositLabel, '-' + C.formatMoney(t.deposit, t.currency)));
+    tot.appendChild(totalRow(st.finalLabel, C.formatMoney(t.amountDue, t.currency), 'p-row-due'));
+    sum.appendChild(tot);
+    paper.appendChild(sum);
+
+    if (d.notes.trim()) {
+      var notes = el('div', 'p-notes');
+      notes.appendChild(el('div', 'p-lbl', 'Notes & Terms'));
+      notes.appendChild(el('p', 'p-pre', d.notes));
+      paper.appendChild(notes);
+    }
+    if (d.footerNote.trim()) paper.appendChild(el('div', 'p-foot', d.footerNote));
+    if (PREVIEW_BUILD) paper.appendChild(el('div', 'p-preview-mark', 'Ledgerline free preview — the full version removes this line.'));
+
+    var line = $('totalsLine');
+    if (line) {
+      var txt = 'Subtotal ' + C.formatMoney(t.subtotal, t.currency);
+      if (t.discount > 0) txt += ' \u00B7 Discount -' + C.formatMoney(t.discount, t.currency);
+      if (t.tax > 0) txt += ' \u00B7 Tax ' + C.formatMoney(t.tax, t.currency);
+      txt += ' \u00B7 Total ' + C.formatMoney(t.total, t.currency);
+      if (t.deposit > 0) txt += ' \u00B7 ' + st.depositLabel + ' -' + C.formatMoney(t.deposit, t.currency);
+      txt += ' \u00B7 ' + st.finalLabel + ' ' + C.formatMoney(t.amountDue, t.currency);
+      line.textContent = txt;
+    }
+  }
+
+  /* ---------------------------------------------------------------- library */
+  function renderLibrary() {
+    var ul = $('savedList');
+    if (!ul) return;
+    ul.textContent = '';
+    if ($('savedCount')) $('savedCount').textContent = String(state.saved.length);
+    if ($('savedEmpty')) $('savedEmpty').hidden = state.saved.length > 0;
+    state.saved.forEach(function (entry) {
+      var li = el('li');
+      var main = el('div', 'li-main');
+      main.appendChild(el('span', 'li-name', entry.name));
+      var t = C.calcTotals(entry.document);
+      var m = C.MODES[entry.document.mode] || C.MODES.invoice;
+      main.appendChild(el('span', 'li-meta', m.title + ' · ' + entry.document.number + ' · ' + C.formatMoney(t.total, t.currency) + ' · due ' + C.formatMoney(t.amountDue, t.currency)));
+      li.appendChild(main);
+      var tools = el('div', 'li-tools');
+      var bLoad = el('button', 'btn btn-sm', 'Load');
+      bLoad.setAttribute('type', 'button');
+      bLoad.setAttribute('aria-label', 'Load ' + entry.name);
+      on(bLoad, 'click', function () { loadSavedEntry(entry.id); });
+      var bDup = el('button', 'btn btn-sm', 'Duplicate');
+      bDup.setAttribute('type', 'button');
+      bDup.setAttribute('aria-label', 'Duplicate ' + entry.name);
+      on(bDup, 'click', function () { duplicateSavedEntry(entry.id); });
+      var bDel = el('button', 'btn btn-sm', 'Delete');
+      bDel.setAttribute('type', 'button');
+      bDel.setAttribute('aria-label', 'Delete ' + entry.name);
+      on(bDel, 'click', function () { deleteSavedEntry(entry.id); });
+      tools.appendChild(bLoad);
+      tools.appendChild(bDup);
+      tools.appendChild(bDel);
+      li.appendChild(tools);
+      ul.appendChild(li);
+    });
+  }
+  function renderClients() {
+    var ul = $('clientsList');
+    if (!ul) return;
+    ul.textContent = '';
+    if ($('clientsEmpty')) $('clientsEmpty').hidden = state.clients.length > 0;
+    state.clients.forEach(function (entry) {
+      var li = el('li');
+      var main = el('div', 'li-main');
+      main.appendChild(el('span', 'li-name', entry.name));
+      var meta = [entry.client.name, entry.client.company, entry.client.email].filter(function (s) { return s && s !== entry.name; }).join(' · ');
+      if (meta) main.appendChild(el('span', 'li-meta', meta));
+      li.appendChild(main);
+      var tools = el('div', 'li-tools');
+      var bUse = el('button', 'btn btn-sm', 'Use');
+      bUse.setAttribute('type', 'button');
+      bUse.setAttribute('aria-label', 'Use client ' + entry.name);
+      on(bUse, 'click', function () { applyClientEntry(entry.id); });
+      var bDel = el('button', 'btn btn-sm', 'Remove');
+      bDel.setAttribute('type', 'button');
+      bDel.setAttribute('aria-label', 'Remove client ' + entry.name);
+      on(bDel, 'click', function () { removeClientEntry(entry.id); });
+      tools.appendChild(bUse);
+      tools.appendChild(bDel);
+      li.appendChild(tools);
+      ul.appendChild(li);
+    });
+  }
+  function saveCurrentDocument() {
+    var d = state.doc;
+    var title = C.MODES[d.mode] ? C.MODES[d.mode].title : 'Document';
+    var typed = ($('docName').value || '').trim();
+    var name = (typed || ((d.client.company || d.client.name || d.number || 'Untitled') + ' — ' + title)).slice(0, 80);
+    var isUpdate = !!state.currentSavedId && state.saved.some(function (e) { return e.id === state.currentSavedId; });
+    if (!isUpdate && state.saved.length >= MAX_SAVED) {
+      toast('Free preview keeps up to ' + MAX_SAVED + ' saved documents. Delete one, or get the full version for 60.');
+      return;
+    }
+    state.docName = name;
+    var entry = {
+      id: isUpdate ? state.currentSavedId : newId('doc'),
+      name: name,
+      savedAt: new Date().toISOString(),
+      document: C.sanitizeDocument(d)
+    };
+    if (isUpdate) {
+      state.saved = state.saved.map(function (e) { return e.id === entry.id ? entry : e; });
+    } else {
+      state.saved.unshift(entry);
+      state.currentSavedId = entry.id;
+    }
+    var p = C.parseDocNumber(d.number);
+    var m = C.MODES[d.mode] || C.MODES.invoice;
+    if (state.settings.autoNumber && p && p.prefix === m.prefix && p.num > counterFor(d.mode)) {
+      state.settings.counters[m.prefix] = Math.min(p.num, 99999999);
+      persistSettings();
+    }
+    persistLibrary();
+    syncModeUi();
+    renderLibrary();
+    $('docName').value = name;
+    toast((isUpdate ? 'Updated' : 'Saved') + ' "' + name + '" in this browser.');
+    announce('Document saved: ' + name);
+  }
+  function loadSavedEntry(id) {
+    var entry = state.saved.filter(function (e) { return e.id === id; })[0];
+    if (!entry) return;
+    state.doc = C.sanitizeDocument(entry.document);
+    if (!state.doc.items.length) state.doc.items = [C.emptyItem(nextItemId())];
+    state.docName = entry.name;
+    state.currentSavedId = entry.id;
+    syncAll();
+    persistDraft();
+    toast('Loaded "' + entry.name + '".');
+    announce('Loaded document ' + entry.name);
+  }
+  function duplicateSavedEntry(id) {
+    var entry = state.saved.filter(function (e) { return e.id === id; })[0];
+    if (!entry) return;
+    if (state.saved.length >= MAX_SAVED) { toast('Free preview keeps up to ' + MAX_SAVED + ' saved documents. Delete one, or get the full version for 60.'); return; }
+    var copy = {
+      id: newId('doc'),
+      name: (entry.name + ' (copy)').slice(0, 80),
+      savedAt: new Date().toISOString(),
+      document: C.sanitizeDocument(entry.document)
+    };
+    var idx = state.saved.indexOf(entry);
+    state.saved.splice(idx + 1, 0, copy);
+    persistLibrary();
+    renderLibrary();
+    toast('Duplicated as "' + copy.name + '".');
+  }
+  function deleteSavedEntry(id) {
+    var entry = state.saved.filter(function (e) { return e.id === id; })[0];
+    if (!entry) return;
+    state.saved = state.saved.filter(function (e) { return e.id !== id; });
+    if (state.currentSavedId === id) state.currentSavedId = null;
+    persistLibrary();
+    renderLibrary();
+    toast('Removed saved document "' + entry.name + '".');
+  }
+  function saveClientPreset() {
+    var c = C.sanitizeClient(state.doc.client);
+    var name = (c.company || c.name).trim();
+    if (!name) { toast('Add a client name or company first.'); return; }
+    var existing = state.clients.filter(function (e) { return e.name === name; })[0];
+    if (existing) {
+      existing.client = c;
+      existing.savedAt = new Date().toISOString();
+      toast('Updated client preset "' + name + '".');
+    } else {
+      if (state.clients.length >= MAX_CLIENTS) { toast('Free preview keeps up to ' + MAX_CLIENTS + ' client presets. Delete one, or get the full version for 60.'); return; }
+      state.clients.unshift({ id: newId('client'), name: name, savedAt: new Date().toISOString(), client: c });
+      toast('Saved client preset "' + name + '".');
+    }
+    persistLibrary();
+    renderClients();
+  }
+  function applyClientEntry(id) {
+    var entry = state.clients.filter(function (e) { return e.id === id; })[0];
+    if (!entry) return;
+    state.doc.client = C.sanitizeClient(entry.client);
+    afterDocChange(true);
+    toast('Client "' + entry.name + '" applied.');
+  }
+  function removeClientEntry(id) {
+    var entry = state.clients.filter(function (e) { return e.id === id; })[0];
+    if (!entry) return;
+    state.clients = state.clients.filter(function (e) { return e.id !== id; });
+    persistLibrary();
+    renderClients();
+    toast('Removed client "' + entry.name + '".');
+  }
+
+  /* ---------------------------------------------------------------- modes, samples, new */
+  function setMode(mode) {
+    if (!C.MODES[mode] || state.doc.mode === mode) return;
+    var oldMode = state.doc.mode;
+    var p = C.parseDocNumber(state.doc.number);
+    var oldPrefix = (C.MODES[oldMode] || C.MODES.invoice).prefix;
+    if (p && p.prefix === oldPrefix) {
+      var s = String(p.num);
+      while (s.length < 4) s = '0' + s;
+      state.doc.number = C.MODES[mode].prefix + '-' + s;
+    }
+    state.doc.mode = mode;
+    if (mode !== 'receipt' && state.doc.netTerms !== 'custom') {
+      var due = C.applyNetTerms(state.doc.issueDate, state.doc.netTerms);
+      if (due) state.doc.dueDate = due;
+    }
+    afterDocChange(true);
+    toast(C.MODES[mode].title + ' mode.');
+    announce(C.MODES[mode].title + ' mode selected.');
+  }
+  function loadSample(kind) {
+    var sample = kind === 'quote' ? C.sampleQuote(C.todayIso()) : C.sampleInvoice(C.todayIso());
+    var cur = state.doc;
+    sample.theme = cur.theme;
+    sample.paper = cur.paper;
+    state.doc = sample;
+    state.docName = kind === 'quote' ? 'Sample quote — Bluebird Bakery' : 'Sample invoice — Harborline Studio';
+    state.currentSavedId = null;
+    syncAll();
+    persistDraft();
+    toast('Sample ' + kind + ' loaded — the client names are fictional.');
+    announce('Sample ' + kind + ' loaded.');
+  }
+  function newDocument() {
+    var cur = state.doc;
+    var mode = cur.mode;
+    var num = C.makeNumber(mode, counterFor(mode) + 1);
+    var fresh = C.defaultDocument(C.todayIso(), mode, num);
+    fresh.from = { name: cur.from.name, company: cur.from.company, email: cur.from.email, address: cur.from.address, phone: cur.from.phone, taxId: cur.from.taxId };
+    fresh.theme = cur.theme;
+    fresh.paper = cur.paper;
+    fresh.currency = cur.currency;
+    fresh.footerNote = cur.footerNote;
+    fresh.paymentMethod = cur.paymentMethod;
+    fresh.paymentDetails = C.PAYMENT_PRESETS[cur.paymentMethod] ? C.PAYMENT_PRESETS[cur.paymentMethod].memo : cur.paymentDetails;
+    if (mode !== 'receipt' && cur.netTerms !== 'custom') {
+      fresh.netTerms = cur.netTerms;
+      var due = C.applyNetTerms(fresh.issueDate, cur.netTerms);
+      if (due) fresh.dueDate = due;
+    }
+    state.doc = C.sanitizeDocument(fresh);
+    state.docName = '';
+    state.currentSavedId = null;
+    syncAll();
+    persistDraft();
+    toast('New ' + C.MODES[mode].title.toLowerCase() + ' started — ' + state.doc.number);
+    announce('New document started: ' + state.doc.number);
+  }
+
+  /* ---------------------------------------------------------------- logo */
+  function handleLogoFile(file) {
+    var input = $('logoInput');
+    function reset() { if (input) { try { input.value = ''; } catch (e) {} } }
+    var type = String(file.type || '').toLowerCase();
+    if (LOGO_TYPES.indexOf(type) === -1) {
+      toast('Logo must be a PNG, JPEG, WebP or GIF image.');
+      reset();
+      return;
+    }
+    if (Number(file.size) > MAX_LOGO_BYTES) {
+      toast('Logo is too large. Maximum size is ' + Math.round(MAX_LOGO_BYTES / 1024) + ' KB.');
+      reset();
+      return;
+    }
+    if (typeof FileReader === 'undefined') { toast('This browser cannot read local files.'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var clean = C.sanitizeLogoDataUrl(String(reader.result || ''));
+      if (!clean) {
+        toast('That logo could not be read as a supported image.');
+        reset();
+        return;
+      }
+      state.doc.logoDataUrl = clean;
+      state.doc.logoName = String(file.name || 'logo').slice(0, 80);
+      syncLogoUi();
+      afterDocChange(false);
+      toast('Logo added — stored locally as a data URL.');
+      announce('Logo added: ' + state.doc.logoName);
+    };
+    reader.onerror = function () { toast('That logo could not be read.'); reset(); };
+    try { reader.readAsDataURL(file); } catch (e) { toast('That logo could not be read.'); }
+  }
+  function removeLogo() {
+    if (!state.doc.logoDataUrl) return;
+    state.doc.logoDataUrl = '';
+    state.doc.logoName = '';
+    var input = $('logoInput');
+    if (input) { try { input.value = ''; } catch (e) {} }
+    syncLogoUi();
+    afterDocChange(false);
+    toast('Logo removed.');
+  }
+
+  /* ---------------------------------------------------------------- output */
+  function printDocument() {
+    applyPageStyle();
+    announce('Opening the print dialog. Choose "Save as PDF" to export a PDF.');
+    if (typeof window.print === 'function') {
+      try { window.print(); return; } catch (e) {}
+    }
+    toast('Printing is not available in this browser.');
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.setAttribute('aria-hidden', 'true');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      if (typeof ta.focus === 'function') ta.focus();
+      if (typeof ta.select === 'function') ta.select();
+      var ok = false;
+      if (typeof document.execCommand === 'function') {
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      }
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text, done) {
+    var nav = window.navigator;
+    if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+      try {
+        var p = nav.clipboard.writeText(text);
+        if (p && typeof p.then === 'function') {
+          p.then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+          return;
+        }
+        done(true);
+        return;
+      } catch (e) {}
+    }
+    done(fallbackCopy(text));
+  }
+  function copySummary() {
+    var text = C.buildSummaryText(state.doc);
+    copyText(text, function (ok) {
+      var box = $('summaryBox');
+      var ta = $('summaryText');
+      if (ok) {
+        if (box) box.hidden = true;
+        toast('Summary copied — paste it into an email or message.');
+        announce('Plain-text summary copied to the clipboard.');
+      } else {
+        if (ta) ta.value = text;
+        if (box) box.hidden = false;
+        toast('Clipboard is blocked here. The summary is shown in Notes & terms for manual copy.');
+        announce('Clipboard unavailable. Summary shown for manual copy.');
+      }
+    });
+  }
+  function safeName(s) {
+    var out = String(s || 'document').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+    return out || 'document';
+  }
+  function download(filename, text, mime) {
+    try {
+      var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof setTimeout === 'function') {
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 400);
+      }
+      return true;
+    } catch (e) {
+      toast('Download is not available in this browser.');
+      return false;
+    }
+  }
+  function exportCsv() {
+    var csv = C.buildCsv(state.doc);
+    var name = safeName(state.doc.number) + '-line-items.csv';
+    if (download(name, csv, 'text/csv')) {
+      toast('CSV exported: ' + name);
+      announce('CSV line items exported.');
+    }
+  }
+  function exportJson() {
+    var backup = C.buildBackup(state.doc, state.saved, state.clients, new Date().toISOString());
+    var text = JSON.stringify(backup, null, 2);
+    var name = 'ledgerline-backup-' + C.todayIso() + '.json';
+    if (download(name, text, 'application/json')) {
+      toast('Backup exported: ' + name);
+      announce('JSON backup exported.');
+    }
+  }
+  function resetImport() {
+    var input = $('importInput');
+    if (input) { try { input.value = ''; } catch (e) {} }
+  }
+  function importJsonFile(file) {
+    if (!file) return;
+    if (Number(file.size) > 5242880) { toast('Backup file is too large (5 MB limit).'); resetImport(); return; }
+    if (typeof FileReader === 'undefined') { toast('This browser cannot read local files.'); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var res = C.parseBackupText(String(reader.result || ''));
+      if (!res.ok) {
+        toast('Import failed: ' + res.error);
+        announce('Import failed. ' + res.error);
+        resetImport();
+        return;
+      }
+      state.doc = res.document;
+      if (!state.doc.items.length) state.doc.items = [C.emptyItem(nextItemId())];
+      state.currentSavedId = null;
+      state.docName = '';
+      var addedDocs = 0, addedClients = 0;
+      res.saved.forEach(function (e) {
+        if (state.saved.length >= MAX_SAVED) return;
+        if (state.saved.some(function (x) { return x.id === e.id; })) return;
+        state.saved.push(e);
+        addedDocs++;
+      });
+      res.clients.forEach(function (e) {
+        if (state.clients.length >= MAX_CLIENTS) return;
+        if (state.clients.some(function (x) { return x.name === e.name; })) return;
+        state.clients.push(e);
+        addedClients++;
+      });
+      persistLibrary();
+      syncAll();
+      persistDraft();
+      resetImport();
+      toast('Backup imported — document loaded, ' + addedDocs + ' saved doc(s) and ' + addedClients + ' client(s) added.');
+      announce('Backup imported.');
+    };
+    reader.onerror = function () { toast('Could not read that file.'); resetImport(); };
+    try { reader.readAsText(file, 'utf-8'); } catch (e) { toast('Could not read that file.'); resetImport(); }
+  }
+
+  function setMobileView(view) {
+    var studio = $('studio');
+    if (studio) studio.classList.toggle('mobile-preview', view === 'preview');
+    setPressed('mobileEdit', view !== 'preview');
+    setPressed('mobilePreview', view === 'preview');
+  }
+
+  /* ---------------------------------------------------------------- events */
+  function bindEvents() {
+    on($('btnBuy'), 'click', onBuyClick);
+    on($('modeInvoice'), 'click', function () { setMode('invoice'); });
+    on($('modeQuote'), 'click', function () { setMode('quote'); });
+    on($('modeReceipt'), 'click', function () { setMode('receipt'); });
+
+    on($('docNumber'), 'input', function () { state.doc.number = $('docNumber').value.slice(0, 40); afterDocChange(false); });
+    on($('autoNumber'), 'change', function () {
+      state.settings.autoNumber = !!$('autoNumber').checked;
+      persistSettings();
+      syncModeUi();
+    });
+    on($('issueDate'), 'change', function () {
+      var v = $('issueDate').value;
+      if (!C.isValidIsoDate(v)) return;
+      state.doc.issueDate = v;
+      if (state.doc.netTerms !== 'custom' && (C.MODES[state.doc.mode] || C.MODES.invoice).showDue) {
+        var due = C.applyNetTerms(v, state.doc.netTerms);
+        if (due) { state.doc.dueDate = due; $('dueDate').value = due; }
+      }
+      afterDocChange(false);
+    });
+    on($('netTerms'), 'change', function () {
+      var v = $('netTerms').value;
+      state.doc.netTerms = (v === '7' || v === '14' || v === '30' || v === 'custom') ? v : '14';
+      if (state.doc.netTerms !== 'custom') {
+        var due = C.applyNetTerms(state.doc.issueDate, state.doc.netTerms);
+        if (due) { state.doc.dueDate = due; $('dueDate').value = due; }
+      }
+      afterDocChange(false);
+    });
+    on($('dueDate'), 'change', function () {
+      var v = $('dueDate').value;
+      if (!C.isValidIsoDate(v)) return;
+      state.doc.dueDate = v;
+      state.doc.netTerms = 'custom';
+      $('netTerms').value = 'custom';
+      afterDocChange(false);
+    });
+    on($('currencySelect'), 'change', function () { state.doc.currency = $('currencySelect').value; afterDocChange(false); });
+    on($('themeSelect'), 'change', function () {
+      var picked = $('themeSelect').value;
+      if (PREVIEW_BUILD && FREE_THEMES.indexOf(picked) === -1) {
+        $('themeSelect').value = effectiveTheme(state.doc.theme);
+        toast('Warm Paper and Indigo Edge are part of the full version ($9). This free preview includes Classic Slate and Minimal Ink.');
+        return;
+      }
+      state.doc.theme = picked;
+      afterDocChange(false);
+    });
+    on($('paperSelect'), 'change', function () { state.doc.paper = $('paperSelect').value === 'letter' ? 'letter' : 'a4'; afterDocChange(false); });
+
+    [
+      ['fromName', 'from', 'name'], ['fromCompany', 'from', 'company'], ['fromEmail', 'from', 'email'],
+      ['fromPhone', 'from', 'phone'], ['fromAddress', 'from', 'address'], ['fromTaxId', 'from', 'taxId'],
+      ['clientName', 'client', 'name'], ['clientCompany', 'client', 'company'],
+      ['clientEmail', 'client', 'email'], ['clientAddress', 'client', 'address']
+    ].forEach(function (b) {
+      var node = $(b[0]);
+      on(node, 'input', function () { state.doc[b[1]][b[2]] = node.value; afterDocChange(false); });
+    });
+
+    on($('logoInput'), 'change', function () {
+      var input = $('logoInput');
+      var file = input && input.files && input.files[0];
+      if (file) handleLogoFile(file);
+    });
+    on($('btnRemoveLogo'), 'click', removeLogo);
+
+    on($('btnAddItem'), 'click', addItem);
+    on($('btnSaveClient'), 'click', saveClientPreset);
+    on($('docDiscountType'), 'change', function () {
+      var v = $('docDiscountType').value;
+      state.doc.discount.type = (v === 'percent' || v === 'fixed') ? v : 'none';
+      afterDocChange(false);
+    });
+    on($('docDiscountValue'), 'input', function () { state.doc.discount.value = $('docDiscountValue').value; afterDocChange(false); });
+    on($('taxRate'), 'input', function () { state.doc.taxRate = $('taxRate').value; afterDocChange(false); });
+    on($('deposit'), 'input', function () { state.doc.deposit = $('deposit').value; afterDocChange(false); });
+    on($('paymentMethod'), 'change', function () {
+      var v = $('paymentMethod').value;
+      state.doc.paymentMethod = Object.prototype.hasOwnProperty.call(C.PAYMENT_PRESETS, v) ? v : 'bank';
+      var preset = C.PAYMENT_PRESETS[state.doc.paymentMethod];
+      if (preset) {
+        state.doc.paymentDetails = preset.memo;
+        $('paymentDetails').value = preset.memo;
+      }
+      afterDocChange(false);
+    });
+    on($('paymentDetails'), 'input', function () { state.doc.paymentDetails = $('paymentDetails').value; afterDocChange(false); });
+    on($('notesPreset'), 'change', function () {
+      var v = $('notesPreset').value;
+      state.doc.notesPreset = Object.prototype.hasOwnProperty.call(C.NOTE_PRESETS, v) ? v : 'none';
+      var preset = C.NOTE_PRESETS[state.doc.notesPreset];
+      if (preset !== null && preset !== undefined) {
+        state.doc.notes = preset;
+        $('notes').value = preset;
+      }
+      afterDocChange(false);
+    });
+    on($('notes'), 'input', function () {
+      state.doc.notes = $('notes').value;
+      if (state.doc.notesPreset !== 'custom') {
+        state.doc.notesPreset = 'custom';
+        $('notesPreset').value = 'custom';
+      }
+      afterDocChange(false);
+    });
+    on($('footerNote'), 'input', function () { state.doc.footerNote = $('footerNote').value; afterDocChange(false); });
+    on($('docName'), 'input', function () { state.docName = $('docName').value; });
+
+    on($('btnSaveDoc'), 'click', saveCurrentDocument);
+    on($('btnExportJson'), 'click', exportJson);
+    on($('importInput'), 'change', function () {
+      var input = $('importInput');
+      var file = input && input.files && input.files[0];
+      if (file) importJsonFile(file);
+    });
+
+    on($('btnSampleQuote'), 'click', function () { loadSample('quote'); });
+    on($('btnSampleInvoice'), 'click', function () { loadSample('invoice'); });
+    on($('btnNew'), 'click', newDocument);
+    on($('btnSave'), 'click', saveCurrentDocument);
+    on($('btnPrint'), 'click', printDocument);
+    on($('btnCopySummary'), 'click', copySummary);
+    on($('btnExportCsv'), 'click', exportCsv);
+
+    on($('mobileEdit'), 'click', function () { setMobileView('edit'); });
+    on($('mobilePreview'), 'click', function () { setMobileView('preview'); });
+  }
+
+  function init() {
+    applyConfig();
+    loadState();
+    bindEvents();
+    syncAll();
+    announce('Ledgerline ready. Everything stays in this browser tab.');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
