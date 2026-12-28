@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101623">
+<title>우리동네 드라이버 v5 — 울산 북구 중산초등학교</title>
+<meta name="description" content="OpenStreetMap 실제 도로·건물·상호 데이터를 바탕으로 자연광과 현실적인 카메라 시점을 개선한 울산 북구 중산초등학교 3D 동네 주행 데모.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="우리동네 드라이버">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver-v5/">
+<meta property="og:title" content="우리동네 드라이버 v5 — 울산 북구 중산초등학교 3D 현실형 동네 주행 데모">
+<meta property="og:description" content="OpenStreetMap 실제 도로·건물·상호 데이터를 바탕으로 자연광과 현실적인 카메라 시점을 개선한 중산초등학교 동네 3D 주행 데모.">
+<meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver-v5/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="울산 북구 중산초등학교 주변 실제 지도 데이터 기반 3D 동네">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="우리동네 드라이버 v5 — 울산 북구 중산초등학교 3D 현실형 동네 주행 데모">
+<meta name="twitter:description" content="OpenStreetMap 실제 도로·건물·상호 데이터를 바탕으로 자연광과 현실적인 카메라 시점을 개선한 중산초등학교 동네 3D 주행 데모.">
+<meta name="twitter:image" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver-v5/og-image.png">
+<style>
+  @font-face { font-family: 'Pretendard'; src: url('vendor/fonts/Pretendard-Medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Pretendard'; src: url('vendor/fonts/Pretendard-SemiBold.otf') format('opentype'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Pretendard'; src: url('vendor/fonts/Pretendard-Bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; color: #f7f4ee;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif; user-select: none; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .hidden { display: none !important; }
+
+  /* ---------- HUD 공통 ---------- */
+  #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; }
+  #hud > * { pointer-events: none; }
+  .card { background: rgba(13, 18, 32, 0.55); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 26px rgba(0,0,0,0.28); }
+
+  #brand { position: absolute; left: 18px; top: 16px; padding: 10px 14px; }
+  #brand .brand-title { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+  #brand .brand-sub { margin-top: 2px; font-size: 12px; font-weight: 500; color: rgba(247,244,238,0.72); }
+
+  #missionBar { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
+    padding: 8px 18px 8px 20px; border-radius: 999px; }
+  #timer { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; line-height: 1; }
+  #timer.warn { color: #ff8b6b; }
+  #cpBadge { font-size: 15px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(125,240,255,0.16); color: #9df3ff; }
+  #cpBadge small { font-size: 11px; opacity: 0.8; margin-left: 2px; letter-spacing: 0.06em; }
+
+  #toasts { position: absolute; left: 50%; top: 76px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .toast { opacity: 0; transform: translateY(-6px); transition: opacity .28s ease, transform .28s ease; padding: 9px 16px; border-radius: 999px;
+    font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.cp { background: rgba(16, 60, 72, 0.82); color: #b9f6ff; border: 1px solid rgba(125,240,255,0.55); font-size: 15.5px; }
+  .toast.cp b { color: #fff; margin-right: 6px; }
+  .toast.lm { background: rgba(22, 20, 34, 0.72); color: #ffe7bd; border: 1px solid rgba(255, 196, 110, 0.4); font-size: 13.5px; padding: 7px 14px; }
+  .toast.lm::before { content: '📍 '; }
+  .toast.road { background: rgba(22, 20, 34, 0.6); color: rgba(240,240,245,0.85); font-size: 12.5px; padding: 5px 12px; }
+  .toast.road::before { content: '🛣 '; }
+  .toast.sys { background: rgba(18, 28, 46, 0.84); color: #fff1cf; border: 1px solid rgba(255, 205, 120, 0.55); font-size: 13.5px; padding: 7px 14px; }
+  .toast.sys b { color: #fff; }
+
+  #introCaption { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); text-align: center; opacity: 0; transition: opacity .4s ease;
+    background: rgba(13,18,32,0.62); padding: 12px 26px 13px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; }
+  #introCaption.show { opacity: 1; }
+  #introCaption .big { font-size: 23px; font-weight: 700; text-shadow: 0 2px 18px rgba(0,0,0,0.55); }
+  #introCaption .small { margin-top: 4px; font-size: 14px; font-weight: 600; color: #ffe1a8; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+
+  #rightCol { position: absolute; right: 16px; top: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  #minimapCard { position: relative; width: 196px; height: 196px; padding: 0; overflow: hidden; }
+  #minimap { width: 100%; height: 100%; display: block; border-radius: 16px; }
+  #cpArrow { position: absolute; left: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(13,18,32,0.72); border: 1px solid rgba(125,240,255,0.5); display: flex; align-items: center; justify-content: center; }
+  #cpArrow svg { width: 24px; height: 24px; transition: transform .12s linear; }
+  #cpDist { position: absolute; right: 10px; bottom: 12px; font-size: 13px; font-weight: 700; color: #b9f6ff; text-shadow: 0 1px 6px rgba(0,0,0,0.7); font-variant-numeric: tabular-nums; }
+  #btns { display: flex; gap: 6px; pointer-events: auto; }
+  #btns button { border: 1px solid rgba(255,255,255,0.18); background: rgba(13,18,32,0.6); color: #f7f4ee; border-radius: 999px; height: 34px; padding: 0 12px;
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  #btns button:hover { background: rgba(30, 40, 62, 0.8); }
+  #btns button:active { transform: scale(0.96); }
+  #btns button.garageBtn { background: linear-gradient(135deg, rgba(255,159,28,0.92), rgba(255,107,61,0.92)); color: #1c1305;
+    border-color: rgba(255,225,176,0.8); font-weight: 700; box-shadow: 0 4px 14px rgba(255,130,50,0.28); }
+  #btns button.garageBtn:hover { filter: brightness(1.08); background: linear-gradient(135deg, rgba(255,170,48,0.96), rgba(255,120,74,0.96)); }
+  #btns button.garageBtn.on { box-shadow: 0 0 0 2px rgba(255,214,140,0.65), 0 4px 16px rgba(255,130,50,0.4); }
+
+  /* ---------- v5: 고도 배지 / 공중 상승·하강 버튼 ---------- */
+  #speedo #altVal { margin-left: 6px; color: #9df3ff; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  #airCtl { position: absolute; left: 10px; bottom: 142px; display: none; gap: 8px; pointer-events: auto; z-index: 12; }
+  body.touch.airVehicle #airCtl { display: flex; }
+  #airCtl button { height: 46px; min-width: 66px; padding: 0 10px; border-radius: 14px; border: 1px solid rgba(125,240,255,0.55);
+    background: rgba(13, 24, 38, 0.74); color: #d8f8ff; font-family: inherit; font-size: 13px; font-weight: 700;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); touch-action: none; }
+  #airCtl button[data-k="ascend"] { background: rgba(34, 124, 150, 0.80); border-color: rgba(125,240,255,0.85); }
+  #airCtl button:active { background: rgba(255,255,255,0.34); }
+
+  /* ---------- v5: 탈것 선택 패널 (반투명 글래스) ---------- */
+  body.vehOpen #hud { display: none !important; }
+  #vehicleOverlay { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 18px;
+    background: rgba(6, 10, 20, 0.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  #vehiclePanel { width: min(650px, 94vw); max-height: 92vh; overflow-y: auto; padding: 18px 20px 15px; border-radius: 24px;
+    background: rgba(15, 21, 35, 0.80); border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 26px 70px rgba(0,0,0,0.55);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  .veh-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .veh-title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .veh-title small { font-size: 12px; font-weight: 600; color: #ffd58a; }
+  #btnCloseGarage { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #f7f4ee; font-size: 16px; font-weight: 700; cursor: pointer; flex: 0 0 auto; }
+  .veh-tabs { display: flex; gap: 8px; margin: 14px 0 12px; }
+  .vtab { flex: 1; height: 42px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: rgba(247,244,238,0.8); font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .vtab span { font-size: 11.5px; opacity: 0.72; margin-left: 3px; }
+  .vtab.active { background: linear-gradient(135deg, rgba(255,159,28,0.92), rgba(255,107,61,0.92)); color: #1c1305; border-color: rgba(255,225,176,0.8); }
+  .veh-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .vcard { position: relative; display: flex; align-items: center; gap: 9px; text-align: left; min-height: 66px; padding: 9px 10px; border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.055); color: #f7f4ee; font-family: inherit; cursor: pointer; }
+  .vcard:hover { background: rgba(255,255,255,0.11); }
+  .vcard .v-ico { font-size: 21px; line-height: 1; width: 26px; flex: 0 0 26px; text-align: center; }
+  .vcard .v-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .vcard .v-name { font-size: 13px; font-weight: 700; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+  .vcard .v-desc { font-style: normal; font-size: 10.5px; font-weight: 500; line-height: 1.32; color: rgba(247,244,238,0.68); word-break: keep-all; overflow-wrap: anywhere; }
+  .vcard .v-check { position: absolute; right: 7px; top: 7px; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-style: normal; font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.10); color: transparent; }
+  .vcard.selected { border-color: #ffc46e; background: rgba(255, 169, 70, 0.16); box-shadow: 0 0 0 1px rgba(255,196,110,0.5) inset, 0 6px 18px rgba(0,0,0,0.25); }
+  .vcard.selected .v-check { background: #ffb347; color: #1c1305; }
+  .breed-box { margin-top: 12px; padding: 10px 11px 11px; border-radius: 15px; border: 1px solid rgba(125,240,255,0.30); background: rgba(30, 74, 92, 0.30); }
+  .breed-title { font-size: 12px; font-weight: 700; color: #9df3ff; letter-spacing: 0.01em; }
+  .breed-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .breedChip { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.20);
+    background: rgba(255,255,255,0.07); color: #f7f4ee; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .breedChip.selected { background: linear-gradient(135deg, #5fd8e8, #2b9fbb); color: #07202a; border-color: #b6f5ff; }
+  .veh-hint { margin-top: 11px; font-size: 11px; line-height: 1.5; color: rgba(247,244,238,0.62); }
+  .veh-hint b { color: #ffe1a8; }
+
+  #speedo { position: absolute; right: 20px; bottom: 22px; padding: 10px 18px 9px 14px; display: flex; align-items: baseline; gap: 6px; }
+  #gearVal { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 11px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24); font-size: 21px; font-weight: 700; line-height: 1; align-self: center; }
+  #gearVal.rev { background: linear-gradient(135deg, #ffb347, #ff6b3d); color: #231404; border-color: #ffe1b0; box-shadow: 0 0 16px rgba(255,150,60,0.8); }
+  #speedVal { font-size: 42px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  #speedo small { font-size: 13px; font-weight: 600; color: rgba(247,244,238,0.65); }
+
+  #attribution { position: absolute; right: 20px; bottom: 96px; font-size: 11.5px; font-weight: 500; color: rgba(247,244,238,0.86);
+    background: rgba(13,18,32,0.52); padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); }
+  #attribution a { color: #ffd58a; text-decoration: none; pointer-events: auto; }
+
+  /* ---------- 모바일 터치 ---------- */
+  #touch { position: absolute; left: 0; right: 0; bottom: 0; display: none; justify-content: space-between; align-items: flex-end; padding: 0 10px 16px; }
+  body.touch #touch { display: flex; }
+  #touch .tleft, #touch .tright { display: flex; gap: 8px; align-items: flex-end; pointer-events: auto; }
+  #touch .tleft { flex-direction: column; align-items: flex-start; gap: 8px; }
+  #touch .steerRow { display: flex; gap: 8px; }
+  #touch button { width: 62px; height: 62px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(13,18,32,0.52); color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; backdrop-filter: blur(6px); touch-action: none; }
+  #touch button.accel { width: 80px; height: 80px; background: rgba(255, 159, 28, 0.58); border-color: rgba(255,210,140,0.75); font-size: 15px; }
+  #touch button:active { background: rgba(255,255,255,0.3); }
+  #touch button[data-k="boost"] { background: rgba(125,240,255,0.28); border-color: rgba(125,240,255,0.6); }
+  #touch button.revBtn { width: 86px; height: 40px; border-radius: 14px; font-size: 13px; background: rgba(13,18,32,0.6); border-color: rgba(255,255,255,0.3); }
+  #touch button.revBtn.revOn { background: linear-gradient(135deg, #ffb347, #ff6b3d); color: #231404; border-color: #ffe1b0; box-shadow: 0 0 14px rgba(255,150,60,0.75); }
+  body.touch #speedo { bottom: 158px; padding: 8px 12px 7px 10px; right: 12px; }
+  body.touch #gearVal { width: 30px; height: 30px; font-size: 18px; }
+  body.touch #speedVal { font-size: 30px; }
+  body.touch #attribution { left: 10px; right: auto; top: 106px; bottom: auto; max-width: 58vw; font-size: 9px; line-height: 1.35; border-radius: 12px; padding: 4px 8px; white-space: normal; }
+  body.touch #speedo #altVal { font-size: 11px; margin-left: 4px; }
+  #airCtl { left: 10px; bottom: 138px; gap: 6px; }
+  #airCtl button { height: 44px; min-width: 62px; padding: 0 8px; font-size: 12.5px; border-radius: 13px; }
+  body.touch #btnGarage { padding: 0 9px; }
+
+  /* ---------- 오버레이 ---------- */
+  .overlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(120% 90% at 70% 20%, rgba(60, 34, 74, 0.55), rgba(7, 10, 22, 0.86)); padding: 22px; }
+  .overlay .panel { width: min(560px, 94vw); max-height: 94vh; overflow: auto; padding: 30px 30px 24px; border-radius: 26px;
+    background: rgba(16, 21, 36, 0.72); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #ffc46e; }
+  .panel h1 { margin: 10px 0 8px; font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+  .panel .lead { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: rgba(247,244,238,0.86); font-weight: 500; }
+  .panel .lead b { color: #ffd58a; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .facts > div { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 12px 10px; }
+  .facts b { display: block; font-size: 19px; font-weight: 700; color: #9df3ff; }
+  .facts span { display: block; margin-top: 2px; font-size: 12px; color: rgba(247,244,238,0.72); font-weight: 500; }
+  .cta { display: flex; gap: 10px; }
+  .cta button { flex: 1; height: 54px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.2); font-family: inherit; font-size: 16.5px; font-weight: 700;
+    cursor: pointer; background: rgba(255,255,255,0.08); color: #f7f4ee; }
+  .cta button.primary { background: linear-gradient(135deg, #ff9f1c, #ff6b3d); border: none; color: #1c1305; box-shadow: 0 10px 30px rgba(255,130,50,0.35); }
+  .cta button:active { transform: scale(0.98); }
+  .hint { margin: 16px 0 0; font-size: 12.5px; line-height: 1.6; color: rgba(247,244,238,0.62); }
+  .later { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: rgba(159, 236, 255, 0.8); }
+  .attr { margin: 14px 0 0; font-size: 12px; color: rgba(247,244,238,0.55); }
+  .attr a { color: #ffd58a; }
+
+  #resultOverlay .panel { text-align: center; }
+  #resultOverlay .result-time { font-size: 54px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin: 8px 0 2px; }
+  #resultOverlay .result-sub { font-size: 15px; color: rgba(247,244,238,0.8); margin-bottom: 18px; }
+  #resultOverlay .splits { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  #resultOverlay .splits span { font-size: 12.5px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #ffe1a8; }
+
+  @media (max-width: 640px) {
+    #brand { left: 10px; top: 10px; padding: 8px 11px; }
+    #brand .brand-title { font-size: 14px; }
+    #brand .brand-sub { font-size: 10.5px; }
+    #missionBar { top: 64px; left: 10px; transform: none; padding: 6px 12px; gap: 8px; }
+    #timer { font-size: 24px; }
+    #toasts { top: 196px; }
+    #rightCol { right: 10px; top: 10px; }
+    #minimapCard { width: 128px; height: 128px; }
+    #minimapCard { border-radius: 14px; }
+    #btns button { height: 30px; padding: 0 9px; font-size: 12px; }
+    #vehicleOverlay { padding: 10px; }
+    #vehiclePanel { width: 100%; max-width: 380px; max-height: 94vh; padding: 13px 13px 12px; border-radius: 20px; }
+    .veh-title { font-size: 16.5px; }
+    .veh-title small { font-size: 11px; }
+    .veh-tabs { margin: 10px 0 9px; gap: 6px; }
+    .vtab { height: 38px; font-size: 13.5px; border-radius: 11px; }
+    .veh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .vcard { min-height: 58px; padding: 7px 8px; gap: 7px; border-radius: 12px; }
+    .vcard .v-ico { font-size: 18px; width: 22px; flex: 0 0 22px; }
+    .vcard .v-name { font-size: 12px; }
+    .vcard .v-desc { font-size: 9.5px; }
+    .breed-box { margin-top: 9px; padding: 8px 9px 9px; }
+    .breed-title { font-size: 11px; }
+    .breedChip { height: 33px; padding: 0 10px; font-size: 11.5px; }
+    .veh-hint { font-size: 10px; margin-top: 8px; }
+    #speedVal { font-size: 32px; }
+    #attribution { right: 10px; bottom: 92px; font-size: 9.5px; max-width: 70vw; white-space: normal; line-height: 1.35; }
+    #introCaption { max-width: calc(100vw - 24px); white-space: normal; padding: 10px 16px 11px; }
+    #introCaption .big { font-size: 19px; }
+    #introCaption .small { font-size: 12.5px; }
+    body.touch #introCaption { bottom: 186px; }
+    .panel h1 { font-size: 30px; }
+    .facts { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .facts b { font-size: 15px; }
+    .facts span { font-size: 10.5px; }
+    .cta { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="brand" class="card">
+    <div class="brand-title">우리동네 드라이버</div>
+    <div class="brand-sub">샘플 동네 · 울산 북구 중산초등학교</div>
+  </div>
+
+  <div id="missionBar" class="card">
+    <div id="timer">03:00</div>
+    <div id="cpBadge"><span id="cpNow">0</span>/<span id="cpTotal">5</span><small>CP</small></div>
+  </div>
+
+  <div id="toasts">
+    <div id="cpToast" class="toast cp"></div>
+    <div id="lmToast" class="toast lm"></div>
+    <div id="roadToast" class="toast road"></div>
+    <div id="sysToast" class="toast sys"></div>
+  </div>
+
+  <div id="introCaption"><div class="big">울산 북구 중산초등학교 정문</div><div class="small" id="introSmall">↓ 첫 체크포인트 방향으로 출발!</div></div>
+
+  <div id="rightCol">
+    <div id="minimapCard" class="card">
+      <canvas id="minimap" width="392" height="392"></canvas>
+      <div id="cpArrow"><svg viewBox="0 0 24 24"><path d="M12 2 L20 20 L12 15.6 L4 20 Z" fill="#9df3ff"/></svg></div>
+      <div id="cpDist">--</div>
+    </div>
+    <div id="btns">
+      <button id="btnGarage" class="garageBtn" title="탈것 선택 (G)">🚗 탈것</button>
+      <button id="btnTheme" title="조명 전환 (T)">노을</button>
+      <button id="btnView" title="시점 전환 (V)">추적</button>
+      <button id="btnSound" title="소리 켜기/끄기 (M)">🔊</button>
+      <button id="btnRestart" title="다시 시작 (R)">↻</button>
+    </div>
+  </div>
+
+  <div id="speedo" class="card"><b id="gearVal">D</b><span id="speedVal">0</span><small>km/h</small><small id="altVal" class="hidden">고도 0m</small></div>
+
+  <div id="attribution">© OpenStreetMap contributors · 벡터 도로·건물</div>
+
+  <div id="airCtl" aria-label="상승 하강">
+    <button id="btnAscend" data-k="ascend" type="button">상승 ▲</button>
+    <button id="btnDescend" data-k="descend" type="button">하강 ▼</button>
+  </div>
+
+  <div id="touch">
+    <div class="tleft">
+      <button data-k="rev" id="btnRev" class="revBtn">후진 R</button>
+      <div class="steerRow">
+        <button data-k="left">◀</button>
+        <button data-k="right">▶</button>
+      </div>
+    </div>
+    <div class="tright">
+      <button data-k="boost">부스트</button>
+      <button data-k="brake">브레이크</button>
+      <button data-k="up" class="accel">액셀</button>
+    </div>
+  </div>
+</div>
+
+<div id="vehicleOverlay" class="hidden">
+  <div id="vehiclePanel" role="dialog" aria-modal="true" aria-label="탈것 선택">
+    <div class="veh-head">
+      <div class="veh-title">🚗 탈것 선택 <small id="vehCurrent">승용차</small></div>
+      <button id="btnCloseGarage" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="veh-tabs">
+      <button class="vtab active" data-tab="basic" type="button">기본 <span>5</span></button>
+      <button class="vtab" data-tab="advanced" type="button">고급 <span>8</span></button>
+    </div>
+    <div id="vehGrid" class="veh-grid"></div>
+    <div id="breedBox" class="breed-box hidden">
+      <div class="breed-title">🐕 강아지 견종 선택</div>
+      <div class="breed-chips" id="breedChips"></div>
+    </div>
+    <div class="veh-hint">선택 즉시 현재 위치에서 바로 전환 · 비행기/헬기는 <b>E/Space</b>(상승) · <b>Q/C</b>(하강)<br>지상 탈것은 기존 <b>R / ↓ / 후진 R</b> 그대로.</div>
+  </div>
+</div>
+
+<div id="startOverlay" class="overlay">
+  <div class="panel">
+    <div class="kicker">v5 현실감 개선 × 탈것 13종 × OSM 실제 동네</div>
+    <h1>우리동네 드라이버</h1>
+    <p class="lead">아스팔트·연석·인도·횡단보도·어린이보호구역까지<br>지도 그대로 만든 <b>울산 북구 중산초등학교</b> 동네를 달린다!</p>
+    <div class="facts">
+      <div><b>탈것 13종</b><span>도보·킥보드·탱크·비행기</span></div>
+      <div><b>한국 간판</b><span>실제 상호 499곳 1:1</span></div>
+      <div><b>후진 R</b><span>전용 기어 · 후진등</span></div>
+    </div>
+    <div class="cta">
+      <button id="btnStartMission" class="primary">🚗 3분 미션 출발</button>
+      <button id="btnStartFree">자유 주행</button>
+    </div>
+    <p class="hint">PC: 방향키/WASD · Shift(부스트·드리프트) · Space(브레이크) · <b>R(후진 기어 D↔R)</b> · <b>G(탈것 선택)</b> · V(시점) · T(조명) · Backspace(재시작)<br>비행기·헬기: <b>E/Space(상승) · Q/C(하강)</b> · 모바일: 하단 버튼(◀ ▶ / 액셀 / 브레이크 / 부스트 / <b>후진 R</b>) + 공중 탈것은 <b>상승▲ / 하강▼</b> 자동 표시</p>
+    <p class="later">학교 앞은 어린이보호구역(암적색 포장·30 표시·지그재그선)으로 그렸습니다. 다른 동네 확장 예정 — 주소·좌표만 바꾸면 전국 어디든 같은 방식으로 3D 동네가 생성됩니다. (이번 버전은 중산초 샘플)</p>
+    <p class="attr" id="startAttr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0 — 도로·건물·POI 데이터</p>
+  </div>
+</div>
+
+<div id="resultOverlay" class="overlay hidden">
+  <div class="panel">
+    <div class="kicker" id="resultKicker">MISSION COMPLETE</div>
+    <h1 id="resultTitle">완주!</h1>
+    <div class="result-time" id="resultTime">02:14.3</div>
+    <div class="result-sub" id="resultSub">베스트 기록 02:14.3</div>
+    <div class="splits" id="resultSplits"></div>
+    <div class="cta">
+      <button id="btnRetry" class="primary">↻ 다시 달리기</button>
+      <button id="btnFreeFromResult">자유 주행</button>
+    </div>
+    <p class="attr" id="resultAttr">© OpenStreetMap contributors · ODbL 1.0</p>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="data/jungsan_osm.js"></script>
+<script src="data/jungsan_real_signs.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/world.js"></script>
+<script src="js/vehicles.js"></script>
+<script src="js/vehicles2.js"></script>
+<script src="js/car.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
