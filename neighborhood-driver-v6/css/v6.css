@@ -1,0 +1,222 @@
+/* ==========================================================================
+ * 우리동네 강아지 산책 v6 — v6.css
+ *  · v5 HUD(짙은 글래스 카드)와 같은 톤의 v6 상태바·도크·패널·온보딩 스타일
+ * ========================================================================== */
+
+/* ---------- v6 상태바 (코인·날씨·시간·기온·스팟) ---------- */
+#v6Status {
+  position: absolute; left: 18px; top: 88px;
+  display: flex; flex-wrap: wrap; gap: 6px; max-width: 300px;
+  pointer-events: none;
+}
+#v6Status span {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 9px;
+  border-radius: 999px; background: rgba(13, 18, 32, 0.62); border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px; font-weight: 700; color: #f7f4ee; white-space: nowrap;
+  font-variant-numeric: tabular-nums; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+#v6Coins { color: #ffe08a !important; }
+
+/* ---------- v6 도크 (패널 토글 4버튼) ---------- */
+#v6Dock {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 8px; pointer-events: auto; z-index: 14;
+}
+#v6Dock button {
+  position: relative; width: 58px; height: 58px; border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(13, 18, 32, 0.66);
+  color: #f7f4ee; font-family: inherit; font-size: 22px; line-height: 1; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28); transition: transform .12s ease, background .15s ease;
+}
+#v6Dock button span { font-size: 10.5px; font-weight: 700; color: rgba(247, 244, 238, 0.86); letter-spacing: -0.02em; }
+#v6Dock button:hover { background: rgba(30, 42, 66, 0.85); }
+#v6Dock button:active { transform: scale(0.95); }
+#v6Dock button.on { border-color: #ffc46e; background: linear-gradient(135deg, rgba(255, 159, 28, 0.88), rgba(255, 107, 61, 0.88)); color: #1c1305; }
+#v6Dock button.on span { color: #1c1305; }
+#v6ChatBadge {
+  position: absolute; right: -5px; top: -5px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: #ff5b5b; color: #fff; font-style: normal; font-size: 10.5px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- v6 패널 ---------- */
+#v6Panel {
+  position: absolute; left: 84px; top: 50%; transform: translateY(-50%);
+  width: 392px; max-height: 74vh; display: flex; flex-direction: column;
+  background: rgba(15, 21, 35, 0.86); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  pointer-events: auto; z-index: 16; overflow: hidden;
+}
+.v6p-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 14px 10px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); flex: 0 0 auto;
+}
+.v6p-head b { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; }
+#v6PanelClose {
+  width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08); color: #f7f4ee; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+#v6PanelBody { padding: 12px 14px 14px; overflow-y: auto; font-size: 13px; line-height: 1.45; }
+#v6PanelBody::-webkit-scrollbar { width: 6px; }
+#v6PanelBody::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+
+.v6sec { padding: 10px 0 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.v6sec:last-child { border-bottom: none; padding-bottom: 2px; }
+.v6sec-t { font-size: 12px; font-weight: 700; color: #ffd58a; letter-spacing: 0.01em; margin-bottom: 8px; }
+.v6hint { margin-top: 6px; font-size: 11px; line-height: 1.5; color: rgba(247, 244, 238, 0.62); }
+.v6hint b { color: #ffe1a8; }
+.v6row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.v6row.end { justify-content: flex-end; margin-top: 10px; }
+.v6kv { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 12.5px; }
+.v6kv span { color: rgba(247, 244, 238, 0.68); }
+.v6kv b { color: #f7f4ee; text-align: right; }
+.v6empty { padding: 18px 8px; text-align: center; color: rgba(247, 244, 238, 0.6); font-size: 12.5px; }
+.v6warn { color: #ff8b6b; font-weight: 700; margin-left: 4px; }
+
+/* 세그먼트/칩/버튼 */
+.v6seg { display: flex; gap: 6px; }
+.v6seg.wrap { flex-wrap: wrap; }
+.v6seg button, .v6chip {
+  flex: 1 1 auto; min-height: 36px; padding: 0 12px; border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06);
+  color: rgba(247, 244, 238, 0.86); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.v6seg button.on, .v6chip.on { background: linear-gradient(135deg, #ffb347, #ff7a45); color: #1c1305; border-color: #ffe1b0; }
+.v6btn {
+  min-height: 32px; padding: 5px 10px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.07);
+  color: #f7f4ee; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.v6btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+.v6btn:active:not(:disabled) { transform: scale(0.97); }
+.v6btn:disabled { opacity: 0.42; cursor: default; }
+.v6btn.primary { background: linear-gradient(135deg, #ff9f1c, #ff6b3d); color: #1c1305; border-color: #ffe1b0; }
+.v6btn.on { background: rgba(89, 230, 255, 0.22); border-color: rgba(89, 230, 255, 0.7); color: #b9f6ff; }
+.v6btn.danger { background: rgba(255, 91, 91, 0.16); border-color: rgba(255, 120, 110, 0.5); color: #ffb3ab; }
+.v6btn.sq { min-width: 30px; padding: 4px 7px; }
+.v6acts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.v6inp {
+  height: 34px; padding: 0 9px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08); color: #f7f4ee; font-family: inherit; font-size: 12.5px; font-weight: 600; min-width: 0;
+}
+.v6inp::placeholder { color: rgba(247, 244, 238, 0.4); }
+.v6inp option { color: #111; }
+
+/* 강아지 카드 */
+.v6dog { margin-top: 8px; padding: 10px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.045); }
+.v6dog.active { border-color: rgba(255, 196, 110, 0.55); background: rgba(255, 169, 70, 0.1); }
+.v6dog-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.v6dog-ico { font-size: 19px; line-height: 1; }
+.v6dog-name {
+  width: 88px; height: 28px; padding: 0 7px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.22); color: #fff; font-family: inherit; font-size: 13.5px; font-weight: 700;
+}
+.v6badge { font-size: 11px; font-weight: 600; color: rgba(247, 244, 238, 0.72); }
+.v6tag { margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: rgba(247, 244, 238, 0.75); }
+.v6tag.on { background: #ffb347; color: #1c1305; }
+.v6cond { margin: 6px 0 4px; font-size: 12px; font-weight: 600; color: #ffe1a8; }
+.v6bar { display: flex; align-items: center; gap: 6px; margin: 3px 0; font-size: 11px; }
+.v6bar span { width: 42px; color: rgba(247, 244, 238, 0.7); flex: 0 0 42px; }
+.v6bar-track { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.v6bar-track i { display: block; height: 100%; border-radius: 4px; transition: width .25s ease; }
+.v6bar em { width: 26px; text-align: right; font-style: normal; font-weight: 700; color: #f7f4ee; font-variant-numeric: tabular-nums; }
+
+/* 상점 */
+.v6tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.v6tab {
+  flex: 1; height: 36px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06); color: rgba(247, 244, 238, 0.82); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.v6tab.on { background: linear-gradient(135deg, #ffb347, #ff7a45); color: #1c1305; border-color: #ffe1b0; }
+.v6coinsline { font-size: 12px; color: rgba(247, 244, 238, 0.78); margin-bottom: 8px; }
+.v6coinsline b { color: #ffe08a; }
+.v6shop { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.v6item { padding: 9px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.045); display: flex; flex-direction: column; gap: 5px; }
+.v6item-top { display: flex; align-items: center; gap: 7px; }
+.v6price { margin-left: auto; font-size: 12px; font-weight: 700; color: #ffe08a; white-space: nowrap; }
+.v6item-name { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
+.v6item-name small { display: block; font-size: 10px; font-weight: 600; color: rgba(247, 244, 238, 0.55); }
+.v6item-desc { font-size: 10.5px; line-height: 1.4; color: rgba(247, 244, 238, 0.66); flex: 1; }
+.v6item-foot { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.v6own { font-size: 10.5px; color: rgba(247, 244, 238, 0.6); }
+
+/* 아이콘 슬롯 (iconUrl 이미지 + iconFallback 자동 대체) */
+.v6ico { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; padding: 3px; background: rgba(255, 246, 230, 0.94); border: 1px solid rgba(75, 58, 47, 0.18); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.v6ico img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.v6ico-fb { font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+.v6item-tag { font-size: 10px; line-height: 1.35; font-weight: 600; color: #ffd58a; word-break: keep-all; }
+
+/* 장바구니/인벤토리 */
+.v6cartline { display: flex; align-items: center; gap: 7px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-wrap: wrap; }
+.v6cart-info { flex: 1; min-width: 110px; display: flex; flex-direction: column; gap: 1px; }
+.v6cart-info b { font-size: 12.5px; }
+.v6cart-info small { font-size: 10.5px; color: rgba(247, 244, 238, 0.6); line-height: 1.35; }
+.v6qty { display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 12.5px; }
+.v6qty-num { font-size: 12px; font-weight: 700; color: #ffe08a; }
+
+/* 채팅 */
+.v6chat-log { height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding: 4px 2px 8px; }
+.v6msg { max-width: 88%; padding: 7px 10px; border-radius: 12px; display: flex; flex-direction: column; gap: 1px; }
+.v6msg.from-npc { align-self: flex-start; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); }
+.v6msg.from-user { align-self: flex-end; background: rgba(89, 230, 255, 0.16); border: 1px solid rgba(89, 230, 255, 0.4); }
+.v6msg.from-system { align-self: center; background: rgba(255, 209, 102, 0.12); font-size: 11px; }
+.v6msg-meta { display: flex; align-items: baseline; gap: 6px; font-size: 10.5px; color: rgba(247, 244, 238, 0.6); }
+.v6msg-meta b { font-size: 11.5px; color: #ffd58a; }
+.v6msg.from-user .v6msg-meta b { color: #9df3ff; }
+.v6msg-text { font-size: 12.5px; line-height: 1.45; color: #f7f4ee; word-break: break-word; }
+.v6chat-status { font-size: 10.5px; color: rgba(247, 244, 238, 0.55); margin: 4px 0 6px; }
+.v6chat-input { display: flex; gap: 6px; }
+.v6chat-input input {
+  flex: 1; min-width: 0; height: 36px; padding: 0 10px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.25); color: #fff; font-family: inherit; font-size: 13px; font-weight: 500; user-select: text;
+}
+.v6chat-input input::placeholder { color: rgba(247, 244, 238, 0.42); }
+
+/* ---------- v6 토스트 ---------- */
+#v6Toast {
+  position: fixed; left: 50%; top: 14px; transform: translate(-50%, -14px); z-index: 80;
+  max-width: calc(100vw - 24px); padding: 9px 16px; border-radius: 999px;
+  background: rgba(18, 28, 46, 0.9); border: 1px solid rgba(255, 205, 120, 0.55); color: #fff1cf;
+  font-size: 13px; font-weight: 700; text-align: center; white-space: normal; word-break: keep-all;
+  opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+#v6Toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 시작 화면 v6 온보딩 ---------- */
+#v6Setup {
+  margin: 0 0 14px; padding: 12px 13px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex; flex-direction: column; gap: 9px; user-select: none;
+}
+.v6s-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.v6s-label { width: 34px; flex: 0 0 34px; font-size: 12px; font-weight: 700; color: #ffd58a; }
+.v6s-row .v6seg { flex: 1; }
+.v6s-row .v6seg button { min-height: 34px; }
+#v6DogName {
+  flex: 1; min-width: 0; height: 34px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.24); color: #fff;
+  font-family: inherit; font-size: 13.5px; font-weight: 700; user-select: text;
+}
+#v6BreedChips { flex: 1; display: flex; flex-wrap: wrap; gap: 5px; }
+#v6BreedChips .v6chip { min-height: 32px; padding: 0 9px; font-size: 11.5px; }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 640px) {
+  /* 브랜드(10~59) → 상태바(66~118) → 출처(122~144) → 미션바(150~192) 순으로 겹침 없이 쌓는다 */
+  #v6Status { left: 10px; top: 66px; max-width: calc(100vw - 152px); gap: 4px; }
+  #v6Status span { height: 23px; padding: 0 7px; font-size: 10.5px; }
+  body.touch #attribution { top: 122px; }
+  #missionBar { top: 150px; }
+  body.touch #introCaption { bottom: 232px; }
+  #toasts { top: 238px; }
+  #v6Dock { left: 8px; top: 48%; gap: 6px; }
+  #v6Dock button { width: 48px; height: 48px; border-radius: 15px; font-size: 18px; }
+  #v6Dock button span { font-size: 9px; }
+  #v6Panel { left: 8px; right: 8px; top: auto; bottom: 10px; transform: none; width: auto; max-height: 56vh; border-radius: 18px; }
+  .v6shop { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .v6chat-log { height: 150px; }
+  #v6Setup { padding: 10px; gap: 7px; }
+}

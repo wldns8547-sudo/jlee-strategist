@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="강아지 영양제·약">
+  <ellipse cx="128" cy="222" rx="74" ry="9" fill="#4B3A2F" opacity="0.10"/>
+  <rect x="84" y="72" width="60" height="24" rx="8" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16"/>
+  <rect x="62" y="88" width="104" height="124" rx="20" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16"/>
+  <rect x="78" y="42" width="72" height="36" rx="12" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16"/>
+  <rect x="84" y="72" width="60" height="24" rx="8" fill="#F4E2C6"/>
+  <rect x="62" y="88" width="104" height="124" rx="20" fill="#FFF3DC"/>
+  <rect x="78" y="42" width="72" height="36" rx="12" fill="#E87A63"/>
+  <path d="M98 52 V68 M114 52 V68 M130 52 V68" stroke="#C95B48" stroke-width="5" stroke-linecap="round"/>
+  <rect x="78" y="116" width="72" height="62" rx="12" fill="#FFFFFF" stroke="#E3AB6B" stroke-width="6"/>
+  <rect x="104" y="128" width="20" height="38" rx="7" fill="#E87A63"/>
+  <rect x="95" y="137" width="38" height="20" rx="7" fill="#E87A63"/>
+  <path d="M74 104 V120" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+  <g transform="rotate(-32 196 176)">
+    <rect x="158" y="158" width="78" height="36" rx="18" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="14"/>
+    <rect x="158" y="158" width="78" height="36" rx="18" fill="#FFF3DC"/>
+    <path d="M176 158 H158 A18 18 0 0 0 158 194 H176 Z" fill="#9CC29A"/>
+    <rect x="158" y="158" width="78" height="36" rx="18" fill="none" stroke="#4B3A2F" stroke-width="9"/>
+    <path d="M176 160 V192" stroke="#4B3A2F" stroke-width="7"/>
+  </g>
+</svg>

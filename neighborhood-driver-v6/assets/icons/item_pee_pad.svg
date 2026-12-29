@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="강아지 배변패드">
+  <ellipse cx="128" cy="222" rx="76" ry="9" fill="#4B3A2F" opacity="0.10"/>
+  <rect x="40" y="46" width="176" height="164" rx="26" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16"/>
+  <rect x="40" y="46" width="176" height="164" rx="26" fill="#FDFBF4"/>
+  <rect x="58" y="64" width="140" height="128" rx="16" fill="#DCEFF6" stroke="#7FB7D6" stroke-width="6" stroke-dasharray="1 13" stroke-linecap="round"/>
+  <path d="M70 92 H186 M70 128 H186 M70 164 H186" stroke="#BFE0EF" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12"/>
+  <path d="M96 72 V184 M128 72 V184 M160 72 V184" stroke="#BFE0EF" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12"/>
+  <g fill="#7FB7D6">
+    <ellipse cx="128" cy="138" rx="21" ry="15"/>
+    <circle cx="102" cy="122" r="8"/>
+    <circle cx="117" cy="110" r="8"/>
+    <circle cx="139" cy="110" r="8"/>
+    <circle cx="154" cy="122" r="8"/>
+  </g>
+  <path d="M216 86 V46 H176 Z" fill="#A7D3E8" stroke="#4B3A2F" stroke-width="9" stroke-linejoin="round"/>
+</svg>

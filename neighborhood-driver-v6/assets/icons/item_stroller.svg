@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="강아지 유모차">
+  <ellipse cx="128" cy="228" rx="92" ry="8" fill="#4B3A2F" opacity="0.10"/>
+  <path d="M200 112 C212 94 222 76 228 52" fill="none" stroke="#4B3A2F" stroke-width="24" stroke-linecap="round"/>
+  <path d="M200 112 C212 94 222 76 228 52" fill="none" stroke="#E87A63" stroke-width="11" stroke-linecap="round"/>
+  <path d="M42 130 C42 68 86 34 128 34 C170 34 214 68 214 130 Z" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M42 130 C42 68 86 34 128 34 C170 34 214 68 214 130 Z" fill="#9CC29A"/>
+  <path d="M74 98 C98 66 158 66 182 98" fill="none" stroke="#7CA982" stroke-width="7" stroke-linecap="round"/>
+  <path d="M128 38 V130" stroke="#7CA982" stroke-width="7" stroke-linecap="round"/>
+  <rect x="54" y="126" width="148" height="72" rx="24" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16"/>
+  <rect x="54" y="126" width="148" height="72" rx="24" fill="#FFF3DC"/>
+  <path d="M78 152 H178" stroke="#E3AB6B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M78 174 H178" stroke="#E3AB6B" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#E87A63">
+    <ellipse cx="128" cy="152" rx="12" ry="8"/>
+    <circle cx="113" cy="144" r="4.5"/>
+    <circle cx="122" cy="139" r="4.5"/>
+    <circle cx="134" cy="139" r="4.5"/>
+    <circle cx="143" cy="144" r="4.5"/>
+  </g>
+  <circle cx="82" cy="202" r="24" fill="#6B5546" stroke="#4B3A2F" stroke-width="9"/>
+  <circle cx="82" cy="202" r="8" fill="#FFF3DC"/>
+  <circle cx="176" cy="202" r="24" fill="#6B5546" stroke="#4B3A2F" stroke-width="9"/>
+  <circle cx="176" cy="202" r="8" fill="#FFF3DC"/>
+</svg>
