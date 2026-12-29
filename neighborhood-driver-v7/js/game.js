@@ -1,7 +1,7 @@
 /* ==========================================================================
  * 멍멍골목 v7 — game.js (보행 코어 · 주인 + 강아지 산책)
  *  · 중산초등학교 정문(실제 OSM gate 좌표)에서 주인 + 대표 강아지가 바로 등장
- *  · 데스크톱: 방향키 / WASD 이동 + Shift(뛰기) · 모바일: 가상 조이스틱 + 뛰기 버튼
+ *  · 데스크톱: 방향키 / WASD 이동 + Shift(뛰기) · 모바일: ◀ ▶ 회전 + 걷기 + 뛰기 버튼(홀드/멀티터치)
  *    (카메라 기준 이동: 화면 위 = 앞, 캐릭터는 이동 방향으로 부드럽게 회전)
  *  · 카메라: 평상시 캐릭터 추적(체이스) / V 로 탑뷰 전환, 메뉴(온보딩) 중에는 정문 앞 선회
  *  · 월드: World.build(scene, renderer, DATA) — 실제 OSM 도로·건물·실측 간판
@@ -79,8 +79,11 @@
     G.themeIdx = G.themeOrder.indexOf(world.getTheme ? world.getTheme() : 'day');
     if (G.themeIdx < 0) G.themeIdx = 0;
 
-    // ------------------------------------------------------------ 입력 (키보드 + 가상 조이스틱)
+    // ------------------------------------------------------------ 입력 (키보드 + 모바일 ◀▶/걷기/뛰기 버튼)
     const input = { kx: 0, kz: 0, run: false, joyX: 0, joyY: 0, joyActive: false };
+    const BTN_TURN_SPEED = 2.5; // rad/s — ◀ ▶ 버튼 회전 속도
+    const btnHeld = { left: 0, right: 0, walk: 0, run: 0 }; // 누르고 있는 포인터 수(멀티터치)
+    const btnPtrs = new Map(); // pointerId → action
     const keys = new Set();
     function refreshKeys() {
       const up = keys.has('ArrowUp') || keys.has('KeyW');
@@ -112,59 +115,46 @@
     window.addEventListener('keyup', (e) => {
       if (MOVE_KEYS.indexOf(e.code) >= 0) { keys.delete(e.code); refreshKeys(); e.preventDefault(); }
     });
-    window.addEventListener('blur', () => { keys.clear(); input.runHold = false; refreshKeys(); input.joyActive = false; input.joyX = 0; input.joyY = 0; resetStickVisual(); });
+    function releaseAllMoveButtons() {
+      btnPtrs.clear();
+      btnHeld.left = 0; btnHeld.right = 0; btnHeld.walk = 0; btnHeld.run = 0;
+      document.querySelectorAll('#v7MovePad .v7move-btn.on').forEach((b) => b.classList.remove('on'));
+    }
+    window.addEventListener('blur', () => { keys.clear(); input.runHold = false; refreshKeys(); input.joyActive = false; input.joyX = 0; input.joyY = 0; releaseAllMoveButtons(); });
 
     // 터치 기기 판별
     if (window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints || 0) > 0)) document.body.classList.add('touch');
 
-    // 가상 조이스틱 (멀티터치 안전: 첫 번째 포인터만 추적)
-    const stick = $('v7Stick'), stickKnob = $('v7StickKnob');
-    let stickPointer = null, stickCx = 0, stickCy = 0, stickR = 48;
-    function resetStickVisual() { if (stickKnob) stickKnob.style.transform = 'translate(-50%, -50%)'; }
-    function stickStart(e) {
-      if (stickPointer !== null) return;
+    // 모바일 이동 버튼: ◀(왼쪽 회전) · ▶(오른쪽 회전) · 걷기(전진) · 뛰기(빠른 전진)
+    //  · 누르고 있는 동안만 동작(pointerdown→true, pointerup/cancel→false) · 버튼별 독립 추적 = 멀티터치(예: ▶ + 걷기 동시)
+    const moveBtnEls = document.querySelectorAll('#v7MovePad .v7move-btn[data-move]');
+    function syncBtnClass(action) {
+      const el = document.querySelector('#v7MovePad .v7move-btn[data-move="' + action + '"]');
+      if (el) el.classList.toggle('on', btnHeld[action] > 0);
+    }
+    function moveBtnDown(action, e) {
+      if (btnPtrs.has(e.pointerId)) return;
       e.preventDefault(); onFirstInput();
-      stickPointer = e.pointerId;
-      const r = stick && stick.getBoundingClientRect ? stick.getBoundingClientRect() : { left: 0, top: 0, width: 118, height: 118 };
-      stickCx = r.left + r.width / 2; stickCy = r.top + r.height / 2; stickR = Math.max(30, r.width * 0.36);
-      try { if (stick && stick.setPointerCapture) stick.setPointerCapture(e.pointerId); } catch (err) {}
-      input.joyActive = true;
-      stickMove(e);
+      btnPtrs.set(e.pointerId, action);
+      btnHeld[action] = (btnHeld[action] || 0) + 1;
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+      syncBtnClass(action);
     }
-    function stickMove(e) {
-      if (stickPointer !== e.pointerId) return;
-      e.preventDefault();
-      let dx = e.clientX - stickCx, dy = e.clientY - stickCy;
-      const len = Math.hypot(dx, dy) || 1;
-      const cl = Math.min(1, len / stickR);
-      const nx = (dx / len) * cl, ny = (dy / len) * cl;
-      input.joyX = nx; input.joyY = -ny; // 화면 위 = 앞(+)
-      const px = nx * stickR, py = ny * stickR;
-      if (stickKnob) stickKnob.style.transform = 'translate(calc(-50% + ' + px.toFixed(1) + 'px), calc(-50% + ' + py.toFixed(1) + 'px))';
+    function moveBtnUp(e) {
+      const action = btnPtrs.get(e.pointerId);
+      if (!action) return;
+      btnPtrs.delete(e.pointerId);
+      btnHeld[action] = Math.max(0, (btnHeld[action] || 1) - 1);
+      syncBtnClass(action);
     }
-    function stickEnd(e) {
-      if (stickPointer !== e.pointerId) return;
-      stickPointer = null; input.joyActive = false; input.joyX = 0; input.joyY = 0;
-      resetStickVisual();
-    }
-    if (stick) {
-      stick.addEventListener('pointerdown', stickStart);
-      stick.addEventListener('pointermove', stickMove);
-      stick.addEventListener('pointerup', stickEnd);
-      stick.addEventListener('pointercancel', stickEnd);
-      stick.addEventListener('lostpointercapture', stickEnd);
-      stick.addEventListener('contextmenu', (e) => e.preventDefault());
-    }
-    const btnRun = $('btnRun');
-    if (btnRun) {
-      const runOn = (e) => { e.preventDefault(); onFirstInput(); input.runHold = true; refreshKeys(); btnRun.classList.add('on'); try { btnRun.setPointerCapture(e.pointerId); } catch (err) {} };
-      const runOff = () => { input.runHold = false; refreshKeys(); btnRun.classList.remove('on'); };
-      btnRun.addEventListener('pointerdown', runOn);
-      btnRun.addEventListener('pointerup', runOff);
-      btnRun.addEventListener('pointercancel', runOff);
-      btnRun.addEventListener('pointerleave', runOff);
-      btnRun.addEventListener('contextmenu', (e) => e.preventDefault());
-    }
+    moveBtnEls.forEach((el) => {
+      const action = el.getAttribute('data-move');
+      el.addEventListener('pointerdown', (e) => moveBtnDown(action, e));
+      el.addEventListener('pointerup', moveBtnUp);
+      el.addEventListener('pointercancel', moveBtnUp);
+      el.addEventListener('lostpointercapture', moveBtnUp);
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+    });
 
     // ------------------------------------------------------------ 오디오 (WebAudio · 가벼운 효과음)
     const Sound = (function () {
@@ -251,6 +241,30 @@
           mmx.beginPath(); mmx.arc(q[0], q[1], 10 + Math.sin(G.clock * 5) * 2.5, 0, 6.283);
           mmx.fillStyle = '#ffd166'; mmx.fill();
           mmx.lineWidth = 3; mmx.strokeStyle = 'rgba(255,209,102,0.5)'; mmx.stroke();
+        }
+      }
+      // 횡단보도(실제 OSM 122곳) — 미니맵에 시안/흰색 줄무늬 표시
+      const cws = window.V7_CROSSWALKS;
+      if (cws && cws.length) {
+        for (let i = 0; i < cws.length; i++) {
+          const cw = cws[i];
+          const q = W2M(cw.x, cw.z);
+          const rr = Math.max(cw.halfLen, cw.halfAcross) * px + 4;
+          if (q[0] < -rr || q[0] > MM_SIZE + rr || q[1] < -rr || q[1] > MM_SIZE + rr) continue;
+          mmx.save();
+          mmx.translate(q[0], q[1]);
+          mmx.transform(cw.tx, cw.tz, cw.nx, cw.nz, 0, 0); // 로컬 (u=진행방향, v=도로폭) → 미니맵(x,z)
+          const hx = Math.max(4.5, cw.halfLen * px), hy = Math.max(4.5, cw.halfAcross * px);
+          mmx.fillStyle = '#0a2c3c'; mmx.fillRect(-hx - 1.5, -hy - 1.5, hx * 2 + 3, hy * 2 + 3);
+          mmx.fillStyle = '#7df9ff'; mmx.fillRect(-hx, -hy, hx * 2, hy * 2);
+          mmx.fillStyle = '#ffffff';
+          const bars = 3, bh = Math.max(1.6, (hy * 2) / (bars * 2.2));
+          for (let s = 0; s < bars; s++) {
+            const yy = -hy + ((s + 0.5) / bars) * hy * 2;
+            mmx.fillRect(-hx, yy - bh / 2, hx * 2, bh);
+          }
+          mmx.lineWidth = 1.4; mmx.strokeStyle = '#ffffff'; mmx.strokeRect(-hx - 1.5, -hy - 1.5, hx * 2 + 3, hy * 2 + 3);
+          mmx.restore();
         }
       }
       // 주인 화살표
@@ -432,29 +446,50 @@
       G.clock += dt; G.frame++;
       const inGame = G.mode === 'walk';
 
-      // 이동 입력 벡터 (조이스틱 우선, 없으면 키보드)
-      let mx = 0, mz = 0;
-      const jlen = Math.hypot(input.joyX, input.joyY);
-      if (input.joyActive && jlen > 0.15) { mx = input.joyX; mz = input.joyY; }
-      else { mx = input.kx; mz = input.kz; }
-      let mag = Math.hypot(mx, mz);
-      if (mag > 1) { mx /= mag; mz /= mag; mag = 1; }
-      const running = !!input.run && mag > 0.1;
-
-      if (inGame && mag > 0.08) {
-        // 카메라 기준 이동: 화면 위 = 카메라 정면
-        const fx = Math.sin(camYaw), fz = -Math.cos(camYaw);
-        const rx = Math.cos(camYaw), rz = Math.sin(camYaw);
-        const wx = fx * mz + rx * mx, wz = fz * mz + rz * mx;
-        const wl = Math.hypot(wx, wz) || 1;
-        const targetYaw = Math.atan2(wx / wl, -wz / wl);
-        walker.yaw = lerpAngle(walker.yaw, targetYaw, 1 - Math.exp(-dt * turnSpeed));
-        walker.targetSpeed = (running ? RUN_SPEED : WALK_SPEED) * Math.min(1, mag * 1.15);
-        walker.moving = true;
+      // 이동 입력: 모바일 ◀▶/걷기/뛰기 버튼(홀드) 우선, 없으면 키보드(방향키/WASD)
+      const btnTurn = inGame ? (btnHeld.right > 0 ? 1 : 0) - (btnHeld.left > 0 ? 1 : 0) : 0;
+      const btnRunHold = inGame && btnHeld.run > 0;
+      const btnWalkHold = inGame && btnHeld.walk > 0;
+      const btnForward = btnRunHold || btnWalkHold;
+      const btnMode = btnTurn !== 0 || btnForward;
+      let running = false;
+      let turningBtn = false;
+      if (btnMode) {
+        // 버튼식 조작: 제자리 회전(◀/▶) + 바라보는 방향으로 전진(걷기/뛰기)
+        if (btnTurn !== 0) {
+          walker.yaw += btnTurn * BTN_TURN_SPEED * dt;
+          while (walker.yaw > PI) { walker.yaw -= PI * 2; }
+          while (walker.yaw < -PI) { walker.yaw += PI * 2; }
+          turningBtn = true;
+        }
+        if (btnForward) {
+          running = btnRunHold;
+          walker.targetSpeed = running ? RUN_SPEED : WALK_SPEED;
+          walker.moving = true;
+        } else {
+          walker.targetSpeed = 0; walker.moving = false;
+        }
       } else {
-        walker.targetSpeed = 0; walker.moving = false;
+        let mx = input.kx, mz = input.kz;
+        const mag = Math.hypot(mx, mz);
+        if (mag > 1) { mx /= mag; mz /= mag; }
+        running = !!input.run && mag > 0.1;
+        if (inGame && mag > 0.08) {
+          // 카메라 기준 이동: 화면 위 = 카메라 정면
+          const fx = Math.sin(camYaw), fz = -Math.cos(camYaw);
+          const rx = Math.cos(camYaw), rz = Math.sin(camYaw);
+          const wx = fx * mz + rx * mx, wz = fz * mz + rz * mx;
+          const wl = Math.hypot(wx, wz) || 1;
+          const targetYaw = Math.atan2(wx / wl, -wz / wl);
+          walker.yaw = lerpAngle(walker.yaw, targetYaw, 1 - Math.exp(-dt * turnSpeed));
+          walker.targetSpeed = (running ? RUN_SPEED : WALK_SPEED) * Math.min(1, mag * 1.15);
+          walker.moving = true;
+        } else {
+          walker.targetSpeed = 0; walker.moving = false;
+        }
       }
       walker.running = running && walker.moving;
+      walker.turning = turningBtn;
       const accel = walker.targetSpeed > walker.speed ? 11 : 14;
       if (walker.speed < walker.targetSpeed) walker.speed = Math.min(walker.targetSpeed, walker.speed + accel * dt);
       else walker.speed = Math.max(walker.targetSpeed, walker.speed - accel * dt);
@@ -475,6 +510,9 @@
         walker.strideAcc += stepLen;
         // 카메라는 캐릭터 뒤를 천천히 따라 돈다
         if (G.view === 'chase') camYaw = lerpAngle(camYaw, walker.yaw, 1 - Math.exp(-dt * 2.8));
+      } else if (turningBtn && inGame) {
+        // 제자리 회전(◀/▶) 중에도 추적 카메라가 함께 돈다
+        if (G.view === 'chase') camYaw = lerpAngle(camYaw, walker.yaw, 1 - Math.exp(-dt * 4.2));
       }
       // 온보딩(메뉴) 중에도 정문에 서 있는 주인·강아지가 보이도록 추적 카메라 유지
       if (G.mode === 'menu') camYaw = lerpAngle(camYaw, SPAWN.yaw + 0.6, 1 - Math.exp(-dt * 1.5));
@@ -539,6 +577,12 @@
     syncState();
     updateCamera(0.016);
     camera.position.copy(camPos); camera.lookAt(camLook);
+
+    // ------------------------------------------------------------ 실제 3D GLB 모델 프리로드 대기 (실패 시 프로시저럴 자동 폴백)
+    try {
+      if (window.V7_MODELS && window.V7_MODELS.ready) await window.V7_MODELS.ready;
+    } catch (err) { console.warn('V7_MODELS preload', err); }
+    if (window.V7_MODELS) window.__V7_MODELS_STATUS__ = window.V7_MODELS.status;
 
     // ------------------------------------------------------------ v6/v7 통합 훅
     try {

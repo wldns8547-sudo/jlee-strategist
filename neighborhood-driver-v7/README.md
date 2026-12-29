@@ -58,8 +58,26 @@ meongmeong-alley-v7/
 │   ├─ v6_characters.js       (재작성) 주인 카툰 리그 + 20견종 강아지·장비·목줄·배변·스팟 + .glb 훅
 │   └─ v6_ui.js               (재작성) v7 통합 글루: 패널·돌봄 HUD·무단횡단 배너·광고 훅·저장
 ├─ vendor/three.min.js        (보존) r159
+├─ vendor/GLTFLoader.js       Three r159 공식 GLTFLoader(MIT) classic 래퍼 — 외부 CDN 0건
+├─ vendor/SkeletonUtils.js    Three r159 공식 SkeletonUtils(MIT) classic 래퍼 — 스킨드 메시 복제
+├─ js/v7_models_loader.js     실제 3D .glb 모델 프리로드·정규화·AnimationMixer 크로스페이드 (window.V7_MODELS)
+├─ assets/models/dogs/        강아지 GLB 5종 (시바·허스키→스피츠·골든리트리버·웰시코기·비글)
+├─ assets/models/humans/      주인 Kenney GLB 4종 (Idle/Walk/Run/Jump — 같은 리그)
+├─ CREDITS.md                 ATTRIBUTION.md 원문 (CC BY 3.0 필수 표기·CC0 권장 표기)
 └─ README.md
 ```
+
+---
+
+## 2-0. v7.1 추가 통합 — 실제 3D `.glb` 실착 · 모바일 버튼 · 횡단보도 가시성
+- **실제 3D GLB 모델** (`js/v7_models_loader.js`, `window.V7_MODELS`):
+  - 강아지 5종: `shiba`(Quaternius CC0 · Idle/Walk/Gallop/Eating 등 12클립) · `spitz`(허스키 GLB, v7 20견종에 husky id가 없어 같은 스피츠형 슬롯에 매핑, 12클립) · `golden_retriever`(Google Data Arts CC BY 3.0 · 모프 클립 `goldenRetreiver_runA` 이동 시 재생·대기 시 정지) · `welsh_corgi`(madtrollstudio CC BY 3.0 · 정적→코드 보빙) · `beagle`(Poly by Google CC BY 3.0 · 정적→코드 보빙).
+  - 주인: Kenney Animated Characters(CC0) `idle/walk/run/jump.glb` 4파일을 같은 리그로 묶어 `Idle`·`Walk`·`Run` 크로스페이드. 단일 흰 머티리얼이라 높이 구간별 버텍스 컬러(피부·재킷·바지·신발·머리) + 만화 얼굴(눈·코· 입·볼터치·모자/포니테일)을 코드로 입혔고, 남/여 색상 구분.
+  - `Box3` 자동 높이 정규화(주인 1.76m/1.66m, 강아지 0.36~0.60m)·바닥 `y=0` 접지·모델 전방 `-Z` 정렬, `frustumCulled=false`(스킨드 메시 컬링 방지), `THREE.AnimationMixer` 크로스페이드.
+  - 견종 선택 칩에 `.glb` 있는 5종은 초록 **`3D`** 배지(`.v7chip-3d`, `data-glb="1"`), 기본 선택 견종은 `shiba`. GLB 로드 실패 시 기존 프로시저럴 3D 모델로 자동 폴백.
+  - 크레딧: 시작 화면 하단 접힘 `<details id="v7Credits">` + `CREDITS.md`에 CC BY 3.0 3종 정확한 문구(제작자·Poly Pizza 링크·라이선스·변형 사실) 수록.
+- **모바일 버튼 교체**: `#v7Stick`(가상 조이스틱) 제거 → `#v7MovePad` `◀` `걷기` `뛰기` `▶` 4버튼(위 2-2 참고).
+- **횡단보도 가시성**: `world.js`에서 횡단보도 줄무늬를 `lineB`에서 분리해 전용 `crossB` 메시(`mats.cross`: 흰색 vertexColor + emissive + `polygonOffset -10` + `depthWrite:false`, `y = 도로 + 0.07m`)로 렌더. `V7Crosswalk` 사각형 122곳 전부에 줄무늬 0.55m + 양끝 경계선 추가. 미니맵(`drawMinimap`)에 `window.V7_CROSSWALKS` 122곳을 시안(`#7df9ff`) 줄무늬 + 흰 테두리로 표시.
 
 ---
 
@@ -72,7 +90,8 @@ meongmeong-alley-v7/
 
 ### 2-2. 사람+강아지 전용 컨트롤러 & 원터치 돌봄 HUD
 - 데스크톱: `방향키`/`WASD`(카메라 기준 8방향 이동) + `Shift`(뛰기 4.6 m/s, 걷기 2.6 m/s). 카메라가 캐릭터 뒤를 부드럽게 추적하며, `V`(추적/탑뷰), `T`(낮/노을/밤), `M`(소리), `Backspace`(정문으로), `E`(배변 치우기), `F`(쓰다듬기).
-- 모바일: `#v7Stick` **가상 조이스틱**(122px 원, 노브 54px, `pointerId`로 첫 포인터만 추적 = 멀티터치 안전, `touch-action:none`) + `#btnRun` **뛰기**(70px, `touch-action:none`). 후진·차량 조작 버튼은 없습니다.
+- 모바일: 가상 조이스틱을 제거하고 `#v7MovePad` **4개 터치 버튼** — `◀`(#btnTurnLeft 왼쪽 회전) · `▶`(#btnTurnRight 오른쪽 회전) · `걷기`(#btnWalk 전진 2.6m/s) · `뛰기`(#btnRun 빠른 전진 4.6m/s). 모두 `touch-action:none`·높이 60px(≥54px), 포인터를 누르고 있는 동안만 동작(떼면 정지), 버튼별 `pointerId`를 따로 추적해 **멀티터치(예: ▶+걷기 동시)**를 지원합니다. 원터치 돌봄 8버튼과 겹침 0건. 후진·차량 조작 버튼은 없습니다.
+- 모바일 버튼 회전: `BTN_TURN_SPEED = 2.5 rad/s`(약 143°/s). 제자리 회전 중에도 추적 카메라가 함께 돌고, 전진 버튼과 함께 누르면 바라보는 방향으로 회전하며 이동합니다.
 - 원터치 돌봄 HUD `#v7CareBar` — 모바일·데스크톱 모두 1탭(pointerdown) 접근, **8버튼**:
   1. `poop` 배변 치우기 — 반경 6m 내 배변 있으면 버튼 강조(`ready`), 패드 1장 소모 +3코인 +점수 +콤보
   2. `equip` 장착 — 장착·인벤토리 패널 열기(빠른 장착 4종: 스웨터·비옷·우산·유모차)

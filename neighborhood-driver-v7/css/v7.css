@@ -219,18 +219,22 @@
 #attribution { position: absolute; right: 16px; bottom: 86px; font-size: 11px; font-weight: 600; color: #3d2e25;
   background: rgba(255, 252, 245, 0.8); padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(61, 46, 37, 0.12); }
 
-/* ---------- 모바일 조작: 가상 조이스틱 + 뛰기 ---------- */
+/* ---------- 모바일 조작: ◀ ▶ 회전 + 걷기 + 뛰기 버튼 (조이스틱 제거) ---------- */
 #v7Touch { position: absolute; inset: 0; display: none; pointer-events: none; }
 body.touch #v7Touch { display: block; }
-#v7Stick { position: absolute; left: 18px; bottom: 24px; width: 122px; height: 122px; border-radius: 50%;
-  background: rgba(255, 252, 245, 0.42); border: 2px solid rgba(61, 46, 37, 0.28); box-shadow: 0 8px 22px rgba(61, 46, 37, 0.22);
-  pointer-events: auto; touch-action: none; }
-#v7StickKnob { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; border-radius: 50%; transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 35% 30%, #fff7e6, #ffb347); border: 2px solid #fff; box-shadow: 0 4px 12px rgba(61, 46, 37, 0.3); pointer-events: none; }
-#btnRun { position: absolute; right: 20px; bottom: 34px; width: 70px; height: 70px; min-width: 48px; min-height: 48px; border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.8); background: linear-gradient(135deg, rgba(255, 159, 28, 0.86), rgba(255, 107, 61, 0.86)); color: #3d1f05;
-  font-family: inherit; font-size: 14px; font-weight: 700; pointer-events: auto; touch-action: none; box-shadow: 0 8px 20px rgba(255, 130, 50, 0.35); }
-#btnRun.on { transform: scale(0.94); filter: brightness(1.1); }
+#v7MovePad { position: absolute; left: 8px; right: 8px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
+.v7move-btn { position: relative; flex: 1 1 0; height: 62px; min-width: 60px; min-height: 54px; border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.82); background: rgba(255, 252, 245, 0.9); color: #3d2e25;
+  font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; pointer-events: auto; touch-action: none; user-select: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  box-shadow: 0 8px 20px rgba(61, 46, 37, 0.22); transition: transform .08s ease, filter .1s ease; }
+.v7move-btn.turn { flex: 0 0 68px; font-size: 26px; line-height: 1; padding: 0; }
+.v7move-btn.walk { background: linear-gradient(135deg, #fff3d6, #ffd27a); color: #5a3608; }
+.v7move-btn.run { background: linear-gradient(135deg, rgba(255, 159, 28, 0.92), rgba(255, 107, 61, 0.92)); color: #3d1f05; }
+.v7move-btn .run-ico { width: 24px; height: 24px; object-fit: contain; pointer-events: none; }
+.v7move-btn span { font-size: 15px; font-weight: 700; line-height: 1; pointer-events: none; }
+.v7move-btn.on { transform: scale(0.93); filter: brightness(1.1); border-color: #ffb347; }
+.v7move-btn.turn.on { background: #ffe0a3; }
 
 /* ---------- 토스트(하단 알림) ---------- */
 #v7Toast { position: fixed; left: 50%; top: 14px; transform: translate(-50%, -14px); z-index: 80; max-width: calc(100vw - 24px);
@@ -292,11 +296,13 @@ body.touch #v7Touch { display: block; }
   #rightCol { right: 8px; top: 8px; }
   #btns button { height: 30px; padding: 0 9px; font-size: 12px; }
   #attribution { right: 8px; bottom: 204px; font-size: 9.5px; max-width: 72vw; white-space: normal; }
+  #v7MovePad { gap: 6px; }
+  .v7move-btn.turn { flex-basis: 62px; }
   #v7CareBar { left: 8px; right: 8px; bottom: 132px; transform: none; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 5px; border-radius: 18px; }
   .v7care-btn { width: auto; height: 54px; border-radius: 13px; }
   .v7care-btn .v7care-txt { font-size: 8px; }
-  #v7Touch #v7Stick { bottom: 14px; }
-  #btnRun { bottom: 24px; }
+  #v7MovePad { bottom: 10px; }
+  .v7move-btn { height: 60px; }
   .v7shop { grid-template-columns: 1fr 1fr; gap: 6px; }
   .v7chat-log { height: 150px; }
   .panel h1 { font-size: 32px; }
@@ -316,6 +322,16 @@ body.touch #v7Touch { display: block; }
   #v7CareBar { bottom: 140px; }
   #attribution { bottom: 258px; }
 }
+
+/* ---------- 견종 칩 3D GLB 배지 + 시작 화면 크레딧 접힘 ---------- */
+#v7BreedChips .v7chip.has3d { border-color: rgba(13, 148, 136, 0.65); }
+.v7chip-3d { display: inline-block; margin-left: 4px; padding: 1px 4px; border-radius: 6px; background: #0d9488; color: #fff;
+  font-style: normal; font-size: 9px; font-weight: 700; line-height: 1.25; vertical-align: 1px; letter-spacing: 0; }
+.credits { margin: 10px 0 0; font-size: 11px; color: rgba(61, 46, 37, 0.66); }
+.credits summary { cursor: pointer; font-weight: 700; color: #7c3a08; }
+.credits-body { margin-top: 5px; line-height: 1.55; word-break: break-word; }
+.credits-body p { margin: 4px 0; }
+.credits-body a { color: #b45309; }
 
 /* ---------- v7 통합 SVG 아이콘 (4인 TFT · 최비나님 아이콘 8종 + v6 상점 8종) ---------- */
 #v7CrosswalkBanner .cw-ico img.cw-svg { width: 38px; height: 38px; display: block; object-fit: contain; }

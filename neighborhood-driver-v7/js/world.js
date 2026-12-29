@@ -480,6 +480,7 @@
       sidewalk: stdMat({ map: swk.map, normalMap: swk.normalMap, roughnessMap: swk.roughnessMap, vertexColors: true }),
       curb: stdMat({ map: plaster.map, normalMap: plaster.normalMap, roughnessMap: plaster.roughnessMap, vertexColors: true }),
       lines: stdMat({ vertexColors: true, roughness: 0.62, metalness: 0, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }),
+      cross: stdMat({ vertexColors: true, roughness: 0.42, metalness: 0, emissive: new THREE.Color('#5a5a55'), emissiveIntensity: 1.0, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -10, depthWrite: false }),
       areaGrass: stdMat({ map: surf.grass.map, normalMap: surf.grass.normalMap, roughnessMap: surf.grass.roughnessMap, vertexColors: true }),
       areaSand: stdMat({ map: surf.sand.map, normalMap: surf.sand.normalMap, roughnessMap: surf.sand.roughnessMap, vertexColors: true }),
       areaUrban: stdMat({ map: swk.map, normalMap: swk.normalMap, roughnessMap: swk.roughnessMap, vertexColors: true }),
@@ -630,7 +631,7 @@
       mk(B.water, mats.water); mk(streamB, mats.water); mk(sb, mats.areaGrass);
     }
     // ---------- 3) 도로 ----------
-    const roadB = new Builder(), lineB = new Builder(), swTopB = new Builder(), curbB = new Builder();
+    const roadB = new Builder(), lineB = new Builder(), crossB = new Builder(), swTopB = new Builder(), curbB = new Builder();
     const yOf = { trunk: 0.076, trunk_link: 0.072, primary: 0.07, secondary: 0.069, tertiary: 0.067, tertiary_link: 0.065, residential: 0.062, unclassified: 0.061, living_street: 0.06, road: 0.06, service: 0.056 };
     const roadYOf = (r) => (yOf[r.hw] || 0.06) + (r.bridge ? 0.4 : 0);
     const COL = {
@@ -709,9 +710,9 @@
         seen.push([cr[0], cr[1]]);
         const dl = Math.hypot(best.dx, best.dz) || 1; const tx = best.dx / dl, tz = best.dz / dl, nx = tz, nz = -tx;
         const rw = best.r.w, across = Math.min(rw - 1.0, 20);
-        const barLen = 4.0, barW = 0.5;                       // 횡단보도 폭 4.0m
+        const barLen = 4.0, barW = 0.55;                      // 횡단보도 폭 4.0m · 줄무늬 0.55m
         const bars = Math.max(3, Math.round(across / 1.0));
-        const y = best.y + 0.016;
+        const y = best.y + 0.07;                              // 도로 위 +0.07m (z-fighting 방지) · 전용 횡단보도 메시
         for (let bI = 0; bI < bars; bI++) {
           const off = (bI / (bars - 1) - 0.5) * (across - barW);
           const cx = best.px + nx * off, cz = best.pz + nz * off;
@@ -719,7 +720,15 @@
           const hx2 = cx + tx * barLen / 2 + nx * barW / 2, hz2 = cz + tz * barLen / 2 + nz * barW / 2;
           const hx3 = cx + tx * barLen / 2 - nx * barW / 2, hz3 = cz + tz * barLen / 2 - nz * barW / 2;
           const hx4 = cx - tx * barLen / 2 - nx * barW / 2, hz4 = cz - tz * barLen / 2 - nz * barW / 2;
-          addQuadFlat(lineB, [hx1, hz1], [hx2, hz2], [hx3, hz3], [hx4, hz4], y, COL.white);
+          addQuadFlat(crossB, [hx1, hz1], [hx2, hz2], [hx3, hz3], [hx4, hz4], y, COL.white);
+        }
+        // 횡단보도 양끝 경계선(흰색 0.12m) — 어느 각도에서도 선명하게
+        for (const e of [-1, 1]) {
+          const ex = best.px + tx * e * (barLen / 2), ez = best.pz + tz * e * (barLen / 2);
+          const w0 = across / 2;
+          addQuadFlat(crossB,
+            [ex - tx * 0.06 + nx * w0, ez - tz * 0.06 + nz * w0], [ex + tx * 0.06 + nx * w0, ez + tz * 0.06 + nz * w0],
+            [ex + tx * 0.06 - nx * w0, ez + tz * 0.06 - nz * w0], [ex - tx * 0.06 - nx * w0, ez - tz * 0.06 - nz * w0], y + 0.002, COL.white);
         }
         // 정지선(양방향): 횡단보도 앞 3.2m, 차로 절반 폭
         for (const dir of [1, -1]) {
@@ -919,6 +928,7 @@
     {
       const rm = new THREE.Mesh(roadB.toGeometry(), mats.asphalt); rm.receiveShadow = true; gRoads.add(rm); W.roadMesh = rm;
       const lm = new THREE.Mesh(lineB.toGeometry(), mats.lines); lm.receiveShadow = false; lm.renderOrder = 1; gRoads.add(lm); W.lineMesh = lm;
+      if (crossB.pos.length) { const xm = new THREE.Mesh(crossB.toGeometry(), mats.cross); xm.receiveShadow = false; xm.renderOrder = 2; xm.name = 'crosswalks'; gRoads.add(xm); W.crossMesh = xm; W.crosswalkCount = crossB.pos.length / 4; }
       const cm = new THREE.Mesh(curbB.toGeometry(), mats.curb); cm.receiveShadow = true; cm.castShadow = true; gRoads.add(cm);
       const sm = new THREE.Mesh(swTopB.toGeometry(), mats.sidewalk); sm.receiveShadow = true; gRoads.add(sm);
     }

@@ -105,8 +105,12 @@
   <div id="attribution">© OpenStreetMap contributors · 벡터 도로·건물 · 실측 상호 데이터</div>
 
   <div id="v7Touch" aria-label="모바일 이동 조작">
-    <div id="v7Stick" aria-label="이동 조이스틱"><div id="v7StickKnob"></div></div>
-    <button type="button" id="btnRun" aria-label="뛰기"><img class="run-ico" src="assets/icons/icon_walk_fast.svg" alt="" onerror="this.style.display='none'"><span>뛰기</span></button>
+    <div id="v7MovePad" aria-label="이동 버튼">
+      <button type="button" id="btnTurnLeft" class="v7move-btn turn" data-move="left" aria-label="왼쪽 회전">◀</button>
+      <button type="button" id="btnWalk" class="v7move-btn walk" data-move="walk" aria-label="걷기"><span>걷기</span></button>
+      <button type="button" id="btnRun" class="v7move-btn run" data-move="run" aria-label="뛰기"><img class="run-ico" src="assets/icons/icon_walk_fast.svg" alt="" onerror="this.style.display='none'"><span>뛰기</span></button>
+      <button type="button" id="btnTurnRight" class="v7move-btn turn" data-move="right" aria-label="오른쪽 회전">▶</button>
+    </div>
   </div>
 </div>
 
@@ -147,15 +151,24 @@
     <div class="cta">
       <button id="btnStartWalk" class="primary">🐶 산책 시작</button>
     </div>
-    <p class="hint">조작: <b>방향키/WASD</b> 이동 · <b>Shift</b> 뛰기 · <b>E</b> 배변 정리 · <b>F</b> 쓰다듬기 · <b>T</b> 조명 · <b>V</b> 시점 · <b>Backspace</b> 정문으로<br>모바일: 왼쪽 <b>가상 조이스틱</b> + <b>뛰기</b> 버튼, 화면 아래 <b>원터치 돌봄 버튼 8개</b>.</p>
+    <p class="hint">조작: <b>방향키/WASD</b> 이동 · <b>Shift</b> 뛰기 · <b>E</b> 배변 정리 · <b>F</b> 쓰다듬기 · <b>T</b> 조명 · <b>V</b> 시점 · <b>Backspace</b> 정문으로<br>모바일: <b>◀ ▶ 회전</b> · <b>걷기</b> · <b>뛰기</b> 버튼(누르고 있는 동안 이동), 화면 아래 <b>원터치 돌봄 버튼 8개</b>.</p>
     <p class="later">중산초 정문 앞 보도에서 출발합니다. 횡단보도 밖으로 도로를 건너면 <b>무단횡단 경고</b>와 함께 점수가 깎이고 안전 산책 콤보가 초기화돼요.</p>
     <p class="attr" id="startAttr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0 — 도로·건물·POI 데이터</p>
+    <details class="credits" id="v7Credits">
+      <summary>3D 캐릭터 에셋 크레딧 (CC BY 3.0 · CC0)</summary>
+      <div class="credits-body">
+        <p>Golden Retriever by Google Data Arts Team [CC-BY] via Poly Pizza — <a href="https://poly.pizza/m/uagQuq53NB" target="_blank" rel="noopener">poly.pizza/m/uagQuq53NB</a><br>Corgi by madtrollstudio [CC-BY] via Poly Pizza — <a href="https://poly.pizza/m/2neHxHTY3t" target="_blank" rel="noopener">poly.pizza/m/2neHxHTY3t</a><br>Beagle by Poly by Google [CC-BY] via Poly Pizza — <a href="https://poly.pizza/m/0BnDT3T1wTE" target="_blank" rel="noopener">poly.pizza/m/0BnDT3T1wTE</a><br>라이선스: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> (모델 변형: 높이 정규화·성별 틴트 — 멍멍골목 v7)</p>
+        <p>Shiba Inu · Husky © Quaternius (Ultimate Animated Animal Pack, CC0) · Animated Characters © Kenney (CC0) · 캐릭터 모델 변형: 멍멍골목 v7</p>
+      </div>
+    </details>
   </div>
 </div>
 
 <div id="v7Toast" role="status" aria-live="polite"></div>
 
 <script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="vendor/SkeletonUtils.js"></script>
 <script src="data/jungsan_osm.js"></script>
 <script src="data/jungsan_real_signs.js"></script>
 <script src="data/jungsan_real_signs_v7.js"></script>
@@ -174,6 +187,7 @@
 <script src="js/v6_characters.js"></script>
 <script src="js/v6_ui.js"></script>
 <script src="js/v7_integration.js"></script>
+<script src="js/v7_models_loader.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

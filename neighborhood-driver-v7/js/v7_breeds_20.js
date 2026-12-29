@@ -206,7 +206,7 @@
     })
   ];
 
-  var ALIASES = { golden: 'golden_retriever', bichon: 'bichon_frise', bichon_frise: 'bichon_frise', corgi: 'welsh_corgi', yorkie: 'yorkshire_terrier', jindo_dog: 'jindo', prussian_spitz: 'spitz', toy_poodle: 'poodle' };
+  var ALIASES = { golden: 'golden_retriever', bichon: 'bichon_frise', bichon_frise: 'bichon_frise', corgi: 'welsh_corgi', yorkie: 'yorkshire_terrier', jindo_dog: 'jindo', prussian_spitz: 'spitz', toy_poodle: 'poodle', husky: 'spitz', siberian_husky: 'spitz' };
   // 외부(확정본 v7_korean_breeds_20.json) ear_type / tail_type 문자열 → 내부 타입 별칭
   var EAR_ALIAS = { erect: 'point', prick: 'point', prick_ear: 'point', semi_prick: 'fold', semi_pricked: 'fold', folded: 'drop', long_drop: 'long_wavy', drop_long: 'long_wavy', long: 'floppy', button: 'tiny', small: 'tiny', bat_ear: 'bat', rose_ear: 'rose', round_ear: 'round', hanging: 'floppy' };
   var TAIL_ALIAS = { stub: 'bob', docked: 'bob', short: 'bob', otter: 'whip', taper: 'whip', sickle: 'saber', upright: 'saber', long_tail: 'long', curled: 'curl', fan: 'plume', flagged: 'feather' };
@@ -371,11 +371,15 @@
       if (typeof ext === 'function') ext = ext(opts);
       if (ext && ext.isObject3D) {
         var b0 = byId(breedId) || BREEDS[0];
+        var ua = ext.userData && ext.userData.v7api;
         return {
-          id: b0.id, breed: b0, group: ext, external: true, size: { height: 0.5, length: 0.8, scale: b0.scale },
-          collarWorldLocal: [0, 0.34, -0.25], eyeHighlights: [], legs: [], earPivots: [], tailPiv: new THREE.Group(), bodyG: new THREE.Group(), head: new THREE.Group(),
+          id: b0.id, breed: b0, group: ext, external: true, glb: !!ua,
+          size: (ua && ua.size) ? { height: ua.size.height, length: ua.size.length, scale: b0.scale } : { height: 0.5, length: 0.8, scale: b0.scale },
+          collarWorldLocal: (ua && ua.collarWorldLocal) ? ua.collarWorldLocal : [0, 0.34, -0.25],
+          eyeHighlights: [], legs: [], earPivots: [], tailPiv: new THREE.Group(), bodyG: new THREE.Group(), head: new THREE.Group(),
           gait: clone(b0.gait),
-          update: function () {}
+          glbApi: ua || null,
+          update: function (dt, S, phase, amp) { if (ua && ua.update) ua.update(dt, S, phase, amp); }
         };
       }
     }

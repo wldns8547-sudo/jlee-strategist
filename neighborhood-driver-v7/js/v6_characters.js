@@ -195,10 +195,11 @@
       if (typeof ext === 'function') ext = ext(opts);
       if (ext && ext.isObject3D) {
         var pal = ownerPalette(g);
+        var ua = ext.userData && ext.userData.v7api;
         return {
           group: ext, head: ext.getObjectByName ? (ext.getObjectByName('Head') || ext) : ext, hs: pal.height / 1.74,
-          umbrella: null, gender: g, palette: pal, external: true,
-          update: function () {}
+          umbrella: null, gender: g, palette: pal, external: true, glb: !!ua, glbApi: ua || null,
+          update: function (phase, amp, o, dt, S) { if (ua && ua.update) ua.update(phase, amp, o, dt, S); }
         };
       }
     }
@@ -433,7 +434,7 @@
       if (C.owner.umbrella) C.owner.umbrella.visible = umbrellaOn;
       C.owner.update(phase, amp, umbrellaOn
         ? { armL: 0.04, elbowL: 0.25, swingL: 1.0, armR: -1.18, elbowR: -0.55, swingR: 0 }
-        : { armL: 0.04, elbowL: 0.25, swingL: 1.0, armR: 0.56, elbowR: 0.58, swingR: 0.10 });
+        : { armL: 0.04, elbowL: 0.25, swingL: 1.0, armR: 0.56, elbowR: 0.58, swingR: 0.10 }, dt, S);
     }
     if (state) {
       var ids = [state.activeDogId].concat(state.companionIds || []);

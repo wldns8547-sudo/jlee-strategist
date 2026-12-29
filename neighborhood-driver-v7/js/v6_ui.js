@@ -64,6 +64,7 @@
     if (root.V7Crosswalk && H.DATA) {
       crosswalk = root.V7Crosswalk.build(H.DATA);
       judge = root.V7Crosswalk.createJudge(crosswalk, { cooldownSec: 4.0 });
+      root.V7_CROSSWALKS = crosswalk.crosswalks;
     }
 
     buildDomRefs();
@@ -147,8 +148,10 @@
     var chips = $('v7BreedChips');
     var dog = root.V6State.activeDog(state);
     if (chips) {
+      var has3d = root.V7_MODELS && root.V7_MODELS.hasDog;
       chips.innerHTML = breedList().map(function (b) {
-        return '<button type="button" class="v7chip' + (dog && dog.breed === b.id ? ' on' : '') + '" data-breed="' + esc(b.id) + '" title="' + esc(b.desc || b.name) + '">' + esc((b.icon || '🐕') + ' ' + b.name) + '</button>';
+        var is3d = !!(has3d && root.V7_MODELS.hasDog(b.id));
+        return '<button type="button" class="v7chip' + (dog && dog.breed === b.id ? ' on' : '') + (is3d ? ' has3d' : '') + '" data-breed="' + esc(b.id) + '" data-glb="' + (is3d ? '1' : '0') + '" title="' + esc((is3d ? '[3D GLB] ' : '') + (b.desc || b.name)) + '">' + esc((b.icon || '🐕') + ' ' + b.name) + (is3d ? '<i class="v7chip-3d">3D</i>' : '') + '</button>';
       }).join('');
       chips.querySelectorAll('.v7chip').forEach(function (c) {
         c.addEventListener('click', function () {
@@ -158,7 +161,7 @@
           chips.querySelectorAll('.v7chip').forEach(function (x) { x.classList.toggle('on', x === c); });
           charDirty = true; saveSoon();
           var b = root.V6State.findBreed(c.getAttribute('data-breed'));
-          if (b) showToast((b.icon || '🐕') + ' ' + b.name + ' 선택 — 3D 모델이 바로 바뀌었어요', 1400);
+          if (b) showToast((b.icon || '🐕') + ' ' + b.name + ' 선택 — ' + (c.getAttribute('data-glb') === '1' ? '실제 3D GLB 모델로 바로 바뀌었어요' : '3D 모델이 바로 바뀌었어요'), 1400);
         });
       });
     }
@@ -728,6 +731,7 @@
     if (r.ok) {
       showToast((def ? def.icon + ' ' + def.label : action) + ' 완료 · ' + effText(r.applied));
       if (H.Sound) { if (action === 'pet' && H.Sound.bark) H.Sound.bark(); else if (H.Sound.pop) H.Sound.pop(); }
+      if (action === 'snack' && root.V7_MODELS && root.V7_MODELS.triggerEat) root.V7_MODELS.triggerEat(dogId);
       charDirty = true; saveNow();
     } else showToast(errText(r));
     updateCareBar();
