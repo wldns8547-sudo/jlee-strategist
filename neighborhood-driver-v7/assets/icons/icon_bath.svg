@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="목욕·빗질">
+  <ellipse cx="128" cy="232" rx="82" ry="9" fill="#4B3A2F" opacity="0.10"/>
+  <g fill="#FFFFFF" stroke="#4B3A2F" stroke-width="9">
+    <circle cx="74" cy="70" r="12"/>
+    <circle cx="186" cy="64" r="10"/>
+    <circle cx="94" cy="102" r="18"/>
+    <circle cx="130" cy="82" r="24"/>
+    <circle cx="166" cy="104" r="16"/>
+    <circle cx="210" cy="94" r="11"/>
+  </g>
+  <path d="M 84 96 C 86 90 90 86 96 84 M 118 72 C 122 64 130 60 138 60 M 158 98 C 160 94 164 92 168 92" fill="none" stroke="#A7D3E8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 44 140 C 44 136 48 134 52 134 H 204 C 208 134 212 136 212 140 L 196 198 C 193 210 182 216 168 216 H 88 C 74 216 63 210 60 198 Z" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M 44 140 C 44 136 48 134 52 134 H 204 C 208 134 212 136 212 140 L 196 198 C 193 210 182 216 168 216 H 88 C 74 216 63 210 60 198 Z" fill="#FFF3DC"/>
+  <ellipse cx="128" cy="138" rx="82" ry="22" fill="#A7D3E8" stroke="#4B3A2F" stroke-width="12"/>
+  <path d="M 82 138 C 96 130 112 146 128 138 C 144 130 160 146 174 138" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <rect x="70" y="202" width="26" height="26" rx="9" fill="#C98A4E" stroke="#4B3A2F" stroke-width="9"/>
+  <rect x="160" y="202" width="26" height="26" rx="9" fill="#C98A4E" stroke="#4B3A2F" stroke-width="9"/>
+  <g fill="#E87A63">
+    <ellipse cx="128" cy="176" rx="15" ry="11"/>
+    <circle cx="108" cy="165" r="6"/>
+    <circle cx="120" cy="158" r="6"/>
+    <circle cx="136" cy="158" r="6"/>
+    <circle cx="148" cy="165" r="6"/>
+  </g>
+</svg>

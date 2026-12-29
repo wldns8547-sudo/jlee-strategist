@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="강아지 간식 뼈 비스킷">
+  <ellipse cx="128" cy="222" rx="64" ry="10" fill="#4B3A2F" opacity="0.10"/>
+  <g transform="rotate(-24 128 128)">
+    <g fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="74" y="106" width="108" height="44" rx="16"/>
+      <circle cx="74" cy="106" r="25"/>
+      <circle cx="182" cy="106" r="25"/>
+      <circle cx="74" cy="150" r="25"/>
+      <circle cx="182" cy="150" r="25"/>
+    </g>
+    <g fill="#E3AB6B">
+      <rect x="74" y="106" width="108" height="44" rx="16"/>
+      <circle cx="74" cy="106" r="25"/>
+      <circle cx="182" cy="106" r="25"/>
+      <circle cx="74" cy="150" r="25"/>
+      <circle cx="182" cy="150" r="25"/>
+    </g>
+    <path d="M90 117 H166" stroke="#F5D3A4" stroke-width="9" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="101" cy="140" r="4.5" fill="#C98A4E"/>
+    <circle cx="155" cy="140" r="4.5" fill="#C98A4E"/>
+    <circle cx="101" cy="126" r="2.5" fill="#C98A4E"/>
+    <circle cx="155" cy="126" r="2.5" fill="#C98A4E"/>
+    <path d="M128 140 C120 134 112 128 112 120.5 C112 115 116 111.5 120.5 111.5 C124 111.5 126.8 113.5 128 116 C129.2 113.5 132 111.5 135.5 111.5 C140 111.5 144 115 144 120.5 C144 128 136 134 128 140 Z" fill="#E87A63" stroke="#4B3A2F" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <path d="M206 36 L210.5 49.5 L224 54 L210.5 58.5 L206 72 L201.5 58.5 L188 54 L201.5 49.5 Z" fill="#F7D57E" stroke="#4B3A2F" stroke-width="6" stroke-linejoin="round"/>
+</svg>

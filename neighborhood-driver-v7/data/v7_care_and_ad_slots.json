@@ -1,0 +1,1969 @@
+{
+  "schema_version": "7.0.0",
+  "locale": "ko-KR",
+  "title": "멍멍골목 v7 — 돌봄·장착·보상·무단횡단 밸런스 데이터 + 스폰서 최소 훅",
+  "meta": {
+    "stat_bounds": {
+      "hunger": [
+        0,
+        100
+      ],
+      "thirst": [
+        0,
+        100
+      ],
+      "mood": [
+        0,
+        100
+      ],
+      "health": [
+        0,
+        100
+      ],
+      "energy": [
+        0,
+        100
+      ],
+      "cleanliness": [
+        0,
+        100
+      ],
+      "warmth": [
+        0,
+        100
+      ],
+      "wetness": [
+        0,
+        100
+      ],
+      "stress": [
+        0,
+        100
+      ]
+    },
+    "stress_direction": "stress는 낮을수록 좋음(증가 시 스트레스 상승). stat_deltas의 stress 음수 = 이완.",
+    "day_boundary": "매일 04:00 Asia/Seoul 기준으로 일일 한도·스트릭·미션 초기화",
+    "points_to_coins": "1 산책 포인트(P) = 1 코인",
+    "care_action_count": 18,
+    "equipment_slot_count": 8,
+    "sponsor_slot_count": 14,
+    "sponsor_hook_policy": "게임 코드용 최소 훅만 둠. enabled=false가 기본이며 실제 계약 전에는 노출·보상 연동 없음. 노출 시 연결된 모든 슬롯에 disclosureLabel을 첫 프레임부터 표시. 가격·입찰·KPI 집계·영업 자료는 이 파일에 포함하지 않음."
+  },
+  "care_actions": [
+    {
+      "id": "care_feed_meal",
+      "name_ko": "밥주기",
+      "name_en": "Feed a meal",
+      "category": "feeding",
+      "ui_button": "🍚 밥",
+      "trigger": "하단 2열 '밥' 버튼 → 보유 사료 선택 → 한 끼 급여",
+      "cooldown_sec": 180,
+      "daily_limit": 4,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "consumable",
+        "category": "meal",
+        "item_id_any": [
+          "meal_daily_kibble",
+          "meal_premium_chicken"
+        ],
+        "uses_per_action": 1
+      },
+      "stat_deltas": {
+        "hunger": 38,
+        "thirst": -4,
+        "mood": 6,
+        "health": 2,
+        "energy": 10,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": 0
+      },
+      "reward_points": 3,
+      "reward_xp": 3,
+      "special_effects": {
+        "poop_meter_add": 28,
+        "bowl_sound": true,
+        "eating_duration_sec": 2.5
+      },
+      "animation_cue": "사료 그릇 내려놓기 → 강아지가 달려와 꼬리 흔들며 2.5초 식사 → 그릇 비움",
+      "ui_cue": "포만감 게이지 +38 팝업, 밥그릇 아이콘 채움, '잘 먹었어!' 말풍선",
+      "sound_cue": "사료 부딪히는 소리(kibble_drop) + 냠냠 크런치",
+      "haptic_cue": "15ms 가벼운 진동 1회",
+      "notes": "포만감 85 이상이면 버튼 비활성 + '지금은 배불러요'. 급여 시 배변 미터 +28."
+    },
+    {
+      "id": "care_water",
+      "name_ko": "물주기",
+      "name_en": "Fresh water",
+      "category": "feeding",
+      "ui_button": "💧 물",
+      "trigger": "하단 2열 '물' 버튼 → 보유 물 선택",
+      "cooldown_sec": 60,
+      "daily_limit": 6,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "consumable",
+        "category": "water",
+        "item_id_any": [
+          "water_bottle",
+          "water_jelly",
+          "water_electrolyte",
+          "water_warm_broth"
+        ],
+        "uses_per_action": 1
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 32,
+        "mood": 2,
+        "health": 2,
+        "energy": 0,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": 0
+      },
+      "reward_points": 2,
+      "reward_xp": 2,
+      "special_effects": {
+        "summer_bonus": {
+          "condition": "temp_c>=28",
+          "thirst_extra": 8
+        },
+        "winter_bonus": {
+          "condition": "temp_c<=0",
+          "warmth_extra": 4
+        }
+      },
+      "animation_cue": "물그릇에 물 따르기(0.6s) → 강아지 혀 내밀며 마시기(1.5s)",
+      "ui_cue": "수분 게이지 +32, 물방울 파티클, 물그릇 채움",
+      "sound_cue": "물 따르는 소리 + 쩝쩝",
+      "haptic_cue": "10ms 진동 1회",
+      "notes": "더위에 수분 감소가 빠름. 전해질 워터는 더위 시 추가 회복."
+    },
+    {
+      "id": "care_treat",
+      "name_ko": "간식 주기",
+      "name_en": "Give a treat",
+      "category": "feeding",
+      "ui_button": "🦴 간식",
+      "trigger": "하단 2열 '간식' 버튼 → 보유 간식 선택",
+      "cooldown_sec": 90,
+      "daily_limit": 4,
+      "after_daily_limit": "allowed_no_reward",
+      "resource_cost": {
+        "type": "consumable",
+        "category": "snack",
+        "item_id_any": [
+          "snack_chicken_jerky",
+          "snack_sweet_potato",
+          "snack_salmon_bite",
+          "snack_dental_stick"
+        ],
+        "uses_per_action": 1
+      },
+      "stat_deltas": {
+        "hunger": 10,
+        "thirst": 0,
+        "mood": 9,
+        "health": 0,
+        "energy": 0,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": -4
+      },
+      "reward_points": 1,
+      "reward_xp": 1,
+      "special_effects": {
+        "poop_meter_add": 8,
+        "max_treats_per_day": 4,
+        "over_limit_warning": "간식은 하루 4회까지! 비만 게이지 주의"
+      },
+      "animation_cue": "손바닥 위 간식 보여주기 → 강아지 앉아서 기다리기 → '기다려' 후 0.5초 뒤 급여",
+      "ui_cue": "기분 +9, 하트 파티클 3개, 훈련 성공 배지",
+      "sound_cue": "간식 봉지 바스락 + '멍!'",
+      "haptic_cue": "20ms 진동 + 10ms",
+      "notes": "하루 4회 초과 시 보상 0·포만감 +3만 적용. 간식 후 배변 미터 +8."
+    },
+    {
+      "id": "care_pet",
+      "name_ko": "쓰다듬기",
+      "name_en": "Pet / stroke",
+      "category": "affection",
+      "ui_button": "🤲 쓰다듬기",
+      "trigger": "하단 중앙 우측 '쓰다듬기' 1터치, 길게 누르면 연속 쓰다듬기",
+      "cooldown_sec": 20,
+      "daily_limit": 10,
+      "after_daily_limit": "allowed_no_reward",
+      "resource_cost": {
+        "type": "none",
+        "coins": 0
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 8,
+        "health": 1,
+        "energy": 0,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": -7
+      },
+      "reward_points": 2,
+      "reward_xp": 1,
+      "special_effects": {
+        "streak_cap": 10,
+        "heart_particles": true,
+        "bond_exp": 2
+      },
+      "animation_cue": "주인 손 뻗어 머리→등 2회 쓰다듬기(1.2s), 강아지 옆구리 기대기·꼬리 흔들기",
+      "ui_cue": "기분 +8 팝업, 하트 버블, 친밀도 게이지 미세 상승",
+      "sound_cue": "손 쓸기 소리 + 강아지 낑낑거림(행복)",
+      "haptic_cue": "12ms 진동 1회",
+      "notes": "하루 10회 보상 후에는 보상 없이 연출만. 스트레스 -7."
+    },
+    {
+      "id": "care_brush",
+      "name_ko": "빗질",
+      "name_en": "Brush coat",
+      "category": "grooming",
+      "ui_button": "🪮 빗질",
+      "trigger": "하단 2열 '빗질' 버튼 (빗 보유 시)",
+      "cooldown_sec": 300,
+      "daily_limit": 3,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "tool",
+        "requires_item_family": "brush",
+        "starter_item": "supply_brush_basic"
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 5,
+        "health": 0,
+        "energy": 0,
+        "cleanliness": 12,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": -3
+      },
+      "reward_points": 4,
+      "reward_xp": 3,
+      "special_effects": {
+        "coat_fluff_restore_pct": 15,
+        "loose_hair_reduce_pct": 20,
+        "fluffiness_min": 0.2
+      },
+      "animation_cue": "빗질 스트로크 4회: 목→등→허리→꼬리, 빠진 털 뭉치가 옆으로 흩날림",
+      "ui_cue": "청결 +12, 털 뭉치 카운터 +1, '반질반질' 배지",
+      "sound_cue": "빗질 사각사각 + 기분 좋은 신음",
+      "haptic_cue": "15ms 진동 4회(스트로크당 1회)",
+      "notes": "장모·곱슬 견종(fluffiness≥0.65)은 청결 효과 ×1.3."
+    },
+    {
+      "id": "care_bath",
+      "name_ko": "목욕",
+      "name_en": "Bath",
+      "category": "grooming",
+      "ui_button": "🛁 목욕",
+      "trigger": "보유 욕실/홈 케어 화면 또는 '장비' 드로어에서 목욕",
+      "cooldown_sec": 3600,
+      "daily_limit": 1,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "consumable",
+        "category": "bath",
+        "item_id_any": [
+          "bath_shampoo",
+          "supply_shampoo"
+        ],
+        "uses_per_action": 1
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 4,
+        "health": 3,
+        "energy": 0,
+        "cleanliness": 48,
+        "warmth": 0,
+        "wetness": 35,
+        "stress": -5
+      },
+      "reward_points": 12,
+      "reward_xp": 8,
+      "special_effects": {
+        "chill_rule": "목욕 후 10분 내 care_dry 미사용 시 warmth -8",
+        "coat_wetness_after": 35
+      },
+      "animation_cue": "욕조 거품 → 샴푸 거품 마사지 → 샤워 헹구기 → 타월로 1차 닦기 (총 4.5초)",
+      "ui_cue": "청결 +48, 거품 파티클, 젖음 게이지 상승 → '말려주기' 버튼 깜빡임",
+      "sound_cue": "물소리 + 거품 + 헹굼",
+      "haptic_cue": "30ms 진동 2회",
+      "notes": "목욕 직후 '말려주기(드라이)' 유도. 젖은 채 외출 시 체온 하강."
+    },
+    {
+      "id": "care_dry",
+      "name_ko": "말려주기",
+      "name_en": "Dry with towel",
+      "category": "grooming",
+      "ui_button": "💨 말리기",
+      "trigger": "목욕·비 산책 후 '말리기' 버튼",
+      "cooldown_sec": 60,
+      "daily_limit": 6,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "consumable",
+        "category": "supply",
+        "item_id_any": [
+          "absorb_towel"
+        ],
+        "uses_per_action": 1,
+        "optional_free_dry": true
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 2,
+        "health": 0,
+        "energy": 0,
+        "cleanliness": 0,
+        "warmth": 8,
+        "wetness": -30,
+        "stress": 0
+      },
+      "reward_points": 2,
+      "reward_xp": 1,
+      "special_effects": {
+        "free_dry_effect_ratio": 0.6
+      },
+      "animation_cue": "타월로 머리·등·배를 부드럽게 닦기(1.5s), 강아지가 몸 흔들어 물방울 튀기기",
+      "ui_cue": "젖음 -30, 물방울 파티클 제거, 체온 회복",
+      "sound_cue": "타월 문지르기 + 몸 털기",
+      "haptic_cue": "18ms 진동 2회",
+      "notes": "타월 미보유 시 일반 타월로 60% 효과. 한파·비 후 체온 관리 필수."
+    },
+    {
+      "id": "care_nail",
+      "name_ko": "발톱 케어",
+      "name_en": "Nail trim",
+      "category": "grooming",
+      "ui_button": "✂️ 발톱",
+      "trigger": "홈 케어 메뉴 → 발톱 케어",
+      "cooldown_sec": 259200,
+      "daily_limit": 1,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "tool",
+        "requires_item_family": "nail_clipper"
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": -2,
+        "health": 3,
+        "energy": 0,
+        "cleanliness": 2,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": 3
+      },
+      "reward_points": 8,
+      "reward_xp": 5,
+      "special_effects": {
+        "cooldown_hours": 72,
+        "no_fail_minigame": true,
+        "nail_length_reset": true
+      },
+      "animation_cue": "다리 하나씩 잡고 발톱 4개 '톡톡' 자르기(2.8s), 간식 보상 애니메이션",
+      "ui_cue": "발톱 상태 100% 리셋, 성장 게이지 리셋, '건강한 발' 배지",
+      "sound_cue": "톡! 톡! (가상의 부드러운 소리)",
+      "haptic_cue": "10ms 진동 4회",
+      "notes": "3일마다 1회. 스트레스 +3 후 서서히 감소. 민감 견종은 mood -2가 크지 않음."
+    },
+    {
+      "id": "care_dental",
+      "name_ko": "치아 케어",
+      "name_en": "Dental care",
+      "category": "grooming",
+      "ui_button": "🪥 치아",
+      "trigger": "홈 케어 메뉴 → 치아 케어",
+      "cooldown_sec": 43200,
+      "daily_limit": 2,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "consumable",
+        "category": "dental",
+        "item_id_any": [
+          "med_oral_gel",
+          "snack_dental_stick"
+        ],
+        "uses_per_action": 1
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 2,
+        "health": 3,
+        "energy": 0,
+        "cleanliness": 3,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": 0
+      },
+      "reward_points": 5,
+      "reward_xp": 3,
+      "special_effects": {
+        "plaque_reduce": 20,
+        "bad_breath_reduce": true
+      },
+      "animation_cue": "칫솔로 위아래 이 4구역 닦기(2.2s), 거품 → 헹굼 물 한 모금",
+      "ui_cue": "치아 상태 게이지 +20, 입냄새 아이콘 제거",
+      "sound_cue": "칫솔질 사각사각 + 물 헹굼",
+      "haptic_cue": "10ms 진동 3회",
+      "notes": "12시간마다 1회 보상. 구강 청결 젤·덴탈 스틱 소모."
+    },
+    {
+      "id": "care_play",
+      "name_ko": "놀아주기",
+      "name_en": "Play together",
+      "category": "activity",
+      "ui_button": "🎾 놀기",
+      "trigger": "하단 2열 '놀기' 버튼 → 보유 장난감 선택",
+      "cooldown_sec": 120,
+      "daily_limit": 8,
+      "after_daily_limit": "allowed_no_reward",
+      "resource_cost": {
+        "type": "tool",
+        "requires_item_family": "toy",
+        "any_of": [
+          "toy_ball",
+          "toy_rope",
+          "toy_snuffle_mat"
+        ]
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 12,
+        "health": 1,
+        "energy": -8,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": -10
+      },
+      "reward_points": 4,
+      "reward_xp": 3,
+      "special_effects": {
+        "bond_exp": 4,
+        "fetch_rounds": 3,
+        "snuffle_duration_sec": 6
+      },
+      "animation_cue": "공 던지기 → 강아지가 달려가 물고 오기 ×3, 또는 노즈워크 매트 냄새 맡기",
+      "ui_cue": "기분 +12, 스트레스 -10, '신난 강아지' 이펙트",
+      "sound_cue": "공 튀는 소리 + 신난 짖음",
+      "haptic_cue": "20ms 진동 + 10ms",
+      "notes": "에너지 15 미만이면 버튼 비활성. 놀이 후 에너지 -8."
+    },
+    {
+      "id": "care_nap",
+      "name_ko": "낮잠·휴식 체크",
+      "name_en": "Rest / nap",
+      "category": "rest",
+      "ui_button": "😴 쉬기",
+      "trigger": "홈/쉼터 또는 벤치에서 '쉬기' → 매트 선택",
+      "cooldown_sec": 600,
+      "daily_limit": 3,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "tool",
+        "requires_item_family": "mat",
+        "optional": true,
+        "any_of": [
+          "cooling_mat",
+          "heating_mat"
+        ]
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 2,
+        "health": 0,
+        "energy": 22,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": -8
+      },
+      "reward_points": 3,
+      "reward_xp": 2,
+      "special_effects": {
+        "sleep_check_sec": 15,
+        "temp_auto_mat": "heating_mat if temp_c<=5, cooling_mat if temp_c>=28"
+      },
+      "animation_cue": "강아지가 매트 위에 돌아 앉아 앞발 뻗고 눈 감기 → 15초 휴식 체크 애니메이션",
+      "ui_cue": "체력 +22, 스트레스 -8, '쿨쿨' Zzz 이펙트, 수면 품질 별점 1~3",
+      "sound_cue": "조용한 숨소리",
+      "haptic_cue": "5ms 약한 진동 1회",
+      "notes": "더운 날 쿨 매트, 추운 날 온열 방석 자동 추천. 15초 체크 후 자동 완료."
+    },
+    {
+      "id": "care_health_check",
+      "name_ko": "건강·컨디션 체크",
+      "name_en": "Health check",
+      "category": "health",
+      "ui_button": "🩺 컨디션",
+      "trigger": "하단 2열 '컨디션' 버튼 또는 상태 카드 탭",
+      "cooldown_sec": 1800,
+      "daily_limit": 3,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "none",
+        "coins": 0
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 0,
+        "health": 0,
+        "energy": 0,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": 0
+      },
+      "reward_points": 3,
+      "reward_xp": 2,
+      "special_effects": {
+        "reveals": "hunger,thirst,mood,energy,cleanliness,wetness,warmth,stress,weight_trend",
+        "vet_alert_rules": [
+          "hunger<20",
+          "thirst<20",
+          "warmth<35",
+          "wetness>70",
+          "stress>75",
+          "weight_change_pct>10"
+        ]
+      },
+      "animation_cue": "주인 손으로 귀·발바닥 체온 확인(1.5s), 강아지 앞발 내밀기",
+      "ui_cue": "상세 상태 패널 2초 표시, 이상 항목 빨간 배지, 병원 방문 알림 카드",
+      "sound_cue": "체온계 '삐'",
+      "haptic_cue": "10ms 진동 2회",
+      "notes": "스탯 변화 없음(진단 전용). 6시간마다 재사용 가능."
+    },
+    {
+      "id": "care_vet_checkup",
+      "name_ko": "동물병원 정기검진",
+      "name_en": "Vet checkup",
+      "category": "health",
+      "ui_button": "🏥 검진",
+      "trigger": "지도 동물병원 스팟 방문 또는 홈 케어 '검진 예약'",
+      "cooldown_sec": 2592000,
+      "daily_limit": 1,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "coins",
+        "coins": 120,
+        "clinic_coupon_discount_pct": 30
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": -3,
+        "health": 10,
+        "energy": 0,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": 5
+      },
+      "reward_points": 15,
+      "reward_xp": 10,
+      "special_effects": {
+        "sets_last_checkup_day": true,
+        "next_due_days": 180,
+        "vaccine_record_updated": true
+      },
+      "animation_cue": "진료실 입장 → 청진기·체온·체중 측정(3s) → 주인과 상담 말풍선",
+      "ui_cue": "건강 +10, 검진 완료 스탬프, 다음 검진 D-180 예약 알림 등록",
+      "sound_cue": "심장 박동 청진음",
+      "haptic_cue": "15ms 진동 2회",
+      "notes": "월 1회(30일 쿨다운). 실제 동물병원과 무관한 인게임 가상 검진."
+    },
+    {
+      "id": "care_deworm",
+      "name_ko": "구충 예방",
+      "name_en": "Deworming",
+      "category": "health",
+      "ui_button": "💊 구충",
+      "trigger": "홈 케어 '예방접종·구충' 캘린더 → 구충 접종",
+      "cooldown_sec": 2592000,
+      "daily_limit": 1,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "consumable",
+        "category": "medicine",
+        "item_id_any": [
+          "med_deworm"
+        ],
+        "uses_per_action": 1
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": -1,
+        "health": 4,
+        "energy": 0,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": 2
+      },
+      "reward_points": 6,
+      "reward_xp": 4,
+      "special_effects": {
+        "sets_deworm_due_days": 30,
+        "reminder_push": true
+      },
+      "animation_cue": "알약을 간식에 숨겨 먹이기(1.5s), 체크 스탬프",
+      "ui_cue": "구충 완료 도장, 다음 구충 D-30 알림 등록, 건강 +4",
+      "sound_cue": "알약 봉지 + 물 마시는 소리",
+      "haptic_cue": "10ms 진동 1회",
+      "notes": "30일 주기. 알림은 앱 내 배너 + 선택적 푸시(동의 시)."
+    },
+    {
+      "id": "care_eye_ear",
+      "name_ko": "눈·귀 청소",
+      "name_en": "Eye & ear care",
+      "category": "grooming",
+      "ui_button": "👁️ 눈·귀",
+      "trigger": "홈 케어 메뉴 → 눈·귀 청소",
+      "cooldown_sec": 21600,
+      "daily_limit": 2,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "consumable",
+        "category": "supply",
+        "item_id_any": [
+          "supply_pet_wipe"
+        ],
+        "uses_per_action": 1,
+        "optional_free": true
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 3,
+        "health": 1,
+        "energy": 0,
+        "cleanliness": 5,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": 0
+      },
+      "reward_points": 2,
+      "reward_xp": 1,
+      "special_effects": {
+        "tear_stain_reduce_pct": 25,
+        "ear_wax_reduce_pct": 30
+      },
+      "animation_cue": "패드로 눈가 닦기 → 귀 뒤집어 닦기(1.8s), 강아지 고개 갸웃",
+      "ui_cue": "눈물자국·귀지 게이지 감소, 청결 +5",
+      "sound_cue": "부드러운 패드 문지르기",
+      "haptic_cue": "8ms 진동 2회",
+      "notes": "6시간마다 2회. 말티즈·비숑 등 눈물자국 많은 견종에 권장."
+    },
+    {
+      "id": "care_weight_log",
+      "name_ko": "체중 기록",
+      "name_en": "Weight log",
+      "category": "health",
+      "ui_button": "⚖️ 체중",
+      "trigger": "홈 케어 → 체중 기록",
+      "cooldown_sec": 86400,
+      "daily_limit": 1,
+      "after_daily_limit": "blocked",
+      "resource_cost": {
+        "type": "tool",
+        "requires_item_family": "scale"
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 0,
+        "health": 1,
+        "energy": 0,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": 0
+      },
+      "reward_points": 2,
+      "reward_xp": 1,
+      "special_effects": {
+        "writes": "weight_log",
+        "healthy_range_rule": "breed.weight_kg_range ±10%",
+        "alert_pct": 10
+      },
+      "animation_cue": "주인이 강아지를 체중계에 올리기 → 바늘이 흔들리다 숫자 표시(2s)",
+      "ui_cue": "체중 그래프에 오늘 점 추가, 견종 표준 범위 밖이면 '식단 상담' 배지",
+      "sound_cue": "체중계 '삐-'",
+      "haptic_cue": "10ms 진동 1회",
+      "notes": "하루 1회. 7일·30일 추세 그래프 제공."
+    },
+    {
+      "id": "care_photo",
+      "name_ko": "사진·추억 앨범",
+      "name_en": "Photo & memory album",
+      "category": "memory",
+      "ui_button": "📷 사진",
+      "trigger": "하단 우측 '카메라' 버튼 → 촬영(포즈 4종)",
+      "cooldown_sec": 30,
+      "daily_limit": 20,
+      "after_daily_limit": "allowed_no_reward",
+      "resource_cost": {
+        "type": "none",
+        "coins": 0
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 4,
+        "health": 0,
+        "energy": 0,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": -2
+      },
+      "reward_points": 1,
+      "reward_xp": 0,
+      "special_effects": {
+        "creates_album_entry": true,
+        "stores": "breed_id, pose, weather, spot_id, timestamp(기기 로컬)",
+        "exif_gps_stripped": true
+      },
+      "animation_cue": "카메라 뷰파인더 → '찰칵' 셔터 → 폴라로이드 프레임 팝업(포즈: 앉기/엎드리기/손/뛰기)",
+      "ui_cue": "추억 앨범에 카드 저장, 오늘의 베스트 컷 표시, 스팟 이름 캡션",
+      "sound_cue": "셔터 '찰칵'",
+      "haptic_cue": "10ms 진동 1회",
+      "notes": "하루 20장 보상. GPS·기기 메타데이터 저장 안 함. 스폰서 프레임 훅은 sponsorSlotId로만 연결."
+    },
+    {
+      "id": "care_walk_journal",
+      "name_ko": "산책 일지·통계 보기",
+      "name_en": "Walk journal & stats",
+      "category": "memory",
+      "ui_button": "📘 일지",
+      "trigger": "하단 2열 '일지' 버튼 → 오늘·주간 탭",
+      "cooldown_sec": 0,
+      "daily_limit": null,
+      "after_daily_limit": "allowed",
+      "resource_cost": {
+        "type": "none",
+        "coins": 0
+      },
+      "stat_deltas": {
+        "hunger": 0,
+        "thirst": 0,
+        "mood": 0,
+        "health": 0,
+        "energy": 0,
+        "cleanliness": 0,
+        "warmth": 0,
+        "wetness": 0,
+        "stress": 0
+      },
+      "reward_points": 0,
+      "reward_xp": 0,
+      "special_effects": {
+        "shows": [
+          "오늘 산책 거리·시간",
+          "방문 스팟",
+          "배변 정리 횟수·정리율",
+          "무단횡단 경고·감점",
+          "연속 안전 산책 일수",
+          "견종별 산책 요약",
+          "사진 썸네일"
+        ]
+      },
+      "animation_cue": "책 넘기는 페이지 애니메이션(0.4s)으로 일지 패널 열림",
+      "ui_cue": "일지 대시보드: 주간 막대그래프, 스팟 지도 핀, 안전 산책 배지",
+      "sound_cue": "종이 넘기는 소리",
+      "haptic_cue": "10ms 진동 1회",
+      "notes": "조회 전용, 제한 없음. 주간·월간 통계는 로컬 기기 저장."
+    }
+  ],
+  "poop_and_cleanup_loop": {
+    "summary": "급여·간식·산책으로 쌓이는 '배변 미터'가 100에 도달하면 보행 가능한 길가/공원 가장자리에 배변이 생성되고, 원터치 버튼으로 즉시 치워 청결·산책 포인트·하이진 지수를 올리는 루프.",
+    "meter": {
+      "range": [
+        0,
+        100
+      ],
+      "per_dog": true,
+      "start": 30,
+      "gain": {
+        "care_feed_meal": 28,
+        "care_treat": 8,
+        "per_100m_valid_walk": 4,
+        "per_min_awake": 0.15
+      },
+      "spawn_threshold": 100,
+      "spawn_rule": "meter >= 100이 되면 다음 '적격 순간'(산책 중 speed>=0.3 m/s 3초 이상 지속 또는 급여 후 20분 경과한 홈 패드)에 1회 생성하고 meter -= 100. 생성 지연 0~5초."
+    },
+    "spawn_placement": {
+      "surfaces": [
+        "sidewalk_verge(보도 가장자리)",
+        "park_path_edge(공원 산책로 가장자리)",
+        "home_pad(배변패드)"
+      ],
+      "min_dist_from_carriageway_centerline_m": 2.0,
+      "min_dist_from_doorway_m": 1.5,
+      "avoid_polygons": [
+        "crosswalk",
+        "carriageway",
+        "playground_sandbox",
+        "restaurant_entrance"
+      ],
+      "max_uncollected_per_dog": 2,
+      "max_uncollected_global": 8,
+      "if_global_full": "기존 배변 수집 전까지 신규 생성 보류(meter 100 유지)"
+    },
+    "poop_object": {
+      "fields": [
+        "poop_uid",
+        "dog_id",
+        "world_x",
+        "world_z",
+        "spawned_at",
+        "age_min",
+        "cleaned",
+        "surface"
+      ],
+      "radius_m": 0.45,
+      "cleanliness_penalty_on_spawn": 8,
+      "uncollected_age_events": [
+        {
+          "age_min": 5,
+          "cleanliness": -4,
+          "hygiene_meter": -1,
+          "toast": "배변이 남아 있어요. 원터치로 치워 주세요!"
+        },
+        {
+          "age_min": 15,
+          "cleanliness": -4,
+          "mood": -2,
+          "hygiene_meter": -2,
+          "toast": "강아지가 불편해해요. 얼른 치워 주세요."
+        }
+      ]
+    },
+    "cleanup_interaction": {
+      "button_id": "btn_cleanup_poop",
+      "one_touch": true,
+      "auto_target_radius_m": 4.0,
+      "pickup_radius_m": 1.2,
+      "target_rule": "4m 내 가장 가까운 미수거 배변 1개 자동 선택. 전방 120° 밖이어도 자동 회전해 접근.",
+      "requires_item": "poop_bag_roll",
+      "bag_uses_per_roll": 20,
+      "no_bag_fallback": "버튼에 '봉투 필요' 배지 → 누르면 상점 배변봉투 구매 시트 즉시 열림(소프트락 방지). 시작 인벤토리 poop_bag_roll 1롤 지급.",
+      "cooldown_sec": 1.5,
+      "duration_sec": 1.2,
+      "long_press_chain": {
+        "hold_sec": 0.4,
+        "effect": "4m 내 배변을 순차적으로 연속 수거(개당 1.2초)"
+      },
+      "animation_sequence": [
+        "0.00s: 버튼 누름 → 주인 손에 비닐봉투 장착(손 스켈레톤)",
+        "0.15s: 강아지 옆 응가 위치로 손 내려감",
+        "0.45s: 봉투를 뒤집어 배변 감싸기(스쿼시 스케일 0.6→0.2)",
+        "0.85s: 봉투 묶기(회전 180°) + 깔끔 사라짐 파티클",
+        "1.20s: 주인 손 원위치, '깔끔!' 토스트"
+      ],
+      "ui_cues": [
+        "버튼 눌림 스케일 0.92",
+        "버튼 배지 '×N' 감소",
+        "청결 게이지 +6 팝업",
+        "하이진 지수 +3",
+        "'+5 P' 포인트 플로팅",
+        "배변 정리 카운터 +1"
+      ],
+      "sound_cues": [
+        "비닐 바스락",
+        "봉투 묶는 소리",
+        "경쾌한 '딩'"
+      ],
+      "haptic_cues": [
+        "15ms 진동 1회",
+        "수거 순간 25ms"
+      ],
+      "fail_conditions": [
+        "대상 없음 → 버튼 비활성(툴팁 '주변에 치울 배변이 없어요')",
+        "봉투 0개 → 상점 안내"
+      ]
+    },
+    "cleanup_rewards": {
+      "base_points_per_cleanup": 5,
+      "xp_per_cleanup": 2,
+      "cleanliness_per_cleanup": 6,
+      "hygiene_meter_per_cleanup": 3,
+      "daily_cleanup_point_cap": 40,
+      "cleanup_rate_formula": "cleanup_rate = cleaned_count / max(1, spawned_count + carried_over_at_day_start)",
+      "perfect_cleanup_bonus": {
+        "condition": "spawned_count >= 3 AND cleaned_count >= spawned_count",
+        "points": 15,
+        "badge": "오늘의 치우개"
+      },
+      "walk_end_uncollected_penalty": {
+        "per_poop_points": 5,
+        "daily_cap_points": 20,
+        "label": "방치 감점"
+      }
+    },
+    "hygiene_meter": {
+      "range": [
+        0,
+        100
+      ],
+      "start": 80,
+      "decay_per_uncollected_per_min": 0.5,
+      "recover_per_cleanup": 3,
+      "thresholds": [
+        {
+          "min": 70,
+          "label": "깨끗한 동네",
+          "effect": "없음"
+        },
+        {
+          "min": 40,
+          "label": "조금 지저분",
+          "effect": "NPC가 '배변 치우기' 안내 대사, 스팟 포인트 -5%"
+        },
+        {
+          "min": 0,
+          "label": "청결 주의",
+          "effect": "스팟 포인트 -10%, 일지에 '청소 필요' 배지"
+        }
+      ]
+    }
+  },
+  "reward_and_penalty_formulas": {
+    "currency_model": {
+      "walk_points": "산책 포인트(P)",
+      "coins": "코인",
+      "exchange": "1 P = 1 코인 자동 전환(산책 종료 정산 시)",
+      "xp": "경험치(별도, 레벨·견종 해금용)",
+      "rounding": "모든 floor 연산은 정수 내림, 확률 반올림은 round_half_up",
+      "wallet_floor": 0
+    },
+    "constants": {
+      "distance_coin_per_100m": 6,
+      "distance_per_walk_cap_m": 1500,
+      "distance_daily_cap_m": 3000,
+      "distance_daily_coin_cap": 180,
+      "duration_coin_per_10min": 3,
+      "duration_min_speed_mps": 0.3,
+      "duration_per_walk_cap_min": 45,
+      "duration_daily_cap_min": 90,
+      "duration_daily_coin_cap": 27,
+      "mode_multiplier": {
+        "walk": 1.0,
+        "jog": 1.25
+      },
+      "jog_energy_cost_multiplier": 1.4,
+      "weather_multiplier": {
+        "clear": 1.0,
+        "cloudy": 1.0,
+        "rain": 1.15,
+        "shower": 1.15,
+        "snow": 1.2,
+        "coldwave": 1.15,
+        "heatwave": 1.05,
+        "dust": 0.9
+      },
+      "spot_daily_coin_cap": 80,
+      "spot_repeat_multiplier": 0.2,
+      "spot_cooldown_min": 240,
+      "poop_base_points": 5,
+      "poop_perfect_bonus": 15,
+      "poop_daily_coin_cap": 40,
+      "streak": {
+        "min_valid_walk_m": 300,
+        "max_confirmed_jaywalk": 0,
+        "day1_bonus": 10,
+        "increment_per_day": 5,
+        "max_daily_bonus": 50,
+        "milestone_every_days": 7,
+        "milestone_bonus": 100,
+        "day_boundary": "04:00 Asia/Seoul"
+      },
+      "jaywalk_daily_penalty_cap": 60,
+      "jaywalk_per_event_cap": 60,
+      "neglect_per_poop": 5,
+      "neglect_daily_cap": 20,
+      "mission_daily_cap": 80
+    },
+    "valid_movement_rules": {
+      "sample_rate_hz": 10,
+      "max_step_m": 10.0,
+      "valid_speed_mps": [
+        0.3,
+        4.0
+      ],
+      "valid_surfaces": [
+        "sidewalk",
+        "park_path",
+        "crosswalk",
+        "pedestrian_zone",
+        "living_street"
+      ],
+      "excluded_surfaces_from_reward": [
+        "carriageway(무단횡단 구간)",
+        "building_interior",
+        "private_yard"
+      ],
+      "grid_repeat_rule": {
+        "cell_size_m": 25,
+        "pass_multiplier": {
+          "1": 1.0,
+          "2": 0.5,
+          "3+": 0.2
+        },
+        "note": "같은 25m 격자를 같은 산책에서 반복 통과하면 보상 거리 누적을 감소시켜 제자리 왕복 파밍 방지"
+      },
+      "teleport_guard": "한 샘플에서 10m 초과 이동 또는 4.0 m/s 초과는 누적 거리에서 제외"
+    },
+    "formulas": {
+      "distance": "C_dist = min(180, Σ_w floor(min(D_eff_w, 1500) / 100) * 6 * mode_mult_w * weather_mult_w)",
+      "duration": "C_dur = min(27, Σ_w floor(min(T_valid_w, 45) / 10) * 3 * weather_mult_w)",
+      "spot_visit": "C_spot = min(80, Σ_s round_half_up(base_s * first_or_repeat_mult * hygiene_mult))  // 당일 첫 방문 1.0, 쿨다운 240분 후 재방문 0.2",
+      "poop_cleanup": "C_poop = min(40, 5 * cleaned_count + (spawned>=3 && cleaned>=spawned ? 15 : 0))",
+      "daily_streak": "C_streak = qualified_today ? min(10 + 5*(S-1), 50) + (S % 7 == 0 ? 100 : 0) : 0",
+      "mission": "C_mission = min(80, Σ completed_daily_missions.points)",
+      "jaywalk_penalty": "P_jaywalk_event = min(60, round_half_up(20 * R_road * R_repeat * R_dwell))",
+      "neglect_penalty": "P_neglect = min(20, 5 * uncollected_at_walk_end)",
+      "walk_total": "C_walk = max(0, C_dist + C_dur + C_spot + C_poop + C_streak + C_mission - min(60, Σ P_jaywalk_event) - P_neglect)",
+      "daily_total": "C_day = Σ_walks C_walk (음수 불가)"
+    },
+    "spot_types": [
+      {
+        "spot_type": "park",
+        "label": "공원·산책로 스팟",
+        "base_points": 12,
+        "radius_m": 14,
+        "dwell_sec": 3,
+        "examples": "한울소공원, 온누리공원, 신천유적공원, 별빛공원, 신기어린이공원, 매곡공원",
+        "sponsor_eligible": false
+      },
+      {
+        "spot_type": "vet",
+        "label": "동물병원",
+        "base_points": 15,
+        "radius_m": 6,
+        "dwell_sec": 2,
+        "examples": "실제 간판 마스터의 동물병원 태그 매장",
+        "sponsor_eligible": true
+      },
+      {
+        "spot_type": "pet_shop",
+        "label": "펫샵·반려용품점",
+        "base_points": 15,
+        "radius_m": 6,
+        "dwell_sec": 2,
+        "examples": "실제 간판 마스터의 펫샵 태그 매장",
+        "sponsor_eligible": true
+      },
+      {
+        "spot_type": "pet_pharmacy",
+        "label": "동물약국·펫약국",
+        "base_points": 10,
+        "radius_m": 6,
+        "dwell_sec": 2,
+        "examples": "동물의약품 취급 약국 태그 매장",
+        "sponsor_eligible": true
+      },
+      {
+        "spot_type": "sponsor_store",
+        "label": "제휴 협찬 매장",
+        "base_points": 16,
+        "radius_m": 6,
+        "dwell_sec": 2,
+        "examples": "sponsorSlotId enabled=true인 매장",
+        "sponsor_eligible": true,
+        "requires_enabled_hook": true
+      },
+      {
+        "spot_type": "convenience",
+        "label": "편의점·마트",
+        "base_points": 5,
+        "radius_m": 5,
+        "dwell_sec": 2,
+        "examples": "편의점, 슈퍼마켓",
+        "sponsor_eligible": false
+      },
+      {
+        "spot_type": "cafe_bakery",
+        "label": "카페·베이커리",
+        "base_points": 5,
+        "radius_m": 5,
+        "dwell_sec": 2,
+        "examples": "카페, 베이커리",
+        "sponsor_eligible": false
+      },
+      {
+        "spot_type": "school_landmark",
+        "label": "학교·도서관·공공 랜드마크",
+        "base_points": 3,
+        "radius_m": 10,
+        "dwell_sec": 2,
+        "examples": "중산초등학교, 매곡도서관",
+        "sponsor_eligible": false
+      },
+      {
+        "spot_type": "generic_store",
+        "label": "일반 상가(실제 간판)",
+        "base_points": 4,
+        "radius_m": 5,
+        "dwell_sec": 2,
+        "examples": "실제 간판 499곳 중 기타 업종",
+        "sponsor_eligible": false
+      }
+    ],
+    "spot_rules": {
+      "first_visit_multiplier": 1.0,
+      "repeat_multiplier": 0.2,
+      "repeat_cooldown_min": 240,
+      "hygiene_multiplier": "hygiene>=70 → 1.0, 40~69 → 0.95, <40 → 0.90",
+      "global_daily_cap": 80,
+      "ui_cue": "스팟 도달 시 지도 핀 펄스 + 종소리 + '○○ 방문! +12P' 플로팅"
+    },
+    "jaywalking": {
+      "definition": "횡단보도 폴리곤 밖에서 차도(carriageway) 폴리곤에 주인 중심점이 0.6초 이상 머물고 이동 속도가 0.3 m/s 이상일 때 무단횡단으로 판정.",
+      "geometry_rules": {
+        "carriageway_buffer_m": {
+          "residential": 3.0,
+          "service": 3.0,
+          "tertiary": 4.0,
+          "secondary": 4.5,
+          "primary": 5.5
+        },
+        "crosswalk_polygon": {
+          "min_width_m": 3.5,
+          "extend_beyond_curb_m": 1.0,
+          "sources": [
+            "OSM highway=crossing / footway=crossing",
+            "프로시저럴 횡단보도 스트립(차도 폭 전체 + 양쪽 보도 1m 연장)"
+          ]
+        },
+        "detection_rule": "point_in_polygon(player.xz, carriageway_poly) AND NOT point_in_polygon(player.xz, crosswalk_poly buffered -0.2m) AND NOT point_in_polygon(player.xz, sidewalk_poly) AND speed >= 0.3 m/s → pending 상태 진입, 0.6초 이상 지속 시 무단횡단 후보",
+        "exemptions": [
+          "crosswalk_polygon",
+          "sidewalk",
+          "pedestrian_zone",
+          "living_street(공유도로)",
+          "amenity=parking(주차장 내부)",
+          "공원 내부 보행로"
+        ],
+        "grace_return": "pending 진입 후 1.5초 이내에 보도·횡단보도로 복귀하면 위반 미확정(감점 0, 스트릭 유지)"
+      },
+      "state_machine": [
+        {
+          "state": "safe",
+          "trigger": "보도·횡단보도·공원로 위",
+          "next": "safe"
+        },
+        {
+          "state": "safe",
+          "trigger": "차도 진입(규칙 충족)",
+          "next": "pending"
+        },
+        {
+          "state": "pending",
+          "trigger": "1.5초 이내 복귀",
+          "next": "safe",
+          "penalty": 0
+        },
+        {
+          "state": "pending",
+          "trigger": "1.5초 경과",
+          "next": "violation",
+          "penalty": "P_jaywalk_event 적용"
+        },
+        {
+          "state": "violation",
+          "trigger": "보도·횡단보도 복귀",
+          "next": "safe",
+          "note": "동일 연속 횡단을 1개 이벤트로 집계"
+        }
+      ],
+      "warning_presentation": [
+        {
+          "tier": "W1_amber",
+          "trigger": "pending 0.0~1.5초",
+          "visual": "화면 가장자리 호박색 비네트 2Hz 점멸(불투명도 6%→14%), 화면 상단 카운트다운 링",
+          "audio": "부드러운 440Hz 알림음 2회",
+          "haptic": "40ms 짧은 진동 1회",
+          "dog_cue": "리드줄이 살짝 팽팽해지며 강아지가 뒤돌아보고 낑낑",
+          "banner": "'횡단보도로 건너가요!'",
+          "penalty": 0,
+          "streak_break": false
+        },
+        {
+          "tier": "W2_red",
+          "trigger": "1.5초 경과(위반 확정)",
+          "visual": "화면 가장자리 적색 플래시 4Hz(불투명도 10%→22%), '-P' 포인트 차감 플로팅, 적색 방향 화살표가 가장 가까운 횡단보도 가리킴",
+          "audio": "660Hz 경고음 + 강아지 짖음 '멍!'",
+          "haptic": "80ms + 80ms 이중 진동",
+          "dog_cue": "강아지가 짖고 0.8초 정지 후 주인을 당겨 횡단보도 쪽으로 유도",
+          "banner": "'무단횡단! 다음에는 횡단보도로 건너요'",
+          "penalty": "P_jaywalk_event",
+          "streak_break": true
+        },
+        {
+          "tier": "RESOLVE_safe",
+          "trigger": "pending 중 1.5초 이내 복귀",
+          "visual": "초록 체크 잔상 0.4초",
+          "audio": "짧은 딩",
+          "haptic": "10ms",
+          "dog_cue": "꼬리 흔들기",
+          "banner": "'안전하게 돌아왔어요!'",
+          "penalty": 0,
+          "streak_break": false
+        }
+      ],
+      "penalty_formula": "P_jaywalk_event = min(60, round_half_up(20 * R_road * R_repeat * R_dwell))",
+      "road_class_multiplier": {
+        "residential": 1.0,
+        "service": 1.0,
+        "tertiary": 1.25,
+        "secondary": 1.5,
+        "primary": 2.0
+      },
+      "school_zone_extra_multiplier": {
+        "rule": "초·중·고등학교 반경 30m 이내 차도이면 R_road에 ×1.5 추가(최대 2.5)",
+        "radius_m": 30
+      },
+      "repeat_multiplier": [
+        {
+          "violation_index_in_day": 1,
+          "mult": 1.0
+        },
+        {
+          "violation_index_in_day": 2,
+          "mult": 1.5
+        },
+        {
+          "violation_index_in_day": 3,
+          "mult": 2.0
+        },
+        {
+          "violation_index_in_day": "4+",
+          "mult": 2.5
+        }
+      ],
+      "dwell_multiplier": [
+        {
+          "crossing_duration_sec": "<3",
+          "mult": 1.0
+        },
+        {
+          "crossing_duration_sec": "3~6",
+          "mult": 1.3
+        },
+        {
+          "crossing_duration_sec": ">6",
+          "mult": 1.6
+        }
+      ],
+      "cooldowns": {
+        "pending_eval_sec": 0.6,
+        "grace_return_sec": 1.5,
+        "per_event_immunity_sec": 8,
+        "min_sec_between_events": 10
+      },
+      "anti_grief_cap": {
+        "daily_penalty_cap_points": 60,
+        "per_event_cap_points": 60,
+        "wallet_floor": 0,
+        "after_daily_cap": "추가 위반은 경고 연출과 스트릭 리셋만 적용하고 포인트 차감은 더 하지 않음",
+        "note": "하루 감점 상한으로 장시간 플레이·실수 반복 시에도 과도한 좌절 방지"
+      },
+      "streak_reset_rule": "위반 확정(W2_red) 즉시 safe_streak_days = 0. 1.5초 내 복귀(W1 해제)는 리셋하지 않음. 리셋 다음 날 최소 300m 안전 산책을 완료하면 스트릭 1일차로 재시작.",
+      "safe_walk_streak": {
+        "qualification": "D_eff >= 300m AND confirmed_jaywalk == 0 AND 정상 '산책 종료' 버튼으로 종료",
+        "broken_by": [
+          "위반 확정 1회 이상",
+          "해당 일 300m 미달(04:00 경계)",
+          "미종료 강제 이탈"
+        ],
+        "increment": "qualified day마다 S += 1 (최초 1)",
+        "reward_formula": "C_streak = min(10 + 5*(S-1), 50) + (S % 7 == 0 ? 100 : 0)",
+        "display": "일지 상단 '안전 산책 4일차' 불꽃 배지, 7일마다 보물상자 연출"
+      }
+    },
+    "worked_examples": [
+      {
+        "id": "example_good_walk",
+        "label": "모범 산책 (걷기, 맑음, 32분 1,240m, 스팟 4곳, 배변 2개 정리, 스트릭 4일차)",
+        "inputs": {
+          "D_eff_m": 1240,
+          "T_valid_min": 32,
+          "mode": "walk",
+          "weather": "clear",
+          "spots": {
+            "park": 12,
+            "cafe_bakery": 5,
+            "generic_store": 4,
+            "vet": 15
+          },
+          "poop_cleaned": 2,
+          "poop_spawned": 2,
+          "streak_day_before": 3,
+          "missions_points": 30,
+          "jaywalk_events": [],
+          "uncollected_at_end": 0
+        },
+        "calculation": {
+          "C_dist": "floor(1240/100)*6 = 12*6 = 72",
+          "C_dur": "floor(32/10)*3 = 3*3 = 9",
+          "C_spot": "12+5+4+15 = 36",
+          "C_poop": "5*2 = 10",
+          "C_streak": "10+5*(4-1) = 25",
+          "C_mission": 30
+        },
+        "result_points": 182,
+        "result_xp": 40
+      },
+      {
+        "id": "example_bad_walk",
+        "label": "무단횡단 2회 + 배변 방치 1개 (18분 620m, 스팟 1곳, 스트릭 3일차였으나 리셋)",
+        "inputs": {
+          "D_eff_m": 620,
+          "T_valid_min": 18,
+          "mode": "walk",
+          "weather": "clear",
+          "spots": {
+            "generic_store": 4
+          },
+          "poop_cleaned": 0,
+          "poop_spawned": 1,
+          "streak_day_before": 2,
+          "missions_points": 20,
+          "jaywalk_events": [
+            {
+              "road": "residential",
+              "index_in_day": 1,
+              "dwell_sec": 2
+            },
+            {
+              "road": "secondary",
+              "index_in_day": 2,
+              "dwell_sec": 4
+            }
+          ],
+          "uncollected_at_end": 1
+        },
+        "calculation": {
+          "C_dist": "floor(620/100)*6 = 6*6 = 36",
+          "C_dur": "floor(18/10)*3 = 1*3 = 3",
+          "C_spot": 4,
+          "C_poop": 0,
+          "C_streak": "위반 확정으로 0",
+          "C_mission": 20,
+          "P_jaywalk_event_1": "round_half_up(20*1.0*1.0*1.0) = 20",
+          "P_jaywalk_event_2": "round_half_up(20*1.5*1.5*1.3) = round_half_up(58.5) = 59",
+          "P_jaywalk_total": "min(60, 20+59) = 60",
+          "P_neglect": "min(20, 5*1) = 5"
+        },
+        "gross_before_penalty": 63,
+        "result_points": "max(0, 63 - 60 - 5) = 0",
+        "note": "감점 상한(60)으로 추가 차감은 막히지만 당일 산책 보상은 0. 스트릭은 0으로 리셋."
+      }
+    ],
+    "economy_balance_targets": {
+      "daily_active_player_typical": {
+        "range_coins": [
+          320,
+          440
+        ],
+        "sample": "2,500m·75분·스팟 60P·배변 4개·스트릭 3일차·미션 60P = 150+21+60+20+20+60 = 331코인"
+      },
+      "daily_active_player_max": {
+        "coins": 437,
+        "breakdown": "거리 180 + 시간 27 + 스팟 80 + 배변 40 + 스트릭 50 + 미션 60"
+      },
+      "daily_casual_player": {
+        "range_coins": [
+          100,
+          160
+        ],
+        "sample": "600m·15분·스팟 1곳·스트릭 없음 = 36+3+4+미션 20 = 63~120코인"
+      },
+      "shop_anchors_coins": {
+        "snack_chicken_jerky": 150,
+        "snack_sweet_potato": 120,
+        "snack_salmon_bite": 220,
+        "snack_dental_stick": 180,
+        "meal_daily_kibble": 350,
+        "meal_premium_chicken": 490,
+        "water_bottle": 70,
+        "water_electrolyte": 150,
+        "poop_bag_roll": 150,
+        "pee_pad_single": 100,
+        "med_deworm": 800,
+        "med_vitamin": 600,
+        "outfit_sweater": 1200,
+        "raincoat_basic": 1400,
+        "stroller_basic": 2200,
+        "cooling_mat": 1300,
+        "heating_mat": 1500
+      },
+      "purchase_loop_example": "모범 산책 1회(182코인) ≈ 덴탈 스틱 180코인 1개 또는 닭가슴살 육포 150코인 + 생수 1개(70) 일부. 3일 성실 플레이(약 1,000코인)로 스웨터(1,200) 또는 소형견 유모차(2,200)까지 도달.",
+      "anti_inflation": [
+        "일일 코인 상한: 거리 180 + 시간 27 + 스팟 80 + 배변 40 + 스트릭 50 + 미션 60 = 437",
+        "같은 25m 격자 반복 통과 보상 감소",
+        "차도 이동은 거리 보상 제외",
+        "지갑 잔액 0 하한"
+      ]
+    }
+  },
+  "equipment_slots": [
+    {
+      "slot_id": "collar_leash",
+      "name_ko": "목줄·리드줄",
+      "name_en": "Collar & Leash",
+      "scope": "dog",
+      "max_equipped": 1,
+      "ui_index": 1,
+      "ui_label": "목줄",
+      "ui_icon": "🦮",
+      "compatible_categories": [
+        "collar",
+        "leash"
+      ],
+      "compatible_sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "rendering_anchor": {
+        "mesh_bone": "Neck",
+        "attach_point": "neck_ring",
+        "offset_xyz_m": [
+          0.0,
+          0.03,
+          0.0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale_range": [
+          0.7,
+          1.15
+        ],
+        "layer_order": 10,
+        "leash_anchor": {
+          "owner_bone": "Hand_R",
+          "distance_m": [
+            1.2,
+            2.2
+          ],
+          "physics": "spring_rope(max_force=18N equivalent, sag=0.12m)"
+        }
+      },
+      "occlusion_rules": "목걸이는 털(fluffiness≥0.7)에 50% 묻힘, 리드줄은 몸통 메시를 통과하지 않도록 스프링 강성 적용. 비옷 착용 시 리드줄 고리를 비옷 밖으로 노출.",
+      "stat_modifiers_default": {
+        "pull_control": 0.1,
+        "escape_risk": -0.2
+      },
+      "example_items": [
+        "gear_collar_basic",
+        "gear_leash_light",
+        "gear_leash_standard",
+        "gear_leash_retractable",
+        "gear_leash_led_night",
+        "gear_collar_gps"
+      ],
+      "notes": "모든 산책의 기본 슬롯. 리드줄 없이 산책 시작 불가(안전 규칙). 야간 반사 리드줄은 night_visibility +0.3."
+    },
+    {
+      "slot_id": "harness",
+      "name_ko": "하네스",
+      "name_en": "Harness",
+      "scope": "dog",
+      "max_equipped": 1,
+      "ui_index": 2,
+      "ui_label": "하네스",
+      "ui_icon": "🦺",
+      "compatible_categories": [
+        "harness"
+      ],
+      "compatible_sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "rendering_anchor": {
+        "mesh_bone": "Spine2",
+        "attach_point": "chest_back_ring",
+        "offset_xyz_m": [
+          0.0,
+          0.05,
+          0.02
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale_range": [
+          0.7,
+          1.15
+        ],
+        "layer_order": 12,
+        "ring_points": [
+          "back_ring",
+          "front_chest_ring"
+        ]
+      },
+      "occlusion_rules": "의류(layer 20) 아래, 목걸이(layer 10) 위. 탈출 방지 하네스는 가슴·배 스트랩 2줄로 표시.",
+      "stat_modifiers_default": {
+        "pull_control": 0.25,
+        "escape_risk": -0.5,
+        "jump_guard": 0.2
+      },
+      "example_items": [
+        "gear_harness_soft",
+        "gear_harness_stepin",
+        "gear_harness_escapeproof",
+        "gear_harness_cooling"
+      ],
+      "notes": "진돗개·시바·비글 등 탈출 위험 견종에 강력 권장. 코기·닥스훈트는 허리 보호형(가슴형) 사용."
+    },
+    {
+      "slot_id": "raincoat",
+      "name_ko": "비옷",
+      "name_en": "Raincoat",
+      "scope": "dog",
+      "max_equipped": 1,
+      "ui_index": 3,
+      "ui_label": "비옷",
+      "ui_icon": "🧥",
+      "compatible_categories": [
+        "raincoat"
+      ],
+      "compatible_sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "rendering_anchor": {
+        "mesh_bone": "Spine1",
+        "attach_point": "back_center",
+        "offset_xyz_m": [
+          0.0,
+          0.07,
+          0.0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale_range": [
+          0.7,
+          1.2
+        ],
+        "layer_order": 30,
+        "hood_bone": "Head",
+        "tail_sleeve_bone": "Tail1"
+      },
+      "occlusion_rules": "가장 바깥 레이어(30). 의류·하네스 위에 착용. 후드 착용 시 귀 메시 위, 얼굴은 노출. 꼬리 구멍 정렬.",
+      "stat_modifiers_default": {
+        "wetness_resist": 0.55,
+        "insulation": 0.1
+      },
+      "example_items": [
+        "raincoat_basic",
+        "raincoat_premium",
+        "raincoat_disposable"
+      ],
+      "notes": "비·눈·장마 날 젖음 누적을 크게 감소. 일회용 우비는 60분 지속 후 소멸."
+    },
+    {
+      "slot_id": "apparel",
+      "name_ko": "의류",
+      "name_en": "Apparel",
+      "scope": "dog",
+      "max_equipped": 1,
+      "ui_index": 4,
+      "ui_label": "의류",
+      "ui_icon": "👕",
+      "compatible_categories": [
+        "apparel"
+      ],
+      "compatible_sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "rendering_anchor": {
+        "mesh_bone": "Spine1",
+        "attach_point": "torso_center",
+        "offset_xyz_m": [
+          0.0,
+          0.04,
+          0.0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale_range": [
+          0.7,
+          1.2
+        ],
+        "layer_order": 20,
+        "paw_sleeve_bones": [
+          "Leg_FL",
+          "Leg_FR"
+        ]
+      },
+      "occlusion_rules": "하네스 위, 비옷 아래. 겨울 니트·패딩은 목 부분을 목걸이 밖으로 노출. 신발 슬롯과 충돌 없음.",
+      "stat_modifiers_default": {
+        "insulation": 0.35,
+        "mood": 2
+      },
+      "example_items": [
+        "outfit_sweater",
+        "outfit_padded_jacket",
+        "outfit_cooling_bandana",
+        "outfit_party_bow",
+        "outfit_knit_hat"
+      ],
+      "notes": "v6의 outfit 슬롯을 계승. 신발(outfit_shoes)은 v7에서 shoes 슬롯으로 이동."
+    },
+    {
+      "slot_id": "shoes",
+      "name_ko": "신발",
+      "name_en": "Shoes",
+      "scope": "dog",
+      "max_equipped": 1,
+      "ui_index": 5,
+      "ui_label": "신발",
+      "ui_icon": "👟",
+      "compatible_categories": [
+        "shoes"
+      ],
+      "compatible_sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "rendering_anchor": {
+        "mesh_bones": [
+          "Paw_FL",
+          "Paw_FR",
+          "Paw_BL",
+          "Paw_BR"
+        ],
+        "attach_point": "paw_bottom",
+        "offset_xyz_m": [
+          0.0,
+          0.005,
+          0.0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale_range": [
+          0.6,
+          1.2
+        ],
+        "layer_order": 15,
+        "count": 4
+      },
+      "occlusion_rules": "발바닥 메시 위에 신발 4개 개별 부착. 보행 애니메이션 발 IK에 따라 위치 동기화.",
+      "stat_modifiers_default": {
+        "paw_protection": 0.6
+      },
+      "example_items": [
+        "outfit_shoes",
+        "gear_shoes_rain",
+        "gear_shoes_winter",
+        "gear_shoes_summer"
+      ],
+      "notes": "고온 포장도로(여름 낮) 화상 방지, 겨울 제설염 보호, 비 오는 날 미끄럼 감소."
+    },
+    {
+      "slot_id": "stroller",
+      "name_ko": "유모차",
+      "name_en": "Stroller",
+      "scope": "account",
+      "max_equipped": 1,
+      "ui_index": 6,
+      "ui_label": "유모차",
+      "ui_icon": "🛒",
+      "compatible_categories": [
+        "stroller"
+      ],
+      "compatible_sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "rendering_anchor": {
+        "mesh_bone": "world_prop",
+        "attach_point": "seat_slot_0..3",
+        "offset_xyz_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale_range": [
+          0.8,
+          1.25
+        ],
+        "layer_order": 60,
+        "seat_bones": [
+          "Seat_0",
+          "Seat_1",
+          "Seat_2",
+          "Seat_3"
+        ],
+        "handler_bone": "Handle_Bar"
+      },
+      "occlusion_rules": "월드 오브젝트로 주인 전방 0.6m에서 견인. 탑승 강아지 메시는 좌석에 고정, 다리·꼬리 클리핑 방지.",
+      "stat_modifiers_default": {
+        "stamina_relief": 0.75,
+        "wetness_resist": 0.5,
+        "move_speed_mult": 0.95
+      },
+      "example_items": [
+        "stroller_basic",
+        "stroller_wagon",
+        "stroller_deluxe"
+      ],
+      "notes": "허리 약한 닥스훈트·노령견·장거리 산책에 권장. item.allowed_sizes·capacity 규칙 그대로 사용. 유모차 탑승 중인 강아지는 배변 미터가 천천히 증가."
+    },
+    {
+      "slot_id": "carrier",
+      "name_ko": "캐리어·슬링",
+      "name_en": "Carrier / Sling",
+      "scope": "dog",
+      "max_equipped": 1,
+      "ui_index": 7,
+      "ui_label": "캐리어",
+      "ui_icon": "🎒",
+      "compatible_categories": [
+        "carrier"
+      ],
+      "compatible_sizes": [
+        "small",
+        "medium"
+      ],
+      "rendering_anchor": {
+        "mesh_bone": "owner_Spine2",
+        "attach_point": "front_chest_or_back",
+        "offset_xyz_m": [
+          0.0,
+          0.18,
+          0.12
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale_range": [
+          0.6,
+          1.0
+        ],
+        "layer_order": 50,
+        "dog_pose": "curled_sit"
+      },
+      "occlusion_rules": "슬링은 주인 가슴 앞, 백팩 캐리어는 등 뒤. 강아지 머리·앞발만 밖으로 노출. 유모차 탑승과 동시 사용 불가.",
+      "stat_modifiers_default": {
+        "stamina_relief": 0.9,
+        "wetness_resist": 0.7,
+        "stress": -3
+      },
+      "example_items": [
+        "gear_carrier_sling",
+        "gear_carrier_backpack",
+        "gear_carrier_hardcase"
+      ],
+      "notes": "소형견 전용(치와와·말티즈·요크셔 등). 추위·더위 취약 견종의 짧은 외출에 유용. 대형견 사용 불가."
+    },
+    {
+      "slot_id": "accessory",
+      "name_ko": "액세서리",
+      "name_en": "Accessory",
+      "scope": "dog",
+      "max_equipped": 1,
+      "ui_index": 8,
+      "ui_label": "꾸밈",
+      "ui_icon": "🎀",
+      "compatible_categories": [
+        "accessory"
+      ],
+      "compatible_sizes": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "rendering_anchor": {
+        "mesh_bone": "Head",
+        "attach_point": "head_top_or_neck",
+        "offset_xyz_m": [
+          0.0,
+          0.06,
+          0.0
+        ],
+        "rotation_deg": [
+          0,
+          0,
+          0
+        ],
+        "scale_range": [
+          0.6,
+          1.1
+        ],
+        "layer_order": 40,
+        "alternate_bones": [
+          "Neck",
+          "Back"
+        ]
+      },
+      "occlusion_rules": "최상위 레이어(40). 모자·리본·스카프·날개 등 부위별 본 자동 선택. 비옷 후드와 모자 동시 착용 시 모자 숨김.",
+      "stat_modifiers_default": {
+        "mood": 3,
+        "photo_score": 0.15
+      },
+      "example_items": [
+        "acc_golden_collar",
+        "acc_angel_wings",
+        "acc_winter_scarf",
+        "acc_bandana_basic"
+      ],
+      "notes": "사진 앨범·추억 카드에 반영. 스폰서 브랜디드 액세서리 훅은 sponsorSlotId로만 연결."
+    }
+  ],
+  "sponsor_ad_slots": [
+    {
+      "sponsorSlotId": "spon_sign_vet_local",
+      "category": "signboard_ppl",
+      "placement": "3D 실제 동물병원 건물 간판·지도 핀",
+      "disclosureLabel": "협찬",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_sign_petshop_local",
+      "category": "signboard_ppl",
+      "placement": "3D 실제 펫샵 건물 간판·지도 핀",
+      "disclosureLabel": "협찬",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_world_banner_park",
+      "category": "world_banner",
+      "placement": "공원 입구 3D 배너",
+      "disclosureLabel": "광고",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_loading_tip_card",
+      "category": "menu_banner",
+      "placement": "로딩 화면 하단 팁 카드",
+      "disclosureLabel": "광고",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_walk_summary_card",
+      "category": "summary_card",
+      "placement": "산책 종료 정산 카드 하단",
+      "disclosureLabel": "광고",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_journal_banner",
+      "category": "menu_banner",
+      "placement": "산책 일지·통계 화면 하단",
+      "disclosureLabel": "광고",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_branded_treat_item",
+      "category": "branded_item",
+      "placement": "상점 간식 아이템 1종",
+      "disclosureLabel": "광고",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_branded_raincoat_item",
+      "category": "branded_item",
+      "placement": "상점 비옷 아이템 1종",
+      "disclosureLabel": "광고",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_branded_poop_bag_item",
+      "category": "branded_item",
+      "placement": "배변봉투 롤 스킨",
+      "disclosureLabel": "광고",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_vaccine_reminder_card",
+      "category": "info_card",
+      "placement": "예방접종·구충 알림 카드",
+      "disclosureLabel": "협찬",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_breed_select_recommend",
+      "category": "recommend_card",
+      "placement": "견종 선택 화면 추천 용품 카드",
+      "disclosureLabel": "광고",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_shop_featured_shelf",
+      "category": "shop_shelf",
+      "placement": "상점 추천 진열대",
+      "disclosureLabel": "광고",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_photo_frame_sticker",
+      "category": "photo_frame",
+      "placement": "사진·추억 앨범 프레임 스티커",
+      "disclosureLabel": "광고",
+      "enabled": false
+    },
+    {
+      "sponsorSlotId": "spon_map_partner_pin",
+      "category": "map_pin",
+      "placement": "지도 제휴 매장 핀",
+      "disclosureLabel": "제휴",
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="강아지 산책 우산">
+  <ellipse cx="128" cy="232" rx="56" ry="8" fill="#4B3A2F" opacity="0.10"/>
+  <path d="M44 30 C44 30 36 42 36 48 A8 8 0 0 0 52 48 C52 42 44 30 44 30 Z" fill="#A7D3E8" stroke="#4B3A2F" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M216 26 C216 26 208 38 208 44 A8 8 0 0 0 224 44 C224 38 216 26 216 26 Z" fill="#A7D3E8" stroke="#4B3A2F" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M128 46 V198 C128 220 164 220 164 198 V188" fill="none" stroke="#4B3A2F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 46 V198 C128 220 164 220 164 198 V188" fill="none" stroke="#C98A4E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 132 C28 68 74 32 128 32 C182 32 228 68 228 132 C212 150 194 150 178 132 C166 150 140 150 128 132 C116 150 90 150 78 132 C64 150 44 150 28 132 Z" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M28 132 C28 68 74 32 128 32 C182 32 228 68 228 132 C212 150 194 150 178 132 C166 150 140 150 128 132 C116 150 90 150 78 132 C64 150 44 150 28 132 Z" fill="#E87A63"/>
+  <path d="M128 40 C104 62 86 96 78 128" fill="none" stroke="#C95B48" stroke-width="6" stroke-linecap="round"/>
+  <path d="M128 40 C152 62 170 96 178 128" fill="none" stroke="#C95B48" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#FFF3DC" opacity="0.92">
+    <circle cx="100" cy="88" r="7"/>
+    <circle cx="154" cy="78" r="7"/>
+    <circle cx="170" cy="104" r="5.5"/>
+    <circle cx="76" cy="106" r="5.5"/>
+    <circle cx="128" cy="60" r="5.5"/>
+  </g>
+  <rect x="122" y="16" width="12" height="24" rx="6" fill="#C98A4E" stroke="#4B3A2F" stroke-width="7"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="산책 사진">
+  <ellipse cx="128" cy="226" rx="80" ry="9" fill="#4B3A2F" opacity="0.10"/>
+  <path d="M 54 54 L 58.5 67.5 L 72 72 L 58.5 76.5 L 54 90 L 49.5 76.5 L 36 72 L 49.5 67.5 Z" fill="#F7D57E" stroke="#4B3A2F" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="94" y="48" width="70" height="40" rx="14" fill="#9CC29A" stroke="#4B3A2F" stroke-width="14"/>
+  <rect x="170" y="52" width="34" height="28" rx="11" fill="#E87A63" stroke="#4B3A2F" stroke-width="12"/>
+  <rect x="32" y="74" width="192" height="134" rx="30" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16"/>
+  <rect x="32" y="74" width="192" height="134" rx="30" fill="#FFF3DC"/>
+  <circle cx="50" cy="102" r="7" fill="#F7D57E" stroke="#4B3A2F" stroke-width="5"/>
+  <rect x="198" y="94" width="14" height="14" rx="4" fill="#F7D57E" stroke="#4B3A2F" stroke-width="5"/>
+  <circle cx="128" cy="144" r="44" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="14"/>
+  <circle cx="128" cy="144" r="30" fill="#A7D3E8" stroke="#4B3A2F" stroke-width="7"/>
+  <circle cx="116" cy="132" r="9" fill="#FFFFFF"/>
+  <path d="M 112 158 C 118 164 128 166 136 162" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="146" cy="154" r="5" fill="#FFFFFF" opacity="0.7"/>
+</svg>

@@ -1,0 +1,1928 @@
+{
+  "schema_version": "7.0.0",
+  "locale": "ko-KR",
+  "title": "멍멍골목 v7 — 한국 인기 견종 베스트 20 마스터 데이터",
+  "ranking_note": "대표 큐레이션 순위. 국내 반려견 양육 트렌드(보호자 선호·등록·유통 통계 경향)를 바탕으로 편집진이 구성한 대표 순위이며, 공식 인구조사·등록 통계의 순위가 아님. 순위는 게임 내 견종 선택 UI 기본 정렬에 사용.",
+  "ranking_methodology": [
+    "국내 반려견 보호자 선호·입양·용품 유통 경향에서 반복적으로 상위에 등장하는 견종을 후보로 선정",
+    "초보 보호자 접근성, 실내 생활 적합도, 국내 보호자 커뮤니티 언급 빈도를 참고",
+    "공식 등록·인구조사 수치를 주장하지 않으며, 분기별 편집 검토로 순위를 조정할 수 있음",
+    "가상 교배종(말티푸)은 공식 견종 표준이 아닌 대표 반려견 유형으로 표기"
+  ],
+  "size_tier_rules": {
+    "small": "성견 체고 40cm 미만",
+    "medium": "성견 체고 40~50cm 미만",
+    "large": "성견 체고 50cm 이상"
+  },
+  "field_legend": {
+    "model_3d_params.coat_colors": "hex 색상 7키(primary, secondary, accent, belly, nose, eye, paw). PBR baseColor로 사용, 체력·스탯과 무관.",
+    "model_3d_params.coat_pattern": "solid_cream | solid_apricot | solid_white | solid_black | solid_golden | solid_red | solid_yellow | solid_cream_apricot | sable_orange | gold_white | fawn_white_bib | fawn_brindle_mask | red_urajiro | blue_tan | salt_pepper | black_white_blaze | tricolor_saddle | white_tan_patch",
+    "model_3d_params.ear_type": "drop(접힌 귀) | prick(직립) | semi_pricked(반직립) | bat(박쥐 귀)",
+    "model_3d_params.tail_type": "plume(깃털형) | curl(말림) | sickle(낫형) | straight(직선) | stub(단미/짧은 꼬리)",
+    "model_3d_params.muzzle_length": "0.0~1.0 정규화 값. 0.14(단두종)~0.55(장두종). 두개골 대비 주둥이 길이 비율.",
+    "model_3d_params.leg_ratio": "다리 길이 / 전체 체고 비율(0.22~0.60). 코기·닥스훈트가 최하위.",
+    "model_3d_params.body_scale": "골든 리트리버(체고 56cm) = 1.00 기준 상대 스케일. 3D 루트 노드 scale에 곱함.",
+    "model_3d_params.fluffiness": "0.0~1.0. 1.0이면 최대 부피의 이중모(사모예드·비숑), 0.2면 단모(잭 러셀).",
+    "needs_and_stats.walk_need_min_per_day": "성견 1일 권장 산책 시간(분). 게임 내 체력 소모·기분 보정에 사용.",
+    "needs_and_stats.walk_need_level": "1~5. UI 표시용 산책 요구 등급.",
+    "needs_and_stats.appetite_level": "1~5. 포만감 감소 배수 = 0.8 + 0.1 * level (3 → 1.10).",
+    "needs_and_stats.energy_level": "1~5. 활동성·놀이 선호도.",
+    "needs_and_stats.grooming_need": "low | medium | high | very_high. 빗질·목욕 필요 빈도.",
+    "needs_and_stats.sociability": "0~100. 교감·NPC 반응·기분 획득 보정.",
+    "needs_and_stats.training_ease": "0~100. 훈련·스팟 반응 성공 보정.",
+    "needs_and_stats.bark_tendency": "1~5. 짖음 빈도·소리 큐 강도.",
+    "needs_and_stats.stamina": "0~100. 뛰기 모드 에너지 소모 완화.",
+    "needs_and_stats.speed_mps": "기본 산책 속도(m/s). 주인 걷기 2.0 m/s, 뛰기 3.2 m/s보다 느리면 리드줄 길이 내에서 따라옴.",
+    "needs_and_stats.metabolism": "포만감 감소 배수. 1.00 = 기준 견종.",
+    "weather_sensitivity.comfort_temp_c": "쾌적 기온 범위(°C). 벗어나면 기분·체온 페널티.",
+    "weather_sensitivity.cold_sensitivity": "0~1. 높을수록 추위에 약함(체온 하강 가속).",
+    "weather_sensitivity.heat_sensitivity": "0~1. 높을수록 더위에 약함(과열 누적 가속).",
+    "weather_sensitivity.rain_sensitivity": "0~1. 비·눈 젖음 시 스트레스 증가.",
+    "weather_sensitivity.humidity_sensitivity": "0~1. 습도·장마철 기분 저하.",
+    "weather_sensitivity.coat_insulation": "0~1. 보온력(겉옷 없을 때 체온 유지).",
+    "weather_sensitivity.coat_wetness_rate": "젖음 누적 배수(0.35~0.95). 높을수록 잘 젖음.",
+    "recommended_items": "v6 카탈로그 ID + v7 신규 장비 ID(gear_*). 장비 슬롯 정의는 v7_care_and_ad_slots.json.equipment_slots와 일치.",
+    "ad_brand_fit_categories": "선택적 스폰서 매칭 태그. 광고 노출 로직과 무관하게 게임 코드에서 참고용으로만 사용."
+  },
+  "legacy_v6_mapping": {
+    "kept_same_id": [
+      "maltese",
+      "poodle",
+      "pomeranian",
+      "bichon",
+      "welsh_corgi",
+      "jindo",
+      "golden_retriever",
+      "shiba",
+      "dachshund"
+    ],
+    "renamed_display_only": {
+      "poodle": "푸들(토이·미니어처)"
+    },
+    "new_in_v7": [
+      "shih_tzu",
+      "french_bulldog",
+      "yorkshire_terrier",
+      "chihuahua",
+      "miniature_schnauzer",
+      "border_collie",
+      "samoyed",
+      "standard_poodle",
+      "beagle",
+      "jack_russell_terrier",
+      "maltipoo"
+    ],
+    "archived_from_v6": {
+      "labrador_retriever": "v7 20종 마스터에서 제외. 기존 저장 데이터는 golden_retriever로 매핑하고 이름은 보존."
+    }
+  },
+  "breed_count": 20,
+  "breeds": [
+    {
+      "rank": 1,
+      "id": "maltese",
+      "name_ko": "말티즈",
+      "name_en": "Maltese",
+      "summary": "하얀 실크 같은 직모와 작은 체구. 사람을 잘 따르고 실내 적응이 빨라 국내에서 가장 흔히 만나는 반려견.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        2.0,
+        4.0
+      ],
+      "height_cm_range": [
+        20,
+        25
+      ],
+      "lifespan_years": [
+        12,
+        16
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#F6F2E8",
+          "secondary": "#E8E0CC",
+          "accent": "#FFFFFF",
+          "belly": "#FFFFFF",
+          "nose": "#262626",
+          "eye": "#1B1B1B",
+          "paw": "#EDE6D6"
+        },
+        "coat_pattern": "solid_cream",
+        "ear_type": "drop",
+        "tail_type": "plume",
+        "muzzle_length": 0.22,
+        "leg_ratio": 0.46,
+        "body_scale": 0.42,
+        "fluffiness": 0.85
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          40,
+          60
+        ],
+        "walk_need_level": 3,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 3,
+        "energy_level": 3,
+        "grooming_need": "high",
+        "grooming_sessions_per_week": 4,
+        "sociability": 92,
+        "training_ease": 50,
+        "bark_tendency": 3,
+        "stamina": 55,
+        "speed_mps": 1.55,
+        "metabolism": 0.92
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          10,
+          24
+        ],
+        "cold_sensitivity": 0.78,
+        "heat_sensitivity": 0.45,
+        "rain_sensitivity": 0.6,
+        "humidity_sensitivity": 0.55,
+        "coat_insulation": 0.25,
+        "coat_wetness_rate": 0.95,
+        "note": "영하권 한파와 장시간 비 노출에 주의. 겨울에는 실내 보온과 외출 시 스웨터를 권장."
+      },
+      "temperament_tags": [
+        "온순",
+        "애교",
+        "실내견",
+        "사람친화",
+        "보호자 의존"
+      ],
+      "recommended_items": [
+        "outfit_sweater",
+        "raincoat_basic",
+        "gear_harness_soft",
+        "gear_leash_light",
+        "snack_dental_stick",
+        "med_oral_gel",
+        "outfit_shoes"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "의류·비옷",
+        "영양제",
+        "미용용품",
+        "동물병원",
+        "펫보험"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "poodle",
+      "name_ko": "푸들(토이·미니어처)",
+      "name_en": "Poodle (Toy & Miniature)",
+      "summary": "곱슬 털과 또렷한 눈망울, 매우 높은 학습 능력. 토이(2~3kg)와 미니어처(4.5~7.5kg)를 한 계열로 묶은 국민 견종.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        2.0,
+        7.5
+      ],
+      "height_cm_range": [
+        24,
+        38
+      ],
+      "lifespan_years": [
+        12,
+        16
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#F2D7B6",
+          "secondary": "#E8C39A",
+          "accent": "#FFF3E2",
+          "belly": "#FBEAD6",
+          "nose": "#3A2E28",
+          "eye": "#1F1A17",
+          "paw": "#E7C6A2"
+        },
+        "coat_pattern": "solid_apricot",
+        "ear_type": "drop",
+        "tail_type": "plume",
+        "muzzle_length": 0.38,
+        "leg_ratio": 0.55,
+        "body_scale": 0.5,
+        "fluffiness": 0.8
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          45,
+          70
+        ],
+        "walk_need_level": 3,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 3,
+        "energy_level": 4,
+        "grooming_need": "very_high",
+        "grooming_sessions_per_week": 5,
+        "sociability": 95,
+        "training_ease": 95,
+        "bark_tendency": 2,
+        "stamina": 65,
+        "speed_mps": 1.7,
+        "metabolism": 0.95
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          10,
+          26
+        ],
+        "cold_sensitivity": 0.45,
+        "heat_sensitivity": 0.35,
+        "rain_sensitivity": 0.4,
+        "humidity_sensitivity": 0.35,
+        "coat_insulation": 0.35,
+        "coat_wetness_rate": 0.55,
+        "note": "털이 곱슬이라 비·습기에 젖으면 잘 마르지 않음. 목욕 후 완전 건조 필수."
+      },
+      "temperament_tags": [
+        "똑똑함",
+        "훈련 용이",
+        "친화력",
+        "미용 필수",
+        "비짖음"
+      ],
+      "recommended_items": [
+        "snack_dental_stick",
+        "outfit_sweater",
+        "raincoat_premium",
+        "gear_harness_soft",
+        "toy_rope",
+        "med_vitamin"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "미용용품",
+        "영양제",
+        "스마트목걸이",
+        "펫보험"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "pomeranian",
+      "name_ko": "포메라니안",
+      "name_en": "Pomeranian",
+      "summary": "풍성한 이중모와 여우 같은 얼굴. 작은 몸에 활기가 넘치고 애교가 많지만 짖음과 털 빠짐이 많은 편.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        1.5,
+        3.5
+      ],
+      "height_cm_range": [
+        18,
+        24
+      ],
+      "lifespan_years": [
+        12,
+        16
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#E8A04C",
+          "secondary": "#C97D2E",
+          "accent": "#FFF1DC",
+          "belly": "#F7E3C4",
+          "nose": "#2B2622",
+          "eye": "#1D1915",
+          "paw": "#D8A263"
+        },
+        "coat_pattern": "sable_orange",
+        "ear_type": "prick",
+        "tail_type": "plume",
+        "muzzle_length": 0.18,
+        "leg_ratio": 0.42,
+        "body_scale": 0.38,
+        "fluffiness": 0.95
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          35,
+          55
+        ],
+        "walk_need_level": 3,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 3,
+        "energy_level": 4,
+        "grooming_need": "high",
+        "grooming_sessions_per_week": 4,
+        "sociability": 88,
+        "training_ease": 55,
+        "bark_tendency": 5,
+        "stamina": 50,
+        "speed_mps": 1.6,
+        "metabolism": 1.0
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          8,
+          24
+        ],
+        "cold_sensitivity": 0.55,
+        "heat_sensitivity": 0.65,
+        "rain_sensitivity": 0.5,
+        "humidity_sensitivity": 0.6,
+        "coat_insulation": 0.45,
+        "coat_wetness_rate": 0.8,
+        "note": "추위와 더위 모두 민감. 한여름 한낮 산책 금지, 겨울엔 니트·모자 활용."
+      },
+      "temperament_tags": [
+        "활발",
+        "애교",
+        "경계심",
+        "짖음 많음",
+        "털빠짐 많음"
+      ],
+      "recommended_items": [
+        "outfit_knit_hat",
+        "outfit_sweater",
+        "toy_ball",
+        "snack_sweet_potato",
+        "gear_harness_stepin",
+        "absorb_towel"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "미용용품",
+        "의류·비옷",
+        "영양제",
+        "펫보험"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "bichon",
+      "name_ko": "비숑 프리제",
+      "name_en": "Bichon Frise",
+      "summary": "구름처럼 동그란 흰 털과 밝은 성격. 사람을 좋아하고 초보 보호자도 키우기 쉬운 편이나 미용 관리가 필수.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        3.0,
+        6.0
+      ],
+      "height_cm_range": [
+        23,
+        30
+      ],
+      "lifespan_years": [
+        12,
+        15
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#FAFAF7",
+          "secondary": "#ECEAE1",
+          "accent": "#FFFFFF",
+          "belly": "#FFFFFF",
+          "nose": "#222222",
+          "eye": "#161616",
+          "paw": "#F0EDE3"
+        },
+        "coat_pattern": "solid_white",
+        "ear_type": "drop",
+        "tail_type": "plume",
+        "muzzle_length": 0.22,
+        "leg_ratio": 0.5,
+        "body_scale": 0.46,
+        "fluffiness": 1.0
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          40,
+          60
+        ],
+        "walk_need_level": 3,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 4,
+        "energy_level": 4,
+        "grooming_need": "very_high",
+        "grooming_sessions_per_week": 5,
+        "sociability": 94,
+        "training_ease": 80,
+        "bark_tendency": 3,
+        "stamina": 60,
+        "speed_mps": 1.6,
+        "metabolism": 1.02
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          10,
+          24
+        ],
+        "cold_sensitivity": 0.55,
+        "heat_sensitivity": 0.55,
+        "rain_sensitivity": 0.45,
+        "humidity_sensitivity": 0.55,
+        "coat_insulation": 0.35,
+        "coat_wetness_rate": 0.85,
+        "note": "곱슬 이중모는 습기에 약해 목욕 후 드라이가 중요. 더위엔 쿨링 밴다나를 권장."
+      },
+      "temperament_tags": [
+        "명랑",
+        "사람친화",
+        "곱슬 털",
+        "미용 필수",
+        "초보 추천"
+      ],
+      "recommended_items": [
+        "snack_chicken_jerky",
+        "outfit_sweater",
+        "raincoat_basic",
+        "toy_rope",
+        "med_skin",
+        "gear_harness_soft"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "미용용품",
+        "동물병원",
+        "영양제",
+        "펫보험"
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "shih_tzu",
+      "name_ko": "시츄",
+      "name_en": "Shih Tzu",
+      "summary": "긴 털과 납작한 얼굴의 고대 중국 견종. 느긋하고 애교가 많아 실내 생활에 잘 맞지만 더위에 매우 취약.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        4.0,
+        7.5
+      ],
+      "height_cm_range": [
+        23,
+        28
+      ],
+      "lifespan_years": [
+        10,
+        16
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#C99A62",
+          "secondary": "#F4E9D8",
+          "accent": "#8C5A2E",
+          "belly": "#F7EFE4",
+          "nose": "#2B2420",
+          "eye": "#1B1714",
+          "paw": "#E2C7A2"
+        },
+        "coat_pattern": "gold_white",
+        "ear_type": "drop",
+        "tail_type": "plume",
+        "muzzle_length": 0.2,
+        "leg_ratio": 0.42,
+        "body_scale": 0.44,
+        "fluffiness": 0.9
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          35,
+          55
+        ],
+        "walk_need_level": 2,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 4,
+        "energy_level": 2,
+        "grooming_need": "very_high",
+        "grooming_sessions_per_week": 5,
+        "sociability": 88,
+        "training_ease": 40,
+        "bark_tendency": 2,
+        "stamina": 45,
+        "speed_mps": 1.45,
+        "metabolism": 0.95
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          10,
+          24
+        ],
+        "cold_sensitivity": 0.5,
+        "heat_sensitivity": 0.7,
+        "rain_sensitivity": 0.45,
+        "humidity_sensitivity": 0.6,
+        "coat_insulation": 0.4,
+        "coat_wetness_rate": 0.85,
+        "note": "단두종으로 더위·습도에 약함. 기온 26°C 이상 장시간 산책 금지, 물을 자주 제공."
+      },
+      "temperament_tags": [
+        "느긋함",
+        "실내견",
+        "애교",
+        "단두종",
+        "더위 주의"
+      ],
+      "recommended_items": [
+        "outfit_cooling_bandana",
+        "cooling_mat",
+        "snack_sweet_potato",
+        "outfit_sweater",
+        "med_skin",
+        "gear_harness_soft"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "의류·비옷",
+        "영양제",
+        "동물병원",
+        "펫보험"
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "welsh_corgi",
+      "name_ko": "웰시 코기",
+      "name_en": "Welsh Corgi (Pembroke)",
+      "summary": "짧은 다리와 여우 같은 얼굴, 커다란 귀. 활동량과 식탐이 많고 사회성이 좋아 산책 친구 만들기에 최적.",
+      "size_tier": "medium",
+      "weight_kg_range": [
+        9.0,
+        14.0
+      ],
+      "height_cm_range": [
+        25,
+        30
+      ],
+      "lifespan_years": [
+        12,
+        15
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#C98A4E",
+          "secondary": "#FFF3E0",
+          "accent": "#8A5A2D",
+          "belly": "#FFF7EC",
+          "nose": "#2B2622",
+          "eye": "#1B1714",
+          "paw": "#F5E8D6"
+        },
+        "coat_pattern": "fawn_white_bib",
+        "ear_type": "prick",
+        "tail_type": "stub",
+        "muzzle_length": 0.4,
+        "leg_ratio": 0.28,
+        "body_scale": 0.5,
+        "fluffiness": 0.65
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          50,
+          80
+        ],
+        "walk_need_level": 4,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 5,
+        "energy_level": 4,
+        "grooming_need": "medium",
+        "grooming_sessions_per_week": 2,
+        "sociability": 95,
+        "training_ease": 85,
+        "bark_tendency": 4,
+        "stamina": 75,
+        "speed_mps": 1.65,
+        "metabolism": 1.1
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          5,
+          24
+        ],
+        "cold_sensitivity": 0.45,
+        "heat_sensitivity": 0.55,
+        "rain_sensitivity": 0.45,
+        "humidity_sensitivity": 0.45,
+        "coat_insulation": 0.5,
+        "coat_wetness_rate": 0.6,
+        "note": "추위엔 강하지만 더위와 고온 포장도로에 주의. 긴 허리 때문에 점프·계단 자제."
+      },
+      "temperament_tags": [
+        "활발",
+        "영리함",
+        "식탐",
+        "허리 주의",
+        "사회성 좋음"
+      ],
+      "recommended_items": [
+        "snack_chicken_jerky",
+        "gear_harness_stepin",
+        "gear_leash_standard",
+        "outfit_sweater",
+        "toy_snuffle_mat",
+        "med_digestive"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "영양제",
+        "펫보험",
+        "동물병원",
+        "스마트목걸이"
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "jindo",
+      "name_ko": "진돗개",
+      "name_en": "Jindo Dog",
+      "summary": "한국 토종 대표 견종. 충직하고 독립적이며 체력이 뛰어나 장거리 산책에 강하지만 경계심이 있다.",
+      "size_tier": "medium",
+      "weight_kg_range": [
+        13.0,
+        23.0
+      ],
+      "height_cm_range": [
+        45,
+        55
+      ],
+      "lifespan_years": [
+        12,
+        16
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#E9C27A",
+          "secondary": "#F6E4BF",
+          "accent": "#C99A4E",
+          "belly": "#FFF5E2",
+          "nose": "#2A2521",
+          "eye": "#1A1612",
+          "paw": "#D9B47A"
+        },
+        "coat_pattern": "solid_yellow",
+        "ear_type": "semi_pricked",
+        "tail_type": "curl",
+        "muzzle_length": 0.48,
+        "leg_ratio": 0.55,
+        "body_scale": 0.88,
+        "fluffiness": 0.55
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          60,
+          100
+        ],
+        "walk_need_level": 5,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 4,
+        "energy_level": 5,
+        "grooming_need": "medium",
+        "grooming_sessions_per_week": 2,
+        "sociability": 70,
+        "training_ease": 70,
+        "bark_tendency": 2,
+        "stamina": 92,
+        "speed_mps": 2.0,
+        "metabolism": 1.05
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          0,
+          26
+        ],
+        "cold_sensitivity": 0.25,
+        "heat_sensitivity": 0.4,
+        "rain_sensitivity": 0.35,
+        "humidity_sensitivity": 0.35,
+        "coat_insulation": 0.7,
+        "coat_wetness_rate": 0.45,
+        "note": "한파에도 강한 편이나 한여름 한낮 장시간 산책은 주의. 탈출 방지 하네스를 권장."
+      },
+      "temperament_tags": [
+        "충직",
+        "독립적",
+        "경계심",
+        "체력 좋음",
+        "한국 토종"
+      ],
+      "recommended_items": [
+        "gear_harness_escapeproof",
+        "gear_leash_standard",
+        "toy_rope",
+        "meal_premium_chicken",
+        "med_vitamin",
+        "acc_bandana_basic"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "스마트목걸이",
+        "영양제",
+        "펫보험",
+        "동물병원"
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "golden_retriever",
+      "name_ko": "골든 리트리버",
+      "name_en": "Golden Retriever",
+      "summary": "황금빛 긴 털과 온화한 미소. 가족견의 대명사로 훈련이 쉽고 물놀이를 좋아하며 운동량 요구가 높다.",
+      "size_tier": "large",
+      "weight_kg_range": [
+        25.0,
+        36.0
+      ],
+      "height_cm_range": [
+        51,
+        61
+      ],
+      "lifespan_years": [
+        10,
+        13
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#D9A85E",
+          "secondary": "#F1D7A8",
+          "accent": "#B58441",
+          "belly": "#F6E7CC",
+          "nose": "#2A2320",
+          "eye": "#1C1713",
+          "paw": "#E3C08C"
+        },
+        "coat_pattern": "solid_golden",
+        "ear_type": "drop",
+        "tail_type": "plume",
+        "muzzle_length": 0.55,
+        "leg_ratio": 0.55,
+        "body_scale": 1.0,
+        "fluffiness": 0.7
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          80,
+          120
+        ],
+        "walk_need_level": 5,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 5,
+        "energy_level": 4,
+        "grooming_need": "high",
+        "grooming_sessions_per_week": 3,
+        "sociability": 98,
+        "training_ease": 95,
+        "bark_tendency": 2,
+        "stamina": 95,
+        "speed_mps": 1.75,
+        "metabolism": 1.08
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          0,
+          24
+        ],
+        "cold_sensitivity": 0.3,
+        "heat_sensitivity": 0.55,
+        "rain_sensitivity": 0.35,
+        "humidity_sensitivity": 0.4,
+        "coat_insulation": 0.6,
+        "coat_wetness_rate": 0.5,
+        "note": "추위에 강하나 더위엔 주의. 털이 젖으면 무거워지고 잘 마르지 않아 산책 후 타월·드라이 필요."
+      },
+      "temperament_tags": [
+        "온순함",
+        "가족견",
+        "훈련 용이",
+        "수영 좋아함",
+        "대형견"
+      ],
+      "recommended_items": [
+        "gear_harness_soft",
+        "gear_leash_standard",
+        "toy_ball",
+        "meal_daily_kibble",
+        "raincoat_premium",
+        "absorb_towel"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "영양제",
+        "펫보험",
+        "동물병원",
+        "유모차",
+        "스마트목걸이"
+      ]
+    },
+    {
+      "rank": 9,
+      "id": "shiba",
+      "name_ko": "시바 이누",
+      "name_en": "Shiba Inu",
+      "summary": "여우를 닮은 쐐기형 얼굴과 붉은 털. 깔끔하고 독립적이며 고집이 있어 훈련 난도가 있는 편.",
+      "size_tier": "medium",
+      "weight_kg_range": [
+        7.5,
+        11.5
+      ],
+      "height_cm_range": [
+        34,
+        42
+      ],
+      "lifespan_years": [
+        12,
+        15
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#C9773E",
+          "secondary": "#F6EEE2",
+          "accent": "#7E4A24",
+          "belly": "#FAF3E8",
+          "nose": "#221E1B",
+          "eye": "#151210",
+          "paw": "#E9D9C4"
+        },
+        "coat_pattern": "red_urajiro",
+        "ear_type": "prick",
+        "tail_type": "curl",
+        "muzzle_length": 0.42,
+        "leg_ratio": 0.52,
+        "body_scale": 0.68,
+        "fluffiness": 0.6
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          50,
+          80
+        ],
+        "walk_need_level": 4,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 3,
+        "energy_level": 4,
+        "grooming_need": "medium",
+        "grooming_sessions_per_week": 3,
+        "sociability": 72,
+        "training_ease": 60,
+        "bark_tendency": 2,
+        "stamina": 80,
+        "speed_mps": 1.85,
+        "metabolism": 0.98
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          2,
+          26
+        ],
+        "cold_sensitivity": 0.35,
+        "heat_sensitivity": 0.4,
+        "rain_sensitivity": 0.4,
+        "humidity_sensitivity": 0.45,
+        "coat_insulation": 0.6,
+        "coat_wetness_rate": 0.55,
+        "note": "추위·더위 모두 보통 이상 견딤. 털갈이 시즌 빗질을 자주 해야 함."
+      },
+      "temperament_tags": [
+        "독립적",
+        "깔끔함",
+        "경계심",
+        "고집",
+        "일본 토종"
+      ],
+      "recommended_items": [
+        "gear_harness_escapeproof",
+        "gear_leash_standard",
+        "snack_salmon_bite",
+        "med_vitamin",
+        "outfit_sweater",
+        "toy_snuffle_mat"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "스마트목걸이",
+        "영양제",
+        "펫보험",
+        "미용용품"
+      ]
+    },
+    {
+      "rank": 10,
+      "id": "french_bulldog",
+      "name_ko": "프렌치 불독",
+      "name_en": "French Bulldog",
+      "summary": "박쥐 귀와 납작한 얼굴, 근육질의 작은 몸. 애교가 많고 조용하지만 단두종이라 더위와 습도에 매우 취약.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        8.0,
+        13.0
+      ],
+      "height_cm_range": [
+        28,
+        32
+      ],
+      "lifespan_years": [
+        10,
+        12
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#D8B48C",
+          "secondary": "#F5EADB",
+          "accent": "#2C2420",
+          "belly": "#F7EFE4",
+          "nose": "#1E1A18",
+          "eye": "#161310",
+          "paw": "#E6D2B8"
+        },
+        "coat_pattern": "fawn_brindle_mask",
+        "ear_type": "bat",
+        "tail_type": "stub",
+        "muzzle_length": 0.14,
+        "leg_ratio": 0.38,
+        "body_scale": 0.55,
+        "fluffiness": 0.25
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          30,
+          45
+        ],
+        "walk_need_level": 2,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 3,
+        "energy_level": 2,
+        "grooming_need": "low",
+        "grooming_sessions_per_week": 1,
+        "sociability": 92,
+        "training_ease": 65,
+        "bark_tendency": 1,
+        "stamina": 40,
+        "speed_mps": 1.4,
+        "metabolism": 0.95
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          10,
+          24
+        ],
+        "cold_sensitivity": 0.55,
+        "heat_sensitivity": 0.95,
+        "rain_sensitivity": 0.5,
+        "humidity_sensitivity": 0.85,
+        "coat_insulation": 0.3,
+        "coat_wetness_rate": 0.5,
+        "note": "기온 24°C 이상·습도 70% 이상에서 산책 시간을 15분 이내로 줄이고 그늘·물을 필수 제공."
+      },
+      "temperament_tags": [
+        "애교",
+        "느긋함",
+        "단두종",
+        "더위 매우 주의",
+        "코골이"
+      ],
+      "recommended_items": [
+        "outfit_cooling_bandana",
+        "cooling_mat",
+        "gear_harness_stepin",
+        "snack_sweet_potato",
+        "water_electrolyte",
+        "med_skin"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "영양제",
+        "동물병원",
+        "펫보험",
+        "미용용품"
+      ]
+    },
+    {
+      "rank": 11,
+      "id": "yorkshire_terrier",
+      "name_ko": "요크셔테리어",
+      "name_en": "Yorkshire Terrier",
+      "summary": "강철빛 등과 황금빛 얼굴의 실크 털. 몸집은 작지만 용감하고 호기심이 많으며 털 관리가 매우 중요.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        1.5,
+        3.5
+      ],
+      "height_cm_range": [
+        18,
+        23
+      ],
+      "lifespan_years": [
+        11,
+        15
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#6E7B8B",
+          "secondary": "#C9A36A",
+          "accent": "#4F5A66",
+          "belly": "#D9B883",
+          "nose": "#1F1B18",
+          "eye": "#15120F",
+          "paw": "#C9A36A"
+        },
+        "coat_pattern": "blue_tan",
+        "ear_type": "semi_pricked",
+        "tail_type": "plume",
+        "muzzle_length": 0.24,
+        "leg_ratio": 0.45,
+        "body_scale": 0.36,
+        "fluffiness": 0.65
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          35,
+          55
+        ],
+        "walk_need_level": 3,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 2,
+        "energy_level": 4,
+        "grooming_need": "very_high",
+        "grooming_sessions_per_week": 5,
+        "sociability": 85,
+        "training_ease": 55,
+        "bark_tendency": 4,
+        "stamina": 50,
+        "speed_mps": 1.55,
+        "metabolism": 1.0
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          10,
+          24
+        ],
+        "cold_sensitivity": 0.6,
+        "heat_sensitivity": 0.45,
+        "rain_sensitivity": 0.55,
+        "humidity_sensitivity": 0.5,
+        "coat_insulation": 0.3,
+        "coat_wetness_rate": 0.75,
+        "note": "체온 유지가 어려워 한파·비 오는 날 주의. 목욕 후 저체온 방지를 위해 완전 건조."
+      },
+      "temperament_tags": [
+        "용감",
+        "호기심",
+        "애교",
+        "소형견",
+        "추위 주의"
+      ],
+      "recommended_items": [
+        "outfit_sweater",
+        "acc_winter_scarf",
+        "snack_dental_stick",
+        "gear_harness_soft",
+        "med_oral_gel",
+        "outfit_shoes"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "미용용품",
+        "의류·비옷",
+        "영양제",
+        "펫보험"
+      ]
+    },
+    {
+      "rank": 12,
+      "id": "chihuahua",
+      "name_ko": "치와와",
+      "name_en": "Chihuahua",
+      "summary": "세계 최소형 견종. 큰 귀와 사슴 같은 눈, 작은 몸집에 비해 용감하고 경계심이 강하다.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        1.5,
+        3.0
+      ],
+      "height_cm_range": [
+        15,
+        23
+      ],
+      "lifespan_years": [
+        14,
+        18
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#E9D6B8",
+          "secondary": "#C9A87E",
+          "accent": "#FFF6E8",
+          "belly": "#FFF9F0",
+          "nose": "#2A2220",
+          "eye": "#15110F",
+          "paw": "#E0C8A6"
+        },
+        "coat_pattern": "solid_cream",
+        "ear_type": "prick",
+        "tail_type": "sickle",
+        "muzzle_length": 0.26,
+        "leg_ratio": 0.44,
+        "body_scale": 0.32,
+        "fluffiness": 0.35
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          30,
+          45
+        ],
+        "walk_need_level": 2,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 2,
+        "energy_level": 3,
+        "grooming_need": "low",
+        "grooming_sessions_per_week": 1,
+        "sociability": 78,
+        "training_ease": 45,
+        "bark_tendency": 5,
+        "stamina": 42,
+        "speed_mps": 1.5,
+        "metabolism": 1.05
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          12,
+          26
+        ],
+        "cold_sensitivity": 0.85,
+        "heat_sensitivity": 0.45,
+        "rain_sensitivity": 0.6,
+        "humidity_sensitivity": 0.5,
+        "coat_insulation": 0.2,
+        "coat_wetness_rate": 0.55,
+        "note": "추위에 매우 약해 12°C 이하 외출 시 패딩·온열 방석 권장. 낙상·한 손에 안기는 캐리어 주의."
+      },
+      "temperament_tags": [
+        "용감",
+        "경계심",
+        "소형견",
+        "추위 매우 주의",
+        "애교"
+      ],
+      "recommended_items": [
+        "outfit_sweater",
+        "outfit_padded_jacket",
+        "heating_mat",
+        "acc_winter_scarf",
+        "snack_salmon_bite",
+        "gear_harness_soft"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "의류·비옷",
+        "영양제",
+        "펫보험",
+        "미용용품"
+      ]
+    },
+    {
+      "rank": 13,
+      "id": "miniature_schnauzer",
+      "name_ko": "미니어처 슈나우저",
+      "name_en": "Miniature Schnauzer",
+      "summary": "짙은 눈썹과 수염이 트레이드마크. 영리하고 활발하며 경계심과 훈련 집중력이 좋다.",
+      "size_tier": "medium",
+      "weight_kg_range": [
+        5.0,
+        8.5
+      ],
+      "height_cm_range": [
+        30,
+        36
+      ],
+      "lifespan_years": [
+        12,
+        15
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#8C8C8C",
+          "secondary": "#D9D9D9",
+          "accent": "#4F4F4F",
+          "belly": "#E8E8E8",
+          "nose": "#1F1F1F",
+          "eye": "#151515",
+          "paw": "#BDBDBD"
+        },
+        "coat_pattern": "salt_pepper",
+        "ear_type": "drop",
+        "tail_type": "stub",
+        "muzzle_length": 0.4,
+        "leg_ratio": 0.52,
+        "body_scale": 0.55,
+        "fluffiness": 0.45
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          50,
+          75
+        ],
+        "walk_need_level": 4,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 4,
+        "energy_level": 4,
+        "grooming_need": "high",
+        "grooming_sessions_per_week": 3,
+        "sociability": 86,
+        "training_ease": 85,
+        "bark_tendency": 4,
+        "stamina": 70,
+        "speed_mps": 1.75,
+        "metabolism": 1.0
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          5,
+          25
+        ],
+        "cold_sensitivity": 0.45,
+        "heat_sensitivity": 0.45,
+        "rain_sensitivity": 0.4,
+        "humidity_sensitivity": 0.4,
+        "coat_insulation": 0.5,
+        "coat_wetness_rate": 0.4,
+        "note": "수염 관리와 귀 청소가 중요. 한겨울엔 짧은 산책·스웨터로 보온."
+      },
+      "temperament_tags": [
+        "영리함",
+        "활발",
+        "수염",
+        "경계심",
+        "훈련 용이"
+      ],
+      "recommended_items": [
+        "toy_snuffle_mat",
+        "snack_dental_stick",
+        "gear_harness_soft",
+        "med_skin",
+        "med_oral_gel",
+        "outfit_sweater"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "미용용품",
+        "동물병원",
+        "영양제",
+        "펫보험"
+      ]
+    },
+    {
+      "rank": 14,
+      "id": "dachshund",
+      "name_ko": "닥스훈트",
+      "name_en": "Dachshund",
+      "summary": "긴 몸과 짧은 다리, 사냥개 출신의 호기심. 애교가 많지만 허리 질환 예방을 위해 점프와 계단을 피해야 한다.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        3.5,
+        9.0
+      ],
+      "height_cm_range": [
+        13,
+        27
+      ],
+      "lifespan_years": [
+        12,
+        16
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#8E4F2A",
+          "secondary": "#C98A5A",
+          "accent": "#4E2A17",
+          "belly": "#D9A77A",
+          "nose": "#1F1A17",
+          "eye": "#161210",
+          "paw": "#B9835A"
+        },
+        "coat_pattern": "solid_red",
+        "ear_type": "drop",
+        "tail_type": "straight",
+        "muzzle_length": 0.46,
+        "leg_ratio": 0.22,
+        "body_scale": 0.4,
+        "fluffiness": 0.3
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          35,
+          60
+        ],
+        "walk_need_level": 3,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 4,
+        "energy_level": 3,
+        "grooming_need": "low",
+        "grooming_sessions_per_week": 1,
+        "sociability": 85,
+        "training_ease": 50,
+        "bark_tendency": 3,
+        "stamina": 60,
+        "speed_mps": 1.45,
+        "metabolism": 1.05
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          8,
+          24
+        ],
+        "cold_sensitivity": 0.6,
+        "heat_sensitivity": 0.5,
+        "rain_sensitivity": 0.5,
+        "humidity_sensitivity": 0.45,
+        "coat_insulation": 0.4,
+        "coat_wetness_rate": 0.4,
+        "note": "추위·더위 모두 보통 민감. 긴 허리 보호를 위해 하네스(가슴형)·유모차 활용 권장."
+      },
+      "temperament_tags": [
+        "호기심",
+        "고집",
+        "허리 주의",
+        "실내견",
+        "애교"
+      ],
+      "recommended_items": [
+        "gear_harness_stepin",
+        "outfit_sweater",
+        "snack_chicken_jerky",
+        "toy_snuffle_mat",
+        "med_digestive",
+        "stroller_basic"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "의류·비옷",
+        "영양제",
+        "동물병원",
+        "펫보험",
+        "유모차"
+      ]
+    },
+    {
+      "rank": 15,
+      "id": "border_collie",
+      "name_ko": "보더 콜리",
+      "name_en": "Border Collie",
+      "summary": "지능과 활동량이 최상위권인 목양견. 놀이와 훈련을 즐기지만 운동량이 부족하면 스트레스가 급증한다.",
+      "size_tier": "large",
+      "weight_kg_range": [
+        14.0,
+        23.0
+      ],
+      "height_cm_range": [
+        46,
+        56
+      ],
+      "lifespan_years": [
+        12,
+        15
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#1E1E1E",
+          "secondary": "#FFFFFF",
+          "accent": "#6B6B6B",
+          "belly": "#FFFFFF",
+          "nose": "#111111",
+          "eye": "#1A1208",
+          "paw": "#FFFFFF"
+        },
+        "coat_pattern": "black_white_blaze",
+        "ear_type": "semi_pricked",
+        "tail_type": "plume",
+        "muzzle_length": 0.48,
+        "leg_ratio": 0.58,
+        "body_scale": 0.9,
+        "fluffiness": 0.7
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          90,
+          140
+        ],
+        "walk_need_level": 5,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 4,
+        "energy_level": 5,
+        "grooming_need": "high",
+        "grooming_sessions_per_week": 3,
+        "sociability": 88,
+        "training_ease": 98,
+        "bark_tendency": 3,
+        "stamina": 100,
+        "speed_mps": 2.2,
+        "metabolism": 1.1
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          2,
+          24
+        ],
+        "cold_sensitivity": 0.4,
+        "heat_sensitivity": 0.55,
+        "rain_sensitivity": 0.4,
+        "humidity_sensitivity": 0.45,
+        "coat_insulation": 0.55,
+        "coat_wetness_rate": 0.55,
+        "note": "운동량이 매우 많아 더운 날은 이른 아침·저녁으로 나눠 산책. 뛰기 모드와 노즈워크 조합 권장."
+      },
+      "temperament_tags": [
+        "매우 활동적",
+        "초지능",
+        "놀이 본능",
+        "훈련 천재",
+        "운동량 최상"
+      ],
+      "recommended_items": [
+        "toy_ball",
+        "toy_rope",
+        "toy_snuffle_mat",
+        "gear_leash_standard",
+        "gear_harness_soft",
+        "meal_premium_chicken"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "장난감",
+        "스마트목걸이",
+        "영양제",
+        "펫보험"
+      ]
+    },
+    {
+      "rank": 16,
+      "id": "samoyed",
+      "name_ko": "사모예드",
+      "name_en": "Samoyed",
+      "summary": "우아한 흰 이중모와 미소 짓는 얼굴. 추위에 매우 강하고 사회적이지만 더위와 털 빠짐 관리가 큰 부담.",
+      "size_tier": "large",
+      "weight_kg_range": [
+        17.0,
+        30.0
+      ],
+      "height_cm_range": [
+        48,
+        60
+      ],
+      "lifespan_years": [
+        12,
+        14
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#FBFBF8",
+          "secondary": "#EDE9DF",
+          "accent": "#D6D0C2",
+          "belly": "#FFFFFF",
+          "nose": "#222222",
+          "eye": "#1A1A1A",
+          "paw": "#F1EEE5"
+        },
+        "coat_pattern": "solid_white",
+        "ear_type": "prick",
+        "tail_type": "plume",
+        "muzzle_length": 0.46,
+        "leg_ratio": 0.55,
+        "body_scale": 0.95,
+        "fluffiness": 1.0
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          80,
+          120
+        ],
+        "walk_need_level": 5,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 5,
+        "energy_level": 5,
+        "grooming_need": "very_high",
+        "grooming_sessions_per_week": 4,
+        "sociability": 96,
+        "training_ease": 70,
+        "bark_tendency": 3,
+        "stamina": 95,
+        "speed_mps": 1.9,
+        "metabolism": 1.1
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          -8,
+          20
+        ],
+        "cold_sensitivity": 0.12,
+        "heat_sensitivity": 0.85,
+        "rain_sensitivity": 0.5,
+        "humidity_sensitivity": 0.6,
+        "coat_insulation": 0.95,
+        "coat_wetness_rate": 0.7,
+        "note": "영하권에도 강하지만 20°C 이상에서는 더위 위험. 한여름 산책은 새벽·야간으로 제한."
+      },
+      "temperament_tags": [
+        "미소천사",
+        "대형견",
+        "추위 강함",
+        "더위 약함",
+        "털 관리 필수"
+      ],
+      "recommended_items": [
+        "cooling_mat",
+        "outfit_cooling_bandana",
+        "raincoat_premium",
+        "gear_harness_soft",
+        "med_skin",
+        "absorb_towel"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "미용용품",
+        "영양제",
+        "유모차",
+        "펫보험",
+        "스마트목걸이"
+      ]
+    },
+    {
+      "rank": 17,
+      "id": "standard_poodle",
+      "name_ko": "스탠다드 푸들",
+      "name_en": "Standard Poodle",
+      "summary": "대형 푸들. 우아한 골격과 최고 수준의 학습 능력, 온화한 성격을 갖춘 대형 동반견.",
+      "size_tier": "large",
+      "weight_kg_range": [
+        20.0,
+        27.0
+      ],
+      "height_cm_range": [
+        50,
+        60
+      ],
+      "lifespan_years": [
+        12,
+        15
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#232323",
+          "secondary": "#4B4B4B",
+          "accent": "#D9D2C5",
+          "belly": "#3A3A3A",
+          "nose": "#0F0F0F",
+          "eye": "#14110D",
+          "paw": "#2E2E2E"
+        },
+        "coat_pattern": "solid_black",
+        "ear_type": "drop",
+        "tail_type": "plume",
+        "muzzle_length": 0.5,
+        "leg_ratio": 0.6,
+        "body_scale": 0.98,
+        "fluffiness": 0.75
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          80,
+          120
+        ],
+        "walk_need_level": 5,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 4,
+        "energy_level": 4,
+        "grooming_need": "very_high",
+        "grooming_sessions_per_week": 4,
+        "sociability": 95,
+        "training_ease": 98,
+        "bark_tendency": 2,
+        "stamina": 90,
+        "speed_mps": 1.9,
+        "metabolism": 1.05
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          5,
+          25
+        ],
+        "cold_sensitivity": 0.35,
+        "heat_sensitivity": 0.45,
+        "rain_sensitivity": 0.4,
+        "humidity_sensitivity": 0.4,
+        "coat_insulation": 0.45,
+        "coat_wetness_rate": 0.5,
+        "note": "곱슬 털이 젖으면 무겁고 잘 안 말라 비옷·타월 필수. 활발하므로 매일 2회 이상 산책."
+      },
+      "temperament_tags": [
+        "대형견",
+        "똑똑함",
+        "우아함",
+        "훈련 용이",
+        "미용 필수"
+      ],
+      "recommended_items": [
+        "gear_harness_soft",
+        "gear_leash_standard",
+        "toy_rope",
+        "raincoat_premium",
+        "snack_salmon_bite",
+        "med_vitamin"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "미용용품",
+        "유모차",
+        "펫보험",
+        "스마트목걸이"
+      ]
+    },
+    {
+      "rank": 18,
+      "id": "beagle",
+      "name_ko": "비글",
+      "name_en": "Beagle",
+      "summary": "삼색 털과 늘어진 귀, 뛰어난 후각. 식탐과 에너지가 매우 많고 짖음이 잦아 산책·훈련이 필수.",
+      "size_tier": "medium",
+      "weight_kg_range": [
+        9.0,
+        14.0
+      ],
+      "height_cm_range": [
+        33,
+        40
+      ],
+      "lifespan_years": [
+        12,
+        15
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#9A6A3E",
+          "secondary": "#F7F4EC",
+          "accent": "#2A221C",
+          "belly": "#FFFFFF",
+          "nose": "#1F1B18",
+          "eye": "#5A3B1E",
+          "paw": "#F7F4EC"
+        },
+        "coat_pattern": "tricolor_saddle",
+        "ear_type": "drop",
+        "tail_type": "straight",
+        "muzzle_length": 0.5,
+        "leg_ratio": 0.5,
+        "body_scale": 0.64,
+        "fluffiness": 0.25
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          70,
+          100
+        ],
+        "walk_need_level": 4,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 5,
+        "energy_level": 5,
+        "grooming_need": "medium",
+        "grooming_sessions_per_week": 2,
+        "sociability": 96,
+        "training_ease": 45,
+        "bark_tendency": 5,
+        "stamina": 85,
+        "speed_mps": 1.85,
+        "metabolism": 1.15
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          2,
+          24
+        ],
+        "cold_sensitivity": 0.4,
+        "heat_sensitivity": 0.5,
+        "rain_sensitivity": 0.45,
+        "humidity_sensitivity": 0.45,
+        "coat_insulation": 0.5,
+        "coat_wetness_rate": 0.4,
+        "note": "냄새 추적 본능이 강해 목줄을 놓치면 위험. 탈출 방지 하네스와 긴 산책으로 에너지 발산."
+      },
+      "temperament_tags": [
+        "식탐 최고",
+        "활발",
+        "후각 천재",
+        "짖음",
+        "마냥 신남"
+      ],
+      "recommended_items": [
+        "gear_harness_escapeproof",
+        "gear_leash_standard",
+        "toy_snuffle_mat",
+        "meal_daily_kibble",
+        "snack_sweet_potato",
+        "med_digestive"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "영양제",
+        "스마트목걸이",
+        "펫보험",
+        "장난감"
+      ]
+    },
+    {
+      "rank": 19,
+      "id": "jack_russell_terrier",
+      "name_ko": "잭 러셀 테리어",
+      "name_en": "Jack Russell Terrier",
+      "summary": "작지만 근육질인 사냥개. 에너지가 폭발적이고 점프력이 뛰어나 매일 강도 높은 놀이가 필요하다.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        5.5,
+        8.5
+      ],
+      "height_cm_range": [
+        25,
+        30
+      ],
+      "lifespan_years": [
+        13,
+        16
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#FCFCFA",
+          "secondary": "#B07A45",
+          "accent": "#3A2A1C",
+          "belly": "#FFFFFF",
+          "nose": "#1C1917",
+          "eye": "#17130F",
+          "paw": "#EFE9DD"
+        },
+        "coat_pattern": "white_tan_patch",
+        "ear_type": "semi_pricked",
+        "tail_type": "stub",
+        "muzzle_length": 0.42,
+        "leg_ratio": 0.52,
+        "body_scale": 0.5,
+        "fluffiness": 0.2
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          80,
+          120
+        ],
+        "walk_need_level": 5,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 3,
+        "energy_level": 5,
+        "grooming_need": "low",
+        "grooming_sessions_per_week": 1,
+        "sociability": 85,
+        "training_ease": 70,
+        "bark_tendency": 4,
+        "stamina": 95,
+        "speed_mps": 2.15,
+        "metabolism": 1.05
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          5,
+          25
+        ],
+        "cold_sensitivity": 0.4,
+        "heat_sensitivity": 0.45,
+        "rain_sensitivity": 0.4,
+        "humidity_sensitivity": 0.4,
+        "coat_insulation": 0.4,
+        "coat_wetness_rate": 0.35,
+        "note": "에너지가 매우 높아 뛰기·공놀이·노즈워크 필수. 추위엔 약해 겨울 소형견 스웨터 권장."
+      },
+      "temperament_tags": [
+        "에너지 폭발",
+        "사냥 본능",
+        "용감",
+        "점프 강함",
+        "운동 필수"
+      ],
+      "recommended_items": [
+        "toy_ball",
+        "toy_rope",
+        "gear_harness_soft",
+        "gear_leash_standard",
+        "snack_chicken_jerky",
+        "outfit_sweater"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "장난감",
+        "영양제",
+        "스마트목걸이",
+        "펫보험"
+      ]
+    },
+    {
+      "rank": 20,
+      "id": "maltipoo",
+      "name_ko": "말티푸",
+      "name_en": "Maltipoo",
+      "summary": "말티즈와 푸들의 교배종. 부드러운 곱슬·실크 털과 애교 많은 성격으로 초보 보호자에게 인기.",
+      "size_tier": "small",
+      "weight_kg_range": [
+        2.5,
+        9.0
+      ],
+      "height_cm_range": [
+        20,
+        38
+      ],
+      "lifespan_years": [
+        12,
+        15
+      ],
+      "model_3d_params": {
+        "coat_colors": {
+          "primary": "#F4E6CE",
+          "secondary": "#E6CFA9",
+          "accent": "#FFF6E6",
+          "belly": "#FFF9EE",
+          "nose": "#3A2E26",
+          "eye": "#1B1613",
+          "paw": "#EAD8BA"
+        },
+        "coat_pattern": "solid_cream_apricot",
+        "ear_type": "drop",
+        "tail_type": "plume",
+        "muzzle_length": 0.28,
+        "leg_ratio": 0.48,
+        "body_scale": 0.44,
+        "fluffiness": 0.9
+      },
+      "needs_and_stats": {
+        "walk_need_min_per_day": [
+          40,
+          65
+        ],
+        "walk_need_level": 3,
+        "walks_per_day_recommended": 2,
+        "appetite_level": 3,
+        "energy_level": 4,
+        "grooming_need": "very_high",
+        "grooming_sessions_per_week": 5,
+        "sociability": 95,
+        "training_ease": 80,
+        "bark_tendency": 3,
+        "stamina": 60,
+        "speed_mps": 1.6,
+        "metabolism": 0.98
+      },
+      "weather_sensitivity": {
+        "comfort_temp_c": [
+          10,
+          25
+        ],
+        "cold_sensitivity": 0.55,
+        "heat_sensitivity": 0.45,
+        "rain_sensitivity": 0.45,
+        "humidity_sensitivity": 0.5,
+        "coat_insulation": 0.35,
+        "coat_wetness_rate": 0.7,
+        "note": "털 엉킴과 눈물 자국 관리가 중요. 습기 찬 날 목욕 후 완전 건조 필수."
+      },
+      "temperament_tags": [
+        "애교",
+        "곱슬·실크 혼합",
+        "초보 추천",
+        "미용 필수",
+        "사람친화"
+      ],
+      "recommended_items": [
+        "snack_salmon_bite",
+        "outfit_sweater",
+        "raincoat_basic",
+        "toy_rope",
+        "med_skin",
+        "gear_harness_soft"
+      ],
+      "ad_brand_fit_categories": [
+        "사료",
+        "간식",
+        "미용용품",
+        "의류·비옷",
+        "영양제",
+        "펫보험",
+        "동물병원"
+      ]
+    }
+  ]
+}

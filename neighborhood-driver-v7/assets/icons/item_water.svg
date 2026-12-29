@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="강아지 물그릇">
+  <ellipse cx="128" cy="216" rx="78" ry="10" fill="#4B3A2F" opacity="0.10"/>
+  <path d="M182 20 C182 20 162 46 162 63 A20 20 0 0 0 202 63 C202 46 182 20 182 20 Z" fill="#A7D3E8" stroke="#4B3A2F" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M172 60 C172 54 176 48 179 43" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M48 122 C52 126 58 168 66 186 C71 197 80 202 92 202 H164 C176 202 185 197 190 186 C198 168 204 126 208 122 Z" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round"/>
+  <ellipse cx="128" cy="120" rx="84" ry="24" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16"/>
+  <path d="M62 134 C66 152 70 172 75 184 C78 192 84 194 92 194 H164 C172 194 178 192 181 184 C186 172 190 152 194 134 Z" fill="#F4E2C6"/>
+  <ellipse cx="128" cy="120" rx="84" ry="24" fill="#FFF3DC"/>
+  <ellipse cx="128" cy="121" rx="64" ry="15" fill="#A7D3E8"/>
+  <path d="M82 121 C96 113 112 129 128 121 C144 113 160 129 174 121" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="128" cy="120" rx="84" ry="24" fill="none" stroke="#4B3A2F" stroke-width="9"/>
+  <g fill="#E87A63">
+    <ellipse cx="128" cy="171" rx="14" ry="10"/>
+    <circle cx="110" cy="161" r="5.5"/>
+    <circle cx="121" cy="154" r="5.5"/>
+    <circle cx="135" cy="154" r="5.5"/>
+    <circle cx="146" cy="161" r="5.5"/>
+  </g>
+  <path d="M78 150 C80 160 83 170 87 178" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+</svg>

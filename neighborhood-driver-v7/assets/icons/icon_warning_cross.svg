@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="무단횡단 경고">
+  <ellipse cx="128" cy="230" rx="72" ry="8" fill="#4B3A2F" opacity="0.10"/>
+  <path d="M 128 30 C 139 30 148 36 154 49 L 226 178 C 238 198 225 220 200 220 H 56 C 31 220 18 198 30 178 L 102 49 C 108 36 117 30 128 30 Z" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M 128 30 C 139 30 148 36 154 49 L 226 178 C 238 198 225 220 200 220 H 56 C 31 220 18 198 30 178 L 102 49 C 108 36 117 30 128 30 Z" fill="#F7D57E"/>
+  <path d="M 128 60 L 204 192 C 206 196 203 200 198 200 H 58 C 53 200 50 196 52 192 Z" fill="none" stroke="#E6B95A" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="117" y="78" width="22" height="72" rx="11" fill="#4B3A2F"/>
+  <circle cx="128" cy="178" r="14" fill="#4B3A2F"/>
+</svg>

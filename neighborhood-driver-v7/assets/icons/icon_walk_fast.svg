@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="빠르게 걷기·뛰기">
+  <ellipse cx="148" cy="226" rx="64" ry="9" fill="#4B3A2F" opacity="0.10"/>
+  <path d="M 20 104 H 68 M 12 140 H 60 M 24 176 H 70" fill="none" stroke="#7FB7D6" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round">
+    <ellipse cx="104" cy="116" rx="17" ry="22" transform="rotate(-22 104 116)"/>
+    <ellipse cx="130" cy="90" rx="16" ry="22" transform="rotate(-8 130 90)"/>
+    <ellipse cx="162" cy="90" rx="16" ry="22" transform="rotate(8 162 90)"/>
+    <ellipse cx="186" cy="116" rx="17" ry="22" transform="rotate(22 186 116)"/>
+    <ellipse cx="146" cy="164" rx="40" ry="32"/>
+  </g>
+  <g fill="#E3AB6B">
+    <ellipse cx="104" cy="116" rx="17" ry="22" transform="rotate(-22 104 116)"/>
+    <ellipse cx="130" cy="90" rx="16" ry="22" transform="rotate(-8 130 90)"/>
+    <ellipse cx="162" cy="90" rx="16" ry="22" transform="rotate(8 162 90)"/>
+    <ellipse cx="186" cy="116" rx="17" ry="22" transform="rotate(22 186 116)"/>
+    <ellipse cx="146" cy="164" rx="40" ry="32"/>
+  </g>
+  <path d="M 126 150 C 136 142 154 142 164 150" fill="none" stroke="#F5D3A4" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+  <path d="M 116 104 C 118 100 121 98 124 97" fill="none" stroke="#F5D3A4" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+</svg>

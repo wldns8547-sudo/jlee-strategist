@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101623">
+<title>멍멍골목 v7 — 울산 북구 중산초등학교 3D 강아지 산책</title>
+<meta name="description" content="울산 북구 중산초등학교 3D 동네에서 주인과 강아지 20종이 함께 걷고 돌보는 3D 카툰 산책 웹게임 v7. OpenStreetMap 실제 도로·건물·실측 간판 데이터 기반.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="멍멍골목">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="멍멍골목 v7 — 울산 북구 중산초등학교 3D 강아지 산책">
+<meta property="og:description" content="3D 동네에서 주인과 강아지 20종이 함께 걷는 카툰 산책·원터치 돌봄·안전 산책 점수 웹게임 v7.">
+<meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver-v7/">
+<meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver-v7/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="멍멍골목 v7 — 울산 북구 중산초등학교 3D 동네 강아지 산책">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="멍멍골목 v7 — 울산 북구 중산초등학교 3D 강아지 산책">
+<meta name="twitter:description" content="3D 동네에서 주인과 강아지 20종이 함께 걷는 카툰 산책·원터치 돌봄·안전 산책 점수 웹게임 v7.">
+<meta name="twitter:image" content="https://wldns8547-sudo.github.io/jlee-strategist/neighborhood-driver-v7/og-image.png">
+<style>
+  @font-face { font-family: 'Pretendard'; src: url('vendor/fonts/Pretendard-Medium.otf') format('opentype'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Pretendard'; src: url('vendor/fonts/Pretendard-SemiBold.otf') format('opentype'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Pretendard'; src: url('vendor/fonts/Pretendard-Bold.otf') format('opentype'); font-weight: 700; font-display: swap; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; color: #f7f4ee;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif; user-select: none; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .hidden { display: none !important; }
+</style>
+<link rel="stylesheet" href="css/v7.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="brand" class="card">
+    <div class="brand-title">🐶 멍멍골목</div>
+    <div class="brand-sub">v7 · 울산 북구 중산초등학교 3D 산책</div>
+  </div>
+
+  <div id="v7Status" aria-label="산책 상태">
+    <span id="v7Coins">🪙 20</span>
+    <span id="v7Score">⭐ 0점</span>
+    <span id="v7Combo">🔥 콤보 0</span>
+    <span id="v7Weather">☀️ 맑음</span>
+    <span id="v7Time">🌤️ 낮</span>
+    <span id="v7Temp">20.5°C</span>
+    <span id="v7Spot">🐾 스팟 --</span>
+  </div>
+
+  <div id="v7Dock" aria-label="패널 열기">
+    <button type="button" data-panel="dogs" title="강아지·주인">🐕<span>강아지</span></button>
+    <button type="button" data-panel="shop" title="로컬 상점">🛒<span>상점</span></button>
+    <button type="button" data-panel="env" title="날씨·시간·기온">🌦<span>환경</span></button>
+    <button type="button" data-panel="chat" title="동네 채팅">💬<span>채팅</span><i id="v7ChatBadge" class="hidden">0</i></button>
+  </div>
+
+  <div id="v7Panel" class="hidden" role="dialog" aria-label="패널">
+    <div class="v7p-head"><b id="v7PanelTitle">강아지</b><button id="v7PanelClose" type="button" aria-label="닫기">✕</button></div>
+    <div id="v7PanelBody"></div>
+  </div>
+
+  <div id="toasts">
+    <div id="lmToast" class="toast lm"></div>
+    <div id="roadToast" class="toast road"></div>
+    <div id="sysToast" class="toast sys"></div>
+  </div>
+
+  <div id="v7CrosswalkBanner" class="hidden" role="alert" aria-live="assertive">
+    <div class="cw-ico"><img class="cw-svg" src="assets/icons/icon_warning_cross.svg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none">⚠️</span></div>
+    <div class="cw-txt">
+      <b>무단횡단! 횡단보도로 건너가세요</b>
+      <span id="v7CrosswalkSub">점수 −15 · 안전 산책 콤보 초기화</span>
+    </div>
+  </div>
+
+  <div id="v7CareBar" aria-label="원터치 돌봄">
+    <button type="button" class="v7care-btn" data-care="poop" data-icon-slot="poop" title="배변 치우기 (E)"><span class="v7care-ico" data-icon-slot="poop"></span><span class="v7care-txt">배변</span><i class="v7care-badge hidden" id="v7CareBadge-poop"></i></button>
+    <button type="button" class="v7care-btn" data-care="equip" data-icon-slot="equip" title="장착 패널"><span class="v7care-ico" data-icon-slot="equip"></span><span class="v7care-txt">장착</span></button>
+    <button type="button" class="v7care-btn" data-care="snack" data-icon-slot="snack" title="간식 주기"><span class="v7care-ico" data-icon-slot="snack"></span><span class="v7care-txt">간식</span><i class="v7care-badge" id="v7CareBadge-snack"></i></button>
+    <button type="button" class="v7care-btn" data-care="water" data-icon-slot="water" title="물 주기"><span class="v7care-ico" data-icon-slot="water"></span><span class="v7care-txt">물</span><i class="v7care-badge" id="v7CareBadge-water"></i></button>
+    <button type="button" class="v7care-btn" data-care="pet" data-icon-slot="pet" title="쓰다듬기 (F)"><span class="v7care-ico" data-icon-slot="pet"></span><span class="v7care-txt">쓰담</span></button>
+    <button type="button" class="v7care-btn" data-care="bath" data-icon-slot="bath" title="목욕"><span class="v7care-ico" data-icon-slot="bath"></span><span class="v7care-txt">목욕</span></button>
+    <button type="button" class="v7care-btn" data-care="health" data-icon-slot="health" title="건강검진 체크"><span class="v7care-ico" data-icon-slot="health"></span><span class="v7care-txt">검진</span><i class="v7care-badge ok hidden" id="v7CareBadge-health">✓</i></button>
+    <button type="button" class="v7care-btn" data-care="vaccine" data-icon-slot="vaccine" title="예방접종 체크"><span class="v7care-ico" data-icon-slot="vaccine"></span><span class="v7care-txt">접종</span><i class="v7care-badge ok hidden" id="v7CareBadge-vaccine">✓</i></button>
+  </div>
+
+  <div id="rightCol">
+    <div id="minimapCard" class="card">
+      <canvas id="minimap" width="360" height="360"></canvas>
+      <div id="v7SpotDist">--</div>
+    </div>
+    <div id="btns">
+      <button id="btnTheme" title="조명 전환 (T)">낮</button>
+      <button id="btnView" title="시점 전환 (V)">추적</button>
+      <button id="btnSound" title="소리 켜기/끄기 (M)">🔊</button>
+      <button id="btnRestart" title="정문으로 (Backspace)">↻</button>
+    </div>
+  </div>
+
+  <div id="attribution">© OpenStreetMap contributors · 벡터 도로·건물 · 실측 상호 데이터</div>
+
+  <div id="v7Touch" aria-label="모바일 이동 조작">
+    <div id="v7Stick" aria-label="이동 조이스틱"><div id="v7StickKnob"></div></div>
+    <button type="button" id="btnRun" aria-label="뛰기"><img class="run-ico" src="assets/icons/icon_walk_fast.svg" alt="" onerror="this.style.display='none'"><span>뛰기</span></button>
+  </div>
+</div>
+
+<div id="startOverlay" class="overlay">
+  <div class="panel">
+    <div class="kicker">멍멍골목 v7 × 타요풍 3D 카툰 산책 × OSM 실제 동네</div>
+    <h1>🐶 멍멍골목</h1>
+    <p class="lead">지도 그대로 만든 <b>울산 북구 중산초등학교</b> 3D 동네를<br>주인과 강아지 20종이 함께 걷고, 돌보고, 안전하게 산책해요!</p>
+    <div id="v7Setup" aria-label="주인·강아지 설정">
+      <div class="v7s-row">
+        <span class="v7s-label">주인</span>
+        <div class="v7seg" id="v7GenderSeg">
+          <button type="button" data-gender="male" class="on">👨 남</button>
+          <button type="button" data-gender="female">👩 여</button>
+        </div>
+      </div>
+      <div class="v7s-row">
+        <span class="v7s-label">이름</span>
+        <input id="v7DogName" type="text" maxlength="10" value="초코" placeholder="강아지 이름" aria-label="강아지 이름">
+      </div>
+      <div class="v7s-row">
+        <span class="v7s-label">견종</span>
+        <div id="v7BreedChips" aria-label="견종 20종 선택"></div>
+      </div>
+      <div class="v7s-row">
+        <span class="v7s-label">성별</span>
+        <div class="v7seg" id="v7SexSeg">
+          <button type="button" data-sex="male" class="on">♂ 수컷</button>
+          <button type="button" data-sex="female">♀ 암컷</button>
+        </div>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>20견종 3D</b><span>한국 인기 견종 프로시저럴 카툰 모델</span></div>
+      <div><b>원터치 돌봄 8종</b><span>배변·장착·간식·물·쓰담·목욕·검진·접종</span></div>
+      <div><b>안전 산책 점수</b><span>횡단보도 지키면 콤보·점수·코인</span></div>
+    </div>
+    <div class="cta">
+      <button id="btnStartWalk" class="primary">🐶 산책 시작</button>
+    </div>
+    <p class="hint">조작: <b>방향키/WASD</b> 이동 · <b>Shift</b> 뛰기 · <b>E</b> 배변 정리 · <b>F</b> 쓰다듬기 · <b>T</b> 조명 · <b>V</b> 시점 · <b>Backspace</b> 정문으로<br>모바일: 왼쪽 <b>가상 조이스틱</b> + <b>뛰기</b> 버튼, 화면 아래 <b>원터치 돌봄 버튼 8개</b>.</p>
+    <p class="later">중산초 정문 앞 보도에서 출발합니다. 횡단보도 밖으로 도로를 건너면 <b>무단횡단 경고</b>와 함께 점수가 깎이고 안전 산책 콤보가 초기화돼요.</p>
+    <p class="attr" id="startAttr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0 — 도로·건물·POI 데이터</p>
+  </div>
+</div>
+
+<div id="v7Toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="data/jungsan_osm.js"></script>
+<script src="data/jungsan_real_signs.js"></script>
+<script src="data/jungsan_real_signs_v7.js"></script>
+<script src="data/v6_catalog_data.js"></script>
+<script src="data/v7_korean_breeds_20.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/world.js"></script>
+<script src="js/v7_breeds_20.js"></script>
+<script src="js/v7_crosswalk.js"></script>
+<script src="js/v7_care.js"></script>
+<script src="js/v7_ads.js"></script>
+<script src="js/v6_state.js"></script>
+<script src="js/v6_env.js"></script>
+<script src="js/v6_shop.js"></script>
+<script src="js/v6_chat.js"></script>
+<script src="js/v6_characters.js"></script>
+<script src="js/v6_ui.js"></script>
+<script src="js/v7_integration.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

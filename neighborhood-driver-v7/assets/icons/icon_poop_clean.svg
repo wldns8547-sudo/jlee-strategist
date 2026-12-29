@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="배변 치우기">
+  <ellipse cx="128" cy="230" rx="72" ry="9" fill="#4B3A2F" opacity="0.10"/>
+  <path d="M 58 206 C 58 184 84 170 128 170 C 172 170 198 184 198 206 C 198 216 190 220 178 220 H 78 C 66 220 58 216 58 206 Z" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M 78 174 C 78 154 98 140 128 140 C 158 140 178 154 178 174 C 178 182 170 186 160 186 H 96 C 86 186 78 182 78 174 Z" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M 100 146 C 100 130 112 118 128 118 C 144 118 156 130 156 146 C 156 152 150 156 142 156 H 114 C 106 156 100 152 100 146 Z" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M 58 206 C 58 184 84 170 128 170 C 172 170 198 184 198 206 C 198 216 190 220 178 220 H 78 C 66 220 58 216 58 206 Z" fill="#8B6B55"/>
+  <path d="M 78 174 C 78 154 98 140 128 140 C 158 140 178 154 178 174 C 178 182 170 186 160 186 H 96 C 86 186 78 182 78 174 Z" fill="#A27C60"/>
+  <path d="M 100 146 C 100 130 112 118 128 118 C 144 118 156 130 156 146 C 156 152 150 156 142 156 H 114 C 106 156 100 152 100 146 Z" fill="#B4907A"/>
+  <path d="M 120 118 C 119 108 124 100 136 96 C 134 105 140 111 140 120 Z" fill="#B4907A" stroke="#4B3A2F" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M 82 196 C 94 186 110 184 124 186" fill="none" stroke="#B4907A" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <path d="M 104 164 C 110 158 120 156 130 158" fill="none" stroke="#C9A891" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="198" cy="70" r="32" fill="#9CC29A" stroke="#4B3A2F" stroke-width="10"/>
+  <path d="M 184 70 L 194 81 L 213 60" fill="none" stroke="#FFF3DC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 40 62 L 44 74 L 56 78 L 44 82 L 40 94 L 36 82 L 24 78 L 36 74 Z" fill="#F7D57E" stroke="#4B3A2F" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 76 40 L 78.5 47.5 L 86 50 L 78.5 52.5 L 76 60 L 73.5 52.5 L 66 50 L 73.5 47.5 Z" fill="#F7D57E" stroke="#4B3A2F" stroke-width="5" stroke-linejoin="round"/>
+</svg>

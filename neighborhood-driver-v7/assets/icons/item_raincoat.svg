@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="강아지 비옷">
+  <ellipse cx="128" cy="224" rx="78" ry="9" fill="#4B3A2F" opacity="0.10"/>
+  <path d="M36 36 C36 36 24 54 24 63 A12 12 0 0 0 48 63 C48 54 36 36 36 36 Z" fill="#A7D3E8" stroke="#4B3A2F" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M220 80 C220 80 210 95 210 103 A10 10 0 0 0 230 103 C230 95 220 80 220 80 Z" fill="#A7D3E8" stroke="#4B3A2F" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M80 100 C80 48 100 26 128 26 C156 26 176 48 176 100 Z" fill="#F2C566" stroke="#4B3A2F" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M90 86 C96 74 108 68 118 68 H138 C148 68 160 74 166 86 L190 188 C193 200 184 208 172 208 H84 C72 208 63 200 66 188 Z" fill="#4B3A2F" stroke="#4B3A2F" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M90 86 C96 74 108 68 118 68 H138 C148 68 160 74 166 86 L190 188 C193 200 184 208 172 208 H84 C72 208 63 200 66 188 Z" fill="#F7D57E"/>
+  <ellipse cx="128" cy="70" rx="26" ry="18" fill="#FFF3DC" stroke="#4B3A2F" stroke-width="8"/>
+  <path d="M82 168 L104 176 M84 178 L104 185" fill="none" stroke="#4B3A2F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M174 168 L152 176 M172 178 L152 185" fill="none" stroke="#4B3A2F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M128 92 V198" stroke="#E6B95A" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="128" cy="122" r="7" fill="#E87A63" stroke="#4B3A2F" stroke-width="5"/>
+  <circle cx="128" cy="152" r="7" fill="#E87A63" stroke="#4B3A2F" stroke-width="5"/>
+  <circle cx="128" cy="182" r="7" fill="#E87A63" stroke="#4B3A2F" stroke-width="5"/>
+</svg>
