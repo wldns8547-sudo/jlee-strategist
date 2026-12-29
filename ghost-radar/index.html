@@ -1,0 +1,3122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" id="colorScheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Ghost Radar — Free Preview · Job Application Tracker, Follow-Up Templates &amp; Offer Calculator</title>
+<meta name="description" content="Ghost Radar is a private job-search tracker that flags applications going quiet, drafts five follow-up email templates, and compares up to three offers by real total compensation. One HTML file, fully offline — no account, no upload, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/ghost-radar/">
+<meta property="og:title" content="Ghost Radar — Free Preview · Job Application Tracker &amp; Follow-Up Studio">
+<meta property="og:description" content="Ghost Radar is a private job-search tracker that flags applications going quiet, drafts five follow-up email templates, and compares up to three offers by real total compensation. One HTML file, fully offline — no account, no upload, no tracking.">
+<meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/ghost-radar/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ghost Radar — Free Preview · Job Application Tracker &amp; Follow-Up Studio">
+<meta name="twitter:description" content="Ghost Radar is a private job-search tracker that flags applications going quiet, drafts five follow-up email templates, and compares up to three offers by real total compensation. One HTML file, fully offline — no account, no upload, no tracking.">
+<meta name="twitter:image" content="https://wldns8547-sudo.github.io/jlee-strategist/ghost-radar/og-image.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAp0lEQVR42tWXSw2AMBBERwcCkIAGDghCDyKwgRgElKRcOJAmnZ3SYZO99r2k7X6AQmzLmBSJmlBBKZnW8KLEV/BXCfaQdRpyhiVYeDqPnKwELfCERyRk8JCECs5KQAlnJKCG10ogBN/nOwMSCMODEpDAAxKQwUkJSOGEhJ9A9yuweIQW39CiEFmUYotmZNGOmw0k3UeyXw6l8rG8+2JisZpZLKc91vMLm4wtHJMy4boAAAAASUVORK5CYII=">
+<style>
+/* ==========================================================================
+   Ghost Radar — theme tokens (all three themes verified for WCAG AA contrast)
+   ========================================================================== */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+body[data-theme="sand"] {
+  color-scheme: light;
+  --bg: #f6efe3;
+  --bg-soft: #efe4d2;
+  --panel: #fffaf2;
+  --ink: #2a2218;
+  --ink-soft: #4d3f2e;
+  --muted: #695742;
+  --line: #d6c3a6;
+  --accent: #8a4a1e;
+  --accent-ink: #ffffff;
+  --accent-soft: #f2dfcb;
+  --focus: #145c87;
+  --ok-bg: #d9edcf;
+  --ok-ink: #1b4a1a;
+  --nudge-bg: #fbe4a8;
+  --nudge-ink: #5a3a00;
+  --risk-bg: #f9d4bd;
+  --risk-ink: #7a2805;
+  --ghost-bg: #f2cfd4;
+  --ghost-ink: #781527;
+  --info-bg: #d8e6f5;
+  --info-ink: #16385f;
+  --neutral-bg: #e9decb;
+  --neutral-ink: #3a2f22;
+  --danger: #a3261b;
+  --danger-ink: #ffffff;
+  --danger-text: #a3261b;
+  --toast-bg: #2a2218;
+  --toast-ink: #fffaf2;
+  --shadow: rgba(70, 48, 22, 0.12);
+}
+
+body[data-theme="slate"] {
+  color-scheme: light;
+  --bg: #eef2f7;
+  --bg-soft: #e2e9f2;
+  --panel: #ffffff;
+  --ink: #141c26;
+  --ink-soft: #2f3d4f;
+  --muted: #4d5d73;
+  --line: #c5d1df;
+  --accent: #1c4d86;
+  --accent-ink: #ffffff;
+  --accent-soft: #dbe7f6;
+  --focus: #0a5aa8;
+  --ok-bg: #d6ecd8;
+  --ok-ink: #16421d;
+  --nudge-bg: #fbe5a6;
+  --nudge-ink: #523700;
+  --risk-bg: #f8d3bd;
+  --risk-ink: #742505;
+  --ghost-bg: #f0ccd6;
+  --ghost-ink: #6f1228;
+  --info-bg: #d6e4f7;
+  --info-ink: #12355e;
+  --neutral-bg: #e0e8f1;
+  --neutral-ink: #243447;
+  --danger: #a3261b;
+  --danger-ink: #ffffff;
+  --danger-text: #a3261b;
+  --toast-bg: #141c26;
+  --toast-ink: #ffffff;
+  --shadow: rgba(20, 38, 62, 0.12);
+}
+
+body[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #10151d;
+  --bg-soft: #161d28;
+  --panel: #1c2533;
+  --ink: #edf2f9;
+  --ink-soft: #c6d1e0;
+  --muted: #93a3ba;
+  --line: #324158;
+  --accent: #82b5ff;
+  --accent-ink: #0b1524;
+  --accent-soft: #22344d;
+  --focus: #9dc5ff;
+  --ok-bg: #163a27;
+  --ok-ink: #a8e6bc;
+  --nudge-bg: #43340f;
+  --nudge-ink: #ffd57a;
+  --risk-bg: #4a2712;
+  --risk-ink: #ffba8c;
+  --ghost-bg: #4b1a26;
+  --ghost-ink: #ffb1c0;
+  --info-bg: #1b3557;
+  --info-ink: #b3d5ff;
+  --neutral-bg: #27354a;
+  --neutral-ink: #d6e1f0;
+  --danger: #b33225;
+  --danger-ink: #ffffff;
+  --danger-text: #ff9b8f;
+  --toast-bg: #edf2f9;
+  --toast-ink: #10151d;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(26px, 4vw, 36px); }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+p { margin: 0; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.sr-only, .vh {
+  position: absolute !important;
+  width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 10px; top: -60px; z-index: 60;
+  background: var(--panel); color: var(--ink); padding: 8px 12px; border-radius: 8px;
+  font-weight: 700; text-decoration: none; border: 2px solid var(--focus);
+}
+.skip:focus { top: 10px; }
+
+/* ---------- header ---------- */
+.topbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+  padding: calc(12px + env(safe-area-inset-top)) 18px 10px;
+  max-width: 1280px; margin: 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; }
+.brand-mark {
+  width: 22px; height: 22px; flex: none; border-radius: 50%;
+  border: 2px solid var(--accent);
+  background:
+    radial-gradient(circle at 50% 50%, var(--accent) 0 3px, transparent 3px),
+    conic-gradient(from 0deg, var(--accent) 0deg 55deg, transparent 55deg 360deg);
+  box-shadow: inset 0 0 0 3px var(--panel);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.brand-name { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.brand-product { font-family: var(--serif); font-size: 19px; font-weight: 700; white-space: nowrap; }
+.top-controls { display: flex; align-items: center; gap: 8px; }
+.inline-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+main { max-width: 1280px; margin: 0 auto; padding: 0 18px 28px; }
+.hero { padding: 6px 0 14px; }
+.hero .lede { margin-top: 6px; max-width: 72ch; color: var(--ink-soft); }
+
+/* ---------- tabs ---------- */
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.tab {
+  min-height: 44px; padding: 0 16px;
+  border: 1px solid transparent; border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  background: transparent; color: var(--ink-soft);
+  font-size: 14px; font-weight: 700;
+  margin-bottom: -1px;
+}
+.tab[aria-selected="true"] {
+  background: var(--panel); color: var(--ink);
+  border-color: var(--line); border-bottom: 1px solid var(--panel);
+}
+.tab:hover { background: var(--bg-soft); }
+
+.panel { display: block; }
+.panel > h2 { margin-bottom: 4px; }
+.panel > .hint { margin-bottom: 12px; }
+
+/* ---------- generic controls ---------- */
+.hint { color: var(--muted); font-size: 13px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label, .field-label { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.01em; }
+input[type="text"], input[type="search"], input[type="email"], input[type="date"], input[type="number"], select, textarea {
+  width: 100%; min-height: 42px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink);
+  font-size: 14px;
+}
+textarea { resize: vertical; line-height: 1.45; }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: var(--danger-text);
+  box-shadow: 0 0 0 1px var(--danger-text);
+}
+input[readonly], textarea[readonly] { background: var(--bg-soft); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 14px;
+  border-radius: var(--radius-sm); border: 1px solid var(--line);
+  background: var(--panel); color: var(--ink);
+  font-size: 14px; font-weight: 700; text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--bg-soft); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-primary:hover { filter: brightness(1.06); background: var(--accent); }
+.btn-danger { background: var(--danger); color: var(--danger-ink); border-color: var(--danger); }
+.btn-danger:hover { filter: brightness(1.06); background: var(--danger); }
+.btn-danger-ghost { color: var(--danger-text); border-color: var(--danger-text); background: transparent; }
+.btn-small { min-height: 38px; padding: 0 11px; font-size: 13px; }
+.btn[aria-disabled="true"] { opacity: 0.55; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 1px 2px var(--shadow);
+}
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+
+/* ---------- KPI strip ---------- */
+.kpis {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px;
+  margin-bottom: 12px;
+}
+.kpi {
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 10px 12px; min-width: 0;
+}
+.kpi-num { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.1; }
+.kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.kpi-nudge .kpi-num { color: var(--nudge-ink); }
+.kpi-ghost .kpi-num { color: var(--ghost-ink); }
+
+/* ---------- settings box ---------- */
+.settings-box {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 10px 14px; margin-bottom: 12px;
+}
+.settings-box > summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.settings-box[open] > summary { margin-bottom: 10px; }
+.settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.threshold-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+.stage-fields { margin-bottom: 8px; }
+.stage-grid { display: grid; gap: 8px; margin-top: 8px; }
+.stage-row { display: grid; grid-template-columns: 90px repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; }
+.stage-name { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.stage-head { display: grid; grid-template-columns: 90px repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+
+/* ---------- tracker toolbar ---------- */
+.toolbar {
+  display: grid; grid-template-columns: minmax(160px, 2fr) repeat(3, minmax(120px, 1fr)) auto;
+  gap: 10px; align-items: end; margin-bottom: 8px;
+}
+.job-list { display: grid; gap: 10px; margin: 8px 0 18px; }
+.job-card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-left: 5px solid var(--line);
+  border-radius: var(--radius); padding: 12px 14px;
+}
+.job-card.risk-ok { border-left-color: var(--ok-ink); }
+.job-card.risk-nudge { border-left-color: var(--nudge-ink); }
+.job-card.risk-risk { border-left-color: var(--risk-ink); }
+.job-card.risk-ghost { border-left-color: var(--ghost-ink); }
+.job-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: flex-start; justify-content: space-between; }
+.job-company { font-size: 17px; }
+.job-role { color: var(--ink-soft); font-size: 14px; }
+.job-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.job-days { font-size: 12.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.job-meta { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+.job-contact { margin-top: 2px; font-size: 13px; color: var(--ink-soft); word-break: break-word; }
+.job-notes { margin-top: 6px; font-size: 13px; color: var(--ink-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+.job-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.pill, .badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; white-space: nowrap;
+}
+.pill { background: var(--info-bg); color: var(--info-ink); }
+.status-pill { background: var(--neutral-bg); color: var(--neutral-ink); }
+.status-pill[data-status="Offer"] { background: var(--ok-bg); color: var(--ok-ink); }
+.status-pill[data-status="Rejected"] { background: var(--ghost-bg); color: var(--ghost-ink); }
+.status-pill[data-status="Ghosted"] { background: var(--ghost-bg); color: var(--ghost-ink); }
+.status-pill[data-status="Interview"], .status-pill[data-status="Final"] { background: var(--info-bg); color: var(--info-ink); }
+.badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.badge-nudge { background: var(--nudge-bg); color: var(--nudge-ink); }
+.badge-risk { background: var(--risk-bg); color: var(--risk-ink); }
+.badge-ghost { background: var(--ghost-bg); color: var(--ghost-ink); }
+.badge-best { background: var(--ok-bg); color: var(--ok-ink); }
+.badge-info { background: var(--info-bg); color: var(--info-ink); }
+.badge-neutral { background: var(--neutral-bg); color: var(--neutral-ink); }
+
+.empty {
+  border: 1px dashed var(--line); border-radius: var(--radius);
+  padding: 18px; text-align: center; color: var(--ink-soft);
+  margin: 8px 0 18px; background: var(--panel);
+}
+
+/* ---------- job form ---------- */
+.form-card { margin: 14px 0 18px; }
+.form-card h2 { margin-bottom: 10px; }
+.form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.span-2 { grid-column: span 2; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.form-error { margin-top: 8px; color: var(--danger-text); font-weight: 700; font-size: 13.5px; }
+
+/* ---------- templates ---------- */
+.preview-card h3 { margin-bottom: 8px; }
+.preview-subject {
+  font-weight: 700; padding: 8px 10px; border-radius: var(--radius-sm);
+  background: var(--bg-soft); overflow-wrap: anywhere;
+}
+.preview-body {
+  margin: 8px 0 0; padding: 10px; border-radius: var(--radius-sm);
+  background: var(--bg-soft); color: var(--ink);
+  font-family: var(--mono); font-size: 13px; line-height: 1.55;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  max-height: 520px; overflow: auto;
+}
+.template-editor .field { margin-bottom: 10px; }
+
+/* ---------- offers ---------- */
+.offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+.offer-card { display: flex; flex-direction: column; gap: 10px; }
+.offer-card.is-best { border-color: var(--ok-ink); box-shadow: 0 0 0 2px var(--ok-ink), 0 1px 2px var(--shadow); }
+.offer-card.has-error { border-color: var(--danger-text); }
+.offer-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.offer-card .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.results > div { background: var(--bg-soft); border-radius: var(--radius-sm); padding: 8px 10px; min-width: 0; }
+.results dt { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.results dd { margin: 2px 0 0; font-family: var(--serif); font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+.split { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--neutral-bg); }
+.split-cash { display: block; height: 100%; background: var(--accent); width: 0; }
+.split-equity { display: block; height: 100%; background: var(--info-ink); width: 0; }
+.disclaimer { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+
+/* ---------- data tab ---------- */
+.data-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.data-grid .field { margin-top: 10px; }
+.data-grid textarea { font-family: var(--mono); font-size: 12.5px; }
+
+/* ---------- CTA footer (single, non-intrusive) ---------- */
+.cta {
+  max-width: 1280px; margin: 0 auto 24px; padding: 14px 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  border-top: 1px solid var(--line);
+}
+.cta-text { color: var(--ink-soft); font-size: 14px; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: min(92vw, 520px);
+  padding: 10px 16px; border-radius: 12px;
+  background: var(--toast-bg); color: var(--toast-ink);
+  font-size: 14px; font-weight: 600;
+  box-shadow: 0 4px 18px var(--shadow);
+  z-index: 80;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .two-col, .data-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offer-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  main { padding: 0 12px 24px; }
+  .topbar { padding-left: 12px; padding-right: 12px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolbar { grid-template-columns: minmax(0, 1fr); }
+  .form-grid, .offer-card .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .span-2 { grid-column: span 1; }
+  .settings-grid, .threshold-row { grid-template-columns: minmax(0, 1fr); }
+  .stage-row, .stage-head { grid-template-columns: 70px repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .results { grid-template-columns: minmax(0, 1fr); }
+  .tab { padding: 0 10px; font-size: 13px; }
+  .btn { padding: 0 12px; }
+  .job-badges { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- free preview / full version markers ---------- */
+.preview-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap;
+}
+.locked-note {
+  margin: 0 0 12px; padding: 10px 12px; border: 1px dashed var(--line);
+  border-radius: var(--radius-sm); background: var(--bg-soft); color: var(--ink-soft);
+  font-size: 14px; font-weight: 600;
+}
+.offer-card.is-locked { opacity: 0.78; }
+.btn[disabled], .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+input:disabled, select:disabled, textarea:disabled { opacity: 0.6; cursor: not-allowed; }
+</style>
+</head>
+<body data-theme="sand">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div class="brand-text">
+      <span class="brand-name" id="brandName">J. Lee | Strategist</span>
+      <span class="brand-product" id="productName">Ghost Radar</span>
+    </div>
+  </div>
+  <div class="top-controls">
+    <span class="preview-badge" id="previewBadge">FREE PREVIEW</span>
+    <label class="inline-label" for="themeSelect">Theme</label>
+    <select id="themeSelect" class="select" aria-label="Color theme">
+      <option value="sand">Warm Sand</option>
+      <option value="slate">Crisp Slate</option>
+      <option value="night">Night Desk</option>
+    </select>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <h1 id="heroTitle">Ghost Radar</h1>
+    <p class="lede">Track every application, spot silent rejections early, send the right follow-up, and compare offers side by side. Everything stays in this browser — no account, no upload, no tracking.</p>
+  </section>
+
+  <nav class="tabs" id="tabList" role="tablist" aria-label="Ghost Radar sections">
+    <button type="button" class="tab" id="tabTracker" role="tab" aria-selected="true" aria-controls="panelTracker">Tracker</button>
+    <button type="button" class="tab" id="tabTemplates" role="tab" aria-selected="false" aria-controls="panelTemplates" tabindex="-1">Follow-Ups</button>
+    <button type="button" class="tab" id="tabOffers" role="tab" aria-selected="false" aria-controls="panelOffers" tabindex="-1">Offer Compare</button>
+    <button type="button" class="tab" id="tabData" role="tab" aria-selected="false" aria-controls="panelData" tabindex="-1">Backup &amp; Settings</button>
+  </nav>
+
+  <!-- ============================== TRACKER ============================== -->
+  <section class="panel" id="panelTracker" role="tabpanel" aria-labelledby="tabTracker">
+    <div class="kpis" aria-label="Pipeline summary">
+      <div class="kpi"><span class="kpi-num" id="kpiTotal">0</span><span class="kpi-label">Total</span></div>
+      <div class="kpi"><span class="kpi-num" id="kpiActive">0</span><span class="kpi-label">Active</span></div>
+      <div class="kpi kpi-nudge"><span class="kpi-num" id="kpiDue">0</span><span class="kpi-label">Follow-up due</span></div>
+      <div class="kpi kpi-ghost"><span class="kpi-num" id="kpiGhosted">0</span><span class="kpi-label">Likely ghosted</span></div>
+      <div class="kpi"><span class="kpi-num" id="kpiResponse">0%</span><span class="kpi-label">Response rate</span></div>
+      <div class="kpi"><span class="kpi-num" id="kpiOffers">0</span><span class="kpi-label">Offers</span></div>
+    </div>
+
+    <details class="settings-box" id="settingsBox">
+      <summary>Ghost detection settings</summary>
+      <div class="settings-grid">
+        <div class="field">
+          <label for="dayMode">Count elapsed time in</label>
+          <select id="dayMode" class="select">
+            <option value="business">Business days (Mon–Fri)</option>
+            <option value="calendar">Calendar days</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="thresholdMode">Thresholds</label>
+          <select id="thresholdMode" class="select">
+            <option value="uniform">Uniform for all active stages</option>
+            <option value="stage">Stage-aware defaults (editable)</option>
+          </select>
+        </div>
+      </div>
+      <div id="uniformFields" class="threshold-row">
+        <div class="field">
+          <label for="thNudge">Nudge Due (days)</label>
+          <input id="thNudge" type="number" min="0" max="999" step="1" inputmode="numeric" value="5">
+        </div>
+        <div class="field">
+          <label for="thAtRisk">At Risk (days)</label>
+          <input id="thAtRisk" type="number" min="0" max="999" step="1" inputmode="numeric" value="10">
+        </div>
+        <div class="field">
+          <label for="thGhosted">Likely Ghosted (days)</label>
+          <input id="thGhosted" type="number" min="0" max="999" step="1" inputmode="numeric" value="15">
+        </div>
+      </div>
+      <div id="stageFields" class="stage-fields" hidden>
+        <p class="hint">Each stage counts from the last contact date (or the applied date when no contact is logged). Nudge / At Risk / Likely Ghosted.</p>
+        <div class="stage-head" aria-hidden="true"><span>Stage</span><span>Nudge Due</span><span>At Risk</span><span>Ghosted</span></div>
+        <div class="stage-grid">
+          <div class="stage-row">
+            <span class="stage-name">Applied</span>
+            <input id="stAppliedN" type="number" min="0" max="999" step="1" value="7" aria-label="Applied: Nudge Due days">
+            <input id="stAppliedA" type="number" min="0" max="999" step="1" value="14" aria-label="Applied: At Risk days">
+            <input id="stAppliedG" type="number" min="0" max="999" step="1" value="21" aria-label="Applied: Likely Ghosted days">
+          </div>
+          <div class="stage-row">
+            <span class="stage-name">Screen</span>
+            <input id="stScreenN" type="number" min="0" max="999" step="1" value="4" aria-label="Screen: Nudge Due days">
+            <input id="stScreenA" type="number" min="0" max="999" step="1" value="8" aria-label="Screen: At Risk days">
+            <input id="stScreenG" type="number" min="0" max="999" step="1" value="12" aria-label="Screen: Likely Ghosted days">
+          </div>
+          <div class="stage-row">
+            <span class="stage-name">Interview</span>
+            <input id="stInterviewN" type="number" min="0" max="999" step="1" value="3" aria-label="Interview: Nudge Due days">
+            <input id="stInterviewA" type="number" min="0" max="999" step="1" value="6" aria-label="Interview: At Risk days">
+            <input id="stInterviewG" type="number" min="0" max="999" step="1" value="10" aria-label="Interview: Likely Ghosted days">
+          </div>
+          <div class="stage-row">
+            <span class="stage-name">Final</span>
+            <input id="stFinalN" type="number" min="0" max="999" step="1" value="2" aria-label="Final: Nudge Due days">
+            <input id="stFinalA" type="number" min="0" max="999" step="1" value="4" aria-label="Final: At Risk days">
+            <input id="stFinalG" type="number" min="0" max="999" step="1" value="7" aria-label="Final: Likely Ghosted days">
+          </div>
+        </div>
+      </div>
+      <p id="thresholdSummary" class="hint"></p>
+    </details>
+
+    <div class="toolbar">
+      <div class="field">
+        <label for="searchJobs">Search</label>
+        <input id="searchJobs" type="search" placeholder="Company, role, contact, notes" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="filterStatus">Status</label>
+        <select id="filterStatus" class="select">
+          <option value="all">All statuses</option>
+          <option value="Saved">Saved</option>
+          <option value="Applied">Applied</option>
+          <option value="Screen">Screen</option>
+          <option value="Interview">Interview</option>
+          <option value="Final">Final</option>
+          <option value="Offer">Offer</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Ghosted">Ghosted</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="filterRisk">Risk</label>
+        <select id="filterRisk" class="select">
+          <option value="all">All risk levels</option>
+          <option value="On Track">On Track</option>
+          <option value="Nudge Due">Nudge Due</option>
+          <option value="At Risk">At Risk</option>
+          <option value="Likely Ghosted">Likely Ghosted</option>
+          <option value="inactive">Not active (saved / closed)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sortJobs">Sort</label>
+        <select id="sortJobs" class="select">
+          <option value="risk">Risk first</option>
+          <option value="recent">Most recent contact</option>
+          <option value="company">Company A–Z</option>
+        </select>
+      </div>
+      <button type="button" id="btnLoadDemo" class="btn">Load demo data</button>
+    </div>
+
+    <p id="jobCount" class="hint" aria-live="polite">Showing 0 of 0 jobs</p>
+    <div id="jobList" class="job-list"></div>
+    <div id="jobEmpty" class="empty" hidden>
+      <p id="jobEmptyText">No applications yet. Add your first job below, or select "Load demo data" to explore a fictional dataset.</p>
+    </div>
+
+    <section class="card form-card" id="jobFormPanel" aria-labelledby="jobFormHeading">
+      <h2 id="jobFormHeading">Add a job</h2>
+      <form id="jobForm" novalidate>
+        <input type="hidden" id="jobId" value="">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fCompany">Company</label>
+            <input id="fCompany" type="text" maxlength="120" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="fRole">Role / position</label>
+            <input id="fRole" type="text" maxlength="120" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select id="fStatus" class="select">
+              <option value="Saved">Saved</option>
+              <option value="Applied" selected>Applied</option>
+              <option value="Screen">Screen</option>
+              <option value="Interview">Interview</option>
+              <option value="Final">Final</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Ghosted">Ghosted</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fApplied">Applied date</label>
+            <input id="fApplied" type="date">
+          </div>
+          <div class="field">
+            <label for="fLastContact">Last contact</label>
+            <input id="fLastContact" type="date">
+          </div>
+          <div class="field">
+            <label for="fContactName">Contact name</label>
+            <input id="fContactName" type="text" maxlength="100" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fContactEmail">Contact email</label>
+            <input id="fContactEmail" type="email" maxlength="254" autocomplete="off" placeholder="name@company.example">
+          </div>
+          <div class="field">
+            <label for="fSalaryMin">Salary min (USD / yr)</label>
+            <input id="fSalaryMin" type="text" inputmode="numeric" maxlength="9" placeholder="85000">
+          </div>
+          <div class="field">
+            <label for="fSalaryMax">Salary max (USD / yr)</label>
+            <input id="fSalaryMax" type="text" inputmode="numeric" maxlength="9" placeholder="95000">
+          </div>
+          <div class="field">
+            <label for="fWorkMode">Work mode</label>
+            <select id="fWorkMode" class="select">
+              <option value="Unspecified">Unspecified</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Onsite">Onsite</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fSource">Source</label>
+            <input id="fSource" type="text" maxlength="100" placeholder="Referral, job board, company site" autocomplete="off">
+          </div>
+          <div class="field span-2">
+            <label for="fNotes">Notes</label>
+            <textarea id="fNotes" rows="3" maxlength="2000"></textarea>
+          </div>
+        </div>
+        <p id="jobFormError" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" id="btnSaveJob" class="btn btn-primary">Save job</button>
+          <button type="button" id="btnCancelJob" class="btn" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+  </section>
+
+  <!-- ============================== FOLLOW-UPS ============================== -->
+  <section class="panel" id="panelTemplates" role="tabpanel" aria-labelledby="tabTemplates" hidden>
+    <h2>Follow-up email templates</h2>
+    <p class="hint">Pick a template, bind it to a tracked job, adjust the wording, then copy the plain text or open it in your email app.</p>
+    <div class="two-col">
+      <div class="card template-editor">
+        <div class="field">
+          <label for="tplSelect">Template</label>
+          <select id="tplSelect" class="select"></select>
+        </div>
+        <p id="tplWhen" class="hint"></p>
+        <div class="field">
+          <label for="tplJob">Bind to job</label>
+          <select id="tplJob" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="setSender">Your name (for signatures)</label>
+          <input id="setSender" type="text" maxlength="80" placeholder="Your Name" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tplSubject">Subject</label>
+          <input id="tplSubject" type="text" maxlength="300">
+        </div>
+        <div class="field">
+          <label for="tplBody">Body</label>
+          <textarea id="tplBody" rows="14"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btnCopyTpl" class="btn btn-primary">Copy plain text</button>
+          <a id="tplMailto" class="btn" href="#" role="button">Open in email app</a>
+          <button type="button" id="btnResetTpl" class="btn">Reset template</button>
+        </div>
+        <p id="tplMailtoStatus" class="hint"></p>
+      </div>
+      <div class="card preview-card">
+        <h3>Live preview</h3>
+        <p class="preview-subject" id="tplPreviewSubject"></p>
+        <pre class="preview-body" id="tplPreviewBody" tabindex="0"></pre>
+        <p id="tplWarn" class="form-error" role="status" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== OFFERS ============================== -->
+  <section class="panel" id="panelOffers" role="tabpanel" aria-labelledby="tabOffers" hidden>
+    <h2>Offer total-compensation comparison</h2>
+    <p class="hint">Enter up to three offers. Everything is calculated in whole cents — Year-1 total includes sign-on and first-year equity; steady-state is an average year after sign-on; the 4-year total uses the exact equity and sign-on amounts you enter.</p>
+    <div class="offer-grid">
+      <article class="card offer-card" id="offerCard0">
+        <div class="offer-head">
+          <h3>Offer 1</h3>
+          <span class="badge badge-best" id="of0Best" hidden>Best 4-year total</span>
+        </div>
+        <div class="field">
+          <label for="of0Label">Company or label</label>
+          <input id="of0Label" type="text" maxlength="80" autocomplete="off" placeholder="Offer 1">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="of0Base">Base salary (USD / yr)</label>
+            <input id="of0Base" type="text" inputmode="decimal" maxlength="14" placeholder="120000">
+          </div>
+          <div class="field">
+            <label for="of0BonusMode">Bonus type</label>
+            <select id="of0BonusMode" class="select">
+              <option value="pct">Percent of base</option>
+              <option value="amount">Flat amount (USD / yr)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="of0BonusValue">Annual bonus</label>
+            <input id="of0BonusValue" type="text" inputmode="decimal" maxlength="14" placeholder="10">
+          </div>
+          <div class="field">
+            <label for="of0SignOn">Sign-on bonus (USD)</label>
+            <input id="of0SignOn" type="text" inputmode="decimal" maxlength="14" placeholder="10000">
+          </div>
+          <div class="field">
+            <label for="of0SignOnMode">Sign-on paid</label>
+            <select id="of0SignOnMode" class="select">
+              <option value="year1">All in year 1</option>
+              <option value="split4">Split over 4 years</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="of0Equity">Equity / RSU (USD)</label>
+            <input id="of0Equity" type="text" inputmode="decimal" maxlength="14" placeholder="40000">
+          </div>
+          <div class="field">
+            <label for="of0EquityMode">Equity entry is</label>
+            <select id="of0EquityMode" class="select">
+              <option value="total4">4-year total</option>
+              <option value="annual">Annual vesting</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="of0Match">Employer 401(k) match (%)</label>
+            <input id="of0Match" type="text" inputmode="decimal" maxlength="7" placeholder="4">
+          </div>
+          <div class="field">
+            <label for="of0Benefits">Benefits, equipment, stipends (USD / yr)</label>
+            <input id="of0Benefits" type="text" inputmode="decimal" maxlength="14" placeholder="3000">
+          </div>
+          <div class="field">
+            <label for="of0Pto">PTO value (USD / yr, optional)</label>
+            <input id="of0Pto" type="text" inputmode="decimal" maxlength="14" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="of0CostAdj">Commute / remote cost (± USD / yr)</label>
+            <input id="of0CostAdj" type="text" inputmode="decimal" maxlength="14" placeholder="-2400">
+          </div>
+        </div>
+        <p class="form-error" id="of0Errors" role="status" hidden></p>
+        <dl class="results">
+          <div><dt>Year-1 total</dt><dd id="of0Y1">—</dd></div>
+          <div><dt>Steady-state annual</dt><dd id="of0Steady">—</dd></div>
+          <div><dt>4-year total</dt><dd id="of0Four">—</dd></div>
+          <div><dt>Monthly avg (steady)</dt><dd id="of0Monthly">—</dd></div>
+        </dl>
+        <div class="split" aria-hidden="true"><span class="split-cash" id="of0CashBar"></span><span class="split-equity" id="of0EquityBar"></span></div>
+        <p class="hint" id="of0SplitLabel">Cash vs equity: —</p>
+        <p class="hint" id="of0Delta"></p>
+      </article>
+
+      <article class="card offer-card" id="offerCard1">
+        <div class="offer-head">
+          <h3>Offer 2</h3>
+          <span class="badge badge-best" id="of1Best" hidden>Best 4-year total</span>
+        </div>
+        <div class="field">
+          <label for="of1Label">Company or label</label>
+          <input id="of1Label" type="text" maxlength="80" autocomplete="off" placeholder="Offer 2">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="of1Base">Base salary (USD / yr)</label>
+            <input id="of1Base" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of1BonusMode">Bonus type</label>
+            <select id="of1BonusMode" class="select">
+              <option value="pct">Percent of base</option>
+              <option value="amount">Flat amount (USD / yr)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="of1BonusValue">Annual bonus</label>
+            <input id="of1BonusValue" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of1SignOn">Sign-on bonus (USD)</label>
+            <input id="of1SignOn" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of1SignOnMode">Sign-on paid</label>
+            <select id="of1SignOnMode" class="select">
+              <option value="year1">All in year 1</option>
+              <option value="split4">Split over 4 years</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="of1Equity">Equity / RSU (USD)</label>
+            <input id="of1Equity" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of1EquityMode">Equity entry is</label>
+            <select id="of1EquityMode" class="select">
+              <option value="total4">4-year total</option>
+              <option value="annual">Annual vesting</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="of1Match">Employer 401(k) match (%)</label>
+            <input id="of1Match" type="text" inputmode="decimal" maxlength="7">
+          </div>
+          <div class="field">
+            <label for="of1Benefits">Benefits, equipment, stipends (USD / yr)</label>
+            <input id="of1Benefits" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of1Pto">PTO value (USD / yr, optional)</label>
+            <input id="of1Pto" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of1CostAdj">Commute / remote cost (± USD / yr)</label>
+            <input id="of1CostAdj" type="text" inputmode="decimal" maxlength="14">
+          </div>
+        </div>
+        <p class="form-error" id="of1Errors" role="status" hidden></p>
+        <dl class="results">
+          <div><dt>Year-1 total</dt><dd id="of1Y1">—</dd></div>
+          <div><dt>Steady-state annual</dt><dd id="of1Steady">—</dd></div>
+          <div><dt>4-year total</dt><dd id="of1Four">—</dd></div>
+          <div><dt>Monthly avg (steady)</dt><dd id="of1Monthly">—</dd></div>
+        </dl>
+        <div class="split" aria-hidden="true"><span class="split-cash" id="of1CashBar"></span><span class="split-equity" id="of1EquityBar"></span></div>
+        <p class="hint" id="of1SplitLabel">Cash vs equity: —</p>
+        <p class="hint" id="of1Delta"></p>
+      </article>
+
+      <article class="card offer-card" id="offerCard2">
+        <div class="offer-head">
+          <h3>Offer 3</h3>
+          <span class="badge badge-best" id="of2Best" hidden>Best 4-year total</span>
+        </div>
+        <p class="locked-note" id="offer3LockNote">Offer 3 is part of the full version ($12, regular price $19). The free preview compares two offers side by side.</p>
+        <div class="field">
+          <label for="of2Label">Company or label</label>
+          <input id="of2Label" type="text" maxlength="80" autocomplete="off" placeholder="Offer 3">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="of2Base">Base salary (USD / yr)</label>
+            <input id="of2Base" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of2BonusMode">Bonus type</label>
+            <select id="of2BonusMode" class="select">
+              <option value="pct">Percent of base</option>
+              <option value="amount">Flat amount (USD / yr)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="of2BonusValue">Annual bonus</label>
+            <input id="of2BonusValue" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of2SignOn">Sign-on bonus (USD)</label>
+            <input id="of2SignOn" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of2SignOnMode">Sign-on paid</label>
+            <select id="of2SignOnMode" class="select">
+              <option value="year1">All in year 1</option>
+              <option value="split4">Split over 4 years</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="of2Equity">Equity / RSU (USD)</label>
+            <input id="of2Equity" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of2EquityMode">Equity entry is</label>
+            <select id="of2EquityMode" class="select">
+              <option value="total4">4-year total</option>
+              <option value="annual">Annual vesting</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="of2Match">Employer 401(k) match (%)</label>
+            <input id="of2Match" type="text" inputmode="decimal" maxlength="7">
+          </div>
+          <div class="field">
+            <label for="of2Benefits">Benefits, equipment, stipends (USD / yr)</label>
+            <input id="of2Benefits" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of2Pto">PTO value (USD / yr, optional)</label>
+            <input id="of2Pto" type="text" inputmode="decimal" maxlength="14">
+          </div>
+          <div class="field">
+            <label for="of2CostAdj">Commute / remote cost (± USD / yr)</label>
+            <input id="of2CostAdj" type="text" inputmode="decimal" maxlength="14">
+          </div>
+        </div>
+        <p class="form-error" id="of2Errors" role="status" hidden></p>
+        <dl class="results">
+          <div><dt>Year-1 total</dt><dd id="of2Y1">—</dd></div>
+          <div><dt>Steady-state annual</dt><dd id="of2Steady">—</dd></div>
+          <div><dt>4-year total</dt><dd id="of2Four">—</dd></div>
+          <div><dt>Monthly avg (steady)</dt><dd id="of2Monthly">—</dd></div>
+        </dl>
+        <div class="split" aria-hidden="true"><span class="split-cash" id="of2CashBar"></span><span class="split-equity" id="of2EquityBar"></span></div>
+        <p class="hint" id="of2SplitLabel">Cash vs equity: —</p>
+        <p class="hint" id="of2Delta"></p>
+      </article>
+    </div>
+    <div class="form-actions">
+      <button type="button" id="btnClearOffers" class="btn">Clear offers</button>
+    </div>
+    <p class="disclaimer">Estimate only — not tax, legal, or financial advice. Simplified model: employer match is a flat percentage of base with no cap, and taxes are not included unless you fold them into the cost adjustment field.</p>
+  </section>
+
+  <!-- ============================== DATA ============================== -->
+  <section class="panel" id="panelData" role="tabpanel" aria-labelledby="tabData" hidden>
+    <h2>Backup &amp; data</h2>
+    <p class="hint">Your jobs, offers and settings are saved to this browser's local storage. Export a backup before switching devices or clearing browser data.</p>
+    <div class="two-col">
+      <div class="card">
+        <h3>JSON backup</h3>
+        <div class="form-actions">
+          <button type="button" id="btnExportJson" class="btn btn-primary">Export JSON backup</button>
+          <button type="button" id="btnExportCsv" class="btn">Export jobs CSV</button>
+          <button type="button" id="btnClearAll" class="btn btn-danger">Clear all data</button>
+        </div>
+        <p id="dataStatus" class="hint" role="status" aria-live="polite"></p>
+        <div class="field">
+          <label for="jsonBox">Exported backup (also downloaded)</label>
+          <textarea id="jsonBox" rows="8" readonly></textarea>
+        </div>
+        <div class="field">
+          <label for="importBox">Paste a JSON backup to import</label>
+          <textarea id="importBox" rows="8" placeholder='{ "app": "ghost-radar", "v": 1, "data": { ... } }'></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btnImportJson" class="btn">Import JSON</button>
+        </div>
+        <p id="importStatus" class="hint" role="status" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <h3>CSV export</h3>
+        <p class="hint">RFC 4180 formatted with formula-injection protection. Opens in Excel, Numbers or Sheets.</p>
+        <div class="field">
+          <label for="csvBox">Jobs CSV (also downloaded)</label>
+          <textarea id="csvBox" rows="14" readonly></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Privacy</h3>
+      <p class="hint">Ghost Radar runs entirely in this single file. Nothing is sent anywhere: no accounts, no servers, no analytics. Data lives only in this browser's local storage until you clear it.</p>
+    </div>
+  </section>
+  <section class="card" id="editionNote" aria-label="Free preview limits">
+    <h3>Free preview limits</h3>
+    <p class="hint">This free preview saves up to 5 job applications of your own (the 8-job demo dataset is a sample you can load to explore), compares 2 offers side by side and includes 3 of the 5 follow-up templates. The full version ($12, regular price $19) lifts the job limit to unlimited, unlocks all 5 follow-up templates and the 3-offer total-compensation comparison — still one offline HTML file with no account, no upload and no tracking.</p>
+  </section>
+</main>
+
+<footer class="cta" id="ctaBar">
+  <p class="cta-text"><strong id="ctaProduct">Ghost Radar</strong> full version: <span id="ctaPrice">$12</span> one-time (regular price <span id="ctaRegular">$19</span>). Unlimited job tracking, all 5 follow-up templates and the 3-offer comparison — one offline HTML file, no account, no subscription.</p>
+  <div class="cta-actions">
+    <a id="ctaBuy" class="btn btn-primary" href="#" data-placeholder="true">Get the full version — $12</a>
+    <a id="ctaGumroad" class="btn" href="#" data-placeholder="true">Also on Gumroad</a>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>
+/* ==========================================================================
+   Ghost Radar — single configuration block.
+   Store links are read from payhipUrl (primary) and gumroadUrl (backup).
+   ========================================================================== */
+window.APP_CONFIG = {
+  version: "1.0.0",
+  brandName: "J. Lee | Strategist",
+  productName: "Ghost Radar",
+  slug: "ghost-radar",
+  price: "$12",
+  regularPrice: "$19",
+  payhipUrl: "https://payhip.com/b/G4UYn",
+  gumroadUrl: "https://jleedigitalstudio.gumroad.com/l/ghost-radar",
+  storagePrefix: "ghostradar.v1",
+  defaultTheme: "sand",
+  previewBuild: true
+};
+</script>
+<script>
+/* ==========================================================================
+   Ghost Radar — core logic (no DOM). Pure functions exposed on window.GR.
+   ========================================================================== */
+(function (root) {
+  'use strict';
+
+  var GR = root.GR = {};
+
+  GR.VERSION = '1.0.0';
+  GR.STATUSES = ['Saved', 'Applied', 'Screen', 'Interview', 'Final', 'Offer', 'Rejected', 'Ghosted'];
+  GR.ACTIVE_STATUSES = ['Applied', 'Screen', 'Interview', 'Final'];
+  GR.STAGE_KEYS = ['Applied', 'Screen', 'Interview', 'Final'];
+  GR.WORK_MODES = ['Unspecified', 'Remote', 'Hybrid', 'Onsite'];
+  GR.THEME_IDS = ['sand', 'slate', 'night'];
+  GR.THEME_NAMES = { sand: 'Warm Sand', slate: 'Crisp Slate', night: 'Night Desk' };
+  GR.RISK_LEVELS = ['On Track', 'Nudge Due', 'At Risk', 'Likely Ghosted'];
+  GR.DANGEROUS_KEYS = ['__proto__', 'constructor', 'prototype'];
+
+  GR.DEFAULT_UNIFORM = { nudge: 5, atRisk: 10, ghosted: 15 };
+  GR.DEFAULT_STAGE = {
+    Applied: { nudge: 7, atRisk: 14, ghosted: 21 },
+    Screen: { nudge: 4, atRisk: 8, ghosted: 12 },
+    Interview: { nudge: 3, atRisk: 6, ghosted: 10 },
+    Final: { nudge: 2, atRisk: 4, ghosted: 7 }
+  };
+
+  var MAX_JOBS = 2000;
+  var MAX_TEXT = 2000000;
+
+  /* ------------------------------------------------------------------ utils */
+  function hasOwn(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+  function isPlainObject(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function cleanString(v, max) {
+    if (typeof v === 'number' && isFinite(v)) v = String(v);
+    if (typeof v !== 'string') return '';
+    v = v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+    v = v.trim();
+    if (v.length > max) v = v.slice(0, max);
+    return v;
+  }
+
+  GR.cleanString = cleanString;
+
+  /* ------------------------------------------------------------------ dates */
+  var DAY_MS = 86400000;
+
+  function isValidISODate(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    var p = s.split('-');
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+  function isoToUTC(s) {
+    var p = s.split('-');
+    return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function utcToISO(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function addDaysISO(s, n) {
+    if (!isValidISODate(s)) return '';
+    return utcToISO(isoToUTC(s) + n * DAY_MS);
+  }
+  function isWeekdayISO(s) {
+    var dow = new Date(isoToUTC(s)).getUTCDay();
+    return dow >= 1 && dow <= 5;
+  }
+  function calendarDaysBetween(from, to) {
+    if (!isValidISODate(from) || !isValidISODate(to)) return 0;
+    var diff = Math.round((isoToUTC(to) - isoToUTC(from)) / DAY_MS);
+    return diff > 0 ? diff : 0;
+  }
+  function businessDaysBetween(from, to) {
+    if (!isValidISODate(from) || !isValidISODate(to)) return 0;
+    var a = isoToUTC(from), b = isoToUTC(to);
+    if (b <= a) return 0;
+    var count = 0;
+    var guard = 0;
+    for (var t = a + DAY_MS; t <= b && guard < 40000; t += DAY_MS, guard++) {
+      var dow = new Date(t).getUTCDay();
+      if (dow >= 1 && dow <= 5) count++;
+    }
+    return count;
+  }
+  function elapsedDays(from, to, mode) {
+    return mode === 'calendar' ? calendarDaysBetween(from, to) : businessDaysBetween(from, to);
+  }
+  function dateForBusinessElapsed(todayISO, n) {
+    if (!isValidISODate(todayISO)) return '';
+    if (!(n > 0)) return todayISO;
+    for (var k = 1; k <= 400; k++) {
+      var d = addDaysISO(todayISO, -k);
+      if (businessDaysBetween(d, todayISO) === n) return d;
+    }
+    return addDaysISO(todayISO, -n);
+  }
+  function dateForCalendarElapsed(todayISO, n) {
+    return isValidISODate(todayISO) ? addDaysISO(todayISO, -(n > 0 ? n : 0)) : '';
+  }
+  function todayISO(date) {
+    var d = date instanceof Date ? date : new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function formatDate(iso) {
+    if (!isValidISODate(iso)) return '';
+    var p = iso.split('-');
+    return MONTHS[Number(p[1]) - 1] + ' ' + Number(p[2]) + ', ' + p[0];
+  }
+
+  GR.isValidISODate = isValidISODate;
+  GR.addDaysISO = addDaysISO;
+  GR.isWeekdayISO = isWeekdayISO;
+  GR.calendarDaysBetween = calendarDaysBetween;
+  GR.businessDaysBetween = businessDaysBetween;
+  GR.elapsedDays = elapsedDays;
+  GR.dateForBusinessElapsed = dateForBusinessElapsed;
+  GR.dateForCalendarElapsed = dateForCalendarElapsed;
+  GR.todayISO = todayISO;
+  GR.formatDate = formatDate;
+
+  /* ------------------------------------------------------------------ ghost engine */
+  function normalizeThresholds(t) {
+    t = isPlainObject(t) ? t : {};
+    function pick(v, dflt) {
+      var n = typeof v === 'number' ? v : parseFloat(v);
+      if (!isFinite(n)) return dflt;
+      n = Math.round(n);
+      if (n < 0) n = 0;
+      if (n > 999) n = 999;
+      return n;
+    }
+    var d = GR.DEFAULT_UNIFORM;
+    var n = pick(t.nudge, d.nudge);
+    var a = pick(t.atRisk, d.atRisk);
+    var g = pick(t.ghosted, d.ghosted);
+    if (a < n) a = n;
+    if (g < a) g = a;
+    return { nudge: n, atRisk: a, ghosted: g };
+  }
+  function thresholdsFor(status, settings) {
+    var s = isPlainObject(settings) ? settings : {};
+    if (s.thresholdMode === 'stage' && hasOwn(GR.DEFAULT_STAGE, status)) {
+      var st = isPlainObject(s.stage) && isPlainObject(s.stage[status]) ? s.stage[status] : GR.DEFAULT_STAGE[status];
+      return normalizeThresholds(st);
+    }
+    return normalizeThresholds(s.uniform);
+  }
+  function classify(days, thresholds) {
+    var t = normalizeThresholds(thresholds);
+    if (days >= t.ghosted) return 'Likely Ghosted';
+    if (days >= t.atRisk) return 'At Risk';
+    if (days >= t.nudge) return 'Nudge Due';
+    return 'On Track';
+  }
+  function riskRank(level) {
+    if (level === 'Likely Ghosted') return 3;
+    if (level === 'At Risk') return 2;
+    if (level === 'Nudge Due') return 1;
+    if (level === 'On Track') return 0;
+    return -1;
+  }
+  function assessJob(job, today, settings) {
+    var j = isPlainObject(job) ? job : {};
+    var s = isPlainObject(settings) ? settings : {};
+    var active = GR.ACTIVE_STATUSES.indexOf(j.status) !== -1;
+    if (!active) {
+      return { applicable: false, days: 0, level: '', thresholds: null, baseDate: '', usedLastContact: false };
+    }
+    var usedLastContact = isValidISODate(j.lastContact);
+    var baseDate = usedLastContact ? j.lastContact : (isValidISODate(j.appliedDate) ? j.appliedDate : '');
+    var t = thresholdsFor(j.status, s);
+    var days = baseDate ? elapsedDays(baseDate, today, s.dayMode) : 0;
+    return { applicable: true, days: days, level: classify(days, t), thresholds: t, baseDate: baseDate, usedLastContact: usedLastContact };
+  }
+  function summarize(jobs, today, settings) {
+    var k = { total: 0, active: 0, due: 0, ghosted: 0, offers: 0, applied: 0, responded: 0, responseRate: 0 };
+    var list = Array.isArray(jobs) ? jobs : [];
+    list.forEach(function (job) {
+      if (!isPlainObject(job)) return;
+      k.total++;
+      var a = assessJob(job, today, settings);
+      if (a.applicable) {
+        k.active++;
+        if (a.level === 'Nudge Due' || a.level === 'At Risk') k.due++;
+        if (a.level === 'Likely Ghosted') k.ghosted++;
+      }
+      if (job.status === 'Offer') k.offers++;
+      if (job.status !== 'Saved' && GR.STATUSES.indexOf(job.status) !== -1) {
+        k.applied++;
+        if (job.status === 'Screen' || job.status === 'Interview' || job.status === 'Final' || job.status === 'Offer' || job.status === 'Rejected') k.responded++;
+      }
+    });
+    k.responseRate = k.applied > 0 ? Math.round((k.responded * 1000) / k.applied) / 10 : 0;
+    return k;
+  }
+
+  GR.normalizeThresholds = normalizeThresholds;
+  GR.thresholdsFor = thresholdsFor;
+  GR.classify = classify;
+  GR.riskRank = riskRank;
+  GR.assessJob = assessJob;
+  GR.summarize = summarize;
+
+  /* ------------------------------------------------------------------ templates */
+  GR.PLACEHOLDER_KEYS = ['company', 'role', 'contact', 'appliedDate', 'daysElapsed', 'senderName'];
+  GR.DEFAULT_TEMPLATES = [
+    {
+      id: 'post-application-check-in',
+      name: 'Post-Application Check-In',
+      when: 'Use 7–10 days after applying, when you have not heard anything back.',
+      subject: 'Following up on the {role} application — {company}',
+      body: [
+        'Hi {contact},',
+        '',
+        'I hope this note finds you well. I applied for the {role} role at {company} on {appliedDate} and wanted to check in on where things stand and whether there is anything else you need from me.',
+        '',
+        'I am still very interested in the opportunity and would be glad to share any additional materials that would be helpful.',
+        '',
+        'Thank you for your time,',
+        '{senderName}'
+      ].join('\n')
+    },
+    {
+      id: 'post-screen-thank-you',
+      name: 'Post-Screen / Interview Thank-You & Next Steps',
+      when: 'Use within 24 hours of a phone screen or interview.',
+      subject: 'Thank you — {role} interview at {company}',
+      body: [
+        'Hi {contact},',
+        '',
+        'Thank you for taking the time to speak with me about the {role} role at {company}. I enjoyed learning more about the team and the work ahead, and the conversation made me even more enthusiastic about the opportunity.',
+        '',
+        'I would welcome the chance to continue the process. Please let me know if there is anything else I can provide, and I look forward to hearing about next steps.',
+        '',
+        'Best regards,',
+        '{senderName}'
+      ].join('\n')
+    },
+    {
+      id: 'second-follow-up',
+      name: 'Second Follow-Up (Polite Final Nudge)',
+      when: 'Use 10–14 days after your first follow-up when there is still no reply.',
+      subject: 'Checking in once more — {role} at {company}',
+      body: [
+        'Hi {contact},',
+        '',
+        'I am writing once more regarding the {role} role at {company}. I applied on {appliedDate} and it has now been {daysElapsed} days since I last reached out, so I wanted to make sure my earlier note did not get lost.',
+        '',
+        'If the role is still open and my application is under consideration, I would be glad to provide anything that helps. If the timeline has shifted, a short update would be much appreciated.',
+        '',
+        'Thank you for your time,',
+        '{senderName}'
+      ].join('\n')
+    },
+    {
+      id: 'competing-deadline',
+      name: 'Competing Deadline / Timeline Check',
+      when: 'Use when you have another offer or decision deadline and need a timeline.',
+      subject: 'Timeline check — {role} at {company}',
+      body: [
+        'Hi {contact},',
+        '',
+        'I wanted to follow up on my application for the {role} role at {company}, submitted on {appliedDate}. I remain very interested in the position.',
+        '',
+        'I am currently working through another opportunity with a decision deadline, and I would like to give {company} full consideration. Could you share a rough timeline for the next steps in your process?',
+        '',
+        'Thank you for your help,',
+        '{senderName}'
+      ].join('\n')
+    },
+    {
+      id: 'graceful-archive',
+      name: 'Close-the-Loop / Graceful Archive',
+      when: 'Use when a role looks ghosted and you want to close it out politely.',
+      subject: 'Closing the loop — {role} at {company}',
+      body: [
+        'Hi {contact},',
+        '',
+        'I reached out about the {role} role at {company} a while ago and have not heard back, so I assume the team has moved forward with other candidates or that priorities have changed.',
+        '',
+        'I have decided to close the loop on my side and focus on other opportunities. Thank you for your time and consideration, and I wish the team all the best.',
+        '',
+        'Kind regards,',
+        '{senderName}'
+      ].join('\n')
+    }
+  ];
+
+  function templateById(id) {
+    for (var i = 0; i < GR.DEFAULT_TEMPLATES.length; i++) if (GR.DEFAULT_TEMPLATES[i].id === id) return GR.DEFAULT_TEMPLATES[i];
+    return null;
+  }
+  function resolveTemplate(id, overrides) {
+    var def = templateById(id) || GR.DEFAULT_TEMPLATES[0];
+    var ov = isPlainObject(overrides) && hasOwn(overrides, def.id) && isPlainObject(overrides[def.id]) ? overrides[def.id] : null;
+    var subject = ov && typeof ov.subject === 'string' ? ov.subject : def.subject;
+    var body = ov && typeof ov.body === 'string' ? ov.body : def.body;
+    return {
+      id: def.id, name: def.name, when: def.when, subject: subject, body: body,
+      customized: !!(ov && (subject !== def.subject || body !== def.body))
+    };
+  }
+  function fillTemplate(str, vars) {
+    if (typeof str !== 'string') return '';
+    var v = isPlainObject(vars) ? vars : {};
+    return str.replace(/\{([a-zA-Z][a-zA-Z0-9_]*)\}/g, function (m, key) {
+      if (hasOwn(v, key) && v[key] !== undefined && v[key] !== null) return String(v[key]);
+      return m;
+    });
+  }
+  function unresolvedTokens(str) {
+    var out = [];
+    var s = typeof str === 'string' ? str : '';
+    var re = /\{([^{}\s]+)\}/g;
+    var m;
+    while ((m = re.exec(s))) { if (out.indexOf(m[1]) === -1) out.push(m[1]); }
+    return out;
+  }
+  function bindTemplate(tpl, job, senderName, today, settings) {
+    var t = isPlainObject(tpl) ? tpl : {};
+    var j = isPlainObject(job) ? job : {};
+    var s = isPlainObject(settings) ? settings : {};
+    var company = cleanString(j.company, 120) || 'your company';
+    var role = cleanString(j.role, 120) || 'open';
+    var contact = cleanString(j.contactName, 100) || 'Hiring Team';
+    var sender = cleanString(senderName, 80) || 'Your Name';
+    var applied = isValidISODate(j.appliedDate) ? j.appliedDate : (isValidISODate(today) ? today : '');
+    var days;
+    var a = job ? assessJob(j, today, s) : null;
+    if (a && a.applicable) days = a.days;
+    else if (isValidISODate(today)) {
+      var base = isValidISODate(j.lastContact) ? j.lastContact : (isValidISODate(j.appliedDate) ? j.appliedDate : '');
+      days = base ? elapsedDays(base, today, s.dayMode) : 0;
+    } else days = 0;
+    var vars = {
+      company: company, role: role, contact: contact,
+      appliedDate: applied, daysElapsed: String(days), senderName: sender
+    };
+    var subject = fillTemplate(t.subject, vars);
+    var body = fillTemplate(t.body, vars);
+    return {
+      subject: subject, body: body, vars: vars,
+      unresolved: unresolvedTokens(subject + '\n' + body)
+    };
+  }
+  function sanitizeEmail(input) {
+    var s = typeof input === 'string' ? input.trim() : '';
+    if (!s) return { ok: false, error: 'Enter a contact email.' };
+    if (s.length > 254) return { ok: false, error: 'Email address is too long.' };
+    if (/[\s\u0000-\u001F\u007F]/.test(s)) return { ok: false, error: 'Email cannot contain spaces or line breaks.' };
+    var parts = s.split('@');
+    if (parts.length !== 2) return { ok: false, error: 'Enter a valid email address, like name@company.com.' };
+    var local = parts[0], domain = parts[1];
+    if (!local || local.length > 64) return { ok: false, error: 'Enter a valid email address.' };
+    if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return { ok: false, error: 'Email contains an unsupported character.' };
+    if (local.charAt(0) === '.' || local.charAt(local.length - 1) === '.' || local.indexOf('..') !== -1) return { ok: false, error: 'Enter a valid email address.' };
+    if (domain.length > 253 || domain.indexOf('.') === -1) return { ok: false, error: 'Enter a valid email address with a domain.' };
+    var labels = domain.split('.');
+    for (var i = 0; i < labels.length; i++) {
+      var lb = labels[i];
+      if (!lb || lb.length > 63 || !/^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(lb)) return { ok: false, error: 'Enter a valid email domain.' };
+    }
+    var tld = labels[labels.length - 1];
+    if (!/^[A-Za-z]{2,}$/.test(tld)) return { ok: false, error: 'Enter a valid email domain.' };
+    return { ok: true, value: s };
+  }
+  function buildMailto(email, subject, body) {
+    var subj = (typeof subject === 'string' ? subject : '').replace(/[\r\n]+/g, ' ').trim();
+    var text = typeof body === 'string' ? body : '';
+    var addr = '';
+    if (typeof email === 'string' && email.trim()) {
+      var em = sanitizeEmail(email);
+      if (!em.ok) return { ok: false, href: '', error: em.error };
+      addr = em.value;
+    }
+    if (subj.length > 300) subj = subj.slice(0, 300);
+    if (text.length > 20000) text = text.slice(0, 20000);
+    var href = 'mailto:' + addr + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text);
+    return { ok: true, href: href, error: '' };
+  }
+  function plainText(subject, body) {
+    return 'Subject: ' + (subject || '') + '\n\n' + (body || '');
+  }
+
+  GR.templateById = templateById;
+  GR.resolveTemplate = resolveTemplate;
+  GR.fillTemplate = fillTemplate;
+  GR.unresolvedTokens = unresolvedTokens;
+  GR.bindTemplate = bindTemplate;
+  GR.sanitizeEmail = sanitizeEmail;
+  GR.buildMailto = buildMailto;
+  GR.plainText = plainText;
+
+  /* ------------------------------------------------------------------ offers */
+  function blankOffer() {
+    return {
+      label: '', base: '', bonusMode: 'pct', bonusValue: '', signOn: '', signOnMode: 'year1',
+      equity: '', equityMode: 'total4', matchPct: '', benefits: '', pto: '', costAdj: ''
+    };
+  }
+  GR.blankOffer = blankOffer;
+
+  function parseMoneyToCents(input, allowNegative) {
+    if (input === undefined || input === null) input = '';
+    if (typeof input === 'number') {
+      if (!isFinite(input)) return { ok: false, cents: 0, error: 'Enter a valid amount.' };
+      input = String(input);
+    }
+    if (typeof input !== 'string') return { ok: false, cents: 0, error: 'Enter a valid amount.' };
+    var s = input.trim().replace(/[\s$]/g, '');
+    if (s === '') return { ok: true, cents: 0, empty: true };
+    if (s.indexOf(',') !== -1) {
+      if (!/^[+-]?\d{1,3}(,\d{3})+(\.\d{0,2})?$/.test(s)) return { ok: false, cents: 0, error: 'Use digits only, up to 2 decimals.' };
+      s = s.replace(/,/g, '');
+    }
+    if (!/^[+-]?(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(s)) return { ok: false, cents: 0, error: 'Use digits only, up to 2 decimals.' };
+    var neg = false;
+    if (s.charAt(0) === '-') { neg = true; s = s.slice(1); }
+    else if (s.charAt(0) === '+') { s = s.slice(1); }
+    if (neg && !allowNegative) return { ok: false, cents: 0, error: 'Must be zero or more.' };
+    var pieces = s.split('.');
+    var whole = pieces[0] ? parseInt(pieces[0], 10) : 0;
+    var frac = pieces[1] ? parseInt((pieces[1] + '00').slice(0, 2), 10) : 0;
+    if (!isFinite(whole) || whole > 999999999) return { ok: false, cents: 0, error: 'Amount is too large.' };
+    var cents = whole * 100 + frac;
+    return { ok: true, cents: neg ? -cents : cents, empty: false };
+  }
+  function parsePercentToHundredths(input) {
+    if (input === undefined || input === null) input = '';
+    if (typeof input === 'number') {
+      if (!isFinite(input)) return { ok: false, hundredths: 0, error: 'Enter a valid percentage.' };
+      input = String(input);
+    }
+    if (typeof input !== 'string') return { ok: false, hundredths: 0, error: 'Enter a valid percentage.' };
+    var s = input.trim().replace(/[\s%]/g, '');
+    if (s === '') return { ok: true, hundredths: 0, empty: true };
+    if (!/^\+?\d+(\.\d{0,2})?$/.test(s)) return { ok: false, hundredths: 0, error: 'Use a percentage from 0 to 100.' };
+    s = s.replace(/^\+/, '');
+    var pieces = s.split('.');
+    var whole = parseInt(pieces[0], 10);
+    var frac = pieces[1] ? parseInt((pieces[1] + '00').slice(0, 2), 10) : 0;
+    var h = whole * 100 + frac;
+    if (!isFinite(h) || h > 10000) return { ok: false, hundredths: 0, error: 'Percentage must be between 0 and 100.' };
+    return { ok: true, hundredths: h, empty: false };
+  }
+  function percentOf(cents, hundredths) {
+    return Math.round((cents * hundredths) / 10000);
+  }
+  function splitFour(totalCents) {
+    var share = Math.floor(totalCents / 4);
+    var rem = totalCents - share * 4;
+    return { first: share + rem, steady: Math.round(totalCents / 4), total: totalCents };
+  }
+  function calcOffer(offer) {
+    var o = isPlainObject(offer) ? offer : {};
+    var errors = [];
+    function money(field, allowNeg, label) {
+      var r = parseMoneyToCents(o[field], allowNeg);
+      if (!r.ok) errors.push(label + ': ' + r.error);
+      return r.cents;
+    }
+    var label = cleanString(o.label, 80);
+    var base = money('base', false, 'Base salary');
+    var signOn = money('signOn', false, 'Sign-on bonus');
+    var equity = money('equity', false, 'Equity');
+    var benefits = money('benefits', false, 'Benefits');
+    var pto = money('pto', false, 'PTO value');
+    var costAdj = money('costAdj', true, 'Cost adjustment');
+
+    var bonus = 0;
+    if (o.bonusMode === 'amount') {
+      var ba = parseMoneyToCents(o.bonusValue, false);
+      if (!ba.ok) errors.push('Annual bonus: ' + ba.error);
+      bonus = ba.cents;
+    } else {
+      var bp = parsePercentToHundredths(o.bonusValue);
+      if (!bp.ok) errors.push('Annual bonus: ' + bp.error);
+      bonus = percentOf(base, bp.ok ? bp.hundredths : 0);
+    }
+    var mp = parsePercentToHundredths(o.matchPct);
+    if (!mp.ok) errors.push('Employer match: ' + mp.error);
+    var match = percentOf(base, mp.ok ? mp.hundredths : 0);
+
+    var signOnY1, signOnTotal;
+    if (o.signOnMode === 'split4') {
+      var so = splitFour(signOn);
+      signOnY1 = so.first; signOnTotal = so.total;
+    } else { signOnY1 = signOn; signOnTotal = signOn; }
+
+    var equityY1, equitySteady, equityTotal;
+    if (o.equityMode === 'annual') {
+      equityY1 = equity; equitySteady = equity; equityTotal = equity * 4;
+    } else {
+      var eq = splitFour(equity);
+      equityY1 = eq.first; equitySteady = eq.steady; equityTotal = eq.total;
+    }
+
+    var recurring = base + bonus + match + benefits + pto + costAdj; // steady-state cash
+    var steady = recurring + equitySteady;
+    var year1 = recurring + signOnY1 + equityY1;
+    var fourYear = recurring * 4 + signOnTotal + equityTotal;
+    var monthly = Math.round(steady / 12);
+    var cash = recurring;
+    var equityAnnual = equitySteady;
+    var cashPct = steady > 0 ? Math.max(0, Math.min(100, Math.round((cash * 1000) / steady) / 10)) : 0;
+    if (steady > 0) cashPct = Math.round(cashPct * 10) / 10;
+    var included = label !== '' || cleanString(o.base, 14) !== '' || base !== 0;
+    return {
+      label: label, included: included, errors: errors,
+      base: base, bonus: bonus, match: match, benefits: benefits, pto: pto, costAdj: costAdj,
+      signOnY1: signOnY1, signOnTotal: signOnTotal,
+      equityY1: equityY1, equitySteady: equitySteady, equityTotal: equityTotal,
+      year1: year1, steady: steady, fourYear: fourYear, monthly: monthly,
+      cash: cash, equity: equityAnnual, cashPct: cashPct, equityPct: Math.round((100 - cashPct) * 10) / 10
+    };
+  }
+  function compareOffers(offers) {
+    var list = Array.isArray(offers) ? offers : [];
+    var results = [];
+    for (var i = 0; i < 3; i++) results.push(calcOffer(list[i] || blankOffer()));
+    var active = [];
+    for (var k = 0; k < 3; k++) if (results[k].included && results[k].errors.length === 0) active.push(k);
+    var bestIndex = -1;
+    for (var a = 0; a < active.length; a++) {
+      var idx = active[a];
+      if (bestIndex === -1) { bestIndex = idx; continue; }
+      if (results[idx].fourYear > results[bestIndex].fourYear) bestIndex = idx;
+      else if (results[idx].fourYear === results[bestIndex].fourYear && results[idx].steady > results[bestIndex].steady) bestIndex = idx;
+    }
+    return { results: results, activeIndices: active, activeCount: active.length, bestIndex: bestIndex };
+  }
+  function formatUSD(cents) {
+    if (typeof cents !== 'number' || !isFinite(cents)) return '$0';
+    var neg = cents < 0;
+    var abs = Math.abs(Math.round(cents));
+    var whole = Math.floor(abs / 100);
+    var frac = abs % 100;
+    var s = String(whole).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + '$' + s + (frac ? '.' + pad2(frac) : '');
+  }
+
+  GR.parseMoneyToCents = parseMoneyToCents;
+  GR.parsePercentToHundredths = parsePercentToHundredths;
+  GR.calcOffer = calcOffer;
+  GR.compareOffers = compareOffers;
+  GR.formatUSD = formatUSD;
+
+  /* ------------------------------------------------------------------ job validation */
+  function validateJobInput(raw, today) {
+    var r = isPlainObject(raw) ? raw : {};
+    var e = {};
+    var company = cleanString(r.company, 120);
+    var role = cleanString(r.role, 120);
+    if (!company) e.company = 'Company is required.';
+    if (!role) e.role = 'Role is required.';
+    var status = GR.STATUSES.indexOf(r.status) !== -1 ? r.status : '';
+    if (!status) e.status = 'Choose a status from the list.';
+
+    var appliedDate = typeof r.appliedDate === 'string' ? r.appliedDate.trim() : '';
+    if (appliedDate && !isValidISODate(appliedDate)) e.appliedDate = 'Use a valid date (YYYY-MM-DD).';
+    var lastContact = typeof r.lastContact === 'string' ? r.lastContact.trim() : '';
+    if (lastContact && !isValidISODate(lastContact)) e.lastContact = 'Use a valid date (YYYY-MM-DD).';
+    if (!e.appliedDate && !e.lastContact && appliedDate && lastContact && lastContact < appliedDate) {
+      e.lastContact = 'Last contact cannot be before the applied date.';
+    }
+    var contactName = cleanString(r.contactName, 100);
+    var contactEmail = cleanString(r.contactEmail, 254);
+    if (contactEmail) {
+      var em = sanitizeEmail(contactEmail);
+      if (!em.ok) e.contactEmail = em.error;
+    }
+    function salaryClean(v) {
+      var s = cleanString(v, 20).replace(/[,\s$]/g, '');
+      return s;
+    }
+    var salaryMin = salaryClean(r.salaryMin);
+    var salaryMax = salaryClean(r.salaryMax);
+    if (salaryMin && !/^\d{1,9}$/.test(salaryMin)) e.salaryMin = 'Enter a whole dollar amount, like 85000.';
+    if (salaryMax && !/^\d{1,9}$/.test(salaryMax)) e.salaryMax = 'Enter a whole dollar amount, like 95000.';
+    if (!e.salaryMin && !e.salaryMax && salaryMin && salaryMax && Number(salaryMin) > Number(salaryMax)) {
+      e.salaryMax = 'Maximum must be at least the minimum.';
+    }
+    var workMode = GR.WORK_MODES.indexOf(r.workMode) !== -1 ? r.workMode : 'Unspecified';
+    var source = cleanString(r.source, 100);
+    var notes = cleanString(r.notes, 2000);
+
+    if (status && status !== 'Saved') {
+      if (!appliedDate && !e.appliedDate) appliedDate = isValidISODate(today) ? today : '';
+      if (!lastContact && !e.lastContact) lastContact = appliedDate;
+    }
+
+    var ok = Object.keys(e).length === 0;
+    return {
+      ok: ok, errors: e,
+      value: {
+        company: company, role: role, status: status, appliedDate: appliedDate, lastContact: lastContact,
+        contactName: contactName, contactEmail: contactEmail, salaryMin: salaryMin, salaryMax: salaryMax,
+        workMode: workMode, source: source, notes: notes
+      }
+    };
+  }
+
+  /* ------------------------------------------------------------------ sanitizers */
+  function countDangerousKeys(v, depth) {
+    var n = 0;
+    if (!v || typeof v !== 'object' || (depth || 0) > 8) return 0;
+    if (Array.isArray(v)) {
+      for (var i = 0; i < v.length && i < 2500; i++) n += countDangerousKeys(v[i], (depth || 0) + 1);
+      return n;
+    }
+    for (var d = 0; d < GR.DANGEROUS_KEYS.length; d++) {
+      if (hasOwn(v, GR.DANGEROUS_KEYS[d])) n++;
+    }
+    var keys = Object.keys(v);
+    for (var k = 0; k < keys.length; k++) n += countDangerousKeys(v[keys[k]], (depth || 0) + 1);
+    return n;
+  }
+
+  function sanitizeThresholdObj(raw, fallback) {
+    var src = isPlainObject(raw) ? raw : {};
+    var merged = {};
+    ['nudge', 'atRisk', 'ghosted'].forEach(function (key) {
+      merged[key] = hasOwn(src, key) ? src[key] : fallback[key];
+    });
+    return normalizeThresholds(merged);
+  }
+  function sanitizeSettings(raw) {
+    var dflt = GR.defaultState().settings;
+    if (!isPlainObject(raw)) return dflt;
+    var out = {
+      theme: GR.THEME_IDS.indexOf(raw.theme) !== -1 ? raw.theme : dflt.theme,
+      dayMode: raw.dayMode === 'calendar' ? 'calendar' : 'business',
+      thresholdMode: raw.thresholdMode === 'stage' ? 'stage' : 'uniform',
+      uniform: sanitizeThresholdObj(raw.uniform, GR.DEFAULT_UNIFORM),
+      stage: {},
+      senderName: cleanString(raw.senderName, 80)
+    };
+    var stageSrc = isPlainObject(raw.stage) ? raw.stage : {};
+    GR.STAGE_KEYS.forEach(function (st) {
+      out.stage[st] = sanitizeThresholdObj(isPlainObject(stageSrc[st]) ? stageSrc[st] : null, GR.DEFAULT_STAGE[st]);
+    });
+    return out;
+  }
+  function sanitizeJob(raw) {
+    if (!isPlainObject(raw)) return null;
+    var company = cleanString(raw.company, 120);
+    var role = cleanString(raw.role, 120);
+    if (!company && !role) return null;
+    var status = GR.STATUSES.indexOf(raw.status) !== -1 ? raw.status : 'Saved';
+    function dateField(v) {
+      var s = typeof v === 'string' ? v.trim() : '';
+      return isValidISODate(s) ? s : '';
+    }
+    function salaryField(v) {
+      var s = cleanString(v, 20).replace(/[,\s$]/g, '');
+      return /^\d{1,9}$/.test(s) ? s : '';
+    }
+    var followUpsRaw = typeof raw.followUps === 'number' ? raw.followUps : parseInt(raw.followUps, 10);
+    var followUps = isFinite(followUpsRaw) ? Math.max(0, Math.min(9999, Math.round(followUpsRaw))) : 0;
+    var id = typeof raw.id === 'string' ? raw.id.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) : '';
+    return {
+      id: id,
+      company: company || 'Untitled company',
+      role: role || 'Untitled role',
+      status: status,
+      appliedDate: dateField(raw.appliedDate),
+      lastContact: dateField(raw.lastContact),
+      contactName: cleanString(raw.contactName, 100),
+      contactEmail: cleanString(raw.contactEmail, 254),
+      salaryMin: salaryField(raw.salaryMin),
+      salaryMax: salaryField(raw.salaryMax),
+      workMode: GR.WORK_MODES.indexOf(raw.workMode) !== -1 ? raw.workMode : 'Unspecified',
+      source: cleanString(raw.source, 100),
+      notes: cleanString(raw.notes, 2000),
+      followUps: followUps,
+      createdAt: cleanString(raw.createdAt, 32),
+      updatedAt: cleanString(raw.updatedAt, 32)
+    };
+  }
+  function sanitizeOffer(raw) {
+    var b = blankOffer();
+    if (!isPlainObject(raw)) return b;
+    function str(key, max) { return hasOwn(raw, key) ? cleanString(raw[key], max) : ''; }
+    b.label = str('label', 80);
+    b.base = str('base', 14);
+    b.bonusMode = raw.bonusMode === 'amount' ? 'amount' : 'pct';
+    b.bonusValue = str('bonusValue', 14);
+    b.signOn = str('signOn', 14);
+    b.signOnMode = raw.signOnMode === 'split4' ? 'split4' : 'year1';
+    b.equity = str('equity', 14);
+    b.equityMode = raw.equityMode === 'annual' ? 'annual' : 'total4';
+    b.matchPct = str('matchPct', 7);
+    b.benefits = str('benefits', 14);
+    b.pto = str('pto', 14);
+    b.costAdj = str('costAdj', 14);
+    return b;
+  }
+  function sanitizeOverrides(raw) {
+    var out = {};
+    if (!isPlainObject(raw)) return out;
+    GR.DEFAULT_TEMPLATES.forEach(function (tpl) {
+      if (!hasOwn(raw, tpl.id)) return;
+      var ov = raw[tpl.id];
+      if (!isPlainObject(ov)) return;
+      out[tpl.id] = {
+        subject: cleanString(ov.subject, 300),
+        body: cleanString(ov.body, 4000)
+      };
+    });
+    return out;
+  }
+  function sanitizeState(raw, opts) {
+    var requireEnvelope = !(opts && opts.allowBare);
+    var warnings = [];
+    if (!isPlainObject(raw)) return { ok: false, error: 'The data is not a JSON object.' };
+    var dangerous = countDangerousKeys(raw, 0);
+    if (dangerous > 0) warnings.push('Removed ' + dangerous + ' unsafe key' + (dangerous === 1 ? '' : 's') + '.');
+    var source = null;
+    if (raw.app === 'ghost-radar') {
+      if (raw.v !== undefined && raw.v !== 1 && raw.v !== '1') return { ok: false, error: 'Unsupported backup version.' };
+      if (isPlainObject(raw.data)) source = raw.data;
+      else if (raw.data === undefined && !requireEnvelope && Array.isArray(raw.jobs)) source = raw;
+      else if (raw.data === undefined && Array.isArray(raw.jobs) && opts && opts.allowBare) source = raw;
+      else return { ok: false, error: 'The backup is missing its data section.' };
+    } else if (!requireEnvelope && Array.isArray(raw.jobs)) {
+      source = raw;
+    } else {
+      return { ok: false, error: 'This does not look like a Ghost Radar backup (missing "app": "ghost-radar").' };
+    }
+    if (!Array.isArray(source.jobs)) return { ok: false, error: 'The backup is missing its jobs list.' };
+    if (source.offers !== undefined && !Array.isArray(source.offers)) return { ok: false, error: 'The backup offers field must be a list.' };
+    if (source.jobs.length > MAX_JOBS) return { ok: false, error: 'The backup has more than ' + MAX_JOBS + ' jobs.' };
+    var st = GR.defaultState();
+    st.settings = sanitizeSettings(source.settings);
+    st.templateOverrides = sanitizeOverrides(source.templateOverrides);
+
+    var seen = {};
+    var skipped = 0;
+    var assignedIds = 0;
+    for (var i = 0; i < source.jobs.length; i++) {
+      var j = sanitizeJob(source.jobs[i]);
+      if (!j) { skipped++; continue; }
+      if (!j.id || seen[j.id]) {
+        j.id = 'job-' + i + '-' + (assignedIds++).toString(36);
+        while (seen[j.id]) j.id = j.id + 'x';
+      }
+      seen[j.id] = true;
+      st.jobs.push(j);
+    }
+    if (skipped > 0) warnings.push(skipped + ' job entr' + (skipped === 1 ? 'y was' : 'ies were') + ' skipped (missing company and role).');
+    var offersSrc = Array.isArray(source.offers) ? source.offers : [];
+    if (offersSrc.length > 3) warnings.push('Only the first 3 offers were kept.');
+    for (var k = 0; k < 3; k++) st.offers[k] = sanitizeOffer(offersSrc[k]);
+    return { ok: true, state: st, warnings: warnings };
+  }
+
+  function defaultState() {
+    return {
+      app: 'ghost-radar',
+      v: 1,
+      jobs: [],
+      offers: [blankOffer(), blankOffer(), blankOffer()],
+      settings: {
+        theme: 'sand',
+        dayMode: 'business',
+        thresholdMode: 'uniform',
+        uniform: { nudge: 5, atRisk: 10, ghosted: 15 },
+        stage: clone(GR.DEFAULT_STAGE),
+        senderName: ''
+      },
+      templateOverrides: {}
+    };
+  }
+  function nextJobId(jobs) {
+    var base = 'job-' + Date.now().toString(36);
+    var list = Array.isArray(jobs) ? jobs : [];
+    function exists(id) {
+      for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === id) return true;
+      return false;
+    }
+    var id = base, n = 1;
+    while (exists(id)) { id = base + '-' + (n++); }
+    return id;
+  }
+
+  GR.countDangerousKeys = countDangerousKeys;
+  GR.sanitizeSettings = sanitizeSettings;
+  GR.sanitizeJob = sanitizeJob;
+  GR.sanitizeOffer = sanitizeOffer;
+  GR.sanitizeOverrides = sanitizeOverrides;
+  GR.sanitizeState = sanitizeState;
+  GR.defaultState = defaultState;
+  GR.nextJobId = nextJobId;
+  GR.validateJobInput = validateJobInput;
+
+  /* ------------------------------------------------------------------ backup & CSV */
+  function buildBackup(state, nowISO) {
+    var s = isPlainObject(state) ? state : defaultState();
+    return {
+      app: 'ghost-radar',
+      v: 1,
+      product: 'Ghost Radar',
+      exportedAt: typeof nowISO === 'string' ? nowISO : '',
+      data: {
+        jobs: Array.isArray(s.jobs) ? s.jobs : [],
+        offers: Array.isArray(s.offers) ? s.offers.slice(0, 3) : [],
+        settings: s.settings,
+        templateOverrides: s.templateOverrides
+      }
+    };
+  }
+  function csvCell(v) {
+    var s = v === null || v === undefined ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s) || /^\s+[=+\-@]/.test(s)) s = "'" + s;
+    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function csvRow(cells) {
+    return cells.map(csvCell).join(',');
+  }
+  function jobsToCsv(jobs, today, settings) {
+    var header = ['Company', 'Role', 'Status', 'Risk', 'Days Elapsed', 'Applied Date', 'Last Contact', 'Contact Name', 'Contact Email', 'Salary Min', 'Salary Max', 'Work Mode', 'Source', 'Follow-Ups', 'Notes'];
+    var lines = [csvRow(header)];
+    var list = Array.isArray(jobs) ? jobs : [];
+    for (var i = 0; i < list.length; i++) {
+      var job = isPlainObject(list[i]) ? list[i] : {};
+      var a = assessJob(job, today, settings);
+      lines.push(csvRow([
+        job.company || '', job.role || '', job.status || '', a.applicable ? a.level : '',
+        a.applicable ? a.days : '', job.appliedDate || '', job.lastContact || '',
+        job.contactName || '', job.contactEmail || '', job.salaryMin || '', job.salaryMax || '',
+        job.workMode || '', job.source || '', (job.followUps || 0), job.notes || ''
+      ]));
+    }
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  GR.buildBackup = buildBackup;
+  GR.csvCell = csvCell;
+  GR.jobsToCsv = jobsToCsv;
+  GR.MAX_TEXT = MAX_TEXT;
+
+  /* ------------------------------------------------------------------ demo dataset */
+  function demoJobs(today) {
+    var t = isValidISODate(today) ? today : todayISO();
+    function backBiz(n) { return dateForBusinessElapsed(t, n); }
+    function backCal(n) { return dateForCalendarElapsed(t, n); }
+    function active(appliedDaysAgo, elapsedBiz) {
+      var lc = backBiz(elapsedBiz);
+      return { lastContact: lc, appliedDate: addDaysISO(lc, -appliedDaysAgo) };
+    }
+    var d1 = active(4, 2);
+    var d2 = active(5, 6);
+    var d3 = active(7, 9);
+    var d4 = active(10, 12);
+    var d5 = active(14, 18);
+    var d6 = active(21, 0);
+    var d7 = active(25, 0);
+    return [
+      {
+        id: 'demo-1', company: 'Northwind Analytics', role: 'Data Analyst', status: 'Applied',
+        appliedDate: d1.appliedDate, lastContact: d1.lastContact,
+        contactName: 'Dana Whitfield', contactEmail: 'dana.whitfield@northwind-analytics.example',
+        salaryMin: '82000', salaryMax: '92000', workMode: 'Remote', source: 'Company site',
+        notes: 'Recruiter said a decision would come within two weeks.', followUps: 0, createdAt: t, updatedAt: t
+      },
+      {
+        id: 'demo-2', company: 'Bluepeak Logistics', role: 'Operations Coordinator', status: 'Applied',
+        appliedDate: d2.appliedDate, lastContact: d2.lastContact,
+        contactName: 'Marcus Bell', contactEmail: 'marcus.bell@bluepeak-logistics.example',
+        salaryMin: '58000', salaryMax: '64000', workMode: 'Hybrid', source: 'Job board',
+        notes: 'Applied through a listing; no recruiter name on the posting.', followUps: 0, createdAt: t, updatedAt: t
+      },
+      {
+        id: 'demo-3', company: 'Cedar & Finch Studio', role: 'UX Researcher', status: 'Screen',
+        appliedDate: d3.appliedDate, lastContact: d3.lastContact,
+        contactName: 'Priya Raman', contactEmail: 'priya.raman@cedarfinch.example',
+        salaryMin: '70000', salaryMax: '78000', workMode: 'Remote', source: 'Referral',
+        notes: 'Screen went well; a portfolio walkthrough was requested.', followUps: 1, createdAt: t, updatedAt: t
+      },
+      {
+        id: 'demo-4', company: 'Harborline Freight', role: 'Product Operations Associate', status: 'Interview',
+        appliedDate: d4.appliedDate, lastContact: d4.lastContact,
+        contactName: 'Elena Torres', contactEmail: 'elena.torres@harborline-freight.example',
+        salaryMin: '66000', salaryMax: '74000', workMode: 'Onsite', source: 'Job board',
+        notes: 'Second interview on site; told to expect an update.', followUps: 2, createdAt: t, updatedAt: t
+      },
+      {
+        id: 'demo-5', company: 'Copperleaf Software', role: 'Junior Frontend Developer', status: 'Final',
+        appliedDate: d5.appliedDate, lastContact: d5.lastContact,
+        contactName: 'Sam Okafor', contactEmail: 'sam.okafor@copperleaf-software.example',
+        salaryMin: '95000', salaryMax: '110000', workMode: 'Hybrid', source: 'Referral',
+        notes: 'Final panel complete. Sent a thank-you note.', followUps: 1, createdAt: t, updatedAt: t
+      },
+      {
+        id: 'demo-6', company: 'Quillmark Press', role: 'Marketing Coordinator', status: 'Offer',
+        appliedDate: addDaysISO(backCal(21), -6), lastContact: backCal(2),
+        contactName: 'Jordan Lee', contactEmail: 'jordan.lee@quillmark-press.example',
+        salaryMin: '62000', salaryMax: '68000', workMode: 'Remote', source: 'Company site',
+        notes: 'Offer received — compare it in the Offer Compare tab.', followUps: 1, createdAt: t, updatedAt: t
+      },
+      {
+        id: 'demo-7', company: 'Brightpath Media', role: 'Content Operations Assistant', status: 'Rejected',
+        appliedDate: addDaysISO(backCal(25), -6), lastContact: backCal(6),
+        contactName: 'Nina Park', contactEmail: 'nina.park@brightpath-media.example',
+        salaryMin: '54000', salaryMax: '58000', workMode: 'Hybrid', source: 'Job board',
+        notes: 'Rejected after resume review; keep for reference.', followUps: 0, createdAt: t, updatedAt: t
+      },
+      {
+        id: 'demo-8', company: 'Silverbrook Labs', role: 'Customer Success Associate', status: 'Saved',
+        appliedDate: '', lastContact: '',
+        contactName: 'Owen Hart', contactEmail: 'owen.hart@silverbrook-labs.example',
+        salaryMin: '', salaryMax: '', workMode: 'Remote', source: 'LinkedIn',
+        notes: 'Saved for later — not applied yet.', followUps: 0, createdAt: t, updatedAt: t
+      }
+    ];
+  }
+  GR.demoJobs = demoJobs;
+
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* ==========================================================================
+   Ghost Radar — UI layer (DOM API only; no HTML string injection).
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  var GR = window.GR;
+  if (!GR) return;
+  var cfg = window.APP_CONFIG || {};
+  var PREVIEW_BUILD = cfg.previewBuild === true;
+  var FREE_JOB_MAX = 5;
+  var FREE_OFFER_MAX = 2;
+  var FREE_TPL_COUNT = 3;
+  function isTemplateLocked(id) {
+    if (!PREVIEW_BUILD) return false;
+    for (var t = FREE_TPL_COUNT; t < GR.DEFAULT_TEMPLATES.length; t++) {
+      if (GR.DEFAULT_TEMPLATES[t].id === id) return true;
+    }
+    return false;
+  }
+
+  /* ------------------------------------------------------------------ helpers */
+  function byId(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function findJob(id) {
+    for (var i = 0; i < state.jobs.length; i++) if (state.jobs[i].id === id) return state.jobs[i];
+    return null;
+  }
+  function later(fn, ms) {
+    var t = setTimeout(fn, ms);
+    if (t && typeof t.unref === 'function') t.unref();
+    return t;
+  }
+  function nowISO() { return new Date().toISOString(); }
+  function todayISO() { return GR.todayISO(); }
+
+  /* ------------------------------------------------------------------ app state */
+  var state = GR.defaultState();
+  var activeTemplateId = GR.DEFAULT_TEMPLATES[0].id;
+  var selectedTemplateJobId = '';
+  var editingId = null;
+  var pendingDeleteId = null;
+  var pendingDemo = false;
+  var pendingClearAll = false;
+  var storageWarned = false;
+  var toastSeq = 0;
+  var toastTimer = null;
+  var STORE_KEY = (cfg.storagePrefix || 'ghostradar.v1') + '.state';
+
+  var TAB_DEFS = [
+    ['tracker', 'tabTracker', 'panelTracker'],
+    ['templates', 'tabTemplates', 'panelTemplates'],
+    ['offers', 'tabOffers', 'panelOffers'],
+    ['data', 'tabData', 'panelData']
+  ];
+
+  /* ------------------------------------------------------------------ toast */
+  function toast(msg) {
+    var t = byId('toast');
+    if (!t) return;
+    toastSeq++;
+    var seq = toastSeq;
+    t.textContent = String(msg);
+    t.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = later(function () { if (seq === toastSeq) t.hidden = true; }, 3600);
+  }
+
+  /* ------------------------------------------------------------------ storage */
+  function getStorage() {
+    try { return window.localStorage || null; } catch (e) { return null; }
+  }
+  function storageFail() {
+    if (!storageWarned) {
+      storageWarned = true;
+      toast('Local storage is unavailable — changes stay in this tab only.');
+    }
+  }
+  function loadState() {
+    var out = { state: GR.defaultState(), warned: '' };
+    var ls = getStorage();
+    if (!ls) { out.warned = 'Local storage is unavailable — changes stay in this tab only.'; return out; }
+    var rawText = null;
+    try { rawText = ls.getItem(STORE_KEY); } catch (e) { out.warned = 'Local storage is unavailable — changes stay in this tab only.'; return out; }
+    if (!rawText) return out;
+    var parsed;
+    try { parsed = JSON.parse(rawText); } catch (e) { out.warned = 'Saved data could not be read and was reset.'; return out; }
+    var res = GR.sanitizeState(parsed, { allowBare: true });
+    if (!res.ok) { out.warned = 'Saved data could not be read and was reset.'; return out; }
+    out.state = res.state;
+    return out;
+  }
+  function saveState() {
+    var ls = getStorage();
+    if (!ls) { storageFail(); return false; }
+    try { ls.setItem(STORE_KEY, JSON.stringify(state)); return true; }
+    catch (e) { storageFail(); return false; }
+  }
+
+  /* ------------------------------------------------------------------ branding / theme / CTA */
+  function applyTheme(id) {
+    var theme = GR.THEME_IDS.indexOf(id) !== -1 ? id : 'sand';
+    state.settings.theme = theme;
+    document.body.setAttribute('data-theme', theme);
+    var sel = byId('themeSelect');
+    if (sel) sel.value = theme;
+    var cs = byId('colorScheme');
+    if (cs) cs.setAttribute('content', theme === 'night' ? 'dark' : 'light');
+  }
+  function isPlaceholderUrl(u) {
+    return typeof u !== 'string' || !/^https?:\/\//i.test(u) || /REPLACE-WITH/i.test(u);
+  }
+  function wireStoreLink(node, url, what) {
+    if (!node) return;
+    if (isPlaceholderUrl(url)) {
+      node.setAttribute('href', '#');
+      node.setAttribute('data-placeholder', 'true');
+      node.setAttribute('title', what + ' link not configured in this copy.');
+    } else {
+      node.setAttribute('href', url);
+      node.setAttribute('data-placeholder', 'false');
+      node.removeAttribute('title');
+    }
+    node.addEventListener('click', function (ev) {
+      if (isPlaceholderUrl(url)) {
+        ev.preventDefault();
+        toast(what + ' link is not configured in this copy.');
+      }
+    });
+  }
+  function setupCta() {
+    var product = cfg.productName || 'Ghost Radar';
+    var setText = function (id, text) { var n = byId(id); if (n) n.textContent = text; };
+    setText('brandName', cfg.brandName || 'J. Lee | Strategist');
+    setText('productName', product);
+    setText('heroTitle', product);
+    setText('ctaProduct', product);
+    setText('ctaPrice', cfg.price || '');
+    setText('ctaRegular', cfg.regularPrice || '');
+    var ctaUrl = (typeof cfg.payhipUrl === 'string' && cfg.payhipUrl.trim()) ? cfg.payhipUrl.trim() : (typeof cfg.gumroadUrl === 'string' ? cfg.gumroadUrl.trim() : '');
+    var buy = byId('ctaBuy');
+    if (buy) {
+      buy.textContent = 'Get the full version — ' + (cfg.price || '');
+      wireStoreLink(buy, ctaUrl, 'Checkout');
+    }
+    var gum = byId('ctaGumroad');
+    if (gum) wireStoreLink(gum, cfg.gumroadUrl, 'Gumroad');
+  }
+  /* ------------------------------------------------------------------ tabs */
+  function setTab(name) {
+    var valid = false;
+    TAB_DEFS.forEach(function (d) { if (d[0] === name) valid = true; });
+    if (!valid) return;
+    TAB_DEFS.forEach(function (d) {
+      var on = d[0] === name;
+      var btn = byId(d[1]), panel = byId(d[2]);
+      if (btn) {
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.tabIndex = on ? 0 : -1;
+      }
+      if (panel) panel.hidden = !on;
+    });
+    pendingClearAll = false;
+    pendingDemo = false;
+    var clr = byId('btnClearAll');
+    if (clr) clr.textContent = 'Clear all data';
+    var demoBtn = byId('btnLoadDemo');
+    if (demoBtn) demoBtn.textContent = 'Load demo data';
+    if (name === 'templates') renderTemplatePreview();
+    if (name === 'offers') recalcOffers();
+  }
+
+  /* ------------------------------------------------------------------ tracker: settings */
+  function numFrom(id, dflt) {
+    var n = parseFloat(byId(id).value);
+    return isFinite(n) ? n : dflt;
+  }
+  function syncSettingsInputs() {
+    var s = state.settings;
+    byId('dayMode').value = s.dayMode;
+    byId('thresholdMode').value = s.thresholdMode;
+    byId('thNudge').value = s.uniform.nudge;
+    byId('thAtRisk').value = s.uniform.atRisk;
+    byId('thGhosted').value = s.uniform.ghosted;
+    GR.STAGE_KEYS.forEach(function (st) {
+      byId('st' + st + 'N').value = s.stage[st].nudge;
+      byId('st' + st + 'A').value = s.stage[st].atRisk;
+      byId('st' + st + 'G').value = s.stage[st].ghosted;
+    });
+    byId('uniformFields').hidden = s.thresholdMode !== 'uniform';
+    byId('stageFields').hidden = s.thresholdMode !== 'stage';
+  }
+  function readThresholdInputs() {
+    var d = GR.DEFAULT_UNIFORM;
+    state.settings.uniform = GR.normalizeThresholds({
+      nudge: numFrom('thNudge', d.nudge), atRisk: numFrom('thAtRisk', d.atRisk), ghosted: numFrom('thGhosted', d.ghosted)
+    });
+    var stage = {};
+    GR.STAGE_KEYS.forEach(function (st) {
+      var sd = GR.DEFAULT_STAGE[st];
+      stage[st] = GR.normalizeThresholds({
+        nudge: numFrom('st' + st + 'N', sd.nudge),
+        atRisk: numFrom('st' + st + 'A', sd.atRisk),
+        ghosted: numFrom('st' + st + 'G', sd.ghosted)
+      });
+    });
+    state.settings.stage = stage;
+  }
+  function updateThresholdSummary() {
+    var s = state.settings;
+    var modeText = s.dayMode === 'calendar' ? 'Counting calendar days.' : 'Counting business days (Mon–Fri).';
+    var text;
+    if (s.thresholdMode === 'stage') {
+      var parts = GR.STAGE_KEYS.map(function (st) {
+        var t = s.stage[st];
+        return st + ' ' + t.nudge + '/' + t.atRisk + '/' + t.ghosted;
+      });
+      text = modeText + ' Stage-aware thresholds, Nudge / At Risk / Ghosted: ' + parts.join(' · ') + '.';
+    } else {
+      text = modeText + ' Uniform thresholds (Nudge / At Risk / Ghosted): ' + s.uniform.nudge + ' / ' + s.uniform.atRisk + ' / ' + s.uniform.ghosted + ' days.';
+    }
+    var n = byId('thresholdSummary');
+    if (n) n.textContent = text;
+  }
+  function onThresholdInput() {
+    readThresholdInputs();
+    saveState();
+    updateThresholdSummary();
+    renderKpis();
+    renderJobs();
+  }
+  function onThresholdCommit() {
+    readThresholdInputs();
+    saveState();
+    syncSettingsInputs();
+    updateThresholdSummary();
+    renderKpis();
+    renderJobs();
+  }
+
+  /* ------------------------------------------------------------------ tracker: render */
+  function renderKpis() {
+    var k = GR.summarize(state.jobs, todayISO(), state.settings);
+    byId('kpiTotal').textContent = String(k.total);
+    byId('kpiActive').textContent = String(k.active);
+    byId('kpiDue').textContent = String(k.due);
+    byId('kpiGhosted').textContent = String(k.ghosted);
+    byId('kpiResponse').textContent = (k.applied > 0 ? k.responseRate : 0) + '%';
+    byId('kpiOffers').textContent = String(k.offers);
+  }
+  function slugLevel(level) {
+    if (level === 'On Track') return 'ok';
+    if (level === 'Nudge Due') return 'nudge';
+    if (level === 'At Risk') return 'risk';
+    if (level === 'Likely Ghosted') return 'ghost';
+    return 'ok';
+  }
+  function salaryText(job) {
+    var lo = job.salaryMin ? Number(job.salaryMin) : null;
+    var hi = job.salaryMax ? Number(job.salaryMax) : null;
+    if (lo !== null && hi !== null) return GR.formatUSD(lo * 100) + ' – ' + GR.formatUSD(hi * 100) + ' / yr';
+    if (lo !== null) return 'From ' + GR.formatUSD(lo * 100) + ' / yr';
+    if (hi !== null) return 'Up to ' + GR.formatUSD(hi * 100) + ' / yr';
+    return '';
+  }
+  function buildJobCard(job, a) {
+    var card = el('article', 'job-card' + (a.applicable ? ' risk-' + slugLevel(a.level) : ''));
+    card.setAttribute('data-job-id', job.id);
+    var head = el('div', 'job-head');
+    var titles = el('div', 'job-titles');
+    titles.appendChild(el('h3', 'job-company', job.company));
+    titles.appendChild(el('p', 'job-role', job.role));
+    head.appendChild(titles);
+    var badges = el('div', 'job-badges');
+    var pill = el('span', 'pill status-pill', job.status);
+    pill.setAttribute('data-status', job.status);
+    badges.appendChild(pill);
+    if (a.applicable) {
+      badges.appendChild(el('span', 'badge badge-' + slugLevel(a.level), a.level));
+      var unit = state.settings.dayMode === 'calendar' ? 'calendar day' : 'business day';
+      badges.appendChild(el('span', 'job-days', a.days + ' ' + unit + (a.days === 1 ? '' : 's') + ' since ' + (a.usedLastContact ? 'last contact' : 'application')));
+    }
+    head.appendChild(badges);
+    card.appendChild(head);
+
+    var meta = [];
+    if (job.appliedDate) meta.push('Applied ' + GR.formatDate(job.appliedDate));
+    if (job.lastContact) meta.push('Last contact ' + GR.formatDate(job.lastContact));
+    if (job.workMode && job.workMode !== 'Unspecified') meta.push(job.workMode);
+    if (job.salaryMin || job.salaryMax) meta.push(salaryText(job));
+    if (job.source) meta.push('via ' + job.source);
+    meta.push('Follow-ups: ' + (job.followUps || 0));
+    card.appendChild(el('p', 'job-meta', meta.join(' · ')));
+    if (job.contactName || job.contactEmail) {
+      card.appendChild(el('p', 'job-contact', 'Contact: ' + [job.contactName, job.contactEmail].filter(Boolean).join(' · ')));
+    }
+    if (job.notes) card.appendChild(el('p', 'job-notes', job.notes));
+
+    var actions = el('div', 'job-actions');
+    if (GR.ACTIVE_STATUSES.indexOf(job.status) !== -1) {
+      var bf = el('button', 'btn btn-small btn-primary', 'Mark followed up');
+      bf.type = 'button';
+      bf.addEventListener('click', function () { markFollowedUp(job.id); });
+      actions.appendChild(bf);
+      var bt = el('button', 'btn btn-small', 'Write follow-up');
+      bt.type = 'button';
+      bt.addEventListener('click', function () { openTemplateForJob(job.id); });
+      actions.appendChild(bt);
+    }
+    var be = el('button', 'btn btn-small', 'Edit');
+    be.type = 'button';
+    be.addEventListener('click', function () { startEditJob(job.id); });
+    actions.appendChild(be);
+    var del = el('button', 'btn btn-small btn-danger-ghost', pendingDeleteId === job.id ? 'Confirm delete' : 'Delete');
+    del.type = 'button';
+    del.addEventListener('click', function () { requestDeleteJob(job.id); });
+    actions.appendChild(del);
+    card.appendChild(actions);
+    return card;
+  }
+  function renderJobs() {
+    var list = byId('jobList');
+    list.textContent = '';
+    var q = (byId('searchJobs').value || '').trim().toLowerCase();
+    var fStatus = byId('filterStatus').value || 'all';
+    var fRisk = byId('filterRisk').value || 'all';
+    var sort = byId('sortJobs').value || 'risk';
+    var today = todayISO();
+    var rows = state.jobs.map(function (job) {
+      return { job: job, a: GR.assessJob(job, today, state.settings) };
+    });
+    var shown = rows.filter(function (r) {
+      if (fStatus !== 'all' && r.job.status !== fStatus) return false;
+      if (fRisk !== 'all') {
+        if (fRisk === 'inactive') { if (r.a.applicable) return false; }
+        else if (!r.a.applicable || r.a.level !== fRisk) return false;
+      }
+      if (q) {
+        var hay = [r.job.company, r.job.role, r.job.contactName, r.job.contactEmail, r.job.source, r.job.notes].join(' ').toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    shown.sort(function (x, y) {
+      if (sort === 'company') {
+        var cx = x.job.company.toLowerCase(), cy = y.job.company.toLowerCase();
+        return cx < cy ? -1 : cx > cy ? 1 : 0;
+      }
+      if (sort === 'recent') {
+        var dx = x.job.lastContact || x.job.appliedDate || '';
+        var dy = y.job.lastContact || y.job.appliedDate || '';
+        return dx < dy ? 1 : dx > dy ? -1 : 0;
+      }
+      var rx = x.a.applicable ? GR.riskRank(x.a.level) : -1;
+      var ry = y.a.applicable ? GR.riskRank(y.a.level) : -1;
+      if (ry !== rx) return ry - rx;
+      if (y.a.days !== x.a.days) return y.a.days - x.a.days;
+      var c1 = x.job.company.toLowerCase(), c2 = y.job.company.toLowerCase();
+      return c1 < c2 ? -1 : c1 > c2 ? 1 : 0;
+    });
+    shown.forEach(function (r) { list.appendChild(buildJobCard(r.job, r.a)); });
+    byId('jobCount').textContent = 'Showing ' + shown.length + ' of ' + state.jobs.length + ' job' + (state.jobs.length === 1 ? '' : 's');
+    var empty = byId('jobEmpty');
+    if (shown.length === 0) {
+      empty.hidden = false;
+      byId('jobEmptyText').textContent = state.jobs.length === 0
+        ? 'No applications yet. Add your first job below, or select "Load demo data" to explore a fictional dataset.'
+        : 'No jobs match the current filters.';
+    } else {
+      empty.hidden = true;
+    }
+  }
+  function renderAll() {
+    renderKpis();
+    renderJobs();
+    updateThresholdSummary();
+    recalcOffers();
+    populateTplJobs();
+    renderTemplatePreview();
+  }
+
+  /* ------------------------------------------------------------------ tracker: actions */
+  function markFollowedUp(id) {
+    var job = findJob(id);
+    if (!job) return false;
+    job.lastContact = todayISO();
+    job.followUps = (job.followUps || 0) + 1;
+    job.updatedAt = nowISO();
+    pendingDeleteId = null;
+    pendingDemo = false;
+    saveState();
+    renderAll();
+    toast('Marked followed up today for ' + job.company + '.');
+    return true;
+  }
+  function requestDeleteJob(id) {
+    if (pendingDeleteId !== id) {
+      pendingDeleteId = id;
+      pendingDemo = false;
+      renderJobs();
+      return false;
+    }
+    var job = findJob(id);
+    state.jobs = state.jobs.filter(function (j) { return j.id !== id; });
+    pendingDeleteId = null;
+    if (editingId === id) cancelEdit();
+    saveState();
+    renderAll();
+    toast('Deleted ' + (job ? job.company : 'job') + '.');
+    return true;
+  }
+  function resetJobForm() {
+    byId('jobId').value = '';
+    byId('fCompany').value = '';
+    byId('fRole').value = '';
+    byId('fStatus').value = 'Applied';
+    byId('fApplied').value = '';
+    byId('fLastContact').value = '';
+    byId('fContactName').value = '';
+    byId('fContactEmail').value = '';
+    byId('fSalaryMin').value = '';
+    byId('fSalaryMax').value = '';
+    byId('fWorkMode').value = 'Unspecified';
+    byId('fSource').value = '';
+    byId('fNotes').value = '';
+    markFormErrors({});
+    var err = byId('jobFormError');
+    err.textContent = '';
+    err.hidden = true;
+  }
+  function cancelEdit() {
+    editingId = null;
+    pendingDeleteId = null;
+    byId('jobFormHeading').textContent = 'Add a job';
+    byId('btnSaveJob').textContent = 'Save job';
+    byId('btnCancelJob').hidden = true;
+    resetJobForm();
+    renderJobs();
+  }
+  function startEditJob(id) {
+    var job = findJob(id);
+    if (!job) return false;
+    editingId = id;
+    pendingDeleteId = null;
+    pendingDemo = false;
+    byId('jobId').value = job.id;
+    byId('fCompany').value = job.company;
+    byId('fRole').value = job.role;
+    byId('fStatus').value = job.status;
+    byId('fApplied').value = job.appliedDate || '';
+    byId('fLastContact').value = job.lastContact || '';
+    byId('fContactName').value = job.contactName || '';
+    byId('fContactEmail').value = job.contactEmail || '';
+    byId('fSalaryMin').value = job.salaryMin || '';
+    byId('fSalaryMax').value = job.salaryMax || '';
+    byId('fWorkMode').value = job.workMode || 'Unspecified';
+    byId('fSource').value = job.source || '';
+    byId('fNotes').value = job.notes || '';
+    markFormErrors({});
+    var err = byId('jobFormError');
+    err.textContent = '';
+    err.hidden = true;
+    byId('jobFormHeading').textContent = 'Edit job';
+    byId('btnSaveJob').textContent = 'Update job';
+    byId('btnCancelJob').hidden = false;
+    renderJobs();
+    var panel = byId('jobFormPanel');
+    if (panel && typeof panel.scrollIntoView === 'function') panel.scrollIntoView({ block: 'start' });
+    var fc = byId('fCompany');
+    if (fc && typeof fc.focus === 'function') fc.focus();
+    return true;
+  }
+  var FORM_FIELD_MAP = {
+    company: 'fCompany', role: 'fRole', status: 'fStatus', appliedDate: 'fApplied',
+    lastContact: 'fLastContact', contactEmail: 'fContactEmail', salaryMin: 'fSalaryMin', salaryMax: 'fSalaryMax'
+  };
+  function markFormErrors(errors) {
+    Object.keys(FORM_FIELD_MAP).forEach(function (key) {
+      var node = byId(FORM_FIELD_MAP[key]);
+      if (!node) return;
+      if (errors && errors[key]) node.setAttribute('aria-invalid', 'true');
+      else node.removeAttribute('aria-invalid');
+    });
+  }
+  function onJobSubmit(ev) {
+    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+    var input = {
+      company: byId('fCompany').value, role: byId('fRole').value, status: byId('fStatus').value,
+      appliedDate: byId('fApplied').value, lastContact: byId('fLastContact').value,
+      contactName: byId('fContactName').value, contactEmail: byId('fContactEmail').value,
+      salaryMin: byId('fSalaryMin').value, salaryMax: byId('fSalaryMax').value,
+      workMode: byId('fWorkMode').value, source: byId('fSource').value, notes: byId('fNotes').value
+    };
+    var res = GR.validateJobInput(input, todayISO());
+    markFormErrors(res.errors);
+    var errBox = byId('jobFormError');
+    if (!res.ok) {
+      var keys = Object.keys(res.errors);
+      errBox.textContent = res.errors[keys[0]];
+      errBox.hidden = false;
+      return false;
+    }
+    errBox.textContent = '';
+    errBox.hidden = true;
+    var v = res.value;
+    var now = nowISO();
+    if (editingId) {
+      var job = findJob(editingId);
+      if (!job) { cancelEdit(); return false; }
+      Object.keys(v).forEach(function (k) { job[k] = v[k]; });
+      job.updatedAt = now;
+      pendingDeleteId = null;
+      pendingDemo = false;
+      saveState();
+      renderAll();
+      toast('Updated ' + job.company + '.');
+      editingId = null;
+      byId('jobFormHeading').textContent = 'Add a job';
+      byId('btnSaveJob').textContent = 'Save job';
+      byId('btnCancelJob').hidden = true;
+      resetJobForm();
+      return true;
+    }
+    if (PREVIEW_BUILD && state.jobs.length >= FREE_JOB_MAX) {
+      errBox.textContent = 'Free preview saves up to ' + FREE_JOB_MAX + ' job applications of your own (the demo dataset is a sample). Delete one to add another, or get the full version for unlimited tracking.';
+      errBox.hidden = false;
+      toast('Free preview limit: ' + FREE_JOB_MAX + ' jobs. The full version lifts the limit.');
+      return false;
+    }
+    var newJob = {
+      id: GR.nextJobId(state.jobs), company: v.company, role: v.role, status: v.status,
+      appliedDate: v.appliedDate, lastContact: v.lastContact, contactName: v.contactName,
+      contactEmail: v.contactEmail, salaryMin: v.salaryMin, salaryMax: v.salaryMax,
+      workMode: v.workMode, source: v.source, notes: v.notes, followUps: 0,
+      createdAt: now, updatedAt: now
+    };
+    state.jobs.push(newJob);
+    pendingDeleteId = null;
+    pendingDemo = false;
+    saveState();
+    renderAll();
+    resetJobForm();
+    toast('Saved ' + newJob.company + ' to the tracker.');
+    return true;
+  }
+  function loadDemo() {
+    if (state.jobs.length > 0 && !pendingDemo) {
+      pendingDemo = true;
+      byId('btnLoadDemo').textContent = 'Click again to replace jobs';
+      toast('Click "Load demo data" again to replace your current jobs with the demo set.');
+      return false;
+    }
+    pendingDemo = false;
+    byId('btnLoadDemo').textContent = 'Load demo data';
+    var demo = GR.demoJobs(todayISO());
+    state.jobs = demo;
+    pendingDeleteId = null;
+    editingId = null;
+    cancelEdit();
+    saveState();
+    renderAll();
+    toast('Loaded ' + demo.length + ' fictional demo jobs.');
+    return true;
+  }
+
+  /* ------------------------------------------------------------------ follow-up templates */
+  function populateTemplateSelect() {
+    var sel = byId('tplSelect');
+    sel.textContent = '';
+    GR.DEFAULT_TEMPLATES.forEach(function (tpl) {
+      var opt = document.createElement('option');
+      opt.value = tpl.id;
+      opt.textContent = tpl.name + (isTemplateLocked(tpl.id) ? ' — full version' : '');
+      sel.appendChild(opt);
+    });
+    sel.value = activeTemplateId;
+  }
+  function populateTplJobs() {
+    var sel = byId('tplJob');
+    sel.textContent = '';
+    var none = document.createElement('option');
+    none.value = '';
+    none.textContent = '— No job selected (generic fallbacks) —';
+    sel.appendChild(none);
+    var stillThere = false;
+    state.jobs.forEach(function (job) {
+      var opt = document.createElement('option');
+      opt.value = job.id;
+      opt.textContent = job.company + ' — ' + job.role;
+      sel.appendChild(opt);
+      if (job.id === selectedTemplateJobId) stillThere = true;
+    });
+    if (!stillThere) selectedTemplateJobId = '';
+    sel.value = selectedTemplateJobId;
+  }
+  function currentTemplate() {
+    return GR.resolveTemplate(activeTemplateId, state.templateOverrides);
+  }
+  function renderTemplateEditor() {
+    var t = currentTemplate();
+    var locked = isTemplateLocked(t.id);
+    byId('tplSelect').value = t.id;
+    byId('tplWhen').textContent = locked
+      ? 'Included in the full version of Ghost Radar. The free preview includes the first ' + FREE_TPL_COUNT + ' follow-up templates.'
+      : t.when;
+    byId('tplSubject').value = locked ? 'Locked in the free preview' : t.subject;
+    byId('tplSubject').disabled = locked;
+    byId('tplBody').value = locked
+      ? 'This follow-up template is part of the full version of Ghost Radar ($12, regular price $19). The free preview includes the first ' + FREE_TPL_COUNT + ' templates: Post-Application Check-In, Post-Screen / Interview Thank-You & Next Steps, and Second Follow-Up (Polite Final Nudge).'
+      : t.body;
+    byId('tplBody').disabled = locked;
+    var copyBtn = byId('btnCopyTpl');
+    if (copyBtn) copyBtn.disabled = locked;
+    var resetBtn = byId('btnResetTpl');
+    if (resetBtn) resetBtn.disabled = locked;
+    renderTemplatePreview();
+  }
+  function currentBound() {
+    var job = selectedTemplateJobId ? findJob(selectedTemplateJobId) : null;
+    return GR.bindTemplate(
+      { subject: byId('tplSubject').value, body: byId('tplBody').value },
+      job, state.settings.senderName, todayISO(), state.settings
+    );
+  }
+  function renderTemplatePreview() {
+    if (isTemplateLocked(activeTemplateId)) {
+      byId('tplPreviewSubject').textContent = 'Locked in the free preview';
+      byId('tplPreviewBody').textContent = 'This follow-up template is included in the full version of Ghost Radar ($12, regular price $19). Choose one of the first three templates to try the follow-up studio in this free preview.';
+      var lockWarn = byId('tplWarn');
+      lockWarn.textContent = '';
+      lockWarn.hidden = true;
+      var lockLink = byId('tplMailto');
+      lockLink.setAttribute('href', '#');
+      lockLink.setAttribute('aria-disabled', 'true');
+      byId('tplMailtoStatus').textContent = 'This template is part of the full version.';
+      return;
+    }
+    var bound = currentBound();
+    byId('tplPreviewSubject').textContent = bound.subject;
+    byId('tplPreviewBody').textContent = bound.body;
+    var warn = byId('tplWarn');
+    if (bound.unresolved.length > 0) {
+      warn.textContent = 'Unresolved placeholder(s): ' + bound.unresolved.join(', ') + ' — these are not Ghost Radar fields and will appear as typed.';
+      warn.hidden = false;
+    } else {
+      warn.textContent = '';
+      warn.hidden = true;
+    }
+    var job = selectedTemplateJobId ? findJob(selectedTemplateJobId) : null;
+    var email = job && job.contactEmail ? job.contactEmail : '';
+    var mail = GR.buildMailto(email, bound.subject, bound.body);
+    var link = byId('tplMailto');
+    var status = byId('tplMailtoStatus');
+    if (mail.ok) {
+      link.setAttribute('href', mail.href);
+      link.removeAttribute('aria-disabled');
+      status.textContent = email ? 'Recipient: ' + email : 'No contact email on this job — add one in the tracker to address the message.';
+    } else {
+      link.setAttribute('href', '#');
+      link.setAttribute('aria-disabled', 'true');
+      status.textContent = mail.error;
+    }
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      if (typeof ta.select === 'function') ta.select();
+      if (typeof ta.setSelectionRange === 'function') ta.setSelectionRange(0, text.length);
+      var ok = false;
+      if (typeof document.execCommand === 'function') {
+        try { ok = !!document.execCommand('copy'); } catch (e) { ok = false; }
+      }
+      document.body.removeChild(ta);
+      if (ok) return 'execCommand';
+    } catch (e) { /* fall through to manual selection */ }
+    try {
+      var p = byId('tplPreviewBody');
+      if (p && typeof p.focus === 'function') p.focus();
+      if (typeof window.getSelection === 'function' && typeof document.createRange === 'function') {
+        var r = document.createRange();
+        if (typeof r.selectNodeContents === 'function') r.selectNodeContents(p);
+        var sel = window.getSelection();
+        if (sel) {
+          if (typeof sel.removeAllRanges === 'function') sel.removeAllRanges();
+          if (typeof sel.addRange === 'function') sel.addRange(r);
+        }
+      }
+    } catch (e) { /* ignore */ }
+    return 'manual';
+  }
+  function copyPlainText(text) {
+    return new Promise(function (resolve) {
+      var nav = typeof navigator !== 'undefined' ? navigator : null;
+      if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+        try {
+          nav.clipboard.writeText(text).then(function () { resolve('clipboard'); }, function () { resolve(fallbackCopy(text)); });
+          return;
+        } catch (e) { /* fall through */ }
+      }
+      resolve(fallbackCopy(text));
+    });
+  }
+  function copyTemplate() {
+    if (isTemplateLocked(activeTemplateId)) {
+      toast('This template is part of the full version of Ghost Radar.');
+      return Promise.resolve('locked');
+    }
+    var bound = currentBound();
+    var text = GR.plainText(bound.subject, bound.body);
+    return copyPlainText(text).then(function (method) {
+      if (method === 'clipboard') toast('Copied the subject and body to your clipboard.');
+      else if (method === 'execCommand') toast('Copied the subject and body.');
+      else toast('Press Ctrl+C (or Cmd+C) to copy the selected preview text.');
+      return method;
+    });
+  }
+  function resetTemplate() {
+    if (isTemplateLocked(activeTemplateId)) {
+      toast('This template is part of the full version of Ghost Radar.');
+      return;
+    }
+    if (Object.prototype.hasOwnProperty.call(state.templateOverrides, activeTemplateId)) {
+      delete state.templateOverrides[activeTemplateId];
+    }
+    saveState();
+    renderTemplateEditor();
+    toast('Template reset to its default wording.');
+  }
+  function openTemplateForJob(id) {
+    if (!findJob(id)) return;
+    selectedTemplateJobId = id;
+    pendingDeleteId = null;
+    populateTplJobs();
+    setTab('templates');
+    renderTemplatePreview();
+  }
+
+  /* ------------------------------------------------------------------ offers */
+  var OFFER_FIELDS = [
+    ['label', 'Label'], ['base', 'Base'], ['bonusMode', 'BonusMode'], ['bonusValue', 'BonusValue'],
+    ['signOn', 'SignOn'], ['signOnMode', 'SignOnMode'], ['equity', 'Equity'], ['equityMode', 'EquityMode'],
+    ['matchPct', 'Match'], ['benefits', 'Benefits'], ['pto', 'Pto'], ['costAdj', 'CostAdj']
+  ];
+  function offerInput(field, i) { return byId('of' + i + labelForField(field)); }
+  function labelForField(field) {
+    for (var k = 0; k < OFFER_FIELDS.length; k++) if (OFFER_FIELDS[k][0] === field) return OFFER_FIELDS[k][1];
+    return '';
+  }
+  function syncOfferInputs() {
+    for (var i = 0; i < 3; i++) {
+      var o = state.offers[i] || GR.blankOffer();
+      for (var f = 0; f < OFFER_FIELDS.length; f++) {
+        var field = OFFER_FIELDS[f][0];
+        var node = offerInput(field, i);
+        if (node) node.value = o[field] !== undefined && o[field] !== null ? o[field] : '';
+      }
+    }
+  }
+  function recalcOffers() {
+    var cmp = GR.compareOffers(PREVIEW_BUILD ? [(state.offers[0] || GR.blankOffer()), (state.offers[1] || GR.blankOffer()), GR.blankOffer()] : state.offers);
+    var best = cmp.bestIndex >= 0 ? cmp.results[cmp.bestIndex] : null;
+    for (var i = 0; i < 3; i++) {
+      var r = cmp.results[i];
+      var p = 'of' + i;
+      var card = byId('offerCard' + i);
+      var bestBadge = byId(p + 'Best');
+      var errBox = byId(p + 'Errors');
+      var valid = r.included && r.errors.length === 0;
+      var isBest = valid && cmp.bestIndex === i && cmp.activeCount >= 1;
+      card.className = 'card offer-card' + (isBest ? ' is-best' : '') + (r.included && r.errors.length > 0 ? ' has-error' : '');
+      bestBadge.hidden = !isBest;
+      if (r.included && r.errors.length > 0) {
+        errBox.textContent = r.errors.join(' ');
+        errBox.hidden = false;
+      } else {
+        errBox.textContent = '';
+        errBox.hidden = true;
+      }
+      var y1 = byId(p + 'Y1'), steady = byId(p + 'Steady'), four = byId(p + 'Four'), monthly = byId(p + 'Monthly');
+      var cashBar = byId(p + 'CashBar'), eqBar = byId(p + 'EquityBar'), split = byId(p + 'SplitLabel'), delta = byId(p + 'Delta');
+      if (valid) {
+        y1.textContent = GR.formatUSD(r.year1);
+        steady.textContent = GR.formatUSD(r.steady);
+        four.textContent = GR.formatUSD(r.fourYear);
+        monthly.textContent = GR.formatUSD(r.monthly);
+        cashBar.style.width = r.cashPct + '%';
+        eqBar.style.width = r.equityPct + '%';
+        split.textContent = 'Cash vs equity: ' + r.cashPct + '% cash · ' + r.equityPct + '% equity';
+        if (cmp.activeCount < 2) delta.textContent = 'Add a second offer to compare.';
+        else if (isBest) delta.textContent = 'Highest 4-year total of the offers entered.';
+        else if (best) delta.textContent = GR.formatUSD(best.fourYear - r.fourYear) + ' behind ' + (best.label || ('Offer ' + (cmp.bestIndex + 1))) + ' over 4 years.';
+        else delta.textContent = '';
+      } else {
+        y1.textContent = '—';
+        steady.textContent = '—';
+        four.textContent = '—';
+        monthly.textContent = '—';
+        cashBar.style.width = '0%';
+        eqBar.style.width = '0%';
+        split.textContent = 'Cash vs equity: —';
+        if (!r.included) delta.textContent = 'Enter a base salary or label to include this offer.';
+        else if (r.errors.length > 0) delta.textContent = 'Fix the highlighted values to include this offer.';
+        else delta.textContent = '';
+      }
+    }
+    if (PREVIEW_BUILD) {
+      var lockCard = byId('offerCard2');
+      if (lockCard) {
+        lockCard.className = 'card offer-card is-locked';
+        byId('of2Best').hidden = true;
+        byId('of2Errors').textContent = '';
+        byId('of2Errors').hidden = true;
+        byId('of2Y1').textContent = '—';
+        byId('of2Steady').textContent = '—';
+        byId('of2Four').textContent = '—';
+        byId('of2Monthly').textContent = '—';
+        byId('of2CashBar').style.width = '0%';
+        byId('of2EquityBar').style.width = '0%';
+        byId('of2SplitLabel').textContent = 'Cash vs equity: —';
+        byId('of2Delta').textContent = 'Offer 3 is included in the full version. The free preview compares two offers side by side.';
+      }
+    }
+  }
+  function onOfferField(i, field) {
+    var node = offerInput(field, i);
+    if (!node) return;
+    state.offers[i][field] = node.value;
+    saveState();
+    recalcOffers();
+  }
+  function clearOffers() {
+    state.offers = [GR.blankOffer(), GR.blankOffer(), GR.blankOffer()];
+    syncOfferInputs();
+    saveState();
+    recalcOffers();
+    toast('All offers cleared.');
+  }
+
+  /* ------------------------------------------------------------------ data tab: export / import */
+  function triggerDownload(filename, href) {
+    var a = document.createElement('a');
+    a.setAttribute('href', href);
+    a.setAttribute('download', filename);
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    if (typeof a.click === 'function') a.click();
+    document.body.removeChild(a);
+  }
+  function downloadFile(filename, mime, text) {
+    try {
+      if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        var blob = new Blob([text], { type: mime + ';charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        triggerDownload(filename, url);
+        later(function () { if (typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url); }, 1200);
+        return true;
+      }
+    } catch (e) { /* fall through to data URI */ }
+    try {
+      triggerDownload(filename, 'data:' + mime + ';charset=utf-8,' + encodeURIComponent(text));
+      return true;
+    } catch (e) { return false; }
+  }
+  function exportJson() {
+    var backup = GR.buildBackup(state, new Date().toISOString());
+    var text = JSON.stringify(backup, null, 2);
+    byId('jsonBox').value = text;
+    var ok = downloadFile('ghost-radar-backup-' + todayISO() + '.json', 'application/json', text);
+    byId('dataStatus').textContent = ok ? 'JSON backup generated and download started.' : 'JSON backup generated below — copy the text to save it.';
+    toast('JSON backup ready.');
+    return backup;
+  }
+  function exportCsv() {
+    var csv = GR.jobsToCsv(state.jobs, todayISO(), state.settings);
+    byId('csvBox').value = csv;
+    var ok = downloadFile('ghost-radar-jobs-' + todayISO() + '.csv', 'text/csv', csv);
+    byId('dataStatus').textContent = ok ? 'CSV generated and download started.' : 'CSV generated below — copy the text to save it.';
+    toast('CSV export ready.');
+    return csv;
+  }
+  function importJson() {
+    var status = byId('importStatus');
+    var raw = byId('importBox').value || '';
+    if (!raw.trim()) { status.textContent = 'Paste a backup JSON first.'; return false; }
+    if (raw.length > GR.MAX_TEXT) { status.textContent = 'That file is larger than 2 MB — is it the right backup?'; return false; }
+    var parsed;
+    try { parsed = JSON.parse(raw); } catch (e) { status.textContent = 'Invalid JSON: ' + e.message; toast('Import failed — invalid JSON.'); return false; }
+    var res = GR.sanitizeState(parsed);
+    if (!res.ok) { status.textContent = 'Import failed: ' + res.error; toast('Import failed.'); return false; }
+    state = res.state;
+    editingId = null;
+    pendingDeleteId = null;
+    pendingDemo = false;
+    pendingClearAll = false;
+    saveState();
+    applyTheme(state.settings.theme);
+    syncSettingsInputs();
+    syncOfferInputs();
+    byId('setSender').value = state.settings.senderName;
+    if (GR.templateById(activeTemplateId) === null) activeTemplateId = GR.DEFAULT_TEMPLATES[0].id;
+    populateTemplateSelect();
+    renderTemplateEditor();
+    resetJobForm();
+    renderAll();
+    var msg = 'Imported ' + state.jobs.length + ' job' + (state.jobs.length === 1 ? '' : 's') + '.';
+    if (res.warnings.length) msg += ' ' + res.warnings.join(' ');
+    status.textContent = msg;
+    byId('dataStatus').textContent = 'Backup imported.';
+    toast('Backup imported.');
+    return true;
+  }
+  function clearAll() {
+    var btn = byId('btnClearAll');
+    if (!pendingClearAll) {
+      pendingClearAll = true;
+      btn.textContent = 'Click again to erase everything';
+      toast('Press "Click again to erase everything" to erase all jobs, offers and settings.');
+      return false;
+    }
+    pendingClearAll = false;
+    btn.textContent = 'Clear all data';
+    state = GR.defaultState();
+    editingId = null;
+    pendingDeleteId = null;
+    pendingDemo = false;
+    saveState();
+    applyTheme(state.settings.theme);
+    syncSettingsInputs();
+    syncOfferInputs();
+    byId('setSender').value = '';
+    populateTemplateSelect();
+    renderTemplateEditor();
+    resetJobForm();
+    renderAll();
+    byId('dataStatus').textContent = 'All local data erased.';
+    toast('All local data erased.');
+    return true;
+  }
+
+  /* ------------------------------------------------------------------ event wiring */
+  function bindEvents() {
+    var tabs = byId('tabList');
+    TAB_DEFS.forEach(function (d) {
+      var btn = byId(d[1]);
+      btn.addEventListener('click', function () { setTab(d[0]); });
+    });
+    tabs.addEventListener('keydown', function (ev) {
+      var key = ev && ev.key;
+      if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].indexOf(key) === -1) return;
+      var current = 'tracker';
+      TAB_DEFS.forEach(function (d) { if (byId(d[1]).getAttribute('aria-selected') === 'true') current = d[0]; });
+      var idx = 0;
+      TAB_DEFS.forEach(function (d, i) { if (d[0] === current) idx = i; });
+      var next = idx;
+      if (key === 'ArrowRight') next = (idx + 1) % TAB_DEFS.length;
+      if (key === 'ArrowLeft') next = (idx + TAB_DEFS.length - 1) % TAB_DEFS.length;
+      if (key === 'Home') next = 0;
+      if (key === 'End') next = TAB_DEFS.length - 1;
+      if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+      setTab(TAB_DEFS[next][0]);
+      var nb = byId(TAB_DEFS[next][1]);
+      if (nb && typeof nb.focus === 'function') nb.focus();
+    });
+
+    byId('themeSelect').addEventListener('change', function () {
+      applyTheme(byId('themeSelect').value);
+      saveState();
+    });
+
+    byId('dayMode').addEventListener('change', function () {
+      state.settings.dayMode = byId('dayMode').value === 'calendar' ? 'calendar' : 'business';
+      saveState();
+      updateThresholdSummary();
+      renderKpis();
+      renderJobs();
+    });
+    byId('thresholdMode').addEventListener('change', function () {
+      state.settings.thresholdMode = byId('thresholdMode').value === 'stage' ? 'stage' : 'uniform';
+      saveState();
+      syncSettingsInputs();
+      updateThresholdSummary();
+      renderKpis();
+      renderJobs();
+    });
+    ['thNudge', 'thAtRisk', 'thGhosted'].forEach(function (id) {
+      byId(id).addEventListener('input', onThresholdInput);
+      byId(id).addEventListener('change', onThresholdCommit);
+    });
+    GR.STAGE_KEYS.forEach(function (st) {
+      ['N', 'A', 'G'].forEach(function (suffix) {
+        var node = byId('st' + st + suffix);
+        node.addEventListener('input', onThresholdInput);
+        node.addEventListener('change', onThresholdCommit);
+      });
+    });
+
+    byId('searchJobs').addEventListener('input', renderJobs);
+    byId('filterStatus').addEventListener('change', renderJobs);
+    byId('filterRisk').addEventListener('change', renderJobs);
+    byId('sortJobs').addEventListener('change', renderJobs);
+    byId('btnLoadDemo').addEventListener('click', loadDemo);
+
+    byId('jobForm').addEventListener('submit', onJobSubmit);
+    byId('btnCancelJob').addEventListener('click', cancelEdit);
+    byId('fStatus').addEventListener('change', function () {
+      var st = byId('fStatus').value;
+      if (st !== 'Saved') {
+        if (!byId('fApplied').value) byId('fApplied').value = todayISO();
+        if (!byId('fLastContact').value) byId('fLastContact').value = todayISO();
+      }
+    });
+
+    byId('tplSelect').addEventListener('change', function () {
+      var v = byId('tplSelect').value;
+      if (GR.templateById(v)) activeTemplateId = v;
+      renderTemplateEditor();
+    });
+    byId('tplJob').addEventListener('change', function () {
+      selectedTemplateJobId = byId('tplJob').value || '';
+      renderTemplatePreview();
+    });
+    byId('setSender').addEventListener('input', function () {
+      state.settings.senderName = GR.cleanString(byId('setSender').value, 80);
+      saveState();
+      renderTemplatePreview();
+    });
+    byId('tplSubject').addEventListener('input', function () {
+      state.templateOverrides[activeTemplateId] = {
+        subject: GR.cleanString(byId('tplSubject').value, 300),
+        body: byId('tplBody').value.slice(0, 4000)
+      };
+      saveState();
+      renderTemplatePreview();
+    });
+    byId('tplBody').addEventListener('input', function () {
+      var existing = state.templateOverrides[activeTemplateId];
+      state.templateOverrides[activeTemplateId] = {
+        subject: existing && typeof existing.subject === 'string' ? existing.subject : byId('tplSubject').value.slice(0, 300),
+        body: byId('tplBody').value.slice(0, 4000)
+      };
+      saveState();
+      renderTemplatePreview();
+    });
+    byId('btnCopyTpl').addEventListener('click', function () { copyTemplate(); });
+    byId('btnResetTpl').addEventListener('click', resetTemplate);
+    byId('tplMailto').addEventListener('click', function (ev) {
+      var href = byId('tplMailto').getAttribute('href') || '#';
+      if (href === '#' || href === '') {
+        if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+        toast(byId('tplMailtoStatus').textContent || 'Add a valid contact email first.');
+      }
+    });
+
+    for (var i = 0; i < 3; i++) {
+      (function (slot) {
+        OFFER_FIELDS.forEach(function (pair) {
+          var node = offerInput(pair[0], slot);
+          if (!node) return;
+          node.addEventListener('input', function () { onOfferField(slot, pair[0]); });
+          node.addEventListener('change', function () { onOfferField(slot, pair[0]); });
+        });
+      })(i);
+    }
+    byId('btnClearOffers').addEventListener('click', clearOffers);
+
+    byId('btnExportJson').addEventListener('click', exportJson);
+    byId('btnExportCsv').addEventListener('click', exportCsv);
+    byId('btnImportJson').addEventListener('click', importJson);
+    byId('btnClearAll').addEventListener('click', clearAll);
+  }
+
+  /* ------------------------------------------------------------------ init */
+  function init() {
+    var loaded = loadState();
+    state = loaded.state;
+    if (GR.THEME_IDS.indexOf(state.settings.theme) === -1) state.settings.theme = (cfg.defaultTheme && GR.THEME_IDS.indexOf(cfg.defaultTheme) !== -1) ? cfg.defaultTheme : 'sand';
+    applyTheme(state.settings.theme);
+    setupCta();
+    if (PREVIEW_BUILD) {
+      for (var lockIdx = 0; lockIdx < OFFER_FIELDS.length; lockIdx++) {
+        var lockNode = offerInput(OFFER_FIELDS[lockIdx][0], 2);
+        if (lockNode) { lockNode.disabled = true; lockNode.setAttribute('aria-disabled', 'true'); }
+      }
+    }
+    populateTemplateSelect();
+    syncSettingsInputs();
+    syncOfferInputs();
+    byId('setSender').value = state.settings.senderName;
+    bindEvents();
+    renderTemplateEditor();
+    renderAll();
+    if (loaded.warned) toast(loaded.warned);
+    return loaded.warned;
+  }
+
+  /* ------------------------------------------------------------------ test / debug API */
+  window.GR_APP = {
+    getState: function () { return state; },
+    getEditingId: function () { return editingId; },
+    getActiveTemplateId: function () { return activeTemplateId; },
+    getSelectedTemplateJobId: function () { return selectedTemplateJobId; },
+    todayISO: todayISO,
+    init: init,
+    setTab: setTab,
+    applyTheme: applyTheme,
+    renderAll: renderAll,
+    renderJobs: renderJobs,
+    renderKpis: renderKpis,
+    renderTemplateEditor: renderTemplateEditor,
+    renderTemplatePreview: renderTemplatePreview,
+    recalcOffers: recalcOffers,
+    saveJobFromForm: onJobSubmit,
+    markFollowedUp: markFollowedUp,
+    startEditJob: startEditJob,
+    cancelEdit: cancelEdit,
+    requestDeleteJob: requestDeleteJob,
+    loadDemo: loadDemo,
+    openTemplateForJob: openTemplateForJob,
+    copyTemplate: copyTemplate,
+    copyPlainText: copyPlainText,
+    resetTemplate: resetTemplate,
+    syncSettingsInputs: syncSettingsInputs,
+    syncOfferInputs: syncOfferInputs,
+    exportJson: exportJson,
+    exportCsv: exportCsv,
+    importJson: importJson,
+    clearAll: clearAll,
+    toast: toast
+  };
+
+  init();
+})();
+</script>
+</body>
+</html>
