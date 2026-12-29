@@ -1,17 +1,20 @@
 /* ==========================================================================
- * 멍멍골목 v7 — js/v7_models_loader.js (실제 3D .glb 모델 실착 로더)
- *  · 로컬 동봉 GLB만 사용 (외부 CDN 0건):
- *      강아지 5종 — shiba(Quaternius CC0) · spitz←husky GLB(Quaternius CC0) ·
- *                   golden_retriever(Google Data Arts CC BY 3.0) ·
- *                   welsh_corgi(madtrollstudio CC BY 3.0) · beagle(Poly by Google CC BY 3.0)
- *      주인 — Kenney Animated Characters(CC0) idle/walk/run/jump 4클립을 한 리그로 크로스페이드
- *  · Box3 자동 높이 정규화(주인 1.66~1.76m · 강아지 0.36~0.60m) + 바닥 y=0 접지 + 전방(-Z) 정렬
- *  · THREE.AnimationMixer: 대기 Idle / 걷기 Walk / 뛰기 Gallop(Run) / 간식 Eating 자동 크로스페이드
+ * 멍멍골목 v7.2 — js/v7_models_loader.js (실제 3D .glb 모델 실착 로더)
+ *  · 로컬 동봉 GLB만 사용 (외부 CDN 0건): 강아지 5종
+ *      shiba(Quaternius CC0) · spitz←husky GLB(Quaternius CC0) ·
+ *      golden_retriever(Google Data Arts CC BY 3.0) ·
+ *      welsh_corgi(madtrollstudio CC BY 3.0) · beagle(Poly by Google CC BY 3.0)
+ *  · 주인(사람)은 v7.2에서 Kenney GLB를 완전히 제거하고
+ *      js/v7_block_owner.js 의 오리지널 블록·토이 캐릭터(V7BlockOwner)를 사용한다.
+ *      → V7_MODELS.character 는 비어 있고, v6_characters.loadCharacterModel 이
+ *        자동으로 V7BlockOwner 로 폴백한다.
+ *  · Box3 자동 높이 정규화(강아지 0.36~0.60m) + 바닥 y=0 접지 + 전방(-Z) 정렬
+ *  · THREE.AnimationMixer: 대기 Idle / 걷기 Walk / 뛰기 Gallop / 간식 Eating 자동 크로스페이드
  *    (골든리트리버 모프 클립 goldenRetreiver_runA: 이동 시 재생·대기 시 정지, 코기·비글 정적: 코드 보빙)
- *  · window.V7_MODELS = { ready, status, dog:{breedId:factory}, character:{male,female}, triggerEat, hasDog, hasHuman }
- *    → v7_breeds_20.loadDogModel / v6_characters.loadCharacterModel 의 외부 모델 훅이 그대로 사용.
- *    GLB 로드 실패(404 등) 시 해당 견종/주인은 기존 프로시저럴 3D 모델로 자동 폴백.
- *  · 크레딧: ATTRIBUTION.md / CREDITS.md — CC BY 3.0 3종 표기 필수.
+ *  · window.V7_MODELS = { ready, status, dog:{breedId:factory}, character:{}, triggerEat, hasDog, hasHuman }
+ *    → v7_breeds_20.loadDogModel 의 외부 모델 훅이 그대로 사용.
+ *    GLB 로드 실패(404 등) 시 해당 견종은 기존 프로시저럴 3D 모델로 자동 폴백.
+ *  · 크레딧: CREDITS.md — CC BY 3.0 3종 표기 필수.
  * ========================================================================== */
 (function (root) {
   'use strict';
@@ -42,16 +45,7 @@
     }
   };
 
-  var HUMAN_FILES = {
-    idle: 'assets/models/humans/human_kenney_anim_idle_cc0.glb',
-    walk: 'assets/models/humans/human_kenney_anim_walk_cc0.glb',
-    run: 'assets/models/humans/human_kenney_anim_run_cc0.glb',
-    jump: 'assets/models/humans/human_kenney_anim_jump_cc0.glb'
-  };
-  var HUMAN_HEIGHT = { male: 1.76, female: 1.66 };
-  var HUMAN_TINT = { male: new THREE.Color(0.80, 0.88, 1.0), female: new THREE.Color(1.0, 0.80, 0.86) };
-
-  var TPL = { dogs: {}, humanScene: null, humanClips: {} };
+  var TPL = { dogs: {} };
 
   function cloneSkinned(obj) {
     if (THREE.SkeletonUtils && THREE.SkeletonUtils.clone) return THREE.SkeletonUtils.clone(obj);
@@ -130,7 +124,7 @@
         dt = dt || 0; tAcc += dt;
         var spd = Math.abs(S && S.speed != null ? S.speed : 0);
         var moving = (amp == null ? 1 : amp) > 0.02 && spd > 0.08;
-        var running = moving && spd > 3.35;
+        var running = moving && spd > 4.9;
         if (def.kind === 'quaternius') {
           if (eatT > 0) { eatT -= dt; fadeTo('Eating'); }
           else if (running) { fadeTo('Gallop'); }
@@ -139,8 +133,8 @@
           var act = cur ? actions[cur] : null;
           if (act) {
             var ts = 1;
-            if (cur === 'Walk') ts = Math.max(0.65, Math.min(1.7, spd / 2.1));
-            else if (cur === 'Gallop') ts = Math.max(0.75, Math.min(1.7, spd / 3.6));
+            if (cur === 'Walk') ts = Math.max(0.65, Math.min(1.9, spd / 2.6));
+            else if (cur === 'Gallop') ts = Math.max(0.75, Math.min(1.9, spd / 5.0));
             act.setEffectiveTimeScale(ts);
           }
           mixer.update(dt);
@@ -149,7 +143,7 @@
           if (runAct) {
             if (moving) {
               if (runAct.paused) { runAct.paused = false; runAct.play(); }
-              runAct.setEffectiveTimeScale(Math.max(0.65, Math.min(1.6, spd / 3.0)));
+              runAct.setEffectiveTimeScale(Math.max(0.65, Math.min(1.9, spd / 3.6)));
             } else if (!runAct.paused) {
               runAct.paused = true; runAct.time = 0;
             }
@@ -161,7 +155,7 @@
         } else {
           // 정적 GLB(웰시코기·비글): 코드 보빙/틸트로 걷기·뛰기 연출
           if (moving) {
-            var f = running ? 1.6 : 1.0;
+            var f = running ? 1.7 : 1.0;
             G.norm.position.y = Math.abs(Math.sin(phase)) * 0.028 * f;
             G.norm.rotation.x = Math.sin(phase * 2) * 0.035 * f;
             G.norm.rotation.z = Math.sin(phase) * 0.05 * f;
@@ -175,126 +169,7 @@
     return api;
   }
 
-  /* ---------- Kenney 캐릭터: 단일 흰 머티리얼 → 높이 구간별 버텍스 컬러(피부·재킷·바지·신발·머리) ---------- */
-  var HUMAN_PALETTE = {
-    male: { jacket: [0.24, 0.44, 0.77], pants: [0.17, 0.21, 0.31], shoes: [0.95, 0.94, 0.91], hair: [0.13, 0.09, 0.06], skin: [0.95, 0.78, 0.63], hat: [0.17, 0.50, 0.55] },
-    female: { jacket: [0.89, 0.40, 0.50], pants: [0.27, 0.22, 0.40], shoes: [0.96, 0.95, 0.93], hair: [0.16, 0.09, 0.07], skin: [0.96, 0.80, 0.66], hat: [1.0, 0.82, 0.40] }
-  };
-  function srgb(c) { return new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace); }
-  function colorizeHuman(model, g) {
-    var pal = HUMAN_PALETTE[g];
-    var lin = {}; Object.keys(pal).forEach(function (k) { var c = srgb(pal[k]); lin[k] = [c.r, c.g, c.b]; });
-    model.traverse(function (o) {
-      if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
-      var src = o.geometry;
-      var geo = src.clone();
-      var pos = geo.attributes.position;
-      var col = new Float32Array(pos.count * 3);
-      for (var i = 0; i < pos.count; i++) {
-        var x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-        var c;
-        if (y < 0.36) c = lin.shoes;
-        else if (y < 1.56) c = lin.pants;
-        else if (y < 2.92) c = (Math.abs(x) > 1.62) ? lin.skin : lin.jacket;
-        else if (y > 3.42) c = lin.hair;
-        else if (y > 3.26 && z > 0.20) c = lin.hair; // 뒤통수(모델 +Z) 머리카락
-        else c = lin.skin;
-        col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
-      }
-      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      o.geometry = geo;
-      o.material = o.material.clone();
-      o.material.vertexColors = true;
-      o.material.color = new THREE.Color(1, 1, 1);
-      o.material.roughness = 0.8; o.material.metalness = 0.0;
-    });
-    // 만화 얼굴( Kenney 캐릭터는 모델 -Z 가 정면 ) — 정규화 전 모델 단위
-    var eyeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#1c1512') });
-    var shineMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff') });
-    for (var sd = -1; sd <= 1; sd += 2) {
-      var eye = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), eyeMat);
-      eye.position.set(sd * 0.20, 3.30, -0.455); eye.scale.set(0.85, 1.1, 0.55);
-      model.add(eye);
-      var sh = new THREE.Mesh(new THREE.SphereGeometry(0.026, 6, 5), shineMat);
-      sh.position.set(sd * 0.20 - 0.025, 3.34, -0.50); model.add(sh);
-    }
-    // 불쑥 나온 코
-    var nose = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), new THREE.MeshStandardMaterial({ color: new THREE.Color('#e8a98d'), roughness: 0.6 }));
-    nose.position.set(0, 3.17, -0.50); nose.scale.set(0.9, 0.8, 0.9); model.add(nose);
-    // 미소 입
-    var mouth = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.02, 6, 12, Math.PI), new THREE.MeshBasicMaterial({ color: new THREE.Color('#7a3b2e') }));
-    mouth.position.set(0, 3.06, -0.49); mouth.rotation.x = Math.PI; model.add(mouth);
-    // 볼터치
-    var blush = new THREE.MeshStandardMaterial({ color: new THREE.Color('#f2a7a0'), roughness: 0.9 });
-    for (var sd2 = -1; sd2 <= 1; sd2 += 2) {
-      var b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), blush);
-      b.position.set(sd2 * 0.34, 3.16, -0.40); b.scale.set(1.2, 0.62, 0.35); model.add(b);
-    }
-    // 남: 캡 모자 챙 / 여: 포니테일 + 머리끈
-    var accMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(g === 'female' ? '#ffd166' : '#2c7f8c'), roughness: 0.7 });
-    if (g === 'male') {
-      var cap = new THREE.Mesh(new THREE.SphereGeometry(0.55, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), accMat);
-      cap.position.set(0, 3.50, 0); cap.scale.set(1.0, 0.55, 1.0); model.add(cap);
-      var brim = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.045, 14), accMat);
-      brim.position.set(0, 3.50, -0.50); brim.scale.set(1.15, 1, 0.72); model.add(brim);
-    } else {
-      var tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.55, 4, 10), new THREE.MeshStandardMaterial({ color: new THREE.Color('#3a2216'), roughness: 0.85 }));
-      tail.position.set(0, 3.05, 0.55); tail.rotation.x = -0.45; model.add(tail);
-      var band = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.05, 6, 12), accMat);
-      band.position.set(0, 3.40, 0.46); band.rotation.x = Math.PI / 2; model.add(band);
-    }
-  }
-
-  /* ---------- 주인(Kenney) 인스턴스 ---------- */
-  function makeHumanInstance(gender) {
-    if (!TPL.humanScene) return null;
-    var g = gender === 'female' ? 'female' : 'male';
-    var model = cloneSkinned(TPL.humanScene);
-    colorizeHuman(model, g);
-    prepMaterials(model);
-    var G = normalizeGroup(model, HUMAN_HEIGHT[g], 0, 1);
-    // Kenney 캐릭터는 모델 -Z 가 정면 → yawFix 0 그대로 전방(-Z) 정렬
-    var mixer = new THREE.AnimationMixer(model);
-    var actions = {};
-    ['Idle', 'Walk', 'Run', 'Jump'].forEach(function (n) {
-      var clip = TPL.humanClips[n]; if (!clip) return;
-      actions[n] = mixer.clipAction(clip);
-    });
-    var cur = null;
-    function fadeTo(name, dur) {
-      if (cur === name) return;
-      var next = actions[name]; if (!next) return;
-      var prev = cur ? actions[cur] : null;
-      next.reset(); next.enabled = true; next.setEffectiveWeight(1); next.setEffectiveTimeScale(1); next.play();
-      if (prev) next.crossFadeFrom(prev, dur || 0.2, false);
-      cur = name;
-    }
-    fadeTo('Idle', 0.01);
-    var api = {
-      gender: g, kind: 'kenney', credit: 'Animated Characters © Kenney (CC0)',
-      group: G.rootGroup, norm: G.norm, model: model, mixer: mixer, actions: actions,
-      size: { height: HUMAN_HEIGHT[g] },
-      getAction: function () { return cur; },
-      // v6_characters.update 가 (phase, amp, opts, dt, S) 로 호출
-      update: function (phase, amp, o, dt, S) {
-        dt = dt || 0;
-        var spd = Math.abs(S && S.speed != null ? S.speed : 0);
-        var moving = spd > 0.15;
-        var running = moving && spd > 3.35;
-        fadeTo(running ? 'Run' : (moving ? 'Walk' : 'Idle'));
-        var act = cur ? actions[cur] : null;
-        if (act) {
-          if (cur === 'Walk') act.setEffectiveTimeScale(Math.max(0.6, Math.min(1.65, spd / 2.2)));
-          else if (cur === 'Run') act.setEffectiveTimeScale(Math.max(0.7, Math.min(1.6, spd / 4.0)));
-          else act.setEffectiveTimeScale(1);
-        }
-        mixer.update(dt);
-      }
-    };
-    return api;
-  }
-
-  /* ---------- GLB 프리로드 ---------- */
+  /* ---------- GLB 프리로드 (강아지 5종 전용 · 주인 Kenney GLB 제거) ---------- */
   function preload() {
     if (STATUS.loading || STATUS.ready) return Promise.resolve(STATUS);
     STATUS.loading = true;
@@ -320,35 +195,9 @@
         STATUS.errors.push('dog ' + id + ': ' + (err && err.message ? err.message : err));
       }));
     });
-    var hKeys = Object.keys(HUMAN_FILES);
-    var hPromises = hKeys.map(function (k) {
-      return loader.loadAsync(HUMAN_FILES[k]).then(function (gltf) {
-        if (k === 'walk') TPL.humanScene = gltf.scene;
-        (gltf.animations || []).forEach(function (clip) {
-          var n = splitName(clip.name);
-          if (n === '0.Targeting Pose' || !(clip.duration > 0.01)) return;
-          TPL.humanClips[n] = clip;
-        });
-        STATUS.humans[k] = { url: HUMAN_FILES[k], clips: (gltf.animations || []).map(function (c) { return splitName(c.name); }) };
-        // walk 씬을 기준 캐릭터로 채택(없으면 처음 성공한 씬)
-        if (!TPL.humanScene) TPL.humanScene = gltf.scene;
-      }).catch(function (err) {
-        STATUS.errors.push('human ' + k + ': ' + (err && err.message ? err.message : err));
-      });
-    });
-    jobs = jobs.concat(hPromises);
     return Promise.all(jobs).then(function () {
-      if (TPL.humanScene) {
-        ['male', 'female'].forEach(function (g) {
-          root.V7_MODELS.character[g] = function () {
-            var inst = makeHumanInstance(g); if (!inst) return null;
-            inst.group.userData.v7api = inst; inst.group.userData.v7glb = true;
-            return inst.group;
-          };
-        });
-      }
       STATUS.ready = true; STATUS.loading = false;
-      STATUS.credits = Object.keys(STATUS.dogs).length + (TPL.humanScene ? 1 : 0);
+      STATUS.credits = Object.keys(STATUS.dogs).length;
       root.V7_MODELS.status = STATUS;
       try { root.dispatchEvent(new CustomEvent('v7-models-ready', { detail: STATUS })); } catch (e) {}
       return STATUS;
@@ -359,7 +208,7 @@
     dog: {}, character: {}, status: STATUS,
     defs: DOG_DEFS,
     hasDog: function (breedId) { return !!(root.V7_MODELS.dog && root.V7_MODELS.dog[breedId]); },
-    hasHuman: function (gender) { return !!(root.V7_MODELS.character && root.V7_MODELS.character[gender === 'female' ? 'female' : 'male']); },
+    hasHuman: function () { return false; },
     triggerEat: function (dogId) {
       // 현재 활성 대표견 인스턴스에 간식(Eating) 연출 트리거
       try {

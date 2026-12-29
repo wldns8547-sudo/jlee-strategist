@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#101623">
-<title>멍멍골목 v7 — 울산 북구 중산초등학교 3D 강아지 산책</title>
+<title>멍멍골목 v7.2 — 울산 북구 중산초등학교 3D 강아지 산책</title>
 <meta name="description" content="울산 북구 중산초등학교 3D 동네에서 주인과 강아지 20종이 함께 걷고 돌보는 3D 카툰 산책 웹게임 v7. OpenStreetMap 실제 도로·건물·실측 간판 데이터 기반.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="멍멍골목">
@@ -35,11 +35,12 @@
 </head>
 <body>
 <canvas id="game"></canvas>
+<div id="speedLines" aria-hidden="true"></div>
 
 <div id="hud" class="hidden">
   <div id="brand" class="card">
     <div class="brand-title">🐶 멍멍골목</div>
-    <div class="brand-sub">v7 · 울산 북구 중산초등학교 3D 산책</div>
+    <div class="brand-sub">v7.2 · 울산 북구 중산초등학교 3D 산책</div>
   </div>
 
   <div id="v7Status" aria-label="산책 상태">
@@ -95,6 +96,7 @@
       <div id="v7SpotDist">--</div>
     </div>
     <div id="btns">
+      <button id="btnBgm" title="배경음악 끄기 (BGM ON)" aria-pressed="true">🎵 BGM</button>
       <button id="btnTheme" title="조명 전환 (T)">낮</button>
       <button id="btnView" title="시점 전환 (V)">추적</button>
       <button id="btnSound" title="소리 켜기/끄기 (M)">🔊</button>
@@ -104,21 +106,29 @@
 
   <div id="attribution">© OpenStreetMap contributors · 벡터 도로·건물 · 실측 상호 데이터</div>
 
+  <div id="btnGreetHost" aria-live="polite">
+    <button type="button" id="btnGreet" class="hidden" aria-label="가까운 주민에게 인사하기"><span class="greet-ico">👋</span><span>인사하기</span><small></small></button>
+  </div>
+
   <div id="v7Touch" aria-label="모바일 이동 조작">
     <div id="v7MovePad" aria-label="이동 버튼">
-      <button type="button" id="btnTurnLeft" class="v7move-btn turn" data-move="left" aria-label="왼쪽 회전">◀</button>
-      <button type="button" id="btnWalk" class="v7move-btn walk" data-move="walk" aria-label="걷기"><span>걷기</span></button>
-      <button type="button" id="btnRun" class="v7move-btn run" data-move="run" aria-label="뛰기"><img class="run-ico" src="assets/icons/icon_walk_fast.svg" alt="" onerror="this.style.display='none'"><span>뛰기</span></button>
-      <button type="button" id="btnTurnRight" class="v7move-btn turn" data-move="right" aria-label="오른쪽 회전">▶</button>
+      <div class="move-group left" aria-label="좌우 회전">
+        <button type="button" id="btnTurnLeft" class="v7move-btn turn" data-move="left" aria-label="왼쪽 회전">◀</button>
+        <button type="button" id="btnTurnRight" class="v7move-btn turn" data-move="right" aria-label="오른쪽 회전">▶</button>
+      </div>
+      <div class="move-group right" aria-label="걷기 뛰기">
+        <button type="button" id="btnWalk" class="v7move-btn walk" data-move="walk" aria-label="걷기"><span>걷기</span></button>
+        <button type="button" id="btnRun" class="v7move-btn run" data-move="run" aria-label="뛰기"><img class="run-ico" src="assets/icons/icon_walk_fast.svg" alt="" onerror="this.style.display='none'"><span>뛰기</span></button>
+      </div>
     </div>
   </div>
 </div>
 
 <div id="startOverlay" class="overlay">
   <div class="panel">
-    <div class="kicker">멍멍골목 v7 × 타요풍 3D 카툰 산책 × OSM 실제 동네</div>
+    <div class="kicker">멍멍골목 v7.2 × 타요풍 3D 카툰 산책 × OSM 실제 동네</div>
     <h1>🐶 멍멍골목</h1>
-    <p class="lead">지도 그대로 만든 <b>울산 북구 중산초등학교</b> 3D 동네를<br>주인과 강아지 20종이 함께 걷고, 돌보고, 안전하게 산책해요!</p>
+    <p class="lead">지도 그대로 만든 <b>울산 북구 중산초등학교</b> 3D 동네를<br>주인과 강아지 20종이 함께 걷고, 돌보고, 안전하게 산책해요!<br>동네 주민 24명과 인사하고 · 통행 차량 16대 · 지하차도 2곳을 구경해요.</p>
     <div id="v7Setup" aria-label="주인·강아지 설정">
       <div class="v7s-row">
         <span class="v7s-label">주인</span>
@@ -146,19 +156,20 @@
     <div class="facts">
       <div><b>20견종 3D</b><span>한국 인기 견종 프로시저럴 카툰 모델</span></div>
       <div><b>원터치 돌봄 8종</b><span>배변·장착·간식·물·쓰담·목욕·검진·접종</span></div>
-      <div><b>안전 산책 점수</b><span>횡단보도 지키면 콤보·점수·코인</span></div>
+      <div><b>주민 24명 · 차량 16대</b><span>인사 말풍선 84문장 · AI 통행 차량</span></div>
     </div>
     <div class="cta">
       <button id="btnStartWalk" class="primary">🐶 산책 시작</button>
     </div>
-    <p class="hint">조작: <b>방향키/WASD</b> 이동 · <b>Shift</b> 뛰기 · <b>E</b> 배변 정리 · <b>F</b> 쓰다듬기 · <b>T</b> 조명 · <b>V</b> 시점 · <b>Backspace</b> 정문으로<br>모바일: <b>◀ ▶ 회전</b> · <b>걷기</b> · <b>뛰기</b> 버튼(누르고 있는 동안 이동), 화면 아래 <b>원터치 돌봄 버튼 8개</b>.</p>
+    <p class="hint">조작: <b>방향키/WASD</b> 이동 · <b>Shift</b> 뛰기 · <b>E</b> 배변 정리 · <b>F</b> 쓰다듬기 · <b>T</b> 조명 · <b>V</b> 시점 · <b>Backspace</b> 정문으로<br>모바일: 왼쪽 <b>◀ ▶ 회전</b> · 오른쪽 <b>걷기 · 뛰기</b> (누르고 있는 동안 이동 · 멀티터치), 화면 아래 <b>원터치 돌봄 버튼 8개</b>, 주민 가까이서 <b>👋 인사하기</b>.</p>
     <p class="later">중산초 정문 앞 보도에서 출발합니다. 횡단보도 밖으로 도로를 건너면 <b>무단횡단 경고</b>와 함께 점수가 깎이고 안전 산책 콤보가 초기화돼요.</p>
     <p class="attr" id="startAttr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0 — 도로·건물·POI 데이터</p>
     <details class="credits" id="v7Credits">
       <summary>3D 캐릭터 에셋 크레딧 (CC BY 3.0 · CC0)</summary>
       <div class="credits-body">
         <p>Golden Retriever by Google Data Arts Team [CC-BY] via Poly Pizza — <a href="https://poly.pizza/m/uagQuq53NB" target="_blank" rel="noopener">poly.pizza/m/uagQuq53NB</a><br>Corgi by madtrollstudio [CC-BY] via Poly Pizza — <a href="https://poly.pizza/m/2neHxHTY3t" target="_blank" rel="noopener">poly.pizza/m/2neHxHTY3t</a><br>Beagle by Poly by Google [CC-BY] via Poly Pizza — <a href="https://poly.pizza/m/0BnDT3T1wTE" target="_blank" rel="noopener">poly.pizza/m/0BnDT3T1wTE</a><br>라이선스: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> (모델 변형: 높이 정규화·성별 틴트 — 멍멍골목 v7)</p>
-        <p>Shiba Inu · Husky © Quaternius (Ultimate Animated Animal Pack, CC0) · Animated Characters © Kenney (CC0) · 캐릭터 모델 변형: 멍멍골목 v7</p>
+        <p>Shiba Inu · Husky © Quaternius (Ultimate Animated Animal Pack, CC0) · 주인(사람) 캐릭터: 멍멍골목 v7.2 오리지널 블록·토이 캐릭터(자체 제작 · 외부 모델 미사용)</p>
+        <p>지형·지하차도 데이터: Terrain data: SRTM courtesy of the U.S. Geological Survey; AWS Terrain Tiles (Registry of Open Data on AWS / Tilezen Joerd) · 국토교통부 전국도로터널정보표준데이터 (공공누리 제1유형) · © OpenStreetMap contributors (ODbL 1.0)</p>
       </div>
     </details>
   </div>
@@ -170,16 +181,27 @@
 <script src="vendor/GLTFLoader.js"></script>
 <script src="vendor/SkeletonUtils.js"></script>
 <script src="data/jungsan_osm.js"></script>
+<script src="data/jungsan_underpasses.js"></script>
+<script src="data/jungsan_dem.js"></script>
 <script src="data/jungsan_real_signs.js"></script>
 <script src="data/jungsan_real_signs_v7.js"></script>
 <script src="data/v6_catalog_data.js"></script>
 <script src="data/v7_korean_breeds_20.js"></script>
+<script src="data/v7_npc_greetings.js"></script>
 <script src="js/textures.js"></script>
 <script src="js/world.js"></script>
 <script src="js/v7_breeds_20.js"></script>
 <script src="js/v7_crosswalk.js"></script>
 <script src="js/v7_care.js"></script>
 <script src="js/v7_ads.js"></script>
+<script src="js/v7_terrain.js"></script>
+<script src="js/v7_underpass.js"></script>
+<script src="js/v7_corridor.js"></script>
+<script src="js/v7_traffic.js"></script>
+<script src="js/v7_npcs.js"></script>
+<script src="js/v7_bgm.js"></script>
+<script src="js/v7_block_owner.js"></script>
+<script src="js/v7_npc_graph.js"></script>
 <script src="js/v6_state.js"></script>
 <script src="js/v6_env.js"></script>
 <script src="js/v6_shop.js"></script>

@@ -12,6 +12,71 @@
   'use strict';
   const THREE = global.THREE;
 
+  // ------------------------------------------------------------------ v7.2 지하차도 리본 컷아웃 훅
+  //  world.js 가 평면 도로·차선·인도 리본을 붙이기 전에, 지하차도 절개장(V7Underpass.isInCorridor) 안쪽
+  //  세그먼트는 건너뛴다(seowon_pkg README §4-3 권장 훅 — 0.5m 여유).
+  //  V7Underpass.build() 가 World.build() 보다 먼저 실행돼 built=true 인 상태에서만 동작한다.
+  function inUnderpassCut(x, z) {
+    try {
+      if (window.V7Corridor && window.V7Corridor.hit) return !!window.V7Corridor.hit(x, z, 0.5);
+      // 폴백: V7Corridor 미로드 시 (모듈 isInCorridor 는 램프 끝 너머 누수 있음)
+      const U = (typeof window !== 'undefined') ? window.V7Underpass : null;
+      if (!U || !U.getInfo || !U.isInCorridor) return false;
+      const info = U.getInfo();
+      if (!info || !info.built) return false;
+      return !!U.isInCorridor(x, z, 0.5);
+    } catch (e) { return false; }
+  }
+  // 절개장 중심선(실제 램프 곡선 샘플)을 따라 s 위치의 점/접선 구하기
+  function corridorSampleAt(sm, s) {
+    var n = sm.length;
+    if (s <= sm[0].s) {
+      var a0 = sm[0], b0 = sm[1]; var l0 = Math.hypot(b0.x - a0.x, b0.z - a0.z) || 1;
+      var u0x = (b0.x - a0.x) / l0, u0z = (b0.z - a0.z) / l0;
+      return { x: a0.x + u0x * (s - a0.s), z: a0.z + u0z * (s - a0.s), ux: u0x, uz: u0z };
+    }
+    if (s >= sm[n - 1].s) {
+      var a1 = sm[n - 2], b1 = sm[n - 1]; var l1 = Math.hypot(b1.x - a1.x, b1.z - a1.z) || 1;
+      var u1x = (b1.x - a1.x) / l1, u1z = (b1.z - a1.z) / l1;
+      return { x: b1.x + u1x * (s - b1.s), z: b1.z + u1z * (s - b1.s), ux: u1x, uz: u1z };
+    }
+    for (var i = 0; i < n - 1; i++) {
+      var a = sm[i], b = sm[i + 1];
+      if (s >= a.s && s <= b.s) {
+        var l = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+        var t = (s - a.s) / Math.max(1e-9, b.s - a.s);
+        return { x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t, ux: (b.x - a.x) / l, uz: (b.z - a.z) / l };
+      }
+    }
+    return null;
+  }
+  function corridorHolePolygon(c) {
+    var sm = c.samples; if (!sm || sm.length < 2) return null;
+    var half = c.outerHalf + 4.75;                 // 절개 지면 커버(apron) 바깥 = 15m
+    var sA = -c.rampRun - 4, sB = c.length + c.rampRun + 4;
+    var dA = c.deckStart - 2.6, dB = c.deckEnd + 2.6;
+    var pt = (s, t) => {
+      var p = corridorSampleAt(sm, s); if (!p) return null;
+      return [p.x + (-p.uz) * t, p.z + p.ux * t];
+    };
+    var seg1 = [], seg2 = [];
+    for (var i = 0; i < sm.length; i++) {
+      if (sm[i].s > sA + 0.01 && sm[i].s < dA - 0.01) seg1.push(sm[i].s);
+      if (sm[i].s > dB + 0.01 && sm[i].s < sB - 0.01) seg2.push(sm[i].s);
+    }
+    var left = [];
+    [sA].concat(seg1).forEach((s) => left.push(pt(s, half)));
+    left.push(pt(dA, half)); left.push(pt(dA, c.outerHalf));
+    left.push(pt(dB, c.outerHalf)); left.push(pt(dB, half));
+    seg2.concat([sB]).forEach((s) => left.push(pt(s, half)));
+    var right = [];
+    [sA].concat(seg1).forEach((s) => right.push(pt(s, -half)));
+    right.push(pt(dA, -half)); right.push(pt(dA, -c.outerHalf));
+    right.push(pt(dB, -c.outerHalf)); right.push(pt(dB, -half));
+    seg2.concat([sB]).forEach((s) => right.push(pt(s, -half)));
+    return left.filter(Boolean).concat(right.reverse().filter(Boolean));
+  }
+
   // ------------------------------------------------------------------ Builder
   function Builder() { this.pos = []; this.nor = []; this.uv = []; this.col = []; this.idx = []; }
   Builder.prototype.vert = function (x, y, z, nx, ny, nz, u, v, c) {
@@ -140,6 +205,7 @@
       b.vert(s.R[0], y, s.R[1], 0, 1, 0, ur, v, col);
     }
     for (let i = 0; i < pts.length - 1; i++) {
+      if (inUnderpassCut((pts[i][0] + pts[i + 1][0]) * 0.5, (pts[i][1] + pts[i + 1][1]) * 0.5)) continue;
       const a = base + i * 2, bb = a + 1, c = a + 2, d = a + 3;
       const ny = (b.pos[bb * 3 + 2] - b.pos[a * 3 + 2]) * (b.pos[c * 3] - b.pos[a * 3]) - (b.pos[bb * 3] - b.pos[a * 3]) * (b.pos[c * 3 + 2] - b.pos[a * 3 + 2]);
       if (ny < 0) { b.tri(a, c, bb); b.tri(bb, c, d); } else { b.tri(a, bb, c); b.tri(bb, d, c); }
@@ -185,6 +251,7 @@
     if (gapLen <= 0) {
       for (let i = 0; i < shifted.length - 1; i++) {
         const a = shifted[i], c = shifted[i + 1];
+        if (inUnderpassCut((a[0] + c[0]) * 0.5, (a[1] + c[1]) * 0.5)) continue;
         const ddx = c[0] - a[0], ddz = c[1] - a[1], dl = Math.hypot(ddx, ddz) || 1;
         const nx = ddz / dl * width / 2, nz = -ddx / dl * width / 2;
         addQuadFlat(b, [a[0] + nx, a[1] + nz], [c[0] + nx, c[1] + nz], [c[0] - nx, c[1] - nz], [a[0] - nx, a[1] - nz], y, color);
@@ -206,6 +273,7 @@
         if (posInPeriod < dm) {
           const x0 = a[0] + (c[0] - a[0]) * (t / segLen), z0 = a[1] + (c[1] - a[1]) * (t / segLen);
           const x1 = a[0] + (c[0] - a[0]) * ((t + step) / segLen), z1 = a[1] + (c[1] - a[1]) * ((t + step) / segLen);
+          if (inUnderpassCut((x0 + x1) * 0.5, (z0 + z1) * 0.5)) { t += step; cursor += Math.max(1, Math.round(step * 1000)); continue; }
           const ddx = x1 - x0, ddz = z1 - z0, dl = Math.hypot(ddx, ddz) || 1;
           const nx = ddz / dl * width / 2, nz = -ddx / dl * width / 2;
           addQuadFlat(b, [x0 + nx, z0 + nz], [x1 + nx, z1 + nz], [x1 - nx, z1 - nz], [x0 - nx, z0 - nz], y, color);
@@ -237,6 +305,7 @@
         const off0 = offset + sgn * amplitude, off1 = offset - sgn * amplitude;
         const x0 = a[0] + tx * t + nx * off0, z0 = a[1] + tz * t + nz * off0;
         const x1 = a[0] + tx * (t + step) + nx * off1, z1 = a[1] + tz * (t + step) + nz * off1;
+        if (inUnderpassCut((x0 + x1) * 0.5, (z0 + z1) * 0.5)) { t += step; continue; }
         const dl = Math.hypot(x1 - x0, z1 - z0) || 1;
         const wx = (z1 - z0) / dl * width / 2, wz = -(x1 - x0) / dl * width / 2;
         addQuadFlat(b, [x0 + wx, z0 + wz], [x1 + wx, z1 + wz], [x1 - wx, z1 - wz], [x0 - wx, z0 - wz], y, color);
@@ -584,11 +653,38 @@
       return false;
     };
     const inBuilding = W.inBuilding;
-    // ---------- 1) 지면 ----------
+    // ---------- 1) 지면 (v7.2: 지하차도 절개장(램프+터널) 구멍 뚫린 ShapeGeometry) ----------
     {
-      const g = new THREE.PlaneGeometry(2600, 2600, 1, 1);
-      g.rotateX(-Math.PI / 2);
-      const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 420, uv.getY(i) * 420);
+      let g = null;
+      const cutHoles = [];
+      try {
+        if (window.V7Underpass && V7Underpass.getInfo && V7Underpass.getInfo().built && V7Underpass.getCorridors) {
+          window.V7Underpass.getCorridors().forEach((c) => {
+            const poly = corridorHolePolygon(c);
+            if (poly && poly.length >= 8) cutHoles.push(poly);
+          });
+        }
+      } catch (e) { cutHoles.length = 0; }
+      if (cutHoles.length) {
+        const EXT = 1300;
+        const shape = new THREE.Shape();
+        shape.moveTo(-EXT, -EXT); shape.lineTo(EXT, -EXT); shape.lineTo(EXT, EXT); shape.lineTo(-EXT, EXT); shape.lineTo(-EXT, -EXT);
+        for (const hp of cutHoles) {
+          const path = new THREE.Path();
+          path.moveTo(hp[0][0], -hp[0][1]);
+          for (let i = 1; i < hp.length; i++) path.lineTo(hp[i][0], -hp[i][1]);
+          path.closePath();
+          shape.holes.push(path);
+        }
+        g = new THREE.ShapeGeometry(shape);
+        g.rotateX(-Math.PI / 2); // (x, y, 0) → (x, 0, -y) : shape y = -worldZ
+        const uv = g.attributes.uv; const k = 420 / 2600;
+        for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * k, uv.getY(i) * k);
+      } else {
+        g = new THREE.PlaneGeometry(2600, 2600, 1, 1);
+        g.rotateX(-Math.PI / 2);
+        const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 420, uv.getY(i) * 420);
+      }
       const m = new THREE.Mesh(g, mats.ground);
       m.position.y = -0.03; m.receiveShadow = true; gGround.add(m);
       W.groundMesh = m;
@@ -705,6 +801,7 @@
           }
         }
         if (!best) continue;
+        if (inUnderpassCut(best.px, best.pz)) continue; // v7.2 지하차도 절개장 위 평면 횡단보도 스킵
         // 중복(같은 자리) 건너뛰기
         if (seen.some(s => Math.hypot(s[0] - cr[0], s[1] - cr[1]) < 5)) continue;
         seen.push([cr[0], cr[1]]);
@@ -915,7 +1012,7 @@
               const mx = a[0] + ux * tm + nx * (CURB_W + swW * 0.5), mz = a[1] + uz * tm + nz * (CURB_W + swW * 0.5);
               const otherRoad = roadGapAt(mx, mz, r.id, 1).gap < 0.6;
               const insideBld = inBuilding(mx, mz, 0.2);
-              const blocked = otherRoad || insideBld;
+              const blocked = otherRoad || insideBld || inUnderpassCut(mx, mz);
               if (!blocked && runStart < 0) runStart = t0;
               if (blocked && runStart >= 0) { flush(runStart, t0); runStart = -1; }
             }

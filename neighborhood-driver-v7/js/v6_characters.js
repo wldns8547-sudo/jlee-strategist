@@ -62,8 +62,17 @@
     return m;
   }
 
-  // ------------------------------------------------------------------ 주인(사람) 3D 리그 — 둥근 카툰 비율
+  // ------------------------------------------------------------------ 주인(사람) 3D 리그 — v7.2 오리지널 블록·토이 스타일
+  //  · 기존 Kenney 흰 더미(버텍스 컬러 덧칠) 폐기 → V7BlockOwner(둥근 모서리 블록 피규어 + Canvas 얼굴) 사용
   function buildDefaultOwner(gender) {
+    if (root.V7BlockOwner && root.V7BlockOwner.build) {
+      return root.V7BlockOwner.build(gender, C.THREE, { toonGradient: (root.V7_BREEDS_20 && root.V7_BREEDS_20.makeToonGradient) ? root.V7_BREEDS_20.makeToonGradient(C.THREE) : null });
+    }
+    return buildLegacyOwner(gender);
+  }
+
+  // 레거시(프로시저럴 캡슐) — V7BlockOwner 미로드 시에만 쓰는 안전 폴백
+  function buildLegacyOwner(gender) {
     var THREE = C.THREE;
     var pal = ownerPalette(gender);
     var root = new THREE.Group(); root.name = 'v7-owner-' + (pal === OWNER_PALETTES.female ? 'female' : 'male');
@@ -424,7 +433,7 @@
     if (!C.attached) return;
     C._leadDogId = state ? state.activeDogId : C._leadDogId;
     if (!C.rootGroup.visible) return;
-    C.rootGroup.position.set(S.x, 0, S.z);
+    C.rootGroup.position.set(S.x, S.y || 0, S.z);
     C.rootGroup.rotation.y = -S.yaw;
     var phase = (S.walkPhase || 0) * 3.05;
     var amp = clamp(Math.abs(S.speed || 0) / 1.4, 0, 1);

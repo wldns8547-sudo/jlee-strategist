@@ -364,3 +364,39 @@ python3 -m http.server 8080
 - 증빙 스크린샷(`downloads/v7_qa/`): `v7_01_mobile_start.png`, `v7_02_mobile_spawn_cartoon.png`, `v7_03_mobile_breeds_care_icons.png`, `v7_04_mobile_real_signs_street.png`, `v7_05_mobile_crosswalk_warning.png` (+보조: `v7_03b_mobile_shop_icons.png`, `v7_04b_mobile_petshop.png`; 라이브는 `live_` 접두사).
 - 한계: 이 환경의 headless Chromium SwiftShader에서는 페이지를 길게 두면 WebGL `CONTEXT_LOST_WEBGL` 경고가 간헐 발생합니다(v6 QA에서도 동일). 컨텍스트가 살아 있는 동안 촬영된 스크린샷만 증빙으로 채택했고, 실기 모바일 GPU 프레임레이트·터치 감도는 실기기 확인이 필요합니다.
 - 보안: API 키·토큰·개인정보·외부 CDN 0건(모든 상대경로).
+
+---
+
+## 2-1. v7.2 추가 통합 (2026-12-29) — 블록 캐릭터 · ◀▶/걷기/뛰기 · 3인 TFT 모듈 전부
+
+### 새 파일
+- `js/v7_block_owner.js` — **오리지널 블록·토이 주인** (Kenney 휴먼 GLB 4종 삭제). 라운드-박스(베벨) 머리·몸통·팔·다리 + CanvasTexture 얼굴(눈·하이라이트·눈썹·코·미소·볼터치). 남(캡·후드·청바지·운동화) / 여(단발·머리핀·핑크 니트·화이트 이너·주름 스커트·레깅스). 어깨/엉덩이 피벗 스윙, 달리기 리얼·바운스, 우산 지원. `V7BlockOwner.build(gender, THREE, opts)`.
+- `js/v7_underpass.js` + `js/v7_terrain.js` + `data/jungsan_underpasses.js` + `data/jungsan_dem.js` — 중산지하차도(way 814147669, 69.3m) · 중산지구지하차도(way 724532690, 39.8m) 절개 3D, 81×81 DEM 보간.
+- `js/v7_traffic.js` — 5차종 AI 배경 통행 차량 16대, 스쿨존 서행·횡단보도 정차.
+- `js/v7_npcs.js` + `data/v7_npc_greetings.js` — 어린이/어른/강아지 산책객 24명(8/8/8), 인사 84문장.
+- `js/v7_bgm.js` — Web Audio BGM + SFX 8종(greet·bark·coin·poop_clean·equip·warning·horn·step). 상단 `#btnBgm`(🎵 BGM / 🔇 BGM) 토글, 첫 터치에 자동 재생.
+- `js/v7_npc_graph.js` — OSM 인도 중심선을 실제 도로 폭만큼 옆으로 옮긴 보행 그래프(노드 1,680·엣지 1,643·횡단보도 엣지 31).
+- `js/v7_corridor.js` — 절개장 판정 보조. 모듈 `isInCorridor()` 는 투영 s 를 램프 끝에서 clamp 해 종점 너머 10.25m 띠가 무한히 이어지듯 true 를 돌려주므로(정문 (42.3,51.3) 이 true), 실제 폴리라인 거리 d ≤ outerHalf+margin + s 범위로 판정한다.
+- `data/jungsan_building_heights.js/.json` — 777동 높이 보강표 **동봉만**(미적용: 적용 시 건물 수백 동이 낮아져 간판 거치 조건 `h≥8/10` 이 탈락).
+
+### world.js 변경
+- 지면(`PlaneGeometry` 1장) → **`ShapeGeometry` + 지하차도 절개장 구멍 2개**(램프·개구부 ±15m, 데크 구간은 outerHalf ±10.25m). 구멍 다각형은 모듈 `getCorridors()` 의 실제 램프 곡선 샘플을 따라 생성.
+- `inUnderpassCut()` (V7Corridor 기준, margin 0.5) — 도로 리본·차선·지그재그·횡단보도·인도가 절개장 안에서 잘림.
+- `V7Underpass.build()` → `World.build()` → `V7Terrain.setData()` 순서.
+
+### game.js 변경
+- 이동: `WALK_SPEED 4.3` / `RUN_SPEED 8.8` / `BTN_TURN_SPEED 2.8` m/s, `groundYAt()` 로 램프·터널 바닥 y 추적(진입 금지가 아니라 내려간다).
+- 추격 카메라: 동적 FOV `52 + runK*11 + spdK*2.5`(뛰기 최대 65.5°), 달리기 시 상하 바운스·롤, `#speedLines` 오버레이, 발밑 먼지 스프라이트 56개 풀.
+- `V72_TICK`: 교통(terrainHeightFn = 절개장 안에서 램프/터널 바닥 높이 → 차량이 지하차도로 내려갔다 올라온다. 데크 위를 직교로 지나는 차량은 heading dot < 0.55 로 판별해 지면 유지) · NPC · 인사 버튼 5Hz 갱신 · BGM 무드 1초 · 발소리 SFX · 먼지 · 스피드라인.
+- `#btnGreet`(👋 인사하기 {이름}) / NPC 탭 / `E` 키 → `doGreet()`: 5m 내 NPC 에게 말풍선·하트, `+점수 +코인`, 8초 쿨다운.
+- `window.V72.state()`, `window.V7Game.doGreet/setBgm/v72`, `window.__ALLEY_DEBUG__.doGreet/setBgm/v72`.
+
+### index.html / css
+- `#v7MovePad`: 왼쪽 그룹 ◀ `#btnTurnLeft` / ▶ `#btnTurnRight`(62px) · 오른쪽 그룹 걷기 `#btnWalk`(78px) / 뛰기 `#btnRun`(86px), 높이 62px, `touch-action:none`, 멀티터치(pointerId 별) 완전 지원.
+- `#speedLines`, `#btnGreetHost/#btnGreet`, `#btnBgm`, 상단 `v7.2` 표기.
+
+### 의도적으로 안 한 것(한계)
+- `downloads/v7_glb_mint_cc0/` 소형견 CC0 GLB 7종(12.4MB) **미연동** — 모바일 초기 페이로드 증가 대비 이득이 작아 기존 강아지 GLB 5종 유지.
+- DEM 은 로드(81×81, `rel`)만 하고 월드·차량 y 에는 쓰지 않음(평면 월드, 문턱 ±16m). 지하차도 깊이만 모듈이 담당.
+- 건물 높이 보강표 777동 미적용(위 참고).
+- NPC 말풍선은 모듈의 256×128 캔버스 2줄 제한 → 아주 긴 인사(예: "…반짝반짝해!")는 끝이 잘려 보일 수 있음.

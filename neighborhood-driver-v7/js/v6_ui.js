@@ -269,6 +269,7 @@
       if (r.ok) {
         nearPoopId = null; charDirty = true;
         if (H.Sound && H.Sound.chime) H.Sound.chime();
+        if (root.V7_SFX) root.V7_SFX('poop_clean');
         showToast('🧻 배변 정리 완료! +' + r.coins + '코인 · +' + r.score + '점 · 콤보 ×' + r.combo + ' · 패드 ' + r.padsLeft + '장', 2600);
         root.V6Chat.npcEvent(state, Object.assign(chatContext(), { event: 'clean' }));
       } else showToast(errText(r));
@@ -289,6 +290,7 @@
       r = root.V7Care.bath(state, state.activeDogId, Date.now());
       if (r.ok) {
         if (H.Sound && H.Sound.bark) H.Sound.bark();
+        if (root.V7_SFX) root.V7_SFX('bark');
         showToast('🛁 목욕 완료! 청결 +' + Math.round(r.applied.cleanliness) + ' · 기분 +' + Math.round(r.applied.mood) + ' · +' + r.score + '점 (' + r.count + '회차)', 2400);
         root.V6Chat.npcEvent(state, Object.assign(chatContext(), { event: 'bath' }));
         charDirty = true; saveNow();
@@ -302,6 +304,7 @@
       var label = kind === 'health' ? '건강검진' : '예방접종';
       if (r.ok) {
         if (H.Sound && H.Sound.chime) H.Sound.chime();
+        if (root.V7_SFX) root.V7_SFX('coin');
         showToast((kind === 'health' ? '🩺 ' : '💉 ') + label + ' 체크 완료! 건강 +' + Math.round(r.applied.health) + ' · 다음 권장일 ' + r.nextDueDate + ' · +' + r.score + '점', 3000);
         root.V6Chat.npcEvent(state, Object.assign(chatContext(), { event: kind }));
         saveNow();
@@ -670,6 +673,7 @@
         r = V6Shop.checkout(state);
         if (r.ok) {
           showToast('🛍 구매 완료! -' + r.total + '코인 · ' + r.bought.map(function (b) { return b.name + '×' + b.qty; }).join(', '), 3000);
+          if (root.V7_SFX) root.V7_SFX('coin');
           charDirty = true; shopTab = 'inv';
         } else showToast(errText(r));
         renderPanel(); saveSoon(); break;
@@ -678,6 +682,7 @@
         if (r.ok) {
           charDirty = true;
           var it = V6Shop.getItem(r.itemId);
+          if (root.V7_SFX) root.V7_SFX('equip');
           showToast((r.equipped ? '장착: ' : '해제: ') + (it ? it.name : r.itemId));
         } else showToast(errText(r));
         renderPanel(); saveSoon(); break;
@@ -731,6 +736,7 @@
     if (r.ok) {
       showToast((def ? def.icon + ' ' + def.label : action) + ' 완료 · ' + effText(r.applied));
       if (H.Sound) { if (action === 'pet' && H.Sound.bark) H.Sound.bark(); else if (H.Sound.pop) H.Sound.pop(); }
+      if (root.V7_SFX) root.V7_SFX(action === 'snack' || action === 'pet' ? 'bark' : 'coin');
       if (action === 'snack' && root.V7_MODELS && root.V7_MODELS.triggerEat) root.V7_MODELS.triggerEat(dogId);
       charDirty = true; saveNow();
     } else showToast(errText(r));
@@ -797,6 +803,7 @@
     lastJaywalk = res;
     showCrosswalkBanner(ev, res);
     if (H.Sound && H.Sound.pop) H.Sound.pop();
+    if (root.V7_SFX) root.V7_SFX('warning');
     root.V6Chat.npcEvent(state, Object.assign(chatContext(), { event: 'jaywalk' }));
     saveNow();
     updateStatusBar();
@@ -1016,6 +1023,7 @@
           var cres = root.V6State.applyCrosswalkSafe(state, cwEv);
           showToast('🚸 ' + (cwEv.roadName ? cwEv.roadName + ' ' : '') + '횡단보도 안전 통과! +' + cres.score + '점', 1800);
           if (H.Sound && H.Sound.chime) H.Sound.chime();
+          if (root.V7_SFX) root.V7_SFX('coin');
         }
       }
     }

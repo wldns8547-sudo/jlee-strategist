@@ -219,22 +219,43 @@
 #attribution { position: absolute; right: 16px; bottom: 86px; font-size: 11px; font-weight: 600; color: #3d2e25;
   background: rgba(255, 252, 245, 0.8); padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(61, 46, 37, 0.12); }
 
-/* ---------- 모바일 조작: ◀ ▶ 회전 + 걷기 + 뛰기 버튼 (조이스틱 제거) ---------- */
+/* ---------- 모바일 조작 v7.2: 왼쪽 ◀ ▶ / 오른쪽 걷기 뛰기 두 그룹 (조이스틱 제거) ---------- */
 #v7Touch { position: absolute; inset: 0; display: none; pointer-events: none; }
 body.touch #v7Touch { display: block; }
-#v7MovePad { position: absolute; left: 8px; right: 8px; bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
-.v7move-btn { position: relative; flex: 1 1 0; height: 62px; min-width: 60px; min-height: 54px; border-radius: 18px;
+#v7MovePad { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; pointer-events: none; }
+#v7MovePad .move-group { display: flex; align-items: center; gap: 8px; pointer-events: none; }
+.v7move-btn { position: relative; width: 76px; height: 64px; min-width: 64px; min-height: 60px; border-radius: 20px;
   border: 2px solid rgba(255, 255, 255, 0.82); background: rgba(255, 252, 245, 0.9); color: #3d2e25;
   font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; pointer-events: auto; touch-action: none; user-select: none;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   box-shadow: 0 8px 20px rgba(61, 46, 37, 0.22); transition: transform .08s ease, filter .1s ease; }
-.v7move-btn.turn { flex: 0 0 68px; font-size: 26px; line-height: 1; padding: 0; }
-.v7move-btn.walk { background: linear-gradient(135deg, #fff3d6, #ffd27a); color: #5a3608; }
-.v7move-btn.run { background: linear-gradient(135deg, rgba(255, 159, 28, 0.92), rgba(255, 107, 61, 0.92)); color: #3d1f05; }
+.v7move-btn.turn { width: 68px; flex: 0 0 68px; font-size: 28px; line-height: 1; padding: 0; }
+.v7move-btn.walk { width: 82px; background: linear-gradient(135deg, #fff3d6, #ffd27a); color: #5a3608; }
+.v7move-btn.run { width: 92px; background: linear-gradient(135deg, rgba(255, 159, 28, 0.92), rgba(255, 107, 61, 0.92)); color: #3d1f05; }
 .v7move-btn .run-ico { width: 24px; height: 24px; object-fit: contain; pointer-events: none; }
 .v7move-btn span { font-size: 15px; font-weight: 700; line-height: 1; pointer-events: none; }
 .v7move-btn.on { transform: scale(0.93); filter: brightness(1.1); border-color: #ffb347; }
 .v7move-btn.turn.on { background: #ffe0a3; }
+
+/* ---------- v7.2 속도감 스피드라인 오버레이 (달리기 시) ---------- */
+#speedLines { position: fixed; inset: 0; pointer-events: none; z-index: 6; opacity: 0; transition: opacity .2s ease;
+  background: repeating-conic-gradient(from 0deg at 50% 54%, rgba(255,255,255,0) 0deg, rgba(255,255,255,0.5) 0.9deg, rgba(255,255,255,0) 2.2deg, rgba(255,255,255,0) 7.5deg);
+  -webkit-mask-image: radial-gradient(ellipse 74% 68% at 50% 54%, transparent 0%, transparent 52%, rgba(0,0,0,0.9) 92%, #000 100%);
+  mask-image: radial-gradient(ellipse 74% 68% at 50% 54%, transparent 0%, transparent 52%, rgba(0,0,0,0.9) 92%, #000 100%);
+  mix-blend-mode: screen; }
+#speedLines.on { opacity: 0.72; }
+
+/* ---------- v7.2 인사하기 버튼 (근처 주민이 있을 때만 표시) ---------- */
+#btnGreetHost { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); pointer-events: none; z-index: 19; }
+#btnGreet { pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 18px; border-radius: 999px;
+  border: 2px solid #fff; background: linear-gradient(135deg, #ffb347, #ff7a45); color: #3d1f05; font-family: inherit; font-size: 15px; font-weight: 700;
+  box-shadow: 0 10px 26px rgba(255, 122, 69, 0.45); cursor: pointer; touch-action: manipulation; animation: greetPop .22s ease; white-space: nowrap; }
+#btnGreet .greet-ico { font-size: 19px; line-height: 1; }
+#btnGreet small { font-size: 11.5px; font-weight: 700; opacity: 0.78; }
+#btnGreet:active { transform: scale(0.96); }
+@keyframes greetPop { from { transform: translateY(8px) scale(0.9); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+#btns button#btnBgm { min-width: 74px; }
+#btns button#btnBgm.off { background: rgba(61, 46, 37, 0.16); color: rgba(61, 46, 37, 0.55); }
 
 /* ---------- 토스트(하단 알림) ---------- */
 #v7Toast { position: fixed; left: 50%; top: 14px; transform: translate(-50%, -14px); z-index: 80; max-width: calc(100vw - 24px);
@@ -296,13 +317,17 @@ body.touch #v7Touch { display: block; }
   #rightCol { right: 8px; top: 8px; }
   #btns button { height: 30px; padding: 0 9px; font-size: 12px; }
   #attribution { right: 8px; bottom: 204px; font-size: 9.5px; max-width: 72vw; white-space: normal; }
-  #v7MovePad { gap: 6px; }
-  .v7move-btn.turn { flex-basis: 62px; }
+  #v7MovePad { left: 10px; right: 10px; gap: 6px; bottom: 10px; }
+  #v7MovePad .move-group { gap: 6px; }
+  .v7move-btn { height: 62px; min-height: 60px; border-radius: 18px; }
+  .v7move-btn.turn { width: 62px; flex-basis: 62px; font-size: 26px; }
+  .v7move-btn.walk { width: 78px; }
+  .v7move-btn.run { width: 86px; }
+  #btnGreetHost { bottom: 240px; }
+  #btnGreet { height: 42px; padding: 0 14px; font-size: 14px; }
   #v7CareBar { left: 8px; right: 8px; bottom: 132px; transform: none; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; padding: 5px; border-radius: 18px; }
   .v7care-btn { width: auto; height: 54px; border-radius: 13px; }
   .v7care-btn .v7care-txt { font-size: 8px; }
-  #v7MovePad { bottom: 10px; }
-  .v7move-btn { height: 60px; }
   .v7shop { grid-template-columns: 1fr 1fr; gap: 6px; }
   .v7chat-log { height: 150px; }
   .panel h1 { font-size: 32px; }
@@ -321,6 +346,7 @@ body.touch #v7Touch { display: block; }
   .v7care-btn .v7care-txt { font-size: 9.5px; }
   #v7CareBar { bottom: 140px; }
   #attribution { bottom: 258px; }
+  #btnGreetHost { bottom: 296px; }
 }
 
 /* ---------- 견종 칩 3D GLB 배지 + 시작 화면 크레딧 접힘 ---------- */
