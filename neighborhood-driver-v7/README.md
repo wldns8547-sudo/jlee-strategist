@@ -1,6 +1,6 @@
 # 🐶 멍멍골목 v7 — 3D 코어 엔진 리팩토링 패키지
 
-울산 북구 중산초등학교 3D 동네(실제 OpenStreetMap 도로·건물·상호)를 무대로 **주인(사람) + 강아지 20종**이 함께 걷고, 원터치로 돌보고, **OSM 횡단보도 지오메트리**로 안전 산책을 채점하는 **타요풍 3D 카툰 산책 웹게임**의 v7 코어 엔진입니다. v6 1차 MVP(`neighborhood-driver-v6/`)는 원본 보존을 위해 그대로 두고, 이 폴더(`meongmeong-alley-v7/`)는 복사 후 전면 리팩토링한 결과물입니다.
+울산 북구 중산초등학교 3D 동네(실제 OpenStreetMap 도로·건물·상호)를 무대로 **주인(사람) + 강아지 20종**이 함께 걷고, 원터치로 돌보고, **OSM 횡단보도 지오메트리**로 안전 산책을 채점하는 **카툰 3D 산책 웹게임**의 v7 코어 엔진입니다. v6 1차 MVP(`neighborhood-driver-v6/`)는 원본 보존을 위해 그대로 두고, 이 폴더(`meongmeong-alley-v7/`)는 복사 후 전면 리팩토링한 결과물입니다.
 
 - 실결제·로그인·외부 배포·외부 CDN·외부 API 인증키·실제 브랜드 로고 **0건**. 모든 파일이 폴더 내 상대경로입니다.
 - 저장은 브라우저 `localStorage` — **v7 키 `nd_v7_save_v1`** (기존 v6 키 `nd_v6_save_v1` 자동 이전 지원).
@@ -53,7 +53,7 @@ meongmeong-alley-v7/
 │   ├─ v7_care.js             목욕·건강검진·예방접종·안전 산책 보너스 + V7_ICON_SLOTS 8종
 │   ├─ v7_ads.js              스폰서 슬롯 훅 (V7_AD_SLOTS 14종·applyAdSlots·badgeHtml)
 │   ├─ v6_state.js            상태(점수·콤보·케어)·저장(v7 키·v6 이전)
-│   ├─ v6_env.js              날씨·시간·기온 + 타요풍 조명 보정
+│   ├─ v6_env.js              날씨·시간·기온 + 카툰 3D 조명 보정
 │   ├─ v6_shop.js / v6_chat.js 상점·로컬 채팅 (v6 로직 유지)
 │   ├─ v6_characters.js       (재작성) 주인 카툰 리그 + 20견종 강아지·장비·목줄·배변·스팟 + .glb 훅
 │   └─ v6_ui.js               (재작성) v7 통합 글루: 패널·돌봄 HUD·무단횡단 배너·광고 훅·저장
@@ -108,7 +108,7 @@ meongmeong-alley-v7/
 ### 2-3. 한국 인기 견종 베스트 20종 프로시저럴 3D 모델 (`js/v7_breeds_20.js`)
 - `window.V7_BREEDS_20` API: `BREEDS`, `ids()`, `list()`, `get(id)`, `findBreed(id)`, `normalizeId(id)`, `gaitFor(id)`, `buildDog(id, opts)`, `loadDogModel(id, opts)`, `mergeBreedData(data)`, `syncCatalog()`, `applyOverride()`, `makeToonGradient(THREE)`.
 - 로드 시 `V6_CATALOG_DATA.breeds`를 20종으로 동기화 → 온보딩 칩·강아지 패널·입양 select·채팅 견종 이름이 모두 20종을 읽고, 칩을 누르면 `V6Characters.sync()`가 **실시간으로 3D 모델을 재생성**합니다.
-- **타요풍 3D 카툰 비주얼**(성능 부담 최소):
+- **카툰 3D 비주얼**(성능 부담 최소):
   - 둥근 `CapsuleGeometry`/`SphereGeometry` 위주 비율(큰 머리·짧은 다리·둥근 코·둥근 발·귀·꼬리). 견종별 `bodyRound·bodyLen·legLen·headScale` 지원(닥스훈트 긴 몸통·짧은 다리, 코기 통통 체형 등).
   - **툰 쉐이딩**: `MeshToonMaterial` + **3단 `DataTexture` 그라데이션 맵(`NearestFilter`)** 공유. 광택이 필요한 코·목걸이·금속 태그·눈은 `MeshStandardMaterial`(roughness/metalness 튜닝).
   - **얇은 외곽선**: 몸통·머리에만 `BackSide` `#3D2E25` 메시를 1.045배로 2개 추가(견종당 메시 37~59개, 20종 전부 합계 987 메시).
@@ -324,7 +324,7 @@ python3 -m http.server 8080
 | `css/v7.css` (수정) | — | SVG 아이콘 스타일 + 모바일(390×844) HUD 겹침 보정: `#v7Status top 64px`(브랜드와 4px 겹침 제거), `≤420px #v7CareBar bottom 140px`·`#attribution bottom 258px`(조이스틱·돌봄바 6px 겹침 제거), `≤720px #attribution bottom 204px` |
 | `index.html` (수정) | — | OG/Twitter 절대 URL·og:url, `data/v7_korean_breeds_20.js`·`js/v7_integration.js` 태그, 경고 배너 `.cw-ico` → `icon_warning_cross.svg`, `#btnRun` → `icon_walk_fast.svg` |
 
-`.glb` 샘플(`downloads/v7_glb_samples/` 13종)은 이번 첫 배포에 넣지 않았습니다(코어의 타요풍 3D 카툰 20견종 `MeshToonMaterial` 모델 유지, 로딩 속도·안정성 우선). 교체 훅 `window.V7_MODELS = { dog:{id:Object3D|fn}, character:{male,female} }` 는 §3 표 그대로 유효합니다.
+`.glb` 샘플(`downloads/v7_glb_samples/` 13종)은 이번 첫 배포에 넣지 않았습니다(코어의 카툰 3D 20견종 `MeshToonMaterial` 모델 유지, 로딩 속도·안정성 우선). 교체 훅 `window.V7_MODELS = { dog:{id:Object3D|fn}, character:{male,female} }` 는 §3 표 그대로 유효합니다.
 
 ### 7-2. 원터치 돌봄 HUD 8버튼 · 경고 배너 SVG 매핑
 

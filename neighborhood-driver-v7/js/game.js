@@ -47,7 +47,7 @@
     // ------------------------------------------------------------ 월드 (실제 OSM 동네 + 실측 간판)
     const world = World.build(scene, renderer, DATA);
     world.setCamera(camera);
-    // 타요풍 화사한 조명: 하늘 #E8F6FF / 지면 #F3E2C7 반구광 + 따뜻한 방향광
+    // 카툰 3D 화사한 조명: 하늘 #E8F6FF / 지면 #F3E2C7 반구광 + 따뜻한 방향광
     function tunePastelLighting() {
       try {
         if (world.hemi && world.hemi.color) { world.hemi.color.set('#E8F6FF'); if (world.hemi.groundColor) world.hemi.groundColor.set('#F3E2C7'); }

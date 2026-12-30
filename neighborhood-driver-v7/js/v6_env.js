@@ -161,7 +161,7 @@
       scene.fog.density = (t.fogDensity || 0.0006) * (w.fogMul == null ? 1 : w.fogMul);
     }
     if (renderer) renderer.toneMappingExposure = (t.exposure || 1) * (w.exposureMul == null ? 1 : w.exposureMul) * 1.04;
-    // 타요풍 화사한 파스텔 조명 보정: 반구광 하늘 #E8F6FF / 지면 #F3E2C7 + 따뜻한 방향광 #FFF3DD (낮·노을)
+    // 카툰 3D 화사한 파스텔 조명 보정: 반구광 하늘 #E8F6FF / 지면 #F3E2C7 + 따뜻한 방향광 #FFF3DD (낮·노을)
     if (!t.night) {
       if (world.hemi) {
         if (world.hemi.color) world.hemi.color.set('#E8F6FF');
