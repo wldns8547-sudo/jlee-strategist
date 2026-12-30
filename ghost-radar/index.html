@@ -451,6 +451,61 @@ input[readonly], textarea[readonly] { background: var(--bg-soft); }
 .btn[disabled], .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 input:disabled, select:disabled, textarea:disabled { opacity: 0.6; cursor: not-allowed; }
 </style>
+<style data-qa="faq">
+  /* Quick Answers (FAQ) — static answer-style section, no scripts */
+  .qa-section{padding:28px 0 6px;margin-top:26px;border-top:1px solid var(--line);color:var(--ink);line-height:1.55}
+  .qa-heading{margin:0 0 6px;font-family:var(--serif);font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+  .qa-lede{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+  .qa-list{display:grid;gap:12px}
+  .qa-item{padding:15px 17px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel)}
+  .qa-q{margin:0 0 5px;font-size:16.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .qa-a{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+  .qa-a a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  @media (min-width:900px){.qa-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.qa-section{padding:22px 0 4px;}.qa-item{padding:13px 14px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://wldns8547-sudo.github.io/jlee-strategist/ghost-radar/#quick-answers",
+  "url": "https://wldns8547-sudo.github.io/jlee-strategist/ghost-radar/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Ghost Radar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ghost Radar is a private job-application tracker that runs in a single HTML file in your browser. It keeps every application in one place, flags applications that have gone quiet (\"ghosted\") using Nudge Due, At Risk and Likely Ghosted thresholds, drafts follow-up emails from five templates, and compares offers by total compensation. Everything stays in this browser — no account, no upload, no tracking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Ghost Radar spot applications that have gone quiet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It counts days since your last contact (or the applied date when no contact is logged) and compares them with three thresholds — Nudge Due, At Risk and Likely Ghosted — in business days (Mon–Fri) or calendar days. You can use the editable stage-aware defaults for Applied, Screen, Interview and Final, or set uniform thresholds for all active stages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Ghost Radar free, and what does the $12 full version add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The free preview saves up to 5 job applications of your own (an 8-job demo dataset can be loaded to explore), compares 2 offers side by side and includes 3 of the 5 follow-up templates. The full version is $12 one-time (regular price $19): unlimited job tracking, all 5 follow-up templates (Post-Application Check-In, Post-Screen / Interview Thank-You & Next Steps, Second Follow-Up, Competing Deadline / Timeline Check, Close-the-Loop / Graceful Archive) and the 3-offer comparison. Get Ghost Radar on Payhip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the offer total-compensation comparison work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter up to three offers (two in the free preview) with base salary, bonus, sign-on, equity/RSU, 401(k) match, benefits, PTO value and commute cost. Everything is calculated in whole cents: Year-1 total includes sign-on and first-year equity, steady-state is an average year after sign-on, and the 4-year total uses the exact equity and sign-on amounts you enter."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body data-theme="sand">
 <a class="skip" href="#main">Skip to main content</a>
@@ -1013,6 +1068,30 @@ input:disabled, select:disabled, textarea:disabled { opacity: 0.6; cursor: not-a
   <section class="card" id="editionNote" aria-label="Free preview limits">
     <h3>Free preview limits</h3>
     <p class="hint">This free preview saves up to 5 job applications of your own (the 8-job demo dataset is a sample you can load to explore), compares 2 offers side by side and includes 3 of the 5 follow-up templates. The full version ($12, regular price $19) lifts the job limit to unlimited, unlocks all 5 follow-up templates and the 3-offer total-compensation comparison — still one offline HTML file with no account, no upload and no tracking.</p>
+  </section>
+
+  <!-- Quick Answers (FAQ) — static answer section (no scripts) -->
+  <section class="qa-section" id="quick-answers" aria-labelledby="qa-heading" style="font-family:inherit">
+    <h2 class="qa-heading" id="qa-heading">Quick Answers</h2>
+    <p class="qa-lede">Short answers to the questions people ask most about Ghost Radar.</p>
+    <div class="qa-list">
+      <div class="qa-item">
+        <h3 class="qa-q">What is Ghost Radar?</h3>
+        <p class="qa-a">Ghost Radar is a private job-application tracker that runs in a single HTML file in your browser. It keeps every application in one place, flags applications that have gone quiet ("ghosted") using Nudge Due, At Risk and Likely Ghosted thresholds, drafts follow-up emails from five templates, and compares offers by total compensation. Everything stays in this browser — no account, no upload, no tracking.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">How does Ghost Radar spot applications that have gone quiet?</h3>
+        <p class="qa-a">It counts days since your last contact (or the applied date when no contact is logged) and compares them with three thresholds — Nudge Due, At Risk and Likely Ghosted — in business days (Mon–Fri) or calendar days. You can use the editable stage-aware defaults for Applied, Screen, Interview and Final, or set uniform thresholds for all active stages.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">Is Ghost Radar free, and what does the $12 full version add?</h3>
+        <p class="qa-a">The free preview saves up to 5 job applications of your own (an 8-job demo dataset can be loaded to explore), compares 2 offers side by side and includes 3 of the 5 follow-up templates. The full version is $12 one-time (regular price $19): unlimited job tracking, all 5 follow-up templates (Post-Application Check-In, Post-Screen / Interview Thank-You &amp; Next Steps, Second Follow-Up, Competing Deadline / Timeline Check, Close-the-Loop / Graceful Archive) and the 3-offer comparison. <a href="https://payhip.com/b/G4UYn" target="_blank" rel="noopener">Get Ghost Radar on Payhip</a>.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">How does the offer total-compensation comparison work?</h3>
+        <p class="qa-a">Enter up to three offers (two in the free preview) with base salary, bonus, sign-on, equity/RSU, 401(k) match, benefits, PTO value and commute cost. Everything is calculated in whole cents: Year-1 total includes sign-on and first-year equity, steady-state is an average year after sign-on, and the 4-year total uses the exact equity and sign-on amounts you enter.</p>
+      </div>
+    </div>
   </section>
 </main>
 

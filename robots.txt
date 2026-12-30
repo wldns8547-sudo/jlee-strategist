@@ -1,0 +1,52 @@
+# robots.txt — J. Lee Digital Studio (https://wldns8547-sudo.github.io/jlee-strategist/)
+# Every page on this site is public. Search engines and AI crawlers are welcome.
+# LLM-readable index: https://wldns8547-sudo.github.io/jlee-strategist/llms.txt
+
+User-agent: *
+Allow: /
+
+# AI / answer-engine crawlers (explicitly allowed)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://wldns8547-sudo.github.io/jlee-strategist/sitemap.xml

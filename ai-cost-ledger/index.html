@@ -298,6 +298,61 @@
     .stack-body{padding:12px 12px 14px}
   }
 </style>
+<style data-qa="faq">
+  /* Quick Answers (FAQ) — static answer-style section, no scripts */
+  .qa-section{padding:30px 0 8px;margin-top:28px;border-top:1px solid var(--line);color:var(--ink);line-height:1.55}
+  .qa-heading{margin:0 0 6px;font-family:var(--serif);font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+  .qa-lede{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+  .qa-list{display:grid;gap:12px}
+  .qa-item{padding:15px 17px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+  .qa-q{margin:0 0 5px;font-size:16.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .qa-a{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+  .qa-a a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  @media (min-width:900px){.qa-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.qa-section{padding:22px 0 4px;}.qa-item{padding:13px 14px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://wldns8547-sudo.github.io/jlee-strategist/ai-cost-ledger/#quick-answers",
+  "url": "https://wldns8547-sudo.github.io/jlee-strategist/ai-cost-ledger/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is The AI Cost Ledger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A public pricing reference for AI tools compiled from official pricing pages: 104 tools, 190 plans and 12 categories with monthly and annual list prices, free-plan limits, hidden-fee notes and source links. Data was last checked on 2026-12-24 (v1.1.0); prices are shown as published and never converted between currencies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much can I use for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 20 core tools (39 plans) are fully unlocked in the free calculator — monthly and annual prices, free-plan limits, token limits, hidden-fee notes and source links — plus a My AI Stack Cost Calculator and a free 10-tool sample CSV. The other 84 tools are indexed by tool, category and plan only, with free-plan availability shown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the My AI Stack Cost Calculator work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add unlocked plans to your stack to estimate monthly and annual cost. Seats multiply per-seat plans only — flat-rate plans stay the same. USD totals exclude EUR/GBP, pay-as-you-go, custom-quote and unverified prices, and nothing is converted. Copy share links carry only your stack picks, billing cycle and seats in the URL hash; nothing is sent anywhere."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the $9 full dataset include, and how current is the data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One CSV + JSON download covering all 104 tools and 190 plans in 11 fields — tool, category, plan, monthly price, annual price, free-plan limits, seat, token limits, hidden-fee notes, source URL and checked date — for $9 early-bird (regular $19), one-time. Plans and limits change, so every plan lists the date it was checked (2026-12-24) and a link to its official source; verify before buying. Unlock the full dataset on Payhip."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#results">Skip to comparison</a>
@@ -456,6 +511,30 @@
       </div>
     </section>
   </div>
+
+  <!-- Quick Answers (FAQ) — static answer section (no scripts) -->
+  <section class="qa-section" id="quick-answers" aria-labelledby="qa-heading" style="font-family:var(--sans)">
+    <h2 class="qa-heading" id="qa-heading">Quick Answers</h2>
+    <p class="qa-lede">Short answers to the questions people ask most about The AI Cost Ledger.</p>
+    <div class="qa-list">
+      <div class="qa-item">
+        <h3 class="qa-q">What is The AI Cost Ledger?</h3>
+        <p class="qa-a">A public pricing reference for AI tools compiled from official pricing pages: 104 tools, 190 plans and 12 categories with monthly and annual list prices, free-plan limits, hidden-fee notes and source links. Data was last checked on 2026-12-24 (v1.1.0); prices are shown as published and never converted between currencies.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">How much can I use for free?</h3>
+        <p class="qa-a">The 20 core tools (39 plans) are fully unlocked in the free calculator — monthly and annual prices, free-plan limits, token limits, hidden-fee notes and source links — plus a My AI Stack Cost Calculator and a free 10-tool sample CSV. The other 84 tools are indexed by tool, category and plan only, with free-plan availability shown.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">How does the My AI Stack Cost Calculator work?</h3>
+        <p class="qa-a">Add unlocked plans to your stack to estimate monthly and annual cost. Seats multiply per-seat plans only — flat-rate plans stay the same. USD totals exclude EUR/GBP, pay-as-you-go, custom-quote and unverified prices, and nothing is converted. Copy share links carry only your stack picks, billing cycle and seats in the URL hash; nothing is sent anywhere.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">What does the $9 full dataset include, and how current is the data?</h3>
+        <p class="qa-a">One CSV + JSON download covering all 104 tools and 190 plans in 11 fields — tool, category, plan, monthly price, annual price, free-plan limits, seat, token limits, hidden-fee notes, source URL and checked date — for $9 early-bird (regular $19), one-time. Plans and limits change, so every plan lists the date it was checked (2026-12-24) and a link to its official source; verify before buying. <a href="https://payhip.com/b/OEpNr" target="_blank" rel="noopener">Unlock the full dataset on Payhip</a>.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">

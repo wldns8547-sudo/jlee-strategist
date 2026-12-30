@@ -225,6 +225,61 @@ footer strong{color:var(--ink-soft)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
 </style>
+<style data-qa="faq">
+  /* Quick Answers (FAQ) — static answer-style section, no scripts */
+  .qa-section{max-width:980px;margin:0 auto;padding:34px 20px 26px;border-top:1px solid var(--line);color:var(--ink);line-height:1.55}
+  .qa-heading{margin:0 0 6px;font-family:var(--serif);font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+  .qa-lede{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+  .qa-list{display:grid;gap:12px}
+  .qa-item{padding:15px 17px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel)}
+  .qa-q{margin:0 0 5px;font-size:16.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .qa-a{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+  .qa-a a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  @media (min-width:900px){.qa-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.qa-section{padding:26px 14px 22px;}.qa-item{padding:13px 14px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://wldns8547-sudo.github.io/jlee-strategist/local-growth-scorecard/#quick-answers",
+  "url": "https://wldns8547-sudo.github.io/jlee-strategist/local-growth-scorecard/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Local Growth Scorecard?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a free, 3-minute audit for local service businesses. You rate 25 statements about your business as it is today across four equally weighted pillars — Visibility, Competency, Social Proof and Referral — and get one 0–100 score, a four-pillar breakdown, the #1 bottleneck to fix first, and three priority actions for this week."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the 0–100 score calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each statement is scored 0 (Not yet) to 4 (Fully — consistent & documented). Seven statements cover Visibility and six cover each of the other three pillars, for 100 points in total; your overall score is the total points earned, and each pillar score is points earned ÷ points available × 100. Score bands: 0–39 Foundation Gap, 40–59 Leaking Leads, 60–79 Building Momentum, 80–100 Growth Engine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account, and is my data uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no login, no email and no sign-up. The scorecard runs entirely in your browser, works offline, and nothing you enter leaves the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do I get with the paid Local Growth OS 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A one-time purchase of $19 (launch price; regular $29) that turns your score into a 90-day plan: an 8-sheet Excel workbook (Dashboard, Audit Scorecard, 90-Day Content Calendar, Review & Referral Script Tracker, Local SEO Checklist, Ad ROI Calculator, Competitor Matrix, Weekly KPI Log) plus a QuickStart PDF with 15 copy-and-paste review and referral scripts. No subscription. Get Local Growth OS on Payhip."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -368,6 +423,30 @@ footer strong{color:var(--ink-soft)}
         </div>
       </div>
       <p style="margin-top:14px;color:var(--muted);font-size:13px;max-width:80ch">Each statement is scored 0&ndash;4. Seven statements cover Visibility and six cover each of the other three pillars (25 statements, 100 points). Pillar score = points earned &divide; points available &times; 100. Overall score = total points earned. Score bands: 0&ndash;39 Foundation Gap, 40&ndash;59 Leaking Leads, 60&ndash;79 Building Momentum, 80&ndash;100 Growth Engine.</p>
+    </div>
+  </section>
+
+  <!-- Quick Answers (FAQ) — static answer section (no scripts) -->
+  <section class="qa-section" id="quick-answers" aria-labelledby="qa-heading" style="font-family:var(--font)">
+    <h2 class="qa-heading" id="qa-heading">Quick Answers</h2>
+    <p class="qa-lede">Short answers to the questions people ask most about the Local Growth Scorecard.</p>
+    <div class="qa-list">
+      <div class="qa-item">
+        <h3 class="qa-q">What is the Local Growth Scorecard?</h3>
+        <p class="qa-a">It is a free, 3-minute audit for local service businesses. You rate 25 statements about your business as it is today across four equally weighted pillars — Visibility, Competency, Social Proof and Referral — and get one 0–100 score, a four-pillar breakdown, the #1 bottleneck to fix first, and three priority actions for this week.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">How is the 0–100 score calculated?</h3>
+        <p class="qa-a">Each statement is scored 0 (Not yet) to 4 (Fully — consistent &amp; documented). Seven statements cover Visibility and six cover each of the other three pillars, for 100 points in total; your overall score is the total points earned, and each pillar score is points earned ÷ points available × 100. Score bands: 0–39 Foundation Gap, 40–59 Leaking Leads, 60–79 Building Momentum, 80–100 Growth Engine.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">Do I need an account, and is my data uploaded?</h3>
+        <p class="qa-a">No. There is no login, no email and no sign-up. The scorecard runs entirely in your browser, works offline, and nothing you enter leaves the page.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">What do I get with the paid Local Growth OS 2027?</h3>
+        <p class="qa-a">A one-time purchase of $19 (launch price; regular $29) that turns your score into a 90-day plan: an 8-sheet Excel workbook (Dashboard, Audit Scorecard, 90-Day Content Calendar, Review &amp; Referral Script Tracker, Local SEO Checklist, Ad ROI Calculator, Competitor Matrix, Weekly KPI Log) plus a QuickStart PDF with 15 copy-and-paste review and referral scripts. No subscription. <a href="https://payhip.com/b/HQJWf" target="_blank" rel="noopener">Get Local Growth OS on Payhip</a>.</p>
+      </div>
     </div>
   </section>
 </main>

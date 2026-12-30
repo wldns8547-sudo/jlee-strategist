@@ -258,6 +258,61 @@
     body { background: #fff; }
   }
 </style>
+<style data-qa="faq">
+  /* Quick Answers (FAQ) — static answer-style section, no scripts */
+  .qa-section{padding:30px 0 6px;margin-top:28px;border-top:1px solid var(--line);color:var(--ink);line-height:1.55}
+  .qa-heading{margin:0 0 6px;font-family:inherit;font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+  .qa-lede{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+  .qa-list{display:grid;gap:12px}
+  .qa-item{padding:15px 17px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+  .qa-q{margin:0 0 5px;font-size:16.5px;font-weight:700;line-height:1.35;color:var(--ink)}
+  .qa-a{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+  .qa-a a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  @media (min-width:900px){.qa-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.qa-section{padding:22px 0 4px;}.qa-item{padding:13px 14px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://wldns8547-sudo.github.io/jlee-strategist/local-pdf-privacy/#quick-answers",
+  "url": "https://wldns8547-sudo.github.io/jlee-strategist/local-pdf-privacy/",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does LocalPDF Studio upload my files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Images and PDFs are read locally with the browser File API and Canvas, and the page blocks every network request (Content-Security-Policy connect-src 'none'). There is no account, no cookies and no analytics, and it works offline. You can check it yourself: open DevTools → Network and drop a file — the list stays empty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can it find and remove in images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It inspects JPEG, PNG and WebP files for hidden metadata — phone model, GPS location, author names and software trails — then lets you mask or redact what should not be seen (solid box, pixelate or blur), add an optional watermark, and export a clean copy as JPEG, PNG or WebP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the PDF audit check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It reads the PDF's info dictionary and XMP metadata, lists the author fields it finds, and flags risky markers: /JavaScript, /JS, /OpenAction and /AA (script on open), /URI (clickable links), /AcroForm (form fields) and /Encrypt (encrypted). The PDF audit, safe same-length cleanup and .json/.txt reports are fully available in the free version."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free? What does the $12 full version add — and what can't it do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The free preview's exported images carry a diagonal \"FREE PREVIEW\" watermark and the image queue holds up to 2 files at once. The full version is $12 one-time (regular $19): no watermark, a larger queue and lossless strip-only cleanup. Honest scope: cleanup blanks metadata to the same byte length and does not redact visible body text, text inside compressed streams, encrypted files or metadata inside embedded images. Get the full version on Payhip."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="topbar">
@@ -581,6 +636,30 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Answers (FAQ) — static answer section (no scripts) -->
+  <section class="qa-section" id="quick-answers" aria-labelledby="qa-heading" style="font-family:var(--font)">
+    <h2 class="qa-heading" id="qa-heading">Quick Answers</h2>
+    <p class="qa-lede">Short answers to the questions people ask most about LocalPDF Studio.</p>
+    <div class="qa-list">
+      <div class="qa-item">
+        <h3 class="qa-q">Does LocalPDF Studio upload my files?</h3>
+        <p class="qa-a">No. Images and PDFs are read locally with the browser File API and Canvas, and the page blocks every network request (Content-Security-Policy connect-src 'none'). There is no account, no cookies and no analytics, and it works offline. You can check it yourself: open DevTools → Network and drop a file — the list stays empty.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">What can it find and remove in images?</h3>
+        <p class="qa-a">It inspects JPEG, PNG and WebP files for hidden metadata — phone model, GPS location, author names and software trails — then lets you mask or redact what should not be seen (solid box, pixelate or blur), add an optional watermark, and export a clean copy as JPEG, PNG or WebP.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">What does the PDF audit check?</h3>
+        <p class="qa-a">It reads the PDF's info dictionary and XMP metadata, lists the author fields it finds, and flags risky markers: /JavaScript, /JS, /OpenAction and /AA (script on open), /URI (clickable links), /AcroForm (form fields) and /Encrypt (encrypted). The PDF audit, safe same-length cleanup and .json/.txt reports are fully available in the free version.</p>
+      </div>
+      <div class="qa-item">
+        <h3 class="qa-q">Is it free? What does the $12 full version add — and what can't it do?</h3>
+        <p class="qa-a">The free preview's exported images carry a diagonal "FREE PREVIEW" watermark and the image queue holds up to 2 files at once. The full version is $12 one-time (regular $19): no watermark, a larger queue and lossless strip-only cleanup. Honest scope: cleanup blanks metadata to the same byte length and does not redact visible body text, text inside compressed streams, encrypted files or metadata inside embedded images. <a href="https://payhip.com/b/apgU8" target="_blank" rel="noopener">Get the full version on Payhip</a>.</p>
       </div>
     </div>
   </section>
