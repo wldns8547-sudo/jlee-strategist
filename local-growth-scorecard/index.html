@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Local Growth Scorecard — Free 3-Minute Audit for Local Service Businesses</title>
+<meta name="description" content="Score your local business on 25 quick statements across Visibility, Competency, Social Proof and Referral. Get a 0–100 score, your #1 bottleneck, and the three actions to fix first. Free, offline, no account.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Local Growth Scorecard — Free 3-Minute Audit for Local Service Businesses">
+<meta property="og:description" content="25 statements, 4 pillars, one 0–100 score. Find the bottleneck that is costing you customers and the three actions to fix it first.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local Growth Scorecard — Free 3-Minute Audit">
+<meta name="twitter:description" content="25 statements, 4 pillars, one 0–100 score, three priority actions. Free, offline, no account.">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAp0lEQVR42tWXSw2AMBBERwcCkIAGDghCDyKwgRgElKRcOJAmnZ3SYZO99r2k7X6AQmzLmBSJmlBBKZnW8KLEV/BXCfaQdRpyhiVYeDqPnKwELfCERyRk8JCECs5KQAlnJKCG10ogBN/nOwMSCMODEpDAAxKQwUkJSOGEhJ9A9yuweIQW39CiEFmUYotmZNGOmw0k3UeyXw6l8rG8+2JisZpZLKc91vMLm4wtHJMy4boAAAAASUVORK5CYII=">
+<style>
+:root{
+  --bg:#FAF7F0; --bg-soft:#F3ECDF; --panel:#FFFFFF;
+  --ink:#2A211A; --ink-soft:#4B3D2F; --muted:#7A6A57;
+  --line:#E4D8C6; --line-soft:#EFE7DA;
+  --accent:#8A4A1E; --accent-dark:#6E3A16; --accent-2:#C98336; --accent-soft:#F4E7D6;
+  --good:#2E6B3A; --good-bg:#E4F0E3; --warn:#8A6200; --warn-bg:#FBF0D2; --bad:#A3261B; --bad-bg:#F8E1DB;
+  --focus:#145C87;
+  --shadow:rgba(70,48,22,.10);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --radius:16px; --radius-sm:10px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15}
+p{margin:0}
+button{font:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(250,247,240,.94);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line-soft)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-size:11px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--ink)}
+.topbar .brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.topbar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent-2);display:inline-block}
+.topbar .meta{color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* hero */
+.hero{padding:44px 0 26px;border-bottom:1px solid var(--line-soft)}
+.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,6.4vw,58px);letter-spacing:-.01em;margin:14px 0 16px;max-width:16ch}
+.hero .lede{font-size:clamp(16px,2.1vw,19px);color:var(--ink-soft);max-width:62ch}
+.rule{width:56px;height:3px;background:var(--accent-2);margin:0 0 18px;border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--ink-soft);font-weight:600}
+.chip b{color:var(--accent);font-weight:800}
+
+/* audit intro */
+.section{padding:34px 0 8px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.section-head h2{font-family:var(--serif);font-size:clamp(24px,3.6vw,32px);font-weight:700}
+.section-head p{color:var(--muted);font-size:14px;max-width:52ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:11px 14px;font-size:13px;color:var(--ink-soft);margin-bottom:22px}
+.legend span b{color:var(--accent)}
+
+/* pillars */
+.pillar{margin:0 0 26px}
+.pillar-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:0 2px 10px}
+.pillar-num{font-family:var(--serif);font-size:15px;color:var(--accent-2);font-weight:700;letter-spacing:.04em}
+.pillar-name{font-family:var(--serif);font-size:22px;font-weight:700}
+.pillar-tag{color:var(--muted);font-size:14px}
+.q-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 14px 12px;transition:border-color .15s ease, box-shadow .15s ease}
+.q.is-answered{border-color:#D8C2A3}
+.q:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(138,74,30,.10)}
+.q-text{display:flex;gap:10px;font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.45;margin:0 0 11px}
+.q-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800;margin-top:1px}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt > span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:5px 2px;border:1px solid var(--line);border-radius:9px;background:var(--bg);cursor:pointer;text-align:center;transition:background .12s ease,border-color .12s ease,color .12s ease}
+.opt .n{font-size:14px;font-weight:800;color:var(--ink);line-height:1.1}
+.opt .l{font-size:10.5px;letter-spacing:.02em;color:var(--muted);line-height:1.15}
+.opt:hover > span{border-color:#CDB594;background:#FBF4E8}
+.opt input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt input:checked + span .n,.opt input:checked + span .l{color:#fff}
+.opt input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+
+/* sticky bar */
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -8px 24px var(--shadow);padding:12px 0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.stickybar[hidden]{display:none}
+body.has-bar #audit{padding-bottom:118px}
+.sticky-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.progress{flex:1 1 200px;min-width:0}
+.progress-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;gap:8px}
+.progress-top .pct{color:var(--accent)}
+.track{height:8px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+.track-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .2s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:13px 22px;font-size:15px;font-weight:800;letter-spacing:.01em;cursor:pointer;text-decoration:none;line-height:1.2;transition:transform .08s ease, background .12s ease, opacity .12s ease}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-primary[disabled]{background:#D9CFC0;color:#8B8070;cursor:not-allowed}
+.btn-secondary{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-ghost{background:transparent;color:var(--ink-soft);border-color:transparent;padding:10px 12px;font-size:14px}
+.btn-ghost:hover{color:var(--accent)}
+.hint{font-size:12px;color:var(--muted);flex-basis:100%;text-align:right}
+
+/* results */
+#results{padding-top:38px}
+.res-head{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 14px 34px var(--shadow)}
+.score-block{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.score-num{font-family:var(--serif);font-size:clamp(64px,13vw,92px);font-weight:700;line-height:.95;letter-spacing:-.02em}
+.score-of{font-size:20px;color:var(--muted);font-weight:700}
+.band-chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.band-foundation{background:var(--bad-bg);color:var(--bad)}
+.band-leaking{background:var(--warn-bg);color:var(--warn)}
+.band-building{background:var(--accent-soft);color:var(--accent)}
+.band-engine{background:var(--good-bg);color:var(--good)}
+.res-verdict{flex:1 1 320px;min-width:260px}
+.res-verdict .eyebrow{margin-bottom:8px}
+.res-verdict h2{font-family:var(--serif);font-size:clamp(26px,4.4vw,38px);font-weight:700;margin-bottom:6px}
+.res-verdict p{color:var(--ink-soft);font-size:16px;max-width:48ch}
+
+.bottleneck{margin-top:16px;background:linear-gradient(180deg,#FFF9EE,#FFFDF8);border:1px solid #EBD5B4;border-left:5px solid var(--accent-2);border-radius:var(--radius);padding:18px 20px}
+.bottleneck .eyebrow{color:var(--accent);margin-bottom:6px}
+.bottleneck h3{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;margin-bottom:6px}
+.bottleneck p{color:var(--ink-soft);font-size:15px}
+.bottleneck .weak{display:block;margin-top:8px;font-size:13.5px;color:var(--muted)}
+.bottleneck .weak b{color:var(--ink-soft)}
+
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.radar-wrap{display:flex;justify-content:center}
+.radar-wrap svg{width:100%;max-width:420px;height:auto;display:block}
+.bars{display:grid;gap:14px;margin-top:2px}
+.bar-row .bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
+.bar-name{font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.bar-score{font-weight:800;font-size:14.5px;color:var(--ink-soft)}
+.bar-track{height:10px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:var(--accent-2);width:0%;transition:width .5s ease}
+.bar-fill.is-low{background:var(--bad)}
+.bar-fill.is-mid{background:var(--accent-2)}
+.bar-fill.is-good{background:var(--good)}
+.tag{display:inline-block;font-size:10px;letter-spacing:.1em;font-weight:800;text-transform:uppercase;border-radius:999px;padding:3px 8px;background:var(--bad-bg);color:var(--bad)}
+.bar-tag{color:var(--muted);font-size:12.5px;margin-top:4px}
+
+.actions-block{margin-top:16px}
+.actions-block > h3{font-family:var(--serif);font-size:24px;font-weight:700;margin:22px 0 4px}
+.actions-block > .sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.actions{display:grid;gap:12px}
+.action{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.action-num{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--accent-2);line-height:1;flex:0 0 auto;min-width:44px}
+.action-body{flex:1;min-width:0}
+.action-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.pill{display:inline-block;font-size:10.5px;letter-spacing:.09em;font-weight:800;text-transform:uppercase;border-radius:999px;padding:4px 9px;background:var(--accent-soft);color:var(--accent)}
+.pill-when{background:var(--bg-soft);color:var(--ink-soft)}
+.pill-fix{background:var(--accent);color:#fff}
+.action-body p{font-size:16px;font-weight:600;color:var(--ink);line-height:1.45}
+
+/* CTA */
+.cta{margin-top:26px;background:#2A211A;color:#FAF7F0;border-radius:22px;padding:30px 26px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.cta .eyebrow{color:#E2B277}
+.cta h3{font-family:var(--serif);font-size:clamp(26px,4.2vw,38px);font-weight:700;margin:8px 0 10px;line-height:1.1}
+.cta p{color:#E7DCCB;font-size:15.5px;max-width:46ch}
+.cta ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:14.5px;color:#F1E7D7}
+.cta li{display:flex;gap:9px;align-items:flex-start}
+.cta li::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#E2B277;margin-top:7px}
+.cta-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px}
+.price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price{font-family:var(--serif);font-size:46px;font-weight:700;line-height:1}
+.price-reg{font-size:15px;color:#C9BBA4;text-decoration:line-through}
+.price-note{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#E2B277;margin-top:4px}
+.cta .btn-cta{display:flex;width:100%;margin-top:16px;background:#E2B277;color:#2A211A;font-size:16px;padding:15px 20px}
+.cta .btn-cta:hover{background:#F0C892}
+.cta .btn-cta[aria-disabled="true"]{opacity:.96;cursor:pointer}
+.cta-fine{font-size:12px;color:#BDAE98;margin-top:10px;text-align:center}
+.cta-note{display:none;margin-top:10px;font-size:12.5px;line-height:1.45;background:rgba(255,255,255,.09);border:1px dashed rgba(255,255,255,.3);color:#F4E4C8;border-radius:10px;padding:9px 11px}
+.cta-note.is-on{display:block}
+
+.res-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;z-index:80;max-width:90vw;text-align:center}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* about + footer */
+.about{padding:36px 0 8px}
+.about-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.about-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px}
+.about-card h4{margin:0 0 5px;font-size:14.5px;font-weight:800;color:var(--accent)}
+.about-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+footer{border-top:1px solid var(--line-soft);margin-top:36px;padding:22px 0 34px;color:var(--muted);font-size:12.5px}
+footer .foot-in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer strong{color:var(--ink-soft)}
+
+@media (max-width:820px){
+  .grid2{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr;padding:26px 20px}
+  .about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .hero{padding:30px 0 20px}
+  .topbar .meta{display:none}
+  .q{padding:13px 12px 11px}
+  .q-text{font-size:15px}
+  .opt .l{font-size:9.5px}
+  .sticky-in{gap:10px}
+  .sticky-in .btn{width:100%}
+  .hint{text-align:center}
+  .res-head{padding:20px}
+  .action{padding:16px 14px;gap:12px}
+  .action-num{font-size:24px;min-width:34px}
+  .about-grid{grid-template-columns:1fr}
+}
+@media print{
+  .topbar,.stickybar,.res-tools,.hero,.about,#audit,footer .no-print,.btn{display:none !important}
+  body{background:#fff}
+  #results{padding-top:0}
+  .res-head,.card,.action,.bottleneck{box-shadow:none}
+  .cta{background:#fff;color:#2A211A;border:1px solid #ccc}
+  .cta p,.cta ul,.cta li{color:#2A211A}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <span class="brand"><span class="dot" aria-hidden="true"></span>J. LEE&nbsp;|&nbsp;STRATEGIST</span>
+    <span class="meta">LOCAL GROWTH SCORECARD · FREE AUDIT</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="rule" aria-hidden="true"></div>
+      <p class="eyebrow">Local Growth Scorecard · Free tool for local service businesses</p>
+      <h1>Find the one thing that&rsquo;s costing your local business customers.</h1>
+      <p class="lede">Answer 25 quick statements the way things are today. You&rsquo;ll get a single 0&ndash;100 score, your four-pillar breakdown, the one bottleneck to fix first, and the three actions to start with this week.</p>
+      <div class="chips">
+        <span class="chip"><b>25</b> statements · 3 minutes</span>
+        <span class="chip"><b>4</b> pillars · radar breakdown</span>
+        <span class="chip"><b>3</b> priority actions</span>
+        <span class="chip"><b>100%</b> offline · nothing uploaded</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="audit">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The audit</p>
+          <h2>Score your business as it is today.</h2>
+        </div>
+        <p>Be honest &mdash; a flattering score gives you flattering advice. No login, no email, no data leaves this page.</p>
+      </div>
+      <div class="legend" aria-label="Answer scale">
+        <span><b>0</b> Not yet</span>
+        <span><b>1</b> Rarely</span>
+        <span><b>2</b> Sometimes</span>
+        <span><b>3</b> Mostly</span>
+        <span><b>4</b> Fully &mdash; consistent &amp; documented</span>
+      </div>
+      <form id="scoreForm" novalidate autocomplete="off">
+        <div id="pillars"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap" id="results" hidden aria-live="polite">
+    <div class="res-head">
+      <div>
+        <p class="eyebrow">Your local growth score</p>
+        <div class="score-block">
+          <span class="score-num" id="resScore">0</span>
+          <span class="score-of">/ 100</span>
+        </div>
+      </div>
+      <div class="res-verdict">
+        <span class="band-chip" id="resBandChip">—</span>
+        <h2 id="resBandName">&mdash;</h2>
+        <p id="resBandLine">&mdash;</p>
+      </div>
+    </div>
+
+    <div class="bottleneck">
+      <p class="eyebrow">Your #1 bottleneck</p>
+      <h3 id="resBottleneck">—</h3>
+      <p id="resBottleneckText">—</p>
+      <span class="weak" id="resWeakest"></span>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Four-pillar radar</h3>
+        <p class="sub">0 = not in place, 100 = fully in place and consistent.</p>
+        <div class="radar-wrap" id="radarWrap"></div>
+      </div>
+      <div class="card">
+        <h3>Pillar scores</h3>
+        <p class="sub">Fix the longest gap first &mdash; not the one that feels most fun.</p>
+        <div class="bars" id="resBars"></div>
+      </div>
+    </div>
+
+    <div class="actions-block">
+      <h3>Your three priority actions</h3>
+      <p class="sub">Tailored to your score band and your two weakest pillars. Do them in order.</p>
+      <div class="actions" id="resActions"></div>
+    </div>
+
+    <div class="cta" id="ctaBox">
+      <div>
+        <p class="eyebrow">Next step · Local Growth OS</p>
+        <h3>Turn this score into a 90-day plan.</h3>
+        <p>The scorecard shows you where you&rsquo;re leaking customers. The Local Growth OS is the workbook that closes the gaps &mdash; week by week, with the numbers already wired up.</p>
+        <ul>
+          <li>8-sheet Excel workbook: Dashboard, Audit Scorecard, 90-Day Content Calendar, Review &amp; Referral Script Tracker, Local SEO Checklist, Ad ROI Calculator, Competitor Matrix, Weekly KPI Log</li>
+          <li>QuickStart PDF: install guide, 15 copy-and-paste review &amp; referral scripts, and the 90-day rhythm</li>
+          <li>Every formula live &mdash; change your numbers, the plan updates</li>
+        </ul>
+      </div>
+      <div class="cta-box">
+        <div class="price-row">
+          <span class="price" id="ctaPrice">$19</span>
+          <span class="price-reg" id="ctaRegular">$29 regular</span>
+        </div>
+        <div class="price-note">Launch price · one-time payment</div>
+        <button type="button" class="btn btn-cta" id="ctaBtn">Get Local Growth OS &mdash; $19</button>
+        <p class="cta-fine">Instant download · no subscription · your files, forever</p>
+        <p class="cta-note" id="ctaNote"></p>
+      </div>
+    </div>
+
+    <div class="res-tools">
+      <button type="button" class="btn btn-secondary" id="btnCopy">Copy my result</button>
+      <button type="button" class="btn btn-secondary" id="btnPrint">Print / save as PDF</button>
+      <button type="button" class="btn btn-ghost" id="btnRetake">Retake the scorecard</button>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <p class="eyebrow">How the scoring works</p>
+      <h2 style="font-family:var(--serif);font-size:clamp(22px,3.2vw,28px);font-weight:700;margin-top:6px">Four pillars, weighted equally.</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <h4>01 · Visibility</h4>
+          <p>Are you found when someone searches for your service in your town &mdash; on the map, in search, and in AI answers?</p>
+        </div>
+        <div class="about-card">
+          <h4>02 · Competency</h4>
+          <p>Once they find you, can they tell what you do, what it costs, and book you in three taps?</p>
+        </div>
+        <div class="about-card">
+          <h4>03 · Social Proof</h4>
+          <p>Do recent reviews and real work photos give them a reason to trust you over the next listing?</p>
+        </div>
+        <div class="about-card">
+          <h4>04 · Referral</h4>
+          <p>Do happy customers come back and bring someone &mdash; because you ask them to, every time?</p>
+        </div>
+      </div>
+      <p style="margin-top:14px;color:var(--muted);font-size:13px;max-width:80ch">Each statement is scored 0&ndash;4. Seven statements cover Visibility and six cover each of the other three pillars (25 statements, 100 points). Pillar score = points earned &divide; points available &times; 100. Overall score = total points earned. Score bands: 0&ndash;39 Foundation Gap, 40&ndash;59 Leaking Leads, 60&ndash;79 Building Momentum, 80&ndash;100 Growth Engine.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><strong>Local Growth Scorecard</strong> &mdash; a free tool by J. Lee | Strategist · v1.0.0</span>
+    <span class="no-print">Educational tool. No guarantee of results. Not affiliated with Google, Meta, or any review platform. Follow each platform&rsquo;s review policies; never buy, filter, or gate reviews.</span>
+  </div>
+</footer>
+
+<div class="stickybar" id="stickyBar" hidden>
+  <div class="wrap sticky-in">
+    <div class="progress" aria-hidden="true">
+      <div class="progress-top"><span id="progText">0 of 25 answered</span><span class="pct" id="progPct">0%</span></div>
+      <div class="track"><div class="track-fill" id="progFill"></div></div>
+    </div>
+    <button type="button" class="btn btn-primary" id="btnScore" disabled>Show my score</button>
+    <p class="hint" id="progHint">Answer all 25 statements to unlock your score.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   Local Growth Scorecard — configuration. Edit this block only.
+   Replace checkoutUrl with your Payhip / Gumroad product link before launch.
+   ========================================================================== */
+window.APP_CONFIG = {
+  version: "1.0.0",
+  brandName: "J. Lee | Strategist",
+  toolName: "Local Growth Scorecard",
+  productName: "Local Growth OS 2027",
+  price: "$19",
+  regularPrice: "$29",
+  checkoutUrl: "https://payhip.com/b/HQJWf",
+  checkoutLabel: "Get Local Growth OS — $19"
+};
+</script>
+
+<script>
+/* ==========================================================================
+   Local Growth Scorecard — core logic (no DOM). Pure functions on window.LGS.
+   ========================================================================== */
+(function (root) {
+  "use strict";
+
+  var LGS = root.LGS = {};
+
+  LGS.SCALE = [
+    { value: 0, label: "Not yet" },
+    { value: 1, label: "Rarely" },
+    { value: 2, label: "Sometimes" },
+    { value: 3, label: "Mostly" },
+    { value: 4, label: "Fully" }
+  ];
+
+  LGS.AXES = [
+    { id: "visibility", num: "01", name: "Visibility", tagline: "Being found when someone searches." },
+    { id: "competency", num: "02", name: "Competency", tagline: "Turning a visit into a booked job." },
+    { id: "social", num: "03", name: "Social Proof", tagline: "Giving people a reason to trust you now." },
+    { id: "referral", num: "04", name: "Referral", tagline: "Getting customers to come back — and bring someone." }
+  ];
+
+  var Q = LGS.QUESTIONS = [
+    /* Visibility — 7 */
+    { id: "v1", axis: "visibility", text: "Your Google Business Profile is claimed, verified, and has the right primary category, services, hours and 10+ real photos." },
+    { id: "v2", axis: "visibility", text: "You post on your Google Business Profile at least twice a month (job photos, updates, offers)." },
+    { id: "v3", axis: "visibility", text: "You show up in the top 3 map results for your main service plus your town or city." },
+    { id: "v4", axis: "visibility", text: "Your website or booking page loads in under 3 seconds on a phone and names your service and town above the fold." },
+    { id: "v5", axis: "visibility", text: "Your name, address, phone and hours match exactly across your website, Google, Apple Maps, Bing Places and your top directories." },
+    { id: "v6", axis: "visibility", text: "You publish at least one useful local page or post a month that answers a real customer question (price guide, FAQ, neighborhood page)." },
+    { id: "v7", axis: "visibility", text: "Your site has clear, structured answers (FAQs, service pages, reviews) that Google AI Overviews or ChatGPT can quote when someone asks for your service nearby." },
+
+    /* Competency — 6 */
+    { id: "c1", axis: "competency", text: "A first-time visitor can tell what you do, who it is for, and your rough price range within 10 seconds." },
+    { id: "c2", axis: "competency", text: "Your prices or price ranges are visible, or there is an obvious “get an instant quote” path." },
+    { id: "c3", axis: "competency", text: "Every call, text and form submission gets a reply within one business hour." },
+    { id: "c4", axis: "competency", text: "Booking or contacting you takes three steps or fewer on a phone." },
+    { id: "c5", axis: "competency", text: "You show before/after photos or a short walkthrough that proves the actual quality of your work." },
+    { id: "c6", axis: "competency", text: "You record every inquiry from first contact to booked-or-lost — even on paper or a spreadsheet." },
+
+    /* Social Proof — 6 */
+    { id: "s1", axis: "social", text: "You have 50 or more Google reviews (or 25+ on your main platform)." },
+    { id: "s2", axis: "social", text: "Your average rating is 4.6 or higher." },
+    { id: "s3", axis: "social", text: "You ask every happy customer for a review within 24 hours of the job." },
+    { id: "s4", axis: "social", text: "You reply to every review — positive and negative — within 48 hours." },
+    { id: "s5", axis: "social", text: "Your reviews mention the specific service or outcome, not just “great service”." },
+    { id: "s6", axis: "social", text: "Your website or profile shows at least three recent reviews, case studies, or named testimonials." },
+
+    /* Referral — 6 */
+    { id: "r1", axis: "referral", text: "You have a written referral offer: what the customer gets, what their friend gets, and how to claim it." },
+    { id: "r2", axis: "referral", text: "You ask every satisfied customer for a referral or an introduction — not just a review." },
+    { id: "r3", axis: "referral", text: "You follow up with past customers at least twice a year (reminder, seasonal offer, check-in)." },
+    { id: "r4", axis: "referral", text: "Two or more local partner businesses send you referrals on purpose." },
+    { id: "r5", axis: "referral", text: "You know where your last 20 customers came from." },
+    { id: "r6", axis: "referral", text: "You send a “thank you + how to refer” message after every job." }
+  ];
+
+  LGS.BANDS = [
+    { id: "foundation", min: 0, max: 39, name: "Foundation Gap", line: "You are invisible before you are chosen. Fix the basics before spending a dollar on ads.",
+      summary: "Your first win is being findable and credible. Pick the bottleneck below and finish it this week." },
+    { id: "leaking", min: 40, max: 59, name: "Leaking Leads", line: "People find you, then slip away. The fastest growth is closing the holes you already have.",
+      summary: "You have the beginnings of a presence. Now you need one reliable path from “found you” to “booked you”." },
+    { id: "building", min: 60, max: 79, name: "Building Momentum", line: "The basics work. Now turn them into a system that runs without you.",
+      summary: "You are ahead of most local businesses. The next jump comes from consistency and a simple tracking habit." },
+    { id: "engine", min: 80, max: 100, name: "Growth Engine", line: "You have a machine. Protect the lead and scale what already works.",
+      summary: "You are in the top band. The goal now is not more tactics — it is defending your lead and adding capacity." }
+  ];
+
+  /* Band-specific, pillar-specific prescriptions. [0] and [1] are used for the #1
+     bottleneck; [0] is used for the #2 bottleneck. Every action has a timing tag. */
+  var A = LGS.ACTIONS = {
+    foundation: {
+      visibility: [
+        { when: "This week", text: "Claim and complete your Google Business Profile: correct primary category, services, hours, 10+ real photos and your booking link." },
+        { when: "Weeks 2–3", text: "Match your name, address, phone and hours exactly across Google, Apple Maps, Bing Places, Facebook and your top 2 directories." },
+        { when: "Week 4", text: "Add one line above the fold on your homepage and profile: “[Service] in [Town] — call or text [number]”." }
+      ],
+      competency: [
+        { when: "This week", text: "Write your 10-second sentence — service + who it’s for + town — and put it on your homepage, profile and voicemail greeting." },
+        { when: "Weeks 2–3", text: "Show a price range or add an instant-quote form so visitors stop guessing whether they can afford you." },
+        { when: "Week 4", text: "Turn on an auto-reply for calls and forms and commit to answering every inquiry within one business hour." }
+      ],
+      social: [
+        { when: "This week", text: "Text every customer from the last 90 days one personal review request with a direct Google review link." },
+        { when: "Weeks 2–3", text: "Reply to every review you already have — thank 5-star reviewers by name, answer unhappy ones with a concrete fix." },
+        { when: "Week 4", text: "Add three recent reviews and five before/after photos to your homepage and social bio." }
+      ],
+      referral: [
+        { when: "This week", text: "Write your referral offer in one sentence: “Send a friend — they get $X off, you get $Y.” Put it on your invoice and profile." },
+        { when: "Weeks 2–3", text: "Add one “How did you hear about us?” field to every booking and job note, and start tracking it." },
+        { when: "Week 4", text: "List your last 20 customers and mark where each one came from. You can’t grow what you can’t see." }
+      ]
+    },
+    leaking: {
+      visibility: [
+        { when: "This week", text: "Check your map rank for five money keywords (“[service] near me”, “[service] [town]”…) and pick the two where you are not in the top 3." },
+        { when: "Weeks 2–3", text: "Post twice a month on your Google Business Profile: one job photo, one offer or tip. Weekly activity keeps the profile ranking." },
+        { when: "Week 4", text: "Publish a short FAQ page answering the five questions customers ask on the phone — it feeds both Google and AI answers." }
+      ],
+      competency: [
+        { when: "This week", text: "Time your mobile booking flow with a stopwatch and cut it to three taps: call, text, book. Fix the slowest step." },
+        { when: "Weeks 2–3", text: "Add a price-range line (“most jobs $X–$Y”) or a three-tier quote so visitors can qualify themselves in 10 seconds." },
+        { when: "Week 4", text: "Turn on missed-call text-back and a one-hour reply promise — then log every inquiry in one simple tracker." }
+      ],
+      social: [
+        { when: "This week", text: "Make review requests automatic: one text within 24 hours of every job with a direct link. No exceptions." },
+        { when: "Weeks 2–3", text: "Reply to every review within 48 hours and name the service (“glad the water-heater swap went smoothly”)." },
+        { when: "Week 4", text: "Put your three best reviews — the ones that name the service — on your homepage and pin one on your Google profile." }
+      ],
+      referral: [
+        { when: "This week", text: "Print a small referral card and hand it over with every invoice: the offer, how to claim it, and your name." },
+        { when: "Weeks 2–3", text: "Set a standing reminder at 90 days and 6 months to check in with past customers with a useful reason to return." },
+        { when: "Week 4", text: "Pick three local businesses that serve the same customer (not competitors) and propose a simple referral swap." }
+      ]
+    },
+    building: {
+      visibility: [
+        { when: "This week", text: "Publish one local page per month: “[Service] in [Neighborhood]” with real job photos, names of streets/landmarks and an FAQ." },
+        { when: "Weeks 2–3", text: "Add structured answers to your top 10 FAQs (question + 30–60 word answer) so AI Overviews and ChatGPT can quote you." },
+        { when: "Week 4", text: "Post one short video or photo set a week with your town in the caption — local search rewards fresh, specific content." }
+      ],
+      competency: [
+        { when: "This week", text: "Move every inquiry into one tracker: source, date, response time, booked or lost, revenue. Review it every Monday for 10 minutes." },
+        { when: "Weeks 2–3", text: "Add a five-touch follow-up for unbooked quotes: day 1, 3, 7, 14 and 30. Most booked jobs come from touch three." },
+        { when: "Week 4", text: "Package your best-selling service as one clear offer: price, what’s included, and a “book now” button." }
+      ],
+      social: [
+        { when: "This week", text: "Ask for “a review with a photo and the service name” and give customers a one-line example of what to write." },
+        { when: "Weeks 2–3", text: "Turn your best five reviews into a case study or before/after post — one per month." },
+        { when: "Week 4", text: "Feature a customer win in your monthly post and name the service, the town, and the result." }
+      ],
+      referral: [
+        { when: "This week", text: "Offer your referral deal to your top 50 customers personally (call or text, not a mass email) and track every claim." },
+        { when: "Weeks 2–3", text: "Build two local partnerships that send work monthly: a written intro, a shared offer, a monthly check-in." },
+        { when: "Week 4", text: "Send a monthly “we’re around” message to past customers with a seasonal reason to book." }
+      ]
+    },
+    engine: {
+      visibility: [
+        { when: "This week", text: "Pick two nearby towns to expand into: dedicated pages plus map listings, then track where new customers actually come from." },
+        { when: "Weeks 2–3", text: "Publish a quarterly “best of” or price-guide page for your main service — the content AI search tools cite most." },
+        { when: "Week 4", text: "Test one paid local channel (Google Local Services or Meta) for your top service and measure cost per booked job, not clicks." }
+      ],
+      competency: [
+        { when: "This week", text: "Give every inquiry, quote and job one owner and one status in a shared tracker so nothing falls between the cracks." },
+        { when: "Weeks 2–3", text: "Automate the first reply: a virtual receptionist or chat that answers within five minutes, seven days a week." },
+        { when: "Week 4", text: "Review your offers quarterly: raise the price on your best seller and cut the bottom 10% of jobs." }
+      ],
+      social: [
+        { when: "This week", text: "Film two video testimonials a month and post them with the service and town in the caption." },
+        { when: "Weeks 2–3", text: "Turn reviews into a weekly “proof” post and build one case-study page per top service." },
+        { when: "Week 4", text: "Systematize review replies with saved templates so every review gets an answer within one day." }
+      ],
+      referral: [
+        { when: "This week", text: "Turn referrers into a tracked program: unique code or link per customer, rewards paid out monthly." },
+        { when: "Weeks 2–3", text: "Add a partner page to your site listing the local businesses you work with — and ask them to list you." },
+        { when: "Week 4", text: "Run a win-back sweep of customers who haven’t booked in 12 months — one email plus a handwritten note for your top 20." }
+      ]
+    }
+  };
+
+  LGS.bandFor = function (total) {
+    for (var i = 0; i < LGS.BANDS.length; i++) {
+      if (total >= LGS.BANDS[i].min && total <= LGS.BANDS[i].max) return LGS.BANDS[i];
+    }
+    return LGS.BANDS[LGS.BANDS.length - 1];
+  };
+
+  /* answers: object keyed by question id with integer 0..4 (missing = null) */
+  LGS.score = function (answers) {
+    var total = 0, answered = 0, axes = [], i, j;
+    for (i = 0; i < LGS.AXES.length; i++) {
+      var ax = LGS.AXES[i], qs = [], earned = 0, lowest = null, lowestVal = 5;
+      for (j = 0; j < Q.length; j++) {
+        if (Q[j].axis !== ax.id) continue;
+        qs.push(Q[j]);
+        var v = answers[Q[j].id];
+        if (v === null || v === undefined) { v = null; } else { v = Number(v); }
+        if (v !== null && !isNaN(v)) {
+          earned += v; answered++;
+          if (v < lowestVal) { lowestVal = v; lowest = Q[j]; }
+        }
+      }
+      var max = qs.length * 4;
+      var score = max > 0 ? Math.round((earned / max) * 100) : 0;
+      total += earned;
+      axes.push({ id: ax.id, num: ax.num, name: ax.name, tagline: ax.tagline,
+                  questionCount: qs.length, earned: earned, max: max, score: score,
+                  lowest: lowest, lowestValue: lowestVal });
+    }
+    var complete = answered === Q.length;
+    var band = LGS.bandFor(total);
+    var ranked = axes.slice().sort(function (a, b) {
+      if (b.score !== a.score) return a.score - b.score;
+      return LGS.AXES.map(function (x) { return x.id; }).indexOf(a.id) -
+             LGS.AXES.map(function (x) { return x.id; }).indexOf(b.id);
+    });
+    var first = ranked[0] ? ranked[0].id : "visibility";
+    var second = ranked[1] ? ranked[1].id : "competency";
+    var bank = A[band.id];
+    var actions = [
+      { pillar: first, role: "fix", roleLabel: "Fix first", when: bank[first][0].when, text: bank[first][0].text },
+      { pillar: first, role: "then", roleLabel: "Next", when: bank[first][1].when, text: bank[first][1].text },
+      { pillar: second, role: "then", roleLabel: "Next", when: bank[second][0].when, text: bank[second][0].text }
+    ];
+    return {
+      complete: complete, answered: answered, total: total,
+      band: band, axes: axes, ranked: ranked.map(function (a) { return a.id; }),
+      bottleneck: ranked[0], secondary: ranked[1], actions: actions
+    };
+  };
+})(window);
+</script>
+
+<script>
+/* ==========================================================================
+   Local Growth Scorecard — UI
+   ========================================================================== */
+(function () {
+  "use strict";
+  var LGS = window.LGS, cfg = window.APP_CONFIG || {};
+  var NS = "http://www.w3.org/2000/svg";
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function svgEl(tag, attrs, text) {
+    var n = document.createElementNS(NS, tag);
+    if (attrs) { for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) n.setAttribute(k, attrs[k]); } }
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function axisById(id) {
+    for (var i = 0; i < LGS.AXES.length; i++) if (LGS.AXES[i].id === id) return LGS.AXES[i];
+    return null;
+  }
+
+  var answers = {};
+  var lastResult = null;
+  var toastTimer = null;
+
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("is-on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("is-on"); }, 2200);
+  }
+
+  /* ---------- build the questionnaire ---------- */
+  function buildForm() {
+    var host = $("pillars");
+    LGS.AXES.forEach(function (ax) {
+      var section = el("section", "pillar");
+      section.setAttribute("aria-labelledby", "pillar-" + ax.id);
+      var head = el("div", "pillar-head");
+      head.appendChild(el("span", "pillar-num", ax.num));
+      var h3 = el("h3", "pillar-name", ax.name);
+      h3.id = "pillar-" + ax.id;
+      head.appendChild(h3);
+      head.appendChild(el("span", "pillar-tag", ax.tagline));
+      section.appendChild(head);
+
+      var list = el("ol", "q-list");
+      var n = 0;
+      LGS.QUESTIONS.forEach(function (q) {
+        if (q.axis !== ax.id) return;
+        n++;
+        var li = el("li", "q");
+        li.id = "qcard-" + q.id;
+        var labelId = "qlabel-" + q.id;
+        var qtext = el("div", "q-text");
+        qtext.id = labelId;
+        qtext.appendChild(el("span", "q-num", String(n)));
+        qtext.appendChild(el("span", "", q.text));
+        li.appendChild(qtext);
+
+        var opts = el("div", "opts");
+        opts.setAttribute("role", "radiogroup");
+        opts.setAttribute("aria-labelledby", labelId);
+        LGS.SCALE.forEach(function (s) {
+          var lab = el("label", "opt");
+          var inp = document.createElement("input");
+          inp.type = "radio";
+          inp.name = q.id;
+          inp.value = String(s.value);
+          inp.id = q.id + "_" + s.value;
+          inp.setAttribute("aria-label", s.value + " — " + s.label);
+          lab.appendChild(inp);
+          var face = el("span");
+          face.appendChild(el("span", "n", String(s.value)));
+          face.appendChild(el("span", "l", s.label));
+          lab.appendChild(face);
+          opts.appendChild(lab);
+        });
+        li.appendChild(opts);
+        list.appendChild(li);
+      });
+      section.appendChild(list);
+      host.appendChild(section);
+    });
+  }
+
+  /* ---------- progress ---------- */
+  function updateProgress() {
+    var done = 0;
+    for (var i = 0; i < LGS.QUESTIONS.length; i++) {
+      var v = answers[LGS.QUESTIONS[i].id];
+      if (v !== null && v !== undefined) done++;
+    }
+    var pct = Math.round((done / LGS.QUESTIONS.length) * 100);
+    $("progText").textContent = done + " of " + LGS.QUESTIONS.length + " answered";
+    $("progPct").textContent = pct + "%";
+    $("progFill").style.width = pct + "%";
+    var btn = $("btnScore");
+    var all = done === LGS.QUESTIONS.length;
+    btn.disabled = !all;
+    $("progHint").textContent = all ? "Ready — your result is one tap away."
+      : (done === 0 ? "Answer all 25 statements to unlock your score."
+        : (LGS.QUESTIONS.length - done) + " left to unlock your score.");
+    return done;
+  }
+
+  function onFormChange(e) {
+    var t = e.target;
+    if (!t || t.tagName !== "INPUT" || t.type !== "radio") return;
+    var qid = t.name, val = parseInt(t.value, 10);
+    answers[qid] = val;
+    var card = $("qcard-" + qid);
+    if (card) card.classList.add("is-answered");
+    updateProgress();
+  }
+
+  /* ---------- results rendering ---------- */
+  function bandClass(bandId) { return "band-" + bandId; }
+
+  function drawRadar(axes) {
+    var wrap = $("radarWrap");
+    while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
+    var W = 480, H = 340, cx = 240, cy = 170, R = 96;
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": "Four-pillar radar chart" });
+    var angles = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+    function pt(i, val) {
+      var a = angles[i], rr = R * (val / 100);
+      return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)];
+    }
+    function polyStr(vals) {
+      var out = [];
+      for (var i = 0; i < 4; i++) { var p = pt(i, vals[i]); out.push(p[0].toFixed(1) + "," + p[1].toFixed(1)); }
+      return out.join(" ");
+    }
+    /* grid rings */
+    [25, 50, 75, 100].forEach(function (ring) {
+      svg.appendChild(svgEl("polygon", {
+        points: polyStr([ring, ring, ring, ring]), fill: "none",
+        stroke: ring === 100 ? "#D8C7AE" : "#E9DFCF", "stroke-width": ring === 100 ? 1.5 : 1
+      }));
+    });
+    /* axes lines */
+    for (var i = 0; i < 4; i++) {
+      var p = pt(i, 100);
+      svg.appendChild(svgEl("line", { x1: cx, y1: cy, x2: p[0], y2: p[1], stroke: "#E4D8C6", "stroke-width": 1 }));
+    }
+    /* value polygon */
+    var vals = axes.map(function (a) { return a.score; });
+    svg.appendChild(svgEl("polygon", {
+      points: polyStr(vals), fill: "rgba(201,131,54,0.20)", stroke: "#8A4A1E", "stroke-width": 2.5,
+      "stroke-linejoin": "round"
+    }));
+    /* dots + value labels */
+    for (var j = 0; j < 4; j++) {
+      var d = pt(j, vals[j]);
+      svg.appendChild(svgEl("circle", { cx: d[0].toFixed(1), cy: d[1].toFixed(1), r: 4.5, fill: "#8A4A1E", stroke: "#fff", "stroke-width": 1.5 }));
+    }
+    /* axis name + score labels */
+    var labelPos = [
+      { x: cx, y: cy - R - 26, anchor: "middle", dy: "0" },
+      { x: cx + R + 10, y: cy, anchor: "start", dy: "0.35em" },
+      { x: cx, y: cy + R + 26, anchor: "middle", dy: "0" },
+      { x: cx - R - 10, y: cy, anchor: "end", dy: "0.35em" }
+    ];
+    for (var k = 0; k < 4; k++) {
+      var lp = labelPos[k], ax = axes[k];
+      var g = svgEl("text", { x: lp.x, y: lp.y, "text-anchor": lp.anchor, dy: lp.dy,
+        "font-size": "13", "font-weight": "800", fill: "#2A211A", "font-family": "inherit" });
+      g.appendChild(svgEl("tspan", {}, ax.name));
+      var t2 = svgEl("tspan", { dx: "6", "font-size": "13", "font-weight": "800", fill: "#8A4A1E" }, String(ax.score));
+      g.appendChild(t2);
+      svg.appendChild(g);
+    }
+    wrap.appendChild(svg);
+  }
+
+  function renderBars(res) {
+    var host = $("resBars");
+    while (host.firstChild) host.removeChild(host.firstChild);
+    var bottleneckId = res.bottleneck.id;
+    res.axes.forEach(function (ax) {
+      var row = el("div", "bar-row");
+      var top = el("div", "bar-top");
+      var name = el("span", "bar-name");
+      name.appendChild(document.createTextNode(ax.name));
+      if (ax.id === bottleneckId) name.appendChild(el("span", "tag", "Bottleneck"));
+      top.appendChild(name);
+      top.appendChild(el("span", "bar-score", ax.score + "/100"));
+      row.appendChild(top);
+      var track = el("div", "bar-track");
+      var fill = el("div", "bar-fill " + (ax.score < 40 ? "is-low" : (ax.score < 60 ? "is-mid" : (ax.score < 80 ? "is-mid" : "is-good"))));
+      fill.style.width = ax.score + "%";
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el("div", "bar-tag", ax.tagline));
+      host.appendChild(row);
+    });
+  }
+
+  function renderActions(res) {
+    var host = $("resActions");
+    while (host.firstChild) host.removeChild(host.firstChild);
+    res.actions.forEach(function (a, idx) {
+      var ax = axisById(a.pillar);
+      var card = el("div", "action");
+      card.appendChild(el("div", "action-num", "0" + (idx + 1)));
+      var body = el("div", "action-body");
+      var meta = el("div", "action-meta");
+      meta.appendChild(el("span", "pill" + (a.role === "fix" ? " pill-fix" : ""), (a.role === "fix" ? "Fix first · " : "Next · ") + ax.name));
+      meta.appendChild(el("span", "pill pill-when", a.when));
+      body.appendChild(meta);
+      body.appendChild(el("p", "", a.text));
+      card.appendChild(body);
+      host.appendChild(card);
+    });
+  }
+
+  function renderResults() {
+    var res = LGS.score(answers);
+    if (!res.complete) { return; }
+    lastResult = res;
+
+    $("resScore").textContent = String(res.total);
+    var chip = $("resBandChip");
+    chip.className = "band-chip " + bandClass(res.band.id);
+    chip.textContent = res.band.name;
+    $("resBandName").textContent = res.band.name;
+    $("resBandLine").textContent = res.band.line;
+
+    var bn = res.bottleneck;
+    $("resBottleneck").textContent = bn.name + " — " + bn.score + "/100";
+    $("resBottleneckText").textContent =
+      "Your overall score is being capped by " + bn.name.toLowerCase() + ". " + res.band.summary;
+    var weak = $("resWeakest");
+    while (weak.firstChild) weak.removeChild(weak.firstChild);
+    if (bn.lowest) {
+      weak.appendChild(document.createTextNode("Weakest statement: "));
+      var b = el("b", "", "“" + bn.lowest.text + "”");
+      weak.appendChild(b);
+      weak.appendChild(document.createTextNode(" (you answered " + bn.lowestValue + "/4)."));
+    }
+
+    drawRadar(res.axes);
+    renderBars(res);
+    renderActions(res);
+
+    var results = $("results");
+    results.hidden = false;
+    $("stickyBar").hidden = true;
+    document.body.classList.remove("has-bar");
+    /* keep CTA copy aligned with config */
+    if (cfg.price) { $("ctaPrice").textContent = cfg.price; $("ctaBtn").textContent = "Get " + (cfg.productName || "the toolkit") + " — " + cfg.price; }
+    if (cfg.regularPrice) { $("ctaRegular").textContent = cfg.regularPrice + " regular"; }
+
+    try { results.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { window.scrollTo(0, results.offsetTop); }
+  }
+
+  /* ---------- CTA behavior ---------- */
+  function isPlaceholder(url) {
+    return !url || /PASTE|PLACEHOLDER|YOUR-|example\.com/i.test(url);
+  }
+  function onCtaClick() {
+    var note = $("ctaNote");
+    var url = cfg.checkoutUrl || "";
+    if (isPlaceholder(url)) {
+      note.textContent = "Checkout link is a placeholder. Owner: paste your Payhip or Gumroad product URL into window.APP_CONFIG.checkoutUrl at the top of this file to activate this button.";
+      note.classList.add("is-on");
+      return;
+    }
+    window.open(url, "_blank", "noopener");
+  }
+
+  /* ---------- copy / print / reset ---------- */
+  function buildSummary() {
+    var res = lastResult;
+    if (!res) return "";
+    var lines = [];
+    lines.push("Local Growth Scorecard — my result");
+    lines.push("Overall score: " + res.total + "/100 (" + res.band.name + ")");
+    lines.push("");
+    lines.push("Pillars:");
+    res.axes.forEach(function (a) { lines.push("- " + a.name + ": " + a.score + "/100"); });
+    lines.push("");
+    lines.push("#1 bottleneck: " + res.bottleneck.name + " (" + res.bottleneck.score + "/100)");
+    lines.push("");
+    lines.push("My three priority actions:");
+    res.actions.forEach(function (a, i) {
+      lines.push((i + 1) + ". [" + axisById(a.pillar).name + " · " + a.when + "] " + a.text);
+    });
+    lines.push("");
+    lines.push("Free scorecard: " + (cfg.toolName || "Local Growth Scorecard"));
+    return lines.join("\n");
+  }
+
+  function copySummary() {
+    var text = buildSummary();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "readonly");
+      ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? "Result copied to clipboard." : "Couldn’t copy automatically — select the text and copy.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("Result copied to clipboard."); }, fallback);
+    } else { fallback(); }
+  }
+
+  function resetAll() {
+    answers = {};
+    lastResult = null;
+    var inputs = document.querySelectorAll("#scoreForm input[type=radio]");
+    for (var i = 0; i < inputs.length; i++) inputs[i].checked = false;
+    var cards = document.querySelectorAll(".q.is-answered");
+    for (var j = 0; j < cards.length; j++) cards[j].classList.remove("is-answered");
+    $("results").hidden = true;
+    $("ctaNote").classList.remove("is-on");
+    $("stickyBar").hidden = false;
+    document.body.classList.add("has-bar");
+    updateProgress();
+    try { $("audit").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    buildForm();
+    updateProgress();
+    $("scoreForm").addEventListener("change", onFormChange);
+    $("btnScore").addEventListener("click", renderResults);
+    $("ctaBtn").addEventListener("click", onCtaClick);
+    $("btnCopy").addEventListener("click", copySummary);
+    $("btnPrint").addEventListener("click", function () { window.print(); });
+    $("btnRetake").addEventListener("click", resetAll);
+    $("stickyBar").hidden = false;
+    document.body.classList.add("has-bar");
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
