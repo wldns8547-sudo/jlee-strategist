@@ -1,0 +1,3401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" id="colorScheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<title>SeatSolver — Free Preview · Seating Chart Auto-Arrangement Studio for Weddings, Events &amp; Classrooms</title>
+<meta name="description" content="SeatSolver lays out seating charts for weddings, events, classrooms and seminars. Add guests, mark who must sit together or never sit together, and the solver seats everyone by table capacity, group and balance. Fine-tune by clicking, undo any step, print place cards and table tents, and export CSV. One HTML file, fully offline — no account, no upload, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/seat-solver/">
+<meta property="og:title" content="SeatSolver — Free Preview · Seating Chart Auto-Arrange Studio for Weddings & Events">
+<meta property="og:description" content="SeatSolver builds seating charts for weddings, events, classrooms and seminars. Add guests, mark who must sit together or never sit together, and the solver seats everyone by table capacity, group and balance. Fine-tune by clicking, undo any step, print place cards and table tents, and export CSV. One offline HTML file — no account, no upload, no tracking.">
+<meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/seat-solver/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SeatSolver — Free Preview · Seating Chart Auto-Arrange Studio for Weddings & Events">
+<meta name="twitter:description" content="SeatSolver builds seating charts for weddings, events, classrooms and seminars. Add guests, mark who must sit together or never sit together, and the solver seats everyone by table capacity, group and balance. Fine-tune by clicking, undo any step, print place cards and table tents, and export CSV. One offline HTML file — no account, no upload, no tracking.">
+<meta name="twitter:image" content="https://wldns8547-sudo.github.io/jlee-strategist/seat-solver/og-image.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA10lEQVR4nO2WsRXCMAxEhadIRZEyozAQQzAQo1BSULFFqNyQk63vl0f8Hr7KkS+nKyRZZgMH4xQhLfO05vPj+S7+Q7hmZokkV9+t3JABT0DFCTds4Bfo24BXRCpOuGEDSqAkSLgZoTZUuF3Om+K63l9Yr6kGVPJSfFcDtSTUxMbAMk+r17tRccXzdNM3SZ1JcsUv6SbvwotR1HT7GURkuBDUdJN3sUfyiC5KQgoxOpRQDURFyUTERVgTp+O4eSXz3gK6klUJqo89YcLNGCtZ3wb+YiUbOBwfHIyb9DkaK9IAAAAASUVORK5CYII=">
+<style>
+/* ==========================================================================
+   SeatSolver — editorial theme tokens (three themes, each WCAG AA verified)
+   ========================================================================== */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+body[data-theme="sand"] {
+  color-scheme: light;
+  --bg: #f6efe3;
+  --bg-soft: #efe4d2;
+  --panel: #fffaf2;
+  --ink: #2a2218;
+  --ink-soft: #4d3f2e;
+  --muted: #695742;
+  --line: #d6c3a6;
+  --accent: #8a4a1e;
+  --accent-ink: #ffffff;
+  --accent-soft: #f2dfcb;
+  --focus: #145c87;
+  --ok-bg: #d9edcf;
+  --ok-ink: #1b4a1a;
+  --warn-bg: #fbe4a8;
+  --warn-ink: #5a3a00;
+  --bad-bg: #f2cfd4;
+  --bad-ink: #781527;
+  --info-bg: #d8e6f5;
+  --info-ink: #16385f;
+  --neutral-bg: #e9decb;
+  --neutral-ink: #3a2f22;
+  --danger: #a3261b;
+  --danger-ink: #ffffff;
+  --danger-text: #a3261b;
+  --toast-bg: #2a2218;
+  --toast-ink: #fffaf2;
+  --shadow: rgba(70, 48, 22, 0.12);
+}
+
+body[data-theme="slate"] {
+  color-scheme: light;
+  --bg: #eef2f7;
+  --bg-soft: #e2e9f2;
+  --panel: #ffffff;
+  --ink: #141c26;
+  --ink-soft: #2f3d4f;
+  --muted: #4d5d73;
+  --line: #c5d1df;
+  --accent: #1c4d86;
+  --accent-ink: #ffffff;
+  --accent-soft: #dbe7f6;
+  --focus: #0a5aa8;
+  --ok-bg: #d6ecd8;
+  --ok-ink: #16421d;
+  --warn-bg: #fbe5a6;
+  --warn-ink: #523700;
+  --bad-bg: #f0ccd6;
+  --bad-ink: #6f1228;
+  --info-bg: #d6e4f7;
+  --info-ink: #12355e;
+  --neutral-bg: #e0e8f1;
+  --neutral-ink: #243447;
+  --danger: #a3261b;
+  --danger-ink: #ffffff;
+  --danger-text: #a3261b;
+  --toast-bg: #141c26;
+  --toast-ink: #ffffff;
+  --shadow: rgba(20, 38, 62, 0.12);
+}
+
+body[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #10151d;
+  --bg-soft: #161d28;
+  --panel: #1c2533;
+  --ink: #edf2f9;
+  --ink-soft: #c6d1e0;
+  --muted: #93a3ba;
+  --line: #324158;
+  --accent: #82b5ff;
+  --accent-ink: #0b1524;
+  --accent-soft: #22344d;
+  --focus: #9dc5ff;
+  --ok-bg: #163a27;
+  --ok-ink: #a8e6bc;
+  --warn-bg: #43340f;
+  --warn-ink: #ffd57a;
+  --bad-bg: #4b1a26;
+  --bad-ink: #ffb1c0;
+  --info-bg: #1b3557;
+  --info-ink: #b3d5ff;
+  --neutral-bg: #27354a;
+  --neutral-ink: #d6e1f0;
+  --danger: #b33225;
+  --danger-ink: #ffffff;
+  --danger-text: #ff9b8f;
+  --toast-bg: #edf2f9;
+  --toast-ink: #10151d;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(26px, 4vw, 36px); }
+h2 { font-size: 21px; }
+h3 { font-size: 16px; }
+p { margin: 0; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-soft); padding: 1px 4px; border-radius: 4px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: -999px; top: 8px; z-index: 50;
+  background: var(--accent); color: var(--accent-ink);
+  padding: 8px 12px; border-radius: 8px; text-decoration: none; font-weight: 600;
+}
+.skip:focus { left: 8px; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px clamp(12px, 2vw, 24px);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 50% 50%, var(--accent) 0 34%, transparent 35%),
+              radial-gradient(circle at 50% 12%, var(--ink) 0 16%, transparent 17%),
+              radial-gradient(circle at 50% 88%, var(--ink) 0 16%, transparent 17%),
+              radial-gradient(circle at 12% 50%, var(--ink) 0 16%, transparent 17%),
+              radial-gradient(circle at 88% 50%, var(--ink) 0 16%, transparent 17%);
+  border: 1px solid var(--line);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.brand-name { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.brand-product { font-family: var(--serif); font-weight: 600; font-size: 18px; }
+.top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.inline-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* ---------- main & hero ---------- */
+main { max-width: 1140px; margin: 0 auto; padding: 18px clamp(12px, 2vw, 24px) 72px; }
+.hero { padding: 6px 2px 14px; }
+.lede { margin-top: 6px; max-width: 72ch; color: var(--ink-soft); }
+.event-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.event-input { max-width: 340px; flex: 1 1 220px; }
+
+/* ---------- tabs ---------- */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft);
+  padding: 9px 15px; border-radius: 999px; font-weight: 600; font-size: 14px;
+}
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* ---------- cards & headers ---------- */
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.preset-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 2px var(--shadow);
+}
+.card h3 { margin-bottom: 10px; }
+.hint { color: var(--muted); font-size: 13px; }
+.empty { color: var(--muted); font-size: 14px; padding: 6px 0; }
+.form-msg { min-height: 20px; font-size: 13px; color: var(--ok-ink); margin-top: 6px; }
+.form-msg.is-error { color: var(--danger-text); font-weight: 600; }
+
+/* ---------- inputs ---------- */
+.input, input[type="text"], input[type="number"], input[type="file"], select, textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 14px;
+}
+input[type="file"] { padding: 6px; }
+textarea { resize: vertical; font-family: var(--mono); font-size: 13px; }
+select.select { appearance: auto; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.label-note { font-weight: 400; color: var(--muted); }
+.field-small { max-width: 130px; }
+.field-tiny { max-width: 110px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.form-grid-3 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.notes-set, .radio-set { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 12px; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.notes-set legend, .radio-set legend { font-size: 12px; font-weight: 600; color: var(--muted); padding: 0 4px; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.check input { width: 16px; height: 16px; }
+.form-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600;
+  text-decoration: none; line-height: 1.2;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-small { padding: 6px 11px; font-size: 13px; }
+.btn-pro { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); }
+.btn-danger-soft { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--danger); }
+
+/* ---------- badges & chips ---------- */
+.badge {
+  display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+}
+.badge-group { background: var(--neutral-bg); color: var(--neutral-ink); }
+.badge-vip { background: var(--info-bg); color: var(--info-ink); }
+.badge-mobility { background: var(--warn-bg); color: var(--warn-ink); }
+.badge-quiet { background: var(--neutral-bg); color: var(--neutral-ink); }
+.badge-vegan { background: var(--ok-bg); color: var(--ok-ink); }
+.badge-party { background: var(--accent-soft); color: var(--ink); }
+.badge-rule { background: var(--info-bg); color: var(--info-ink); }
+.badge-apart { background: var(--bad-bg); color: var(--bad-ink); }
+.badge-shape { background: var(--neutral-bg); color: var(--neutral-ink); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.count-pill {
+  display: inline-block; min-width: 24px; text-align: center;
+  background: var(--neutral-bg); color: var(--neutral-ink);
+  border-radius: 999px; padding: 0 8px; font-size: 12px; font-weight: 700; vertical-align: middle;
+}
+
+/* ---------- guest list ---------- */
+.guest-list { display: flex; flex-direction: column; gap: 8px; }
+.guest-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; background: var(--bg);
+}
+.guest-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 240px; }
+.guest-name { font-weight: 700; }
+.guest-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; color: var(--muted); }
+.guest-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ---------- table list ---------- */
+.table-list { display: flex; flex-direction: column; gap: 8px; }
+.table-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; background: var(--bg);
+}
+.table-row-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 220px; }
+.table-row-name { font-weight: 700; }
+.table-row-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; color: var(--muted); }
+
+/* ---------- KPIs ---------- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;
+}
+.kpi-num { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.1; }
+.kpi-label { font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+.kpi-bad { background: var(--bad-bg); border-color: var(--danger); }
+.kpi-bad .kpi-num, .kpi-bad .kpi-label { color: var(--bad-ink); }
+.kpi-good { background: var(--ok-bg); border-color: var(--ok-ink); }
+.kpi-good .kpi-num, .kpi-good .kpi-label { color: var(--ok-ink); }
+
+/* ---------- solver bar & picker ---------- */
+.solver-bar { padding: 12px 16px; }
+.solver-controls { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+.solver-bar .hint { margin-top: 8px; }
+.picked { font-size: 13px; color: var(--ink-soft); margin: 0 2px 10px; min-height: 20px; }
+.picked.is-active { font-weight: 600; color: var(--ink); }
+.banner {
+  border: 1px solid var(--danger); background: var(--bad-bg); color: var(--bad-ink);
+  border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 12px; font-size: 14px; font-weight: 600;
+}
+
+/* ---------- seating chart board ---------- */
+.chart-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.table-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px; box-shadow: 0 1px 2px var(--shadow); display: flex; flex-direction: column; gap: 10px;
+}
+.table-card.is-drop { border-color: var(--accent); }
+.table-card.shape-round { border-top: 4px solid var(--accent); }
+.table-card.shape-rect { border-top: 4px solid var(--info-ink); }
+.table-card.shape-classroom { border-top: 4px solid var(--warn-ink); }
+.table-card.is-over { border-color: var(--danger); background: var(--bad-bg); }
+.table-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.table-title { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.table-title h3 { margin: 0; font-size: 17px; }
+.table-tags { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.seat-meter { font-size: 12px; color: var(--muted); font-weight: 600; }
+.seat-meter.is-full { color: var(--danger-text); }
+.chip-tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid var(--line); background: var(--neutral-bg); color: var(--ink);
+  border-radius: 999px; padding: 5px 10px; font-size: 13px; font-weight: 600; line-height: 1.2;
+  max-width: 100%; text-align: left;
+}
+.chip:hover { border-color: var(--accent); }
+.chip.is-picked { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); outline: 3px solid var(--focus); outline-offset: 1px; }
+.chip.is-picked .chip-note { background: var(--accent-ink); color: var(--accent); }
+.chip.has-conflict { border-color: var(--danger); background: var(--bad-bg); color: var(--bad-ink); }
+.chip.is-picked.has-conflict { background: var(--accent); color: var(--accent-ink); }
+.chip .chip-party { font-size: 11px; font-weight: 700; opacity: 0.9; }
+.chip .chip-note { font-size: 10px; font-weight: 700; background: var(--panel); color: var(--ink-soft); border-radius: 999px; padding: 1px 5px; }
+.chip.is-unseated { background: var(--warn-bg); color: var(--warn-ink); }
+.tray-empty { color: var(--muted); font-size: 13px; }
+
+/* ---------- pro box ---------- */
+.pro-box { border-color: var(--accent); }
+.pro-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.price-tag { font-family: var(--serif); font-size: 20px; display: inline-flex; align-items: baseline; gap: 6px; }
+.price-tag s { color: var(--muted); font-size: 15px; }
+.pro-list { margin: 10px 0 0; padding-left: 20px; }
+.pro-list li { margin: 3px 0; }
+.pro-active { border-color: var(--ok-ink); }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60;
+  max-width: min(92vw, 520px);
+  background: var(--toast-bg); color: var(--toast-ink);
+  padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  box-shadow: 0 6px 20px var(--shadow);
+}
+.toast-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.toast-error { background: var(--bad-bg); color: var(--bad-ink); }
+.toast-ok { background: var(--ok-bg); color: var(--ok-ink); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 640px) {
+  body { font-size: 14.5px; }
+  .topbar { padding: 8px 12px; }
+  .top-controls { width: 100%; justify-content: flex-start; }
+  main { padding-bottom: 96px; }
+  .chart-board { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+  .btn { padding: 9px 14px; }
+  .field-small, .field-tiny { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+/* ==========================================================================
+   Print views — hidden on screen, shown by @media print
+   ========================================================================== */
+.print-area { display: none; }
+
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #ffffff !important; color: #000000 !important; }
+  body { font-size: 11pt; }
+  .topbar, .skip, .tabs, .hero, main, #toast, #srStatus, .no-print { display: none !important; }
+  .print-area { display: block !important; }
+  .print-sheet { margin-bottom: 8mm; }
+  .print-sheet h1 { font-size: 20pt; margin: 0 0 2mm; }
+  .print-sheet h2 { font-size: 14pt; margin: 6mm 0 2mm; break-after: avoid; }
+  .print-sheet .print-sub { font-size: 10pt; margin-bottom: 3mm; }
+  .print-roster table { width: 100%; border-collapse: collapse; margin-bottom: 4mm; }
+  .print-roster th, .print-roster td { border-bottom: 1px solid #888888; text-align: left; padding: 3px 5px; font-size: 10pt; vertical-align: top; }
+  .print-roster thead { display: table-header-group; }
+  .print-roster tr { break-inside: avoid; }
+  .place-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .place-card {
+    border: 1px dashed #777777; height: 33mm; padding: 4mm 5mm;
+    display: flex; flex-direction: column; justify-content: center; gap: 1mm;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .place-card .pc-name { font-family: Georgia, "Times New Roman", serif; font-size: 17pt; font-weight: 700; }
+  .place-card .pc-table { font-size: 10pt; }
+  .place-card .pc-meta { font-size: 8.5pt; color: #333333; }
+  .tent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .tent-card {
+    border: 1px dashed #777777; height: 62mm; padding: 4mm 5mm;
+    display: flex; flex-direction: column; break-inside: avoid; page-break-inside: avoid;
+  }
+  .tent-card .tent-top { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+  .tent-card .tent-bottom { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; transform: rotate(180deg); }
+  .tent-card .tent-name { font-family: Georgia, "Times New Roman", serif; font-size: 18pt; font-weight: 700; }
+  .tent-card .tent-table { font-size: 11pt; }
+  .tent-card .tent-fold { border-top: 1px dashed #555555; text-align: center; font-size: 7.5pt; color: #333333; }
+  .print-empty { font-size: 11pt; padding: 6mm 0; }
+}
+
+/* ---------- free preview / full version markers ---------- */
+.preview-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap;
+}
+.cta {
+  max-width: 1140px; margin: 8px auto 48px; padding: 20px clamp(14px, 2vw, 24px);
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
+.cta-text { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; flex: 1 1 420px; }
+.cta-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn[disabled], .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+</style>
+</head>
+<body data-theme="sand">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar no-print">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div class="brand-text">
+      <span class="brand-name" id="brandName">J. Lee | Strategist</span>
+      <span class="brand-product" id="productName">SeatSolver</span>
+    </div>
+  </div>
+  <div class="top-controls">
+    <span class="preview-badge" id="previewBadge">FREE PREVIEW</span>
+    <label class="inline-label" for="themeSelect">Theme</label>
+    <select id="themeSelect" class="select" aria-label="Color theme">
+      <option value="sand">Warm Sand</option>
+      <option value="slate">Crisp Slate</option>
+      <option value="night">Night Desk</option>
+    </select>
+    <button type="button" class="btn" id="undoBtn" aria-label="Undo last change" disabled>Undo</button>
+    <button type="button" class="btn btn-pro" id="proPill">Free plan · Unlock Pro</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <h1 id="heroTitle">SeatSolver</h1>
+    <p class="lede">Seat every guest in seconds. Add who must sit together and who must stay apart, let the solver build the chart, then fine-tune by clicking. Everything runs in this browser — no account, no upload.</p>
+    <div class="event-row">
+      <label class="inline-label" for="eventName">Event name</label>
+      <input id="eventName" class="input event-input" type="text" maxlength="80" autocomplete="off" value="Untitled event">
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabList" role="tablist" aria-label="SeatSolver sections">
+    <button type="button" class="tab" id="tabGuests" role="tab" aria-selected="true" aria-controls="panelGuests">1 · Guests</button>
+    <button type="button" class="tab" id="tabTables" role="tab" aria-selected="false" aria-controls="panelTables" tabindex="-1">2 · Tables</button>
+    <button type="button" class="tab" id="tabChart" role="tab" aria-selected="false" aria-controls="panelChart" tabindex="-1">3 · Seating Chart</button>
+    <button type="button" class="tab" id="tabExport" role="tab" aria-selected="false" aria-controls="panelExport" tabindex="-1">4 · Export &amp; Print</button>
+  </nav>
+
+  <!-- ============================== GUESTS ============================== -->
+  <section class="panel" id="panelGuests" role="tabpanel" aria-labelledby="tabGuests">
+    <div class="panel-head">
+      <h2>Guests</h2>
+      <div class="preset-row">
+        <span class="hint">Load a sample:</span>
+        <button type="button" class="btn btn-small" id="presetWedding">Wedding Reception · 28</button>
+        <button type="button" class="btn btn-small" id="presetOffsite">Team Offsite · 24</button>
+        <button type="button" class="btn btn-small" id="presetClear">Start blank</button>
+      </div>
+    </div>
+
+    <form id="guestForm" class="card form-card" novalidate>
+      <h3 id="guestFormTitle">Add a guest</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="guestName">Name</label>
+          <input id="guestName" type="text" maxlength="60" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="guestGroup">Group or tag</label>
+          <input id="guestGroup" type="text" maxlength="30" list="groupOptions" placeholder="Family, Work, Friends…" autocomplete="off">
+          <datalist id="groupOptions">
+            <option value="Family"></option>
+            <option value="Work"></option>
+            <option value="Friends"></option>
+            <option value="College"></option>
+            <option value="Engineering"></option>
+            <option value="Design"></option>
+            <option value="Product"></option>
+            <option value="Ops"></option>
+          </datalist>
+        </div>
+        <div class="field field-small">
+          <label for="guestParty">Party size</label>
+          <input id="guestParty" type="number" min="1" max="12" step="1" value="1" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="guestKeepWith">Must sit with <span class="label-note">(names, comma separated)</span></label>
+          <input id="guestKeepWith" type="text" maxlength="200" placeholder="Alex Kim, Mia Park" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="guestKeepApart">Never sit with <span class="label-note">(names, comma separated)</span></label>
+          <input id="guestKeepApart" type="text" maxlength="200" placeholder="Jordan Lee" autocomplete="off">
+        </div>
+      </div>
+      <fieldset class="notes-set">
+        <legend>Notes</legend>
+        <label class="check"><input type="checkbox" id="noteVIP"> VIP</label>
+        <label class="check"><input type="checkbox" id="noteMobility"> Mobility</label>
+        <label class="check"><input type="checkbox" id="noteQuiet"> Quiet</label>
+        <label class="check"><input type="checkbox" id="noteVegan"> Vegan</label>
+      </fieldset>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="guestSubmit">Add guest</button>
+        <button type="button" class="btn" id="guestCancelEdit" hidden>Cancel edit</button>
+        <span class="hint" id="guestCount">0 guests · 0 seats requested</span>
+      </div>
+      <p class="form-msg" id="guestFormMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="card">
+      <h3>Guest list</h3>
+      <div id="guestList" class="guest-list"></div>
+      <p class="empty" id="guestEmpty">No guests yet. Add one above, paste a CSV list, or load a sample event.</p>
+    </div>
+
+    <div class="card" id="csvCard">
+      <h3>Bulk paste (CSV)</h3>
+      <p class="hint">One guest per line: <code>name, group, party, must sit with, never sit with, notes</code>. Separate several names with <code>;</code>. Quote any field that contains a comma. Notes can combine VIP, Mobility, Quiet and Vegan with <code>|</code>.</p>
+      <label class="sr-only" for="csvText">CSV rows to import</label>
+      <textarea id="csvText" rows="5" spellcheck="false" placeholder="name,group,party,must_sit_with,never_sit_with,notes&#10;Ava Reed,Family,1,,,,VIP"></textarea>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="csvImportBtn">Add rows to guest list</button>
+        <button type="button" class="btn" id="csvSampleBtn">Fill a sample</button>
+        <span class="hint" id="csvMsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TABLES ============================== -->
+  <section class="panel" id="panelTables" role="tabpanel" aria-labelledby="tabTables" hidden>
+    <div class="panel-head">
+      <h2>Tables &amp; layout</h2>
+      <span class="hint" id="tableSummary">0 tables · 0 seats</span>
+    </div>
+
+    <form id="tableForm" class="card form-card" novalidate>
+      <h3 id="tableFormTitle">Add a table</h3>
+      <div class="form-grid form-grid-3">
+        <div class="field">
+          <label for="tableName">Table name</label>
+          <input id="tableName" type="text" maxlength="40" placeholder="Table 1, Head Table…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="tableShape">Shape</label>
+          <select id="tableShape" class="select">
+            <option value="round">Round</option>
+            <option value="rect">Rectangular</option>
+            <option value="classroom">Classroom</option>
+          </select>
+        </div>
+        <div class="field field-small">
+          <label for="tableCapacity">Seats</label>
+          <input id="tableCapacity" type="number" min="2" max="20" step="1" value="8" inputmode="numeric">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="tableSubmit">Add table</button>
+        <button type="button" class="btn" id="tableCancelEdit" hidden>Cancel edit</button>
+      </div>
+      <p class="form-msg" id="tableMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="card">
+      <h3>Your layout</h3>
+      <div id="tableList" class="table-list"></div>
+      <p class="empty" id="tableEmpty">No tables yet. Add a round table for 8 — most receptions start there.</p>
+    </div>
+  </section>
+
+  <!-- ============================== CHART ============================== -->
+  <section class="panel" id="panelChart" role="tabpanel" aria-labelledby="tabChart" hidden>
+    <div class="kpis" aria-label="Seating summary">
+      <div class="kpi"><span class="kpi-num" id="kpiSeated">0</span><span class="kpi-label">Seated</span></div>
+      <div class="kpi"><span class="kpi-num" id="kpiScore">0</span><span class="kpi-label">Score</span></div>
+      <div class="kpi" id="kpiConflictsBox"><span class="kpi-num" id="kpiConflicts">0</span><span class="kpi-label">Hard conflicts</span></div>
+      <div class="kpi"><span class="kpi-num" id="kpiSatisfied">0 / 0</span><span class="kpi-label">Rules satisfied</span></div>
+      <div class="kpi"><span class="kpi-num" id="kpiUnassigned">0</span><span class="kpi-label">Unseated</span></div>
+    </div>
+
+    <div class="card solver-bar">
+      <div class="solver-controls">
+        <div class="field field-tiny">
+          <label for="seedInput">Seed</label>
+          <input id="seedInput" type="number" min="0" max="999999" step="1" value="1" inputmode="numeric">
+        </div>
+        <button type="button" class="btn btn-primary" id="solveBtn">Auto-seat everyone</button>
+        <button type="button" class="btn" id="reseedBtn">New seed &amp; re-solve</button>
+        <button type="button" class="btn" id="unseatBtn">Clear seating</button>
+      </div>
+      <p class="hint" id="solveInfo" role="status" aria-live="polite">The solver fills tables up to capacity, avoids every never-seat-together pair it can, then rewards must-sit-together pairs, shared groups, quiet neighbours and balanced tables. The same seed and the same data always produce the same chart.</p>
+    </div>
+
+    <p class="picked" id="pickedInfo" role="status" aria-live="polite">Click a guest to pick them up, then click another guest to swap, or press a table's Move here button.</p>
+    <div class="banner" id="conflictBanner" hidden></div>
+
+    <div id="chartBoard" class="chart-board"></div>
+
+    <div class="card" id="unassignedBox">
+      <h3>Not seated yet <span class="count-pill" id="unassignedCount">0</span></h3>
+      <div id="unassignedTray" class="chip-tray"></div>
+      <p class="empty" id="unassignedEmpty">Everyone has a seat.</p>
+    </div>
+  </section>
+
+  <!-- ============================== EXPORT ============================== -->
+  <section class="panel" id="panelExport" role="tabpanel" aria-labelledby="tabExport" hidden>
+    <div class="card pro-box">
+      <div class="pro-head">
+        <h2 id="proTitle">SeatSolver Pro</h2>
+        <span class="price-tag"><strong id="priceNow">$14</strong> <s id="priceReg">$19</s> <span class="hint" id="priceNote">one-time</span></span>
+      </div>
+      <p class="hint" id="proStatus">You are on the Free plan. Free covers 30 guests, 6 tables, the auto-seat solver and click-to-swap fine tuning.</p>
+      <ul class="pro-list" id="proList"></ul>
+      <div class="form-actions">
+        <a class="btn btn-primary" id="checkoutLink" href="#" rel="noopener">Unlock Pro — $14</a>
+      </div>
+      <p class="hint">One-time purchase · no account, no subscription, no network request. After checkout you receive the full HTML file with every Pro feature unlocked. Also available on Gumroad — see the button at the bottom of this page.</p>
+    </div>
+
+    <div class="card">
+      <h3>Export &amp; backup</h3>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="exportCsvBtn">Export seating CSV</button>
+        <button type="button" class="btn" id="exportJsonBtn">Download JSON backup</button>
+      </div>
+      <hr>
+      <h3>Restore JSON backup</h3>
+      <label class="inline-label" for="jsonFile">Choose a backup file</label>
+      <input id="jsonFile" type="file" accept=".json,application/json">
+      <label class="inline-label" for="jsonText">Or paste backup JSON</label>
+      <textarea id="jsonText" rows="4" spellcheck="false" placeholder="{ ... }"></textarea>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="importJsonBtn">Restore from pasted JSON</button>
+        <span class="hint" id="jsonMsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Print</h3>
+      <fieldset class="radio-set">
+        <legend class="sr-only">What to print</legend>
+        <label class="check"><input type="radio" name="printMode" id="printRoster" value="roster" checked> Master roster</label>
+        <label class="check"><input type="radio" name="printMode" id="printPlaceCards" value="placecards"> Place cards</label>
+        <label class="check"><input type="radio" name="printMode" id="printTents" value="tents"> Table tents</label>
+      </fieldset>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="printBtn">Prepare print view</button>
+        <span class="hint" id="printMsg" role="status" aria-live="polite"></span>
+      </div>
+      <p class="hint">Use your browser's Print → Save as PDF. Place cards and table tents print two per row with dashed cut and fold lines.</p>
+    </div>
+
+    <div class="card">
+      <h3>Local data</h3>
+      <p class="hint">SeatSolver saves your chart to this browser's local storage under <code>seatsolver.v1.state</code>. Nothing leaves this device.</p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-danger-soft" id="wipeBtn">Delete all local data</button>
+        <span class="hint" id="wipeMsg" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+  <section class="card" id="editionNote" aria-label="Free preview limits">
+    <h3>Free preview limits</h3>
+    <p class="hint">This free preview is the Free plan: up to 30 guests and 6 tables, the auto-seat solver, click-to-swap fine-tuning, undo and 3 themes. The full version ($14, regular price $19) lifts the limits to unlimited guests and tables and unlocks bulk CSV import, seating CSV export, JSON backup/restore and print-ready place cards, table tents and master roster — still one offline HTML file with no account, no upload and no tracking.</p>
+  </section>
+</main>
+
+</main>
+
+<footer class="cta" id="ctaBar">
+  <p class="cta-text"><strong id="ctaProduct">SeatSolver</strong> full version: <span id="ctaPrice">$14</span> one-time (regular price <span id="ctaRegular">$19</span>). Unlimited guests and tables, CSV import and export, JSON backup and all three print layouts — one offline HTML file, no account, no subscription.</p>
+  <div class="cta-actions">
+    <a id="ctaBuy" class="btn btn-primary" href="#" rel="noopener">Get the full version — $14</a>
+    <a id="ctaGumroad" class="btn" href="#" rel="noopener">Also on Gumroad</a>
+  </div>
+</footer>
+
+<div id="printArea" class="print-area" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="srStatus" class="sr-only" aria-live="polite"></div>
+<script>
+/* ==========================================================================
+   SeatSolver — window.APP_CONFIG
+   The single place for brand, pricing, links, storage key and plan limits.
+   Store links are read from payhipUrl (primary) and gumroadUrl (backup).
+   ========================================================================== */
+window.APP_CONFIG = {
+  version: "1.0.0",
+  brandName: "J. Lee | Strategist",
+  productName: "SeatSolver",
+  slug: "seat-solver",
+  price: "$14",
+  regularPrice: "$19",
+  priceNote: "one-time · lifetime file",
+  payhipUrl: "https://payhip.com/b/2vh8J",
+  gumroadUrl: "https://jleedigitalstudio.gumroad.com/l/seat-solver",
+  checkoutUrl: "https://payhip.com/b/2vh8J",
+  storageKey: "seatsolver.v1.state",
+  defaultTheme: "sand",
+  freeLimits: { guests: 30, tables: 6 },
+  previewBuild: true,
+  proFeatures: [
+    "Unlimited guests and tables (Free covers 30 guests and 6 tables)",
+    "Bulk CSV paste import and seating CSV export",
+    "JSON backup download and restore",
+    "Print-ready place cards, table tents and master roster"
+  ]
+};
+</script>
+<script>
+/* ==========================================================================
+   SeatSolver core (window.SS) — pure logic: guest & table operations, CSV,
+   JSON backup validation, scoring and the deterministic seating solver.
+   No DOM, no network, no storage. Shared by the UI and the test harness.
+   ========================================================================== */
+(function (root) {
+  'use strict';
+
+  var MAX_PARTY = 12;
+  var MAX_GUESTS = 500;
+  var MAX_TABLES = 200;
+  var MIN_CAPACITY = 2;
+  var MAX_CAPACITY = 20;
+  var SHAPES = ['round', 'rect', 'classroom'];
+  var SHAPE_LABELS = { round: 'Round', rect: 'Rectangular', classroom: 'Classroom' };
+  var NOTE_TAGS = ['VIP', 'Mobility', 'Quiet', 'Vegan'];
+  var SCORE_TOGETHER = 30;
+  var SCORE_TOGETHER_ADJACENT = 15;
+  var SCORE_APART_CONFLICT = 600;
+  var SCORE_OVER_CAPACITY = 500;
+
+  /* ------------------------------------------------------------------ util */
+
+  function mulberry32(seed) {
+    var a = (seed >>> 0);
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  var uidCounter = 0;
+  function uid(prefix) {
+    uidCounter += 1;
+    var rand = Math.floor(Math.random() * 0xFFFFFF).toString(36);
+    return String(prefix || 'id') + '_' + uidCounter.toString(36) + rand;
+  }
+
+  function own(obj, key) {
+    return (obj && Object.prototype.hasOwnProperty.call(obj, key)) ? obj[key] : undefined;
+  }
+
+  function cleanText(value, maxLen) {
+    if (value === null || value === undefined) return '';
+    var s = String(value).replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (maxLen && s.length > maxLen) s = s.slice(0, maxLen);
+    return s;
+  }
+
+  function cleanId(value, prefix) {
+    var s = (typeof value === 'string') ? value.trim() : '';
+    if (/^[A-Za-z0-9_-]{1,40}$/.test(s)) return s;
+    return uid(prefix || 'x');
+  }
+
+  function partyOf(g) {
+    var p = parseInt(g && g.party, 10);
+    return (isFinite(p) && p >= 1) ? Math.min(p, MAX_PARTY) : 1;
+  }
+
+  function groupOf(g) {
+    return cleanText(g && g.group, 30).toLowerCase();
+  }
+
+  function hasNote(g, tag) {
+    return !!(g && g.notes && g.notes.indexOf(tag) !== -1);
+  }
+
+  function pairKey(a, b) {
+    return a < b ? (a + '|' + b) : (b + '|' + a);
+  }
+
+  function normalizeNotes(notes) {
+    var out = [];
+    if (!Array.isArray(notes)) return out;
+    for (var i = 0; i < notes.length; i++) {
+      var t = cleanText(notes[i], 20).toLowerCase();
+      for (var j = 0; j < NOTE_TAGS.length; j++) {
+        if (NOTE_TAGS[j].toLowerCase() === t && out.indexOf(NOTE_TAGS[j]) === -1) out.push(NOTE_TAGS[j]);
+      }
+    }
+    return out;
+  }
+
+  function notesFromText(text) {
+    var out = [];
+    var parts = String(text === null || text === undefined ? '' : text).split(/[;|,]/);
+    for (var i = 0; i < parts.length; i++) {
+      var t = cleanText(parts[i], 20).toLowerCase();
+      if (!t) continue;
+      for (var j = 0; j < NOTE_TAGS.length; j++) {
+        if (NOTE_TAGS[j].toLowerCase() === t && out.indexOf(NOTE_TAGS[j]) === -1) out.push(NOTE_TAGS[j]);
+      }
+    }
+    return out;
+  }
+
+  function splitNames(value) {
+    var out = [];
+    var parts = String(value === null || value === undefined ? '' : value).split(/[;,]/);
+    for (var i = 0; i < parts.length; i++) {
+      var n = cleanText(parts[i], 60);
+      if (n && out.indexOf(n) === -1) out.push(n);
+    }
+    return out;
+  }
+
+  function splitRelationList(value) {
+    var out = [];
+    var parts = String(value === null || value === undefined ? '' : value).split(';');
+    for (var i = 0; i < parts.length; i++) {
+      var n = cleanText(parts[i], 60);
+      if (n && out.indexOf(n) === -1) out.push(n);
+    }
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- state */
+
+  function emptyState() {
+    return {
+      version: 1,
+      eventName: 'Untitled event',
+      theme: 'sand',
+      proUnlocked: false,
+      seed: 1,
+      guests: [],
+      tables: []
+    };
+  }
+
+  function cloneState(state) {
+    return JSON.parse(JSON.stringify(state));
+  }
+
+  function guestById(state, id) {
+    var list = (state && state.guests) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function tableById(state, id) {
+    var list = (state && state.tables) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function findGuestByName(state, name) {
+    var want = cleanText(name, 60).toLowerCase();
+    if (!want) return null;
+    var list = (state && state.guests) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].name.toLowerCase() === want) return list[i];
+    return null;
+  }
+
+  function findTableOf(state, guestId) {
+    var tables = (state && state.tables) || [];
+    for (var i = 0; i < tables.length; i++) {
+      if ((tables[i].guests || []).indexOf(guestId) !== -1) return tables[i].id;
+    }
+    return null;
+  }
+
+  function seatsUsed(state, table) {
+    var total = 0;
+    var seen = {};
+    var list = (table && table.guests) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (seen[list[i]]) continue;
+      seen[list[i]] = true;
+      var g = guestById(state, list[i]);
+      if (g) total += partyOf(g);
+    }
+    return total;
+  }
+
+  /* ------------------------------------------------------------- CSV (RFC 4180) */
+
+  function parseCsv(text) {
+    var s = String(text === null || text === undefined ? '' : text);
+    if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
+    var rows = [];
+    var row = [];
+    var field = '';
+    var inQuotes = false;
+    var i = 0;
+    var len = s.length;
+    while (i < len) {
+      var ch = s.charAt(i);
+      if (inQuotes) {
+        if (ch === '"') {
+          if (s.charAt(i + 1) === '"') { field += '"'; i += 2; continue; }
+          inQuotes = false; i += 1; continue;
+        }
+        field += ch; i += 1; continue;
+      }
+      if (ch === '"' && field === '') { inQuotes = true; i += 1; continue; }
+      if (ch === ',') { row.push(field); field = ''; i += 1; continue; }
+      if (ch === '\r') {
+        if (s.charAt(i + 1) === '\n') i += 1;
+        row.push(field); field = ''; rows.push(row); row = []; i += 1; continue;
+      }
+      if (ch === '\n') { row.push(field); field = ''; rows.push(row); row = []; i += 1; continue; }
+      field += ch; i += 1;
+    }
+    if (field !== '' || row.length > 0) { row.push(field); rows.push(row); }
+    var out = [];
+    for (var r = 0; r < rows.length; r++) {
+      var isEmpty = true;
+      for (var c = 0; c < rows[r].length; c++) {
+        if (String(rows[r][c]).trim() !== '') { isEmpty = false; break; }
+      }
+      if (!isEmpty) out.push(rows[r]);
+    }
+    return out;
+  }
+
+  var FORMULA_LEAD = /^[ \t]*[=+\-@\t\r]/;
+
+  function neutralizeCsvValue(value) {
+    var s = (value === null || value === undefined) ? '' : String(value);
+    if (FORMULA_LEAD.test(s)) s = "'" + s;
+    return s;
+  }
+
+  function csvCell(value) {
+    var s = neutralizeCsvValue(value);
+    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function buildCsv(rows) {
+    var lines = [];
+    for (var i = 0; i < rows.length; i++) {
+      var cells = [];
+      for (var j = 0; j < rows[i].length; j++) cells.push(csvCell(rows[i][j]));
+      lines.push(cells.join(','));
+    }
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  function parseGuestRows(text) {
+    var rows = parseCsv(text);
+    var out = { rows: [], skipped: 0 };
+    if (rows.length === 0) return out;
+    var start = 0;
+    if (/^\s*name\s*$/i.test(rows[0][0] || '')) start = 1;
+    for (var r = start; r < rows.length; r++) {
+      var row = rows[r];
+      var name = cleanText(row[0], 60);
+      if (!name) { out.skipped += 1; continue; }
+      var partyN = parseInt(cleanText(row[2], 4), 10);
+      if (!isFinite(partyN) || partyN < 1) partyN = 1;
+      if (partyN > MAX_PARTY) partyN = MAX_PARTY;
+      out.rows.push({
+        name: name,
+        group: cleanText(row[1], 30),
+        party: partyN,
+        keepWithNames: splitRelationList(row[3]),
+        keepApartNames: splitRelationList(row[4]),
+        notes: notesFromText(row[5])
+      });
+    }
+    return out;
+  }
+
+  function exportCsv(state) {
+    var idx = buildIndex(state);
+    function relNames(ids) {
+      var names = [];
+      for (var i = 0; i < (ids || []).length; i++) {
+        var g = idx.byId[ids[i]];
+        if (g) names.push(g.name);
+      }
+      return names.join('; ');
+    }
+    var rows = [['table', 'name', 'group', 'party', 'notes', 'must_sit_with', 'never_sit_with']];
+    var seated = {};
+    var tables = (state && state.tables) || [];
+    var guests = (state && state.guests) || [];
+    for (var t = 0; t < tables.length; t++) {
+      var list = tables[t].guests || [];
+      for (var k = 0; k < list.length; k++) {
+        var g = idx.byId[list[k]];
+        if (!g || seated[g.id]) continue;
+        seated[g.id] = true;
+        rows.push([tables[t].name, g.name, g.group, String(partyOf(g)), (g.notes || []).join('; '), relNames(g.keepWith), relNames(g.keepApart)]);
+      }
+    }
+    for (var i = 0; i < guests.length; i++) {
+      var g2 = guests[i];
+      if (seated[g2.id]) continue;
+      rows.push(['Unseated', g2.name, g2.group, String(partyOf(g2)), (g2.notes || []).join('; '), relNames(g2.keepWith), relNames(g2.keepApart)]);
+    }
+    return buildCsv(rows);
+  }
+
+  /* -------------------------------------------------------- JSON backup / allowlist */
+
+  function hasForbiddenKey(value, depth) {
+    if (depth > 8 || value === null || typeof value !== 'object') return false;
+    var names;
+    try { names = Object.getOwnPropertyNames(value); } catch (e) { return false; }
+    for (var i = 0; i < names.length; i++) {
+      if (names[i] === '__proto__' || names[i] === 'constructor' || names[i] === 'prototype') return true;
+    }
+    if (Array.isArray(value)) {
+      for (var j = 0; j < value.length && j < 5000; j++) if (hasForbiddenKey(value[j], depth + 1)) return true;
+      return false;
+    }
+    for (var k = 0; k < names.length; k++) {
+      var v;
+      try { v = value[names[k]]; } catch (e) { return true; }
+      if (hasForbiddenKey(v, depth + 1)) return true;
+    }
+    return false;
+  }
+
+  function stringList(value) {
+    var out = [];
+    if (!Array.isArray(value)) return out;
+    for (var i = 0; i < value.length && i < 100; i++) {
+      var s = cleanText(value[i], 60);
+      if (s) out.push(s);
+    }
+    return out;
+  }
+
+  function sanitizeState(raw) {
+    var obj = raw;
+    if (typeof raw === 'string') {
+      var text = raw.replace(/^\uFEFF/, '').trim();
+      if (!text) return { ok: false, error: 'The backup is empty.' };
+      try { obj = JSON.parse(text); } catch (e) { return { ok: false, error: 'That is not valid JSON.' }; }
+    }
+    if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) {
+      return { ok: false, error: 'A backup must be a JSON object.' };
+    }
+    if (hasForbiddenKey(obj, 0)) {
+      return { ok: false, error: 'The backup contains a blocked key (__proto__, constructor or prototype) and was rejected.' };
+    }
+    var state = emptyState();
+    state.eventName = cleanText(own(obj, 'eventName'), 80) || 'Untitled event';
+    var theme = cleanText(own(obj, 'theme'), 12).toLowerCase();
+    state.theme = (theme === 'sand' || theme === 'slate' || theme === 'night') ? theme : 'sand';
+    state.proUnlocked = own(obj, 'proUnlocked') === true;
+    var seedNum = parseInt(own(obj, 'seed'), 10);
+    state.seed = (isFinite(seedNum) && seedNum >= 0) ? Math.floor(seedNum) % 1000000 : 1;
+
+    var seenIds = {};
+    var guests = [];
+    var rawGuests = own(obj, 'guests');
+    if (Array.isArray(rawGuests)) {
+      for (var i = 0; i < rawGuests.length && guests.length < MAX_GUESTS; i++) {
+        var rg = rawGuests[i];
+        if (!rg || typeof rg !== 'object' || Array.isArray(rg)) continue;
+        var name = cleanText(own(rg, 'name'), 60);
+        if (!name) continue;
+        var id = cleanId(own(rg, 'id'), 'g');
+        while (seenIds[id]) id = uid('g');
+        seenIds[id] = true;
+        var partyN = parseInt(own(rg, 'party'), 10);
+        if (!isFinite(partyN) || partyN < 1) partyN = 1;
+        if (partyN > MAX_PARTY) partyN = MAX_PARTY;
+        guests.push({
+          id: id,
+          name: name,
+          group: cleanText(own(rg, 'group'), 30),
+          party: partyN,
+          keepWith: [],
+          keepApart: [],
+          notes: normalizeNotes(own(rg, 'notes')),
+          _kw: stringList(own(rg, 'keepWith')),
+          _ka: stringList(own(rg, 'keepApart'))
+        });
+      }
+    }
+    var guestIndex = {};
+    for (var gi = 0; gi < guests.length; gi++) guestIndex[guests[gi].id] = guests[gi];
+    for (var gj = 0; gj < guests.length; gj++) {
+      var G = guests[gj];
+      var ka = G._ka, kw = G._kw;
+      for (var a = 0; a < ka.length; a++) if (ka[a] !== G.id && guestIndex[ka[a]] && G.keepApart.indexOf(ka[a]) === -1) G.keepApart.push(ka[a]);
+      for (var w = 0; w < kw.length; w++) if (kw[w] !== G.id && guestIndex[kw[w]] && G.keepWith.indexOf(kw[w]) === -1) G.keepWith.push(kw[w]);
+      delete G._kw;
+      delete G._ka;
+    }
+
+    var tables = [];
+    var seatedIds = {};
+    var rawTables = own(obj, 'tables');
+    if (Array.isArray(rawTables)) {
+      for (var ti = 0; ti < rawTables.length && tables.length < MAX_TABLES; ti++) {
+        var rt = rawTables[ti];
+        if (!rt || typeof rt !== 'object' || Array.isArray(rt)) continue;
+        var tid = cleanId(own(rt, 'id'), 't');
+        while (seenIds[tid]) tid = uid('t');
+        seenIds[tid] = true;
+        var shape = cleanText(own(rt, 'shape'), 12).toLowerCase();
+        if (SHAPES.indexOf(shape) === -1) shape = 'round';
+        var cap = parseInt(own(rt, 'capacity'), 10);
+        if (!isFinite(cap)) cap = 8;
+        if (cap < MIN_CAPACITY) cap = MIN_CAPACITY;
+        if (cap > MAX_CAPACITY) cap = MAX_CAPACITY;
+        var tname = cleanText(own(rt, 'name'), 40) || ('Table ' + (tables.length + 1));
+        var gList = [];
+        var rawList = own(rt, 'guests');
+        if (Array.isArray(rawList)) {
+          for (var x = 0; x < rawList.length; x++) {
+            var gid = (typeof rawList[x] === 'string') ? rawList[x] : '';
+            if (guestIndex[gid] && !seatedIds[gid]) { seatedIds[gid] = true; gList.push(gid); }
+          }
+        }
+        tables.push({ id: tid, name: tname, shape: shape, capacity: cap, guests: gList });
+      }
+    }
+    state.guests = guests;
+    state.tables = tables;
+    return { ok: true, state: state };
+  }
+
+  function toBackupJson(state) {
+    var clean = {
+      version: 1,
+      eventName: state.eventName,
+      theme: state.theme,
+      seed: state.seed,
+      guests: (state.guests || []).map(function (g) {
+        return { id: g.id, name: g.name, group: g.group, party: g.party, keepWith: (g.keepWith || []).slice(), keepApart: (g.keepApart || []).slice(), notes: (g.notes || []).slice() };
+      }),
+      tables: (state.tables || []).map(function (t) {
+        return { id: t.id, name: t.name, shape: t.shape, capacity: t.capacity, guests: (t.guests || []).slice() };
+      })
+    };
+    return JSON.stringify(clean, null, 2);
+  }
+
+  /* --------------------------------------------------------------- scoring */
+
+  function buildIndex(state) {
+    var guests = (state && state.guests) || [];
+    var byId = {};
+    var i, j;
+    for (i = 0; i < guests.length; i++) byId[guests[i].id] = guests[i];
+    var apartKeys = {}, apartPairs = [];
+    var withKeys = {}, withPairs = [];
+    for (i = 0; i < guests.length; i++) {
+      var g = guests[i];
+      var ka = g.keepApart || [];
+      for (j = 0; j < ka.length; j++) {
+        var o = ka[j];
+        if (o === g.id || !byId[o]) continue;
+        var k = pairKey(g.id, o);
+        if (!apartKeys[k]) { apartKeys[k] = true; apartPairs.push({ a: g.id, b: o }); }
+      }
+    }
+    for (i = 0; i < guests.length; i++) {
+      var g2 = guests[i];
+      var kw = g2.keepWith || [];
+      for (j = 0; j < kw.length; j++) {
+        var o2 = kw[j];
+        if (o2 === g2.id || !byId[o2]) continue;
+        var k2 = pairKey(g2.id, o2);
+        if (apartKeys[k2]) continue;
+        if (!withKeys[k2]) { withKeys[k2] = true; withPairs.push({ a: g2.id, b: o2 }); }
+      }
+    }
+    return { byId: byId, withPairs: withPairs, apartPairs: apartPairs, withKeys: withKeys, apartKeys: apartKeys };
+  }
+
+  function evaluate(tablesList, guests, idx) {
+    var used = {};
+    var score = 0;
+    var conflicts = 0;
+    var togetherMet = 0;
+    var overCapacity = 0;
+    var seated = 0;
+    var seatsRequested = 0;
+    var seatsTotal = 0;
+    var perTable = [];
+    var occList = [];
+    var i, j, e, m;
+    for (i = 0; i < guests.length; i++) seatsRequested += partyOf(guests[i]);
+    for (i = 0; i < tablesList.length; i++) {
+      var t = tablesList[i];
+      var cap = Math.max(0, parseInt(t.capacity, 10) || 0);
+      var rawList = Array.isArray(t.guests) ? t.guests : [];
+      var list = [];
+      for (j = 0; j < rawList.length; j++) {
+        var gid = rawList[j];
+        if (idx.byId[gid] && !used[gid]) { used[gid] = t.id; list.push(gid); }
+      }
+      var n = list.length;
+      var occ = 0;
+      for (j = 0; j < n; j++) occ += partyOf(idx.byId[list[j]]);
+      seatsTotal += cap;
+      if (occ > cap) overCapacity += 1;
+      seated += n;
+      occList.push(occ);
+      if (occ > cap) score -= SCORE_OVER_CAPACITY * (occ - cap);
+      var sameGroupPairs = 0;
+      for (j = 0; j < n; j++) {
+        for (e = j + 1; e < n; e++) {
+          var ga = groupOf(idx.byId[list[j]]);
+          var gb = groupOf(idx.byId[list[e]]);
+          if (ga && ga === gb) sameGroupPairs += 1;
+        }
+      }
+      score += Math.min(sameGroupPairs, 15);
+      var edges = (t.shape === 'round') ? n : (n - 1);
+      var seenEdge = {};
+      for (e = 0; e < edges; e++) {
+        var aId = list[e];
+        var bId = list[(e + 1) % n];
+        if (aId === bId) continue;
+        var pairK = pairKey(aId, bId);
+        if (seenEdge[pairK]) continue;
+        seenEdge[pairK] = true;
+        if (idx.withKeys[pairK]) score += SCORE_TOGETHER_ADJACENT;
+        var gA = idx.byId[aId], gB = idx.byId[bId];
+        var ggA = groupOf(gA), ggB = groupOf(gB);
+        if (ggA && ggA === ggB) score += 3;
+        if (hasNote(gA, 'Quiet') && hasNote(gB, 'Quiet')) score += 2;
+      }
+      for (m = 0; m < n; m++) {
+        var MG = idx.byId[list[m]];
+        if (hasNote(MG, 'Mobility') && (m === 0 || m === n - 1)) score += 2;
+      }
+      perTable.push({ id: t.id, name: t.name, shape: t.shape, capacity: cap, occ: occ, count: n, list: list });
+    }
+    var conflictList = [];
+    for (i = 0; i < idx.apartPairs.length; i++) {
+      var ap = idx.apartPairs[i];
+      if (used[ap.a] && used[ap.a] === used[ap.b]) {
+        conflicts += 1;
+        conflictList.push({ a: ap.a, b: ap.b, tableId: used[ap.a] });
+      }
+    }
+    var unmetList = [];
+    for (i = 0; i < idx.withPairs.length; i++) {
+      var wp = idx.withPairs[i];
+      if (used[wp.a] && used[wp.a] === used[wp.b]) togetherMet += 1;
+      else unmetList.push({ a: wp.a, b: wp.b });
+    }
+    score += togetherMet * SCORE_TOGETHER;
+    score -= conflicts * SCORE_APART_CONFLICT;
+    var avg = 0;
+    if (occList.length) {
+      var sum = 0;
+      for (i = 0; i < occList.length; i++) sum += occList[i];
+      avg = sum / occList.length;
+    }
+    for (i = 0; i < occList.length; i++) {
+      var d = occList[i] - avg;
+      score -= d * d;
+    }
+    var unassigned = [];
+    for (i = 0; i < guests.length; i++) if (!used[guests[i].id]) unassigned.push(guests[i].id);
+    var apartTotal = idx.apartPairs.length;
+    var withTotal = idx.withPairs.length;
+    return {
+      score: Math.round(score * 10) / 10,
+      scoreRaw: score,
+      conflicts: conflicts,
+      conflictList: conflictList,
+      unmetList: unmetList,
+      overCapacity: overCapacity,
+      hardViolations: conflicts + overCapacity,
+      togetherMet: togetherMet,
+      togetherTotal: withTotal,
+      apartTotal: apartTotal,
+      satisfied: togetherMet + (apartTotal - conflicts),
+      constraintTotal: withTotal + apartTotal,
+      seated: seated,
+      unseated: guests.length - seated,
+      unassigned: unassigned,
+      seatsRequested: seatsRequested,
+      seatsTotal: seatsTotal,
+      tableCount: tablesList.length,
+      perTable: perTable,
+      tableOf: used
+    };
+  }
+
+  function computeStats(state) {
+    var idx = buildIndex(state);
+    return evaluate((state && state.tables) || [], (state && state.guests) || [], idx);
+  }
+
+  function conflictsFor(state, guestId) {
+    var idx = buildIndex(state);
+    var stats = evaluate((state && state.tables) || [], (state && state.guests) || [], idx);
+    var out = [];
+    for (var i = 0; i < stats.conflictList.length; i++) {
+      var c = stats.conflictList[i];
+      if (c.a === guestId || c.b === guestId) {
+        var other = c.a === guestId ? c.b : c.a;
+        out.push({ id: other, name: idx.byId[other] ? idx.byId[other].name : '' });
+      }
+    }
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- solver */
+
+  function buildClusters(guests, idx) {
+    var parent = {};
+    var i;
+    for (i = 0; i < guests.length; i++) parent[guests[i].id] = guests[i].id;
+    function find(x) {
+      var r = x;
+      while (parent[r] !== r) r = parent[r];
+      while (parent[x] !== r) { var next = parent[x]; parent[x] = r; x = next; }
+      return r;
+    }
+    for (i = 0; i < idx.withPairs.length; i++) {
+      var p = idx.withPairs[i];
+      if (parent[p.a] === undefined || parent[p.b] === undefined) continue;
+      var ra = find(p.a), rb = find(p.b);
+      if (ra !== rb) parent[rb] = ra;
+    }
+    var map = {};
+    var order = [];
+    for (i = 0; i < guests.length; i++) {
+      var g = guests[i];
+      var root = find(g.id);
+      if (!map[root]) { map[root] = { root: root, members: [], demand: 0, order: order.length }; order.push(map[root]); }
+      map[root].members.push(g.id);
+      map[root].demand += partyOf(g);
+    }
+    return order;
+  }
+
+  function solve(state, options) {
+    var opts = options || {};
+    var seedNum = parseInt(opts.seed, 10);
+    if (!isFinite(seedNum)) seedNum = 1;
+    var seed = seedNum >>> 0;
+    var attempts = opts.attempts ? Math.max(1, opts.attempts | 0) : 4;
+    var iterations = (opts.iterations === undefined || opts.iterations === null) ? 1400 : Math.max(0, opts.iterations | 0);
+    var guests = ((state && state.guests) || []).slice();
+    var srcTables = (state && state.tables) || [];
+    var idx = buildIndex(state);
+    var a, ti;
+
+    if (guests.length === 0 || srcTables.length === 0) {
+      var ns0 = cloneState(state);
+      ns0.tables = srcTables.map(function (t) { return { id: t.id, name: t.name, shape: t.shape, capacity: t.capacity, guests: [] }; });
+      ns0.seed = seed;
+      return { state: ns0, stats: computeStats(ns0), seed: seed, attempts: attempts, iterations: iterations };
+    }
+
+    var clusters = buildClusters(guests, idx);
+
+    function runAttempt(attemptSeed, useBestFit) {
+      var rng = mulberry32(attemptSeed);
+      var tw = srcTables.map(function (t) {
+        return { id: t.id, name: t.name, shape: t.shape, capacity: Math.max(0, parseInt(t.capacity, 10) || 0), guests: [], occ: 0 };
+      });
+      var unassigned = [];
+      function ev() { return evaluate(tw, guests, idx); }
+
+      var ordered = clusters.slice().sort(function (x, y) {
+        if (useBestFit) return (y.demand - x.demand) || (x.order - y.order);
+        return (y.demand - x.demand) || (x.order - y.order);
+      });
+
+      function placeMember(gid) {
+        var p = partyOf(idx.byId[gid]);
+        var cands = [];
+        for (var t = 0; t < tw.length; t++) {
+          if (tw[t].capacity > 0 && tw[t].occ + p <= tw[t].capacity) cands.push(tw[t]);
+        }
+        if (cands.length === 0) { unassigned.push(gid); return false; }
+        var bT = null, bKey = -Infinity;
+        for (var c = 0; c < cands.length; c++) {
+          var T = cands[c];
+          var before = ev().scoreRaw;
+          T.guests.push(gid);
+          T.occ += p;
+          var after = ev().scoreRaw;
+          T.guests.pop();
+          T.occ -= p;
+          var key;
+          if (useBestFit) {
+            var remainAfter = T.capacity - T.occ - p;
+            key = -remainAfter + rng() * 0.01;
+          } else {
+            key = (after - before) + rng() * 0.001;
+          }
+          if (key > bKey) { bKey = key; bT = T; }
+        }
+        bT.guests.push(gid);
+        bT.occ += p;
+        return true;
+      }
+
+      for (var ci = 0; ci < ordered.length; ci++) {
+        var cl = ordered[ci];
+        var fit = [];
+        for (ti = 0; ti < tw.length; ti++) {
+          if (tw[ti].capacity > 0 && tw[ti].occ + cl.demand <= tw[ti].capacity) fit.push(tw[ti]);
+        }
+        if (fit.length > 0) {
+          var bestT = null, bestKey = -Infinity;
+          for (var fi = 0; fi < fit.length; fi++) {
+            var T = fit[fi];
+            var before = ev().scoreRaw;
+            for (var mi = 0; mi < cl.members.length; mi++) T.guests.push(cl.members[mi]);
+            T.occ += cl.demand;
+            var after = ev().scoreRaw;
+            for (var mj = 0; mj < cl.members.length; mj++) T.guests.pop();
+            T.occ -= cl.demand;
+            var key;
+            if (useBestFit) {
+              key = -(T.capacity - T.occ - cl.demand) + rng() * 0.01;
+            } else {
+              key = (after - before) + rng() * 0.001;
+            }
+            if (key > bestKey) { bestKey = key; bestT = T; }
+          }
+          for (var mk = 0; mk < cl.members.length; mk++) bestT.guests.push(cl.members[mk]);
+          bestT.occ += cl.demand;
+        } else {
+          for (var mm = 0; mm < cl.members.length; mm++) placeMember(cl.members[mm]);
+        }
+      }
+
+      var curScore = ev().scoreRaw;
+      var bestArr = tw.map(function (t) { return t.guests.slice(); });
+      var bestScore = curScore;
+      var T0 = 18, T1 = 0.4;
+
+      for (var it = 0; it < iterations; it++) {
+        var temp = T0 * Math.pow(T1 / T0, it / Math.max(1, iterations));
+        var roll = rng();
+        var ta, tb, ia, ib, gA, gB, pA, pB;
+        var revert = null;
+        if (roll < 0.55) {
+          ta = Math.floor(rng() * tw.length);
+          tb = Math.floor(rng() * tw.length);
+          if (tw[ta].guests.length === 0 || tw[tb].guests.length === 0) continue;
+          ia = Math.floor(rng() * tw[ta].guests.length);
+          ib = Math.floor(rng() * tw[tb].guests.length);
+          gA = tw[ta].guests[ia];
+          gB = tw[tb].guests[ib];
+          if (gA === gB) continue;
+          if (ta === tb) {
+            tw[ta].guests[ia] = gB;
+            tw[ta].guests[ib] = gA;
+            revert = (function (T, i1, i2, g1, g2) {
+              return function () { T.guests[i1] = g1; T.guests[i2] = g2; };
+            })(tw[ta], ia, ib, gA, gB);
+          } else {
+            pA = partyOf(idx.byId[gA]);
+            pB = partyOf(idx.byId[gB]);
+            if (tw[ta].occ - pA + pB > tw[ta].capacity || tw[tb].occ - pB + pA > tw[tb].capacity) continue;
+            var oldOccA = tw[ta].occ, oldOccB = tw[tb].occ;
+            tw[ta].guests[ia] = gB;
+            tw[tb].guests[ib] = gA;
+            tw[ta].occ = oldOccA - pA + pB;
+            tw[tb].occ = oldOccB - pB + pA;
+            revert = (function (TA, TB, i1, i2, g1, g2, oA, oB) {
+              return function () { TA.guests[i1] = g1; TB.guests[i2] = g2; TA.occ = oA; TB.occ = oB; };
+            })(tw[ta], tw[tb], ia, ib, gA, gB, oldOccA, oldOccB);
+          }
+        } else {
+          if (tw.length < 2) continue;
+          ta = Math.floor(rng() * tw.length);
+          if (tw[ta].guests.length === 0) continue;
+          ia = Math.floor(rng() * tw[ta].guests.length);
+          tb = Math.floor(rng() * (tw.length - 1));
+          if (tb >= ta) tb += 1;
+          gA = tw[ta].guests[ia];
+          pA = partyOf(idx.byId[gA]);
+          if (tw[tb].occ + pA > tw[tb].capacity) continue;
+          ib = Math.floor(rng() * (tw[tb].guests.length + 1));
+          var oldOccFrom = tw[ta].occ, oldOccTo = tw[tb].occ;
+          tw[ta].guests.splice(ia, 1);
+          tw[ta].occ = oldOccFrom - pA;
+          tw[tb].guests.splice(ib, 0, gA);
+          tw[tb].occ = oldOccTo + pA;
+          revert = (function (TF, TT, fromIdx, toIdx, gid, p, oF, oT) {
+            return function () {
+              TT.guests.splice(toIdx, 1);
+              TT.occ = oT;
+              TF.guests.splice(fromIdx, 0, gid);
+              TF.occ = oF;
+            };
+          })(tw[ta], tw[tb], ia, ib, gA, pA, oldOccFrom, oldOccTo);
+        }
+        var newScore = ev().scoreRaw;
+        var delta = newScore - curScore;
+        var accept = delta >= 0 || rng() < Math.exp(delta / temp);
+        if (accept) {
+          curScore = newScore;
+          if (newScore > bestScore + 1e-9) {
+            bestScore = newScore;
+            bestArr = tw.map(function (t) { return t.guests.slice(); });
+          }
+        } else if (revert) {
+          revert();
+        }
+      }
+
+      for (var rf = 0; rf < tw.length; rf++) {
+        tw[rf].guests = bestArr[rf].slice();
+        tw[rf].occ = 0;
+        for (var rg = 0; rg < tw[rf].guests.length; rg++) tw[rf].occ += partyOf(idx.byId[tw[rf].guests[rg]]);
+      }
+
+      // deterministic conflict repair: while a never-together pair shares a table,
+      // apply the best-scoring single move or swap that reduces the conflict count.
+      var repairGuard = 0;
+      while (repairGuard < 30) {
+        repairGuard += 1;
+        var curStats = ev();
+        if (curStats.conflicts === 0) break;
+        var bestMove = null;
+        var baseScore = curStats.scoreRaw;
+        var ci, kk, t1, t2, ix, gid, p, gb, pb, q;
+        for (ci = 0; ci < curStats.conflictList.length; ci++) {
+          for (kk = 0; kk < 2; kk++) {
+            gid = kk === 0 ? curStats.conflictList[ci].a : curStats.conflictList[ci].b;
+            var src = -1, pos = -1;
+            for (t1 = 0; t1 < tw.length; t1++) { ix = tw[t1].guests.indexOf(gid); if (ix !== -1) { src = t1; pos = ix; break; } }
+            if (src === -1) continue;
+            p = partyOf(idx.byId[gid]);
+            for (t2 = 0; t2 < tw.length; t2++) {
+              if (t2 === src) continue;
+              if (tw[t2].occ + p <= tw[t2].capacity) {
+                tw[src].guests.splice(pos, 1); tw[src].occ -= p;
+                tw[t2].guests.push(gid); tw[t2].occ += p;
+                var scM = ev();
+                var gainM = scM.scoreRaw - baseScore;
+                if (scM.conflicts < curStats.conflicts && (!bestMove || gainM > bestMove.gain)) {
+                  bestMove = { kind: 'move', from: src, pos: pos, to: t2, gid: gid, p: p, gain: gainM };
+                }
+                tw[t2].guests.pop(); tw[t2].occ -= p;
+                tw[src].guests.splice(pos, 0, gid); tw[src].occ += p;
+              }
+              for (q = 0; q < tw[t2].guests.length; q++) {
+                gb = tw[t2].guests[q];
+                pb = partyOf(idx.byId[gb]);
+                if (tw[src].occ - p + pb > tw[src].capacity || tw[t2].occ - pb + p > tw[t2].capacity) continue;
+                tw[src].guests[pos] = gb; tw[src].occ += pb - p;
+                tw[t2].guests[q] = gid; tw[t2].occ += p - pb;
+                var scS = ev();
+                var gainS = scS.scoreRaw - baseScore;
+                if (scS.conflicts < curStats.conflicts && (!bestMove || gainS > bestMove.gain)) {
+                  bestMove = { kind: 'swap', from: src, pos: pos, to: t2, q: q, gid: gid, gb: gb, p: p, pb: pb, gain: gainS };
+                }
+                tw[src].guests[pos] = gid; tw[src].occ -= pb - p;
+                tw[t2].guests[q] = gb; tw[t2].occ -= p - pb;
+              }
+            }
+          }
+        }
+        if (!bestMove) break;
+        if (bestMove.kind === 'move') {
+          tw[bestMove.from].guests.splice(bestMove.pos, 1);
+          tw[bestMove.from].occ -= bestMove.p;
+          tw[bestMove.to].guests.push(bestMove.gid);
+          tw[bestMove.to].occ += bestMove.p;
+        } else {
+          tw[bestMove.from].guests[bestMove.pos] = bestMove.gb;
+          tw[bestMove.from].occ += bestMove.pb - bestMove.p;
+          tw[bestMove.to].guests[bestMove.q] = bestMove.gid;
+          tw[bestMove.to].occ += bestMove.p - bestMove.pb;
+        }
+      }
+
+      var progress = true;
+      while (progress && unassigned.length > 0) {
+        progress = false;
+        for (var ui = 0; ui < unassigned.length; ui++) {
+          var ug = unassigned[ui];
+          var up = partyOf(idx.byId[ug]);
+          var cand = -1, cDelta = -Infinity;
+          for (var tj = 0; tj < tw.length; tj++) {
+            if (tw[tj].capacity <= 0 || tw[tj].occ + up > tw[tj].capacity) continue;
+            var b0 = ev().scoreRaw;
+            tw[tj].guests.push(ug);
+            tw[tj].occ += up;
+            var a0 = ev().scoreRaw;
+            tw[tj].guests.pop();
+            tw[tj].occ -= up;
+            if (a0 - b0 > cDelta) { cDelta = a0 - b0; cand = tj; }
+          }
+          if (cand >= 0) {
+            tw[cand].guests.push(ug);
+            tw[cand].occ += up;
+            unassigned.splice(ui, 1);
+            ui -= 1;
+            progress = true;
+          }
+        }
+      }
+
+      var seatCount = 0;
+      for (var sc = 0; sc < tw.length; sc++) seatCount += tw[sc].guests.length;
+      return { tw: tw, unassigned: unassigned, scoreRaw: ev().scoreRaw, seated: seatCount };
+    }
+
+    var best = null;
+    for (a = 0; a < attempts; a++) {
+      var attemptSeed = (seed + Math.imul(a, 0x9E3779B1)) >>> 0;
+      var r = runAttempt(attemptSeed, (a % 2) === 1);
+      if (!best || r.seated > best.seated || (r.seated === best.seated && r.scoreRaw > best.scoreRaw + 1e-9)) best = r;
+    }
+
+    var ns = cloneState(state);
+    ns.tables = srcTables.map(function (t, i) {
+      var w = best.tw[i];
+      return { id: t.id, name: t.name, shape: t.shape, capacity: t.capacity, guests: w.guests.slice() };
+    });
+    ns.seed = seed;
+    var stats = computeStats(ns);
+    return { state: ns, stats: stats, seed: seed, attempts: attempts, iterations: iterations };
+  }
+
+  /* -------------------------------------------------------- editing helpers */
+
+  function resolveNames(guests, names, selfId, unknownOut) {
+    var out = [];
+    var list = Array.isArray(names) ? names : [];
+    for (var i = 0; i < list.length; i++) {
+      var n = cleanText(list[i], 60);
+      if (!n) continue;
+      var found = null;
+      for (var j = 0; j < guests.length; j++) {
+        if (guests[j].id !== selfId && guests[j].name.toLowerCase() === n.toLowerCase()) { found = guests[j]; break; }
+      }
+      if (!found) {
+        if (unknownOut && unknownOut.indexOf(n) === -1) unknownOut.push(n);
+        continue;
+      }
+      if (out.indexOf(found.id) === -1) out.push(found.id);
+    }
+    return out;
+  }
+
+  function addGuest(state, data) {
+    var d = data || {};
+    var name = cleanText(d.name, 60);
+    if (!name) return { ok: false, error: 'Enter a guest name first.' };
+    if (findGuestByName(state, name)) return { ok: false, error: 'A guest named ' + name + ' is already on the list.' };
+    if ((state.guests || []).length >= MAX_GUESTS) return { ok: false, error: 'This guest list is full (500 guests maximum).' };
+    var partyN = parseInt(d.party, 10);
+    if (!isFinite(partyN) || partyN < 1) partyN = 1;
+    if (partyN > MAX_PARTY) partyN = MAX_PARTY;
+    var ns = cloneState(state);
+    var unknown = [];
+    var g = {
+      id: uid('g'),
+      name: name,
+      group: cleanText(d.group, 30),
+      party: partyN,
+      keepWith: resolveNames(state.guests || [], d.keepWithNames, null, unknown),
+      keepApart: resolveNames(state.guests || [], d.keepApartNames, null, unknown),
+      notes: normalizeNotes(d.notes)
+    };
+    ns.guests = ns.guests.concat([g]);
+    return { ok: true, state: ns, guestId: g.id, unknown: unknown };
+  }
+
+  function updateGuest(state, guestId, data) {
+    var g = guestById(state, guestId);
+    if (!g) return { ok: false, error: 'That guest is no longer on the list.' };
+    var d = data || {};
+    var name = cleanText(d.name, 60);
+    if (!name) return { ok: false, error: 'Enter a guest name first.' };
+    var clash = findGuestByName(state, name);
+    if (clash && clash.id !== guestId) return { ok: false, error: 'A guest named ' + name + ' is already on the list.' };
+    var partyN = parseInt(d.party, 10);
+    if (!isFinite(partyN) || partyN < 1) partyN = 1;
+    if (partyN > MAX_PARTY) partyN = MAX_PARTY;
+    var ns = cloneState(state);
+    var target = guestById(ns, guestId);
+    var unknown = [];
+    target.name = name;
+    target.group = cleanText(d.group, 30);
+    target.party = partyN;
+    target.notes = normalizeNotes(d.notes);
+    target.keepWith = resolveNames(ns.guests, d.keepWithNames, guestId, unknown);
+    target.keepApart = resolveNames(ns.guests, d.keepApartNames, guestId, unknown);
+    return { ok: true, state: ns, unknown: unknown };
+  }
+
+  function removeGuest(state, guestId) {
+    if (!guestById(state, guestId)) return { ok: false, error: 'That guest is no longer on the list.' };
+    var ns = cloneState(state);
+    ns.guests = ns.guests.filter(function (g) { return g.id !== guestId; });
+    ns.guests.forEach(function (g) {
+      g.keepWith = (g.keepWith || []).filter(function (id) { return id !== guestId; });
+      g.keepApart = (g.keepApart || []).filter(function (id) { return id !== guestId; });
+    });
+    ns.tables.forEach(function (t) {
+      t.guests = (t.guests || []).filter(function (id) { return id !== guestId; });
+    });
+    return { ok: true, state: ns };
+  }
+
+  function addTable(state, data) {
+    var d = data || {};
+    var cap = parseInt(d.capacity, 10);
+    if (!isFinite(cap) || cap < MIN_CAPACITY || cap > MAX_CAPACITY) {
+      return { ok: false, error: 'Seats must be a whole number from ' + MIN_CAPACITY + ' to ' + MAX_CAPACITY + '.' };
+    }
+    if ((state.tables || []).length >= MAX_TABLES) return { ok: false, error: 'This layout is full (200 tables maximum).' };
+    var name = cleanText(d.name, 40);
+    var tables = state.tables || [];
+    if (!name) {
+      var n = tables.length + 1;
+      var candidate = 'Table ' + n;
+      var taken = {};
+      tables.forEach(function (t) { taken[t.name.toLowerCase()] = true; });
+      while (taken[candidate.toLowerCase()]) { n += 1; candidate = 'Table ' + n; }
+      name = candidate;
+    } else {
+      for (var i = 0; i < tables.length; i++) {
+        if (tables[i].name.toLowerCase() === name.toLowerCase()) return { ok: false, error: 'A table named ' + name + ' already exists.' };
+      }
+    }
+    var shape = cleanText(d.shape, 12).toLowerCase();
+    if (SHAPES.indexOf(shape) === -1) shape = 'round';
+    var ns = cloneState(state);
+    var t = { id: uid('t'), name: name, shape: shape, capacity: cap, guests: [] };
+    ns.tables = ns.tables.concat([t]);
+    return { ok: true, state: ns, tableId: t.id };
+  }
+
+  function updateTable(state, tableId, data) {
+    var t = tableById(state, tableId);
+    if (!t) return { ok: false, error: 'That table is no longer in the layout.' };
+    var d = data || {};
+    var cap = parseInt(d.capacity, 10);
+    if (!isFinite(cap) || cap < MIN_CAPACITY || cap > MAX_CAPACITY) {
+      return { ok: false, error: 'Seats must be a whole number from ' + MIN_CAPACITY + ' to ' + MAX_CAPACITY + '.' };
+    }
+    var name = cleanText(d.name, 40) || t.name;
+    var tables = state.tables || [];
+    for (var i = 0; i < tables.length; i++) {
+      if (tables[i].id !== tableId && tables[i].name.toLowerCase() === name.toLowerCase()) {
+        return { ok: false, error: 'A table named ' + name + ' already exists.' };
+      }
+    }
+    var occupied = seatsUsed(state, t);
+    if (cap < occupied) {
+      return { ok: false, error: t.name + ' has guests using ' + occupied + ' seats. Move guests out before lowering seats below ' + occupied + '.' };
+    }
+    var shape = cleanText(d.shape, 12).toLowerCase();
+    if (SHAPES.indexOf(shape) === -1) shape = t.shape;
+    var ns = cloneState(state);
+    var target = tableById(ns, tableId);
+    target.name = name;
+    target.shape = shape;
+    target.capacity = cap;
+    return { ok: true, state: ns };
+  }
+
+  function removeTable(state, tableId) {
+    var t = tableById(state, tableId);
+    if (!t) return { ok: false, error: 'That table is no longer in the layout.' };
+    var ns = cloneState(state);
+    var unseated = (t.guests || []).length;
+    ns.tables = ns.tables.filter(function (x) { return x.id !== tableId; });
+    return { ok: true, state: ns, unseated: unseated };
+  }
+
+  function moveGuest(state, guestId, toTableId) {
+    var g = guestById(state, guestId);
+    if (!g) return { ok: false, error: 'That guest is no longer on the list.' };
+    var to = tableById(state, toTableId);
+    if (!to) return { ok: false, error: 'That table is no longer in the layout.' };
+    var fromId = findTableOf(state, guestId);
+    if (fromId === toTableId) return { ok: false, error: g.name + ' is already at ' + to.name + '.' };
+    var p = partyOf(g);
+    var usedTo = seatsUsed(state, to);
+    if (usedTo + p > to.capacity) {
+      var room = Math.max(0, to.capacity - usedTo);
+      return { ok: false, error: to.name + ' has room for ' + room + ' more seat' + (room === 1 ? '' : 's') + ' — a party of ' + p + ' will not fit.' };
+    }
+    var ns = cloneState(state);
+    if (fromId) {
+      ns.tables.forEach(function (t) {
+        if (t.id === fromId) t.guests = t.guests.filter(function (id) { return id !== guestId; });
+      });
+    }
+    ns.tables.forEach(function (t) { if (t.id === toTableId) t.guests.push(guestId); });
+    var warns = conflictsFor(ns, guestId);
+    return { ok: true, state: ns, conflict: warns.length > 0, conflicts: warns, message: g.name + ' moved to ' + to.name + '.' };
+  }
+
+  function swapGuests(state, aId, bId) {
+    if (aId === bId) return { ok: false, error: 'Pick a different guest to swap with.' };
+    var ga = guestById(state, aId);
+    var gb = guestById(state, bId);
+    if (!ga || !gb) return { ok: false, error: 'One of those guests is no longer on the list.' };
+    var taId = findTableOf(state, aId);
+    var tbId = findTableOf(state, bId);
+    if (!taId && !tbId) return { ok: false, error: 'Both guests are unseated. Pick a table and use Move here.' };
+    var ns = cloneState(state);
+    var ta = taId ? tableById(state, taId) : null;
+    var tb = tbId ? tableById(state, tbId) : null;
+    var message;
+    if (taId && tbId && taId === tbId) {
+      var arr = tableById(ns, taId).guests;
+      var ia = arr.indexOf(aId);
+      var ib = arr.indexOf(bId);
+      arr[ia] = bId;
+      arr[ib] = aId;
+      message = ga.name + ' and ' + gb.name + ' swapped seats at ' + ta.name + '.';
+    } else {
+      var pa = partyOf(ga), pb = partyOf(gb);
+      if (ta && seatsUsed(state, ta) - pa + pb > ta.capacity) {
+        return { ok: false, error: ta.name + ' would be over its seat limit. Swap with a smaller party instead.' };
+      }
+      if (tb && seatsUsed(state, tb) - pb + pa > tb.capacity) {
+        return { ok: false, error: tb.name + ' would be over its seat limit. Swap with a smaller party instead.' };
+      }
+      if (taId) {
+        var arrA = tableById(ns, taId).guests;
+        arrA[arrA.indexOf(aId)] = bId;
+      }
+      if (tbId) {
+        var arrB = tableById(ns, tbId).guests;
+        arrB[arrB.indexOf(bId)] = aId;
+      }
+      if (!taId) message = ga.name + ' took ' + gb.name + '\'s seat at ' + tb.name + '.';
+      else if (!tbId) message = gb.name + ' took ' + ga.name + '\'s seat at ' + ta.name + '.';
+      else message = ga.name + ' and ' + gb.name + ' swapped tables.';
+    }
+    var warns = conflictsFor(ns, aId).concat(conflictsFor(ns, bId));
+    return { ok: true, state: ns, conflict: warns.length > 0, conflicts: warns, message: message };
+  }
+
+  function clearSeating(state) {
+    var ns = cloneState(state);
+    ns.tables.forEach(function (t) { t.guests = []; });
+    return { ok: true, state: ns };
+  }
+
+  /* ------------------------------------------------------------ CSV import */
+
+  function importGuestsFromCsv(state, text) {
+    var parsed = parseGuestRows(text);
+    if (parsed.rows.length === 0) return { ok: false, error: 'No guest rows found. Each line needs at least a name.', state: state, added: 0 };
+    var ns = cloneState(state);
+    var pending = [];
+    var unknown = [];
+    for (var i = 0; i < parsed.rows.length; i++) {
+      var row = parsed.rows[i];
+      var base = row.name;
+      var nm = base;
+      var k = 2;
+      while (findGuestByName(ns, nm)) { nm = base + ' (' + k + ')'; k += 1; }
+      if (ns.guests.length >= MAX_GUESTS) break;
+      var g = { id: uid('g'), name: nm, group: row.group, party: row.party, keepWith: [], keepApart: [], notes: row.notes.slice() };
+      ns.guests.push(g);
+      pending.push({ id: g.id, withNames: row.keepWithNames, apartNames: row.keepApartNames });
+    }
+    var byName = {};
+    for (var j = 0; j < ns.guests.length; j++) {
+      var key = ns.guests[j].name.toLowerCase();
+      if (!byName[key]) byName[key] = ns.guests[j].id;
+    }
+    for (var p = 0; p < pending.length; p++) {
+      var item = pending[p];
+      var target = guestById(ns, item.id);
+      for (var w = 0; w < item.withNames.length; w++) {
+        var withId = byName[item.withNames[w].toLowerCase()];
+        if (withId && withId !== item.id && target.keepWith.indexOf(withId) === -1) target.keepWith.push(withId);
+        else if (!withId && unknown.indexOf(item.withNames[w]) === -1) unknown.push(item.withNames[w]);
+      }
+      for (var a = 0; a < item.apartNames.length; a++) {
+        var apartId = byName[item.apartNames[a].toLowerCase()];
+        if (apartId && apartId !== item.id && target.keepApart.indexOf(apartId) === -1) target.keepApart.push(apartId);
+        else if (!apartId && unknown.indexOf(item.apartNames[a]) === -1) unknown.push(item.apartNames[a]);
+      }
+    }
+    return { ok: true, state: ns, added: pending.length, skipped: parsed.skipped, unknown: unknown };
+  }
+
+  /* --------------------------------------------------------------- presets */
+
+  function buildPreset(prefix, eventName, tableDefs, guestRows) {
+    var state = emptyState();
+    state.eventName = eventName;
+    var nameToId = {};
+    var guests = [];
+    var i;
+    for (i = 0; i < guestRows.length; i++) {
+      var r = guestRows[i];
+      var id = prefix + 'g' + (i + 1);
+      nameToId[r[0]] = id;
+      guests.push({
+        id: id,
+        name: r[0],
+        group: r[1],
+        party: r[2],
+        keepWith: [],
+        keepApart: [],
+        notes: r[3] ? notesFromText(r[3]) : []
+      });
+    }
+    for (i = 0; i < guestRows.length; i++) {
+      var row = guestRows[i];
+      if (row[4]) {
+        var ws = String(row[4]).split(';');
+        for (var w = 0; w < ws.length; w++) {
+          var wid = nameToId[cleanText(ws[w], 60)];
+          if (wid && wid !== guests[i].id && guests[i].keepWith.indexOf(wid) === -1) guests[i].keepWith.push(wid);
+        }
+      }
+      if (row[5]) {
+        var as = String(row[5]).split(';');
+        for (var a = 0; a < as.length; a++) {
+          var aid = nameToId[cleanText(as[a], 60)];
+          if (aid && aid !== guests[i].id && guests[i].keepApart.indexOf(aid) === -1) guests[i].keepApart.push(aid);
+        }
+      }
+    }
+    state.guests = guests;
+    state.tables = tableDefs.map(function (t) {
+      return { id: prefix + t.id, name: t.name, shape: t.shape, capacity: t.capacity, guests: [] };
+    });
+    return state;
+  }
+
+  var WEDDING_TABLES = [
+    { id: 't1', name: 'Table 1 · Rose', shape: 'round', capacity: 8 },
+    { id: 't2', name: 'Table 2 · Peony', shape: 'round', capacity: 8 },
+    { id: 't3', name: 'Table 3 · Lily', shape: 'round', capacity: 8 },
+    { id: 't4', name: 'Table 4 · Sage', shape: 'round', capacity: 8 }
+  ];
+
+  var WEDDING_GUESTS = [
+    ['Margaret Ellis', 'Family', 1, 'VIP', 'Robert Ellis', ''],
+    ['Robert Ellis', 'Family', 1, 'VIP', 'Margaret Ellis', ''],
+    ['Daniel Ellis', 'Family', 1, '', 'Grace Ellis', ''],
+    ['Grace Ellis', 'Family', 1, '', 'Daniel Ellis', ''],
+    ['Hannah Ellis', 'Family', 2, '', 'Thomas Ellis', ''],
+    ['Thomas Ellis', 'Family', 1, 'Quiet', 'Hannah Ellis', ''],
+    ['Linda Ellis', 'Family', 1, 'Mobility', '', ''],
+    ['Henry Ellis', 'Family', 1, '', '', ''],
+    ['Priya Nair', 'Work', 1, '', 'Marcus Cole', ''],
+    ['Marcus Cole', 'Work', 1, '', 'Priya Nair', ''],
+    ['Elena Vasquez', 'Work', 1, '', '', 'James Okafor'],
+    ['David Chen', 'Work', 1, '', '', ''],
+    ['Sarah Whitfield', 'Work', 1, '', '', ''],
+    ['James Okafor', 'Work', 1, '', '', 'Elena Vasquez'],
+    ['Ava Reed', 'Friends', 2, '', 'Liam Foster', ''],
+    ['Liam Foster', 'Friends', 1, '', 'Ava Reed', ''],
+    ['Noah Bennett', 'Friends', 1, '', 'Olivia Hart', ''],
+    ['Olivia Hart', 'Friends', 1, '', 'Noah Bennett', ''],
+    ['Ethan Brooks', 'Friends', 1, '', '', 'Sophia Turner'],
+    ['Sophia Turner', 'Friends', 1, '', '', 'Ethan Brooks'],
+    ['Mia Lawson', 'Friends', 1, 'Vegan', '', ''],
+    ['Lucas Gray', 'Friends', 2, '', '', 'Zoe Mitchell'],
+    ['Chloe Adams', 'College', 1, '', 'Nathan Price', ''],
+    ['Nathan Price', 'College', 1, '', 'Chloe Adams', ''],
+    ['Zoe Mitchell', 'College', 1, 'Quiet', '', 'Lucas Gray'],
+    ['Ryan Patel', 'College', 1, 'Vegan', '', ''],
+    ['Lily Nguyen', 'College', 1, '', '', ''],
+    ['Owen Carter', 'College', 2, '', '', '']
+  ];
+
+  var OFFSITE_TABLES = [
+    { id: 't1', name: 'Classroom A', shape: 'classroom', capacity: 10 },
+    { id: 't2', name: 'Long Table B', shape: 'rect', capacity: 8 },
+    { id: 't3', name: 'Round C', shape: 'round', capacity: 8 }
+  ];
+
+  var OFFSITE_GUESTS = [
+    ['Arjun Mehta', 'Engineering', 1, '', 'Diego Ramos', ''],
+    ['Claire Dubois', 'Engineering', 1, '', '', 'Omar Haddad'],
+    ['Diego Ramos', 'Engineering', 1, '', 'Arjun Mehta', ''],
+    ['Fatima Zahra', 'Engineering', 1, '', 'Hana Sato', ''],
+    ['George Kim', 'Engineering', 1, 'Mobility', '', ''],
+    ['Hana Sato', 'Engineering', 1, 'Quiet', 'Fatima Zahra', ''],
+    ['Ivan Petrov', 'Engineering', 1, '', '', 'Victor Chen'],
+    ['Julia Novak', 'Engineering', 1, 'Vegan', '', ''],
+    ['Kenji Mori', 'Design', 1, '', 'Nina Kowalski', ''],
+    ['Laura Silva', 'Design', 1, 'Vegan', '', ''],
+    ['Malik Johnson', 'Design', 1, '', '', 'Zach Moore'],
+    ['Nina Kowalski', 'Design', 1, 'Quiet', 'Kenji Mori', ''],
+    ['Omar Haddad', 'Design', 1, '', '', 'Claire Dubois'],
+    ['Paula Ortiz', 'Product', 1, '', 'Tessa Walsh', ''],
+    ['Quentin Hale', 'Product', 1, '', '', ''],
+    ['Rosa Delgado', 'Product', 1, 'Vegan', '', ''],
+    ['Samir Patel', 'Product', 1, '', '', ''],
+    ['Tessa Walsh', 'Product', 2, '', 'Paula Ortiz', ''],
+    ['Uma Rao', 'Ops', 1, '', 'Wendy Park', ''],
+    ['Victor Chen', 'Ops', 1, '', '', 'Ivan Petrov'],
+    ['Wendy Park', 'Ops', 1, '', 'Uma Rao', ''],
+    ['Xavier Lopez', 'Ops', 1, '', '', ''],
+    ['Yasmin Ali', 'Ops', 1, '', '', ''],
+    ['Zach Moore', 'Ops', 1, '', '', 'Malik Johnson']
+  ];
+
+  function presetWedding() {
+    return buildPreset('w', 'Wedding Reception (sample)', WEDDING_TABLES, WEDDING_GUESTS);
+  }
+
+  function presetOffsite() {
+    return buildPreset('o', 'Team Offsite (sample)', OFFSITE_TABLES, OFFSITE_GUESTS);
+  }
+
+  /* ---------------------------------------------------------------- export */
+
+  root.SS = {
+    MAX_PARTY: MAX_PARTY,
+    MIN_CAPACITY: MIN_CAPACITY,
+    MAX_CAPACITY: MAX_CAPACITY,
+    SHAPES: SHAPES,
+    SHAPE_LABELS: SHAPE_LABELS,
+    NOTE_TAGS: NOTE_TAGS,
+    mulberry32: mulberry32,
+    uid: uid,
+    cleanText: cleanText,
+    partyOf: partyOf,
+    groupOf: groupOf,
+    hasNote: hasNote,
+    normalizeNotes: normalizeNotes,
+    notesFromText: notesFromText,
+    splitNames: splitNames,
+    emptyState: emptyState,
+    cloneState: cloneState,
+    guestById: guestById,
+    tableById: tableById,
+    findGuestByName: findGuestByName,
+    findTableOf: findTableOf,
+    seatsUsed: seatsUsed,
+    parseCsv: parseCsv,
+    csvCell: csvCell,
+    neutralizeCsvValue: neutralizeCsvValue,
+    buildCsv: buildCsv,
+    parseGuestRows: parseGuestRows,
+    exportCsv: exportCsv,
+    hasForbiddenKey: hasForbiddenKey,
+    sanitizeState: sanitizeState,
+    toBackupJson: toBackupJson,
+    buildIndex: buildIndex,
+    computeStats: computeStats,
+    conflictsFor: conflictsFor,
+    solve: solve,
+    addGuest: addGuest,
+    updateGuest: updateGuest,
+    removeGuest: removeGuest,
+    addTable: addTable,
+    updateTable: updateTable,
+    removeTable: removeTable,
+    moveGuest: moveGuest,
+    swapGuests: swapGuests,
+    clearSeating: clearSeating,
+    importGuestsFromCsv: importGuestsFromCsv,
+    presetWedding: presetWedding,
+    presetOffsite: presetOffsite
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* ==========================================================================
+   SeatSolver UI — DOM rendering, forms, click-to-swap seating chart, undo,
+   export, print views. Every DOM node is built with createElement and
+   textContent; no markup strings are ever injected.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  var CFG = window.APP_CONFIG || {};
+  var PREVIEW_BUILD = CFG.previewBuild === true;
+  var SS = window.SS;
+  var STORAGE_KEY = CFG.storageKey || 'seatsolver.v1.state';
+  var FREE_GUESTS = (CFG.freeLimits && CFG.freeLimits.guests) || 30;
+  var FREE_TABLES = (CFG.freeLimits && CFG.freeLimits.tables) || 6;
+  var HISTORY_LIMIT = 60;
+
+  var TABS = [
+    ['guests', 'tabGuests', 'panelGuests'],
+    ['tables', 'tabTables', 'panelTables'],
+    ['chart', 'tabChart', 'panelChart'],
+    ['export', 'tabExport', 'panelExport']
+  ];
+
+  var state = SS.emptyState();
+  var history = [];
+  var picked = null;
+  var editingGuestId = null;
+  var editingTableId = null;
+  var view = 'guests';
+  var wipeArmed = false;
+  var toastTimer = null;
+  var storageOk = true;
+  var lastAnnounce = '';
+
+  /* ------------------------------------------------------------- helpers */
+
+  function $(id) { return document.getElementById(id); }
+
+  function E(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function btn(className, text, onClick, ariaLabel) {
+    var b = E('button', className, text);
+    b.type = 'button';
+    if (ariaLabel) b.setAttribute('aria-label', ariaLabel);
+    if (onClick) b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function clear(node) {
+    if (!node) return;
+    while (node.children.length > 0) node.removeChild(node.children[0]);
+  }
+
+  function setText(id, text) {
+    var node = $(id);
+    if (node) node.textContent = String(text);
+  }
+
+  function setMsg(id, message, isError) {
+    var node = $(id);
+    if (!node) return;
+    node.textContent = message;
+    node.className = 'form-msg' + (isError ? ' is-error' : '');
+  }
+
+  function focusEl(id) {
+    var node = $(id);
+    if (node && typeof node.focus === 'function') node.focus();
+  }
+
+  function toast(message, kind) {
+    var node = $('toast');
+    if (!node) return;
+    node.textContent = message;
+    node.className = 'toast' + (kind ? ' toast-' + kind : '');
+    node.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { node.hidden = true; }, 4200);
+  }
+
+  function announce(message) {
+    var node = $('srStatus');
+    if (!node) return;
+    var text = String(message);
+    lastAnnounce = (text === lastAnnounce) ? text + ' ' : text;
+    node.textContent = lastAnnounce;
+  }
+
+  /* ------------------------------------------------------- storage & undo */
+
+  function storage() {
+    try { return window.localStorage || null; } catch (e) { return null; }
+  }
+
+  function loadState() {
+    var s = storage();
+    if (!s) return false;
+    var raw = null;
+    try { raw = s.getItem(STORAGE_KEY); } catch (e) { return false; }
+    if (!raw) return false;
+    var res = SS.sanitizeState(raw);
+    if (!res.ok) return false;
+    state = res.state;
+    return true;
+  }
+
+  function saveState() {
+    var s = storage();
+    if (!s) { storageOk = false; return; }
+    try {
+      s.setItem(STORAGE_KEY, JSON.stringify(state));
+      storageOk = true;
+    } catch (e) {
+      storageOk = false;
+    }
+  }
+
+  function snapshotNow() { return JSON.stringify(state); }
+
+  function pushHistory() {
+    history.push(snapshotNow());
+    if (history.length > HISTORY_LIMIT) history.shift();
+    updateUndoButton();
+  }
+
+  function updateUndoButton() {
+    var b = $('undoBtn');
+    if (b) b.disabled = history.length === 0;
+  }
+
+  function undo() {
+    if (history.length === 0) { toast('Nothing to undo.', 'warn'); return; }
+    var prev = history.pop();
+    var res = SS.sanitizeState(prev);
+    if (!res.ok) { toast('Could not undo that change.', 'error'); return; }
+    state = res.state;
+    if (picked && !SS.guestById(state, picked)) picked = null;
+    if (editingGuestId && !SS.guestById(state, editingGuestId)) resetGuestForm();
+    if (editingTableId && !SS.tableById(state, editingTableId)) resetTableForm();
+    applyTheme(state.theme);
+    var ev = $('eventName'); if (ev) ev.value = state.eventName;
+    var sd = $('seedInput'); if (sd) sd.value = String(state.seed || 1);
+    saveState();
+    renderAll();
+    toast('Undone.', 'ok');
+    announce('Undone. ' + history.length + ' undo step' + (history.length === 1 ? '' : 's') + ' left.');
+  }
+
+  /* ------------------------------------------------------------ pro plan */
+
+  function isPro() { return !PREVIEW_BUILD; }
+
+  function proGate(featureName) {
+    if (isPro()) return true;
+    var msg = featureName + ' is part of SeatSolver Pro (' + (CFG.price || '$14') + ' one-time, regular ' + (CFG.regularPrice || '$19') + '). Open Export & Print to unlock it.';
+    toast(msg, 'warn');
+    announce(msg);
+    switchView('export');
+    return false;
+  }
+
+  /* ---------------------------------------------------------------- theme */
+
+  function applyTheme(theme) {
+    var t = (theme === 'slate' || theme === 'night' || theme === 'sand') ? theme : 'sand';
+    if (document.body && document.body.setAttribute) document.body.setAttribute('data-theme', t);
+    var meta = $('colorScheme');
+    if (meta) meta.setAttribute('content', t === 'night' ? 'dark' : 'light');
+    var sel = $('themeSelect');
+    if (sel) sel.value = t;
+  }
+
+  function onThemeChange() {
+    var sel = $('themeSelect');
+    var t = sel ? sel.value : 'sand';
+    if (t !== 'slate' && t !== 'night' && t !== 'sand') t = 'sand';
+    state.theme = t;
+    applyTheme(t);
+    saveState();
+    var label = t === 'sand' ? 'Warm Sand' : (t === 'slate' ? 'Crisp Slate' : 'Night Desk');
+    announce('Theme set to ' + label + '.');
+  }
+
+  /* ----------------------------------------------------------------- tabs */
+
+  function switchView(name) {
+    if (!name) return;
+    view = name;
+    for (var i = 0; i < TABS.length; i++) {
+      var tab = $(TABS[i][1]);
+      var panel = $(TABS[i][2]);
+      var on = TABS[i][0] === name;
+      if (tab) {
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+      }
+      if (panel) panel.hidden = !on;
+    }
+  }
+
+  function onTabKey(ev, index) {
+    var key = ev && ev.key;
+    var dir = key === 'ArrowRight' ? 1 : (key === 'ArrowLeft' ? -1 : 0);
+    if (!dir) return;
+    if (ev.preventDefault) ev.preventDefault();
+    var next = (index + dir + TABS.length) % TABS.length;
+    switchView(TABS[next][0]);
+    focusEl(TABS[next][1]);
+  }
+
+  /* ---------------------------------------------------------------- guests */
+
+  function namesFor(ids) {
+    var out = [];
+    for (var i = 0; i < (ids || []).length; i++) {
+      var g = SS.guestById(state, ids[i]);
+      if (g) out.push(g.name);
+    }
+    return out.join(', ');
+  }
+
+  function noteBadge(tag) {
+    return E('span', 'badge badge-' + tag.toLowerCase(), tag);
+  }
+
+  function guestRow(g) {
+    var row = E('div', 'guest-row');
+    row.setAttribute('data-guest-id', g.id);
+    var main = E('div', 'guest-main');
+    main.appendChild(E('div', 'guest-name', g.name));
+    var meta = E('div', 'guest-meta');
+    if (g.group) meta.appendChild(E('span', 'badge badge-group', g.group));
+    if (SS.partyOf(g) > 1) meta.appendChild(E('span', 'badge badge-party', 'Party of ' + SS.partyOf(g)));
+    for (var n = 0; n < (g.notes || []).length; n++) meta.appendChild(noteBadge(g.notes[n]));
+    if (g.keepWith.length) meta.appendChild(E('span', 'badge badge-rule', 'With: ' + namesFor(g.keepWith)));
+    if (g.keepApart.length) meta.appendChild(E('span', 'badge badge-apart', 'Never with: ' + namesFor(g.keepApart)));
+    main.appendChild(meta);
+    row.appendChild(main);
+    var actions = E('div', 'guest-actions');
+    actions.appendChild(btn('btn btn-small', 'Edit', function () { startEditGuest(g.id); }, 'Edit ' + g.name));
+    actions.appendChild(btn('btn btn-small', 'Remove', function () { deleteGuest(g.id); }, 'Remove ' + g.name));
+    row.appendChild(actions);
+    return row;
+  }
+
+  function renderGuestList() {
+    var list = $('guestList');
+    if (!list) return;
+    clear(list);
+    var guests = state.guests;
+    for (var i = 0; i < guests.length; i++) list.appendChild(guestRow(guests[i]));
+    var empty = $('guestEmpty');
+    if (empty) empty.hidden = guests.length > 0;
+    var seatsReq = 0;
+    for (var j = 0; j < guests.length; j++) seatsReq += SS.partyOf(guests[j]);
+    setText('guestCount', guests.length + ' guest' + (guests.length === 1 ? '' : 's') + ' · ' + seatsReq + ' seat' + (seatsReq === 1 ? '' : 's') + ' requested');
+  }
+
+  function collectNotes() {
+    var out = [];
+    if ($('noteVIP') && $('noteVIP').checked) out.push('VIP');
+    if ($('noteMobility') && $('noteMobility').checked) out.push('Mobility');
+    if ($('noteQuiet') && $('noteQuiet').checked) out.push('Quiet');
+    if ($('noteVegan') && $('noteVegan').checked) out.push('Vegan');
+    return out;
+  }
+
+  function readGuestForm() {
+    return {
+      name: $('guestName').value,
+      group: $('guestGroup').value,
+      party: $('guestParty').value,
+      keepWithNames: SS.splitNames($('guestKeepWith').value),
+      keepApartNames: SS.splitNames($('guestKeepApart').value),
+      notes: collectNotes()
+    };
+  }
+
+  function resetGuestForm() {
+    editingGuestId = null;
+    if ($('guestName')) $('guestName').value = '';
+    if ($('guestGroup')) $('guestGroup').value = '';
+    if ($('guestParty')) $('guestParty').value = '1';
+    if ($('guestKeepWith')) $('guestKeepWith').value = '';
+    if ($('guestKeepApart')) $('guestKeepApart').value = '';
+    if ($('noteVIP')) $('noteVIP').checked = false;
+    if ($('noteMobility')) $('noteMobility').checked = false;
+    if ($('noteQuiet')) $('noteQuiet').checked = false;
+    if ($('noteVegan')) $('noteVegan').checked = false;
+    setText('guestFormTitle', 'Add a guest');
+    setText('guestSubmit', 'Add guest');
+    if ($('guestCancelEdit')) $('guestCancelEdit').hidden = true;
+  }
+
+  function startEditGuest(guestId) {
+    var g = SS.guestById(state, guestId);
+    if (!g) return;
+    editingGuestId = guestId;
+    $('guestName').value = g.name;
+    $('guestGroup').value = g.group || '';
+    $('guestParty').value = String(SS.partyOf(g));
+    $('guestKeepWith').value = namesFor(g.keepWith);
+    $('guestKeepApart').value = namesFor(g.keepApart);
+    $('noteVIP').checked = g.notes.indexOf('VIP') !== -1;
+    $('noteMobility').checked = g.notes.indexOf('Mobility') !== -1;
+    $('noteQuiet').checked = g.notes.indexOf('Quiet') !== -1;
+    $('noteVegan').checked = g.notes.indexOf('Vegan') !== -1;
+    setText('guestFormTitle', 'Edit guest');
+    setText('guestSubmit', 'Save changes');
+    $('guestCancelEdit').hidden = false;
+    setMsg('guestFormMsg', 'Editing ' + g.name + '. Press Save changes to keep it.', false);
+    switchView('guests');
+    focusEl('guestName');
+  }
+
+  function onGuestSubmit(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var data = readGuestForm();
+    var name = SS.cleanText(data.name, 60);
+    if (!name) {
+      setMsg('guestFormMsg', 'Enter a guest name first.', true);
+      focusEl('guestName');
+      return;
+    }
+    var wasEdit = !!editingGuestId;
+    var res;
+    if (wasEdit) {
+      res = SS.updateGuest(state, editingGuestId, data);
+    } else {
+      if (!isPro() && state.guests.length >= FREE_GUESTS) {
+        setMsg('guestFormMsg', 'The Free plan covers ' + FREE_GUESTS + ' guests. Unlock Pro for unlimited guests and tables.', true);
+        toast('Free plan limit reached — unlock Pro for unlimited guests.', 'warn');
+        switchView('export');
+        return;
+      }
+      res = SS.addGuest(state, data);
+    }
+    if (!res.ok) {
+      setMsg('guestFormMsg', res.error, true);
+      announce(res.error);
+      return;
+    }
+    pushHistory();
+    state = res.state;
+    var msg = wasEdit ? 'Saved ' + name + '.' : 'Added ' + name + '.';
+    if (res.unknown && res.unknown.length) msg += ' No guest named ' + res.unknown.join(', ') + ' yet — add them and link again.';
+    resetGuestForm();
+    saveState();
+    renderAll();
+    setMsg('guestFormMsg', msg, false);
+    toast(wasEdit ? 'Guest updated.' : 'Guest added.', 'ok');
+    announce(msg);
+  }
+
+  function deleteGuest(guestId) {
+    var g = SS.guestById(state, guestId);
+    if (!g) return;
+    var res = SS.removeGuest(state, guestId);
+    if (!res.ok) { toast(res.error, 'warn'); return; }
+    pushHistory();
+    state = res.state;
+    if (picked === guestId) picked = null;
+    if (editingGuestId === guestId) { resetGuestForm(); setMsg('guestFormMsg', '', false); }
+    saveState();
+    renderAll();
+    var msg = 'Removed ' + g.name + '.';
+    toast(msg, 'ok');
+    announce(msg);
+  }
+
+  /* ------------------------------------------------------------ CSV import */
+
+  function onCsvImport() {
+    if (!proGate('Bulk CSV import')) return;
+    var text = $('csvText') ? $('csvText').value : '';
+    if (!SS.cleanText(text, 100000)) { setMsg('csvMsg', 'Paste at least one row first.', true); return; }
+    var parsed = SS.parseGuestRows(text);
+    if (parsed.rows.length === 0) { setMsg('csvMsg', 'No guest rows found. Each line needs at least a name.', true); return; }
+    if (!isPro() && state.guests.length + parsed.rows.length > FREE_GUESTS) {
+      setMsg('csvMsg', 'That would go over the Free plan limit of ' + FREE_GUESTS + ' guests.', true);
+      return;
+    }
+    var res = SS.importGuestsFromCsv(state, text);
+    if (!res.ok) { setMsg('csvMsg', res.error, true); return; }
+    pushHistory();
+    state = res.state;
+    saveState();
+    renderAll();
+    var msg = 'Added ' + res.added + ' guest' + (res.added === 1 ? '' : 's') + ' from CSV' + (res.skipped ? ' (' + res.skipped + ' blank rows skipped)' : '') + '.';
+    if (res.unknown && res.unknown.length) msg += ' Names not found yet: ' + res.unknown.join(', ') + '.';
+    if ($('csvText')) $('csvText').value = '';
+    setMsg('csvMsg', msg, false);
+    toast('Imported ' + res.added + ' guests.', 'ok');
+    announce(msg);
+  }
+
+  function onCsvSample() {
+    if ($('csvText')) {
+      $('csvText').value = 'name,group,party,must_sit_with,never_sit_with,notes\n' +
+        'Nora Fields,Family,1,,,VIP\n' +
+        'Eli Fields,Family,1,Nora Fields,,\n' +
+        'Tomás Rivera,Work,2,,,Vegan\n' +
+        'June Park,Work,1,,Tomás Rivera,Mobility';
+    }
+    setMsg('csvMsg', 'Sample filled. Press Add rows to guest list.', false);
+  }
+
+  /* ---------------------------------------------------------------- tables */
+
+  function renderTableList() {
+    var list = $('tableList');
+    if (!list) return;
+    clear(list);
+    var tables = state.tables;
+    var totalSeats = 0;
+    for (var i = 0; i < tables.length; i++) {
+      var t = tables[i];
+      totalSeats += t.capacity;
+      var occ = SS.seatsUsed(state, t);
+      var row = E('div', 'table-row');
+      row.setAttribute('data-table-id', t.id);
+      var main = E('div', 'table-row-main');
+      main.appendChild(E('div', 'table-row-name', t.name));
+      var meta = E('div', 'table-row-meta');
+      meta.appendChild(E('span', 'badge badge-shape', SS.SHAPE_LABELS[t.shape] || 'Round'));
+      meta.appendChild(E('span', 'seat-meter' + (occ >= t.capacity ? ' is-full' : ''), occ + ' / ' + t.capacity + ' seats used'));
+      main.appendChild(meta);
+      row.appendChild(main);
+      var actions = E('div', 'guest-actions');
+      actions.appendChild(makeTableAction('Edit', t.id, t.name, startEditTable));
+      actions.appendChild(makeTableAction('Remove', t.id, t.name, deleteTable));
+      row.appendChild(actions);
+      list.appendChild(row);
+    }
+    var empty = $('tableEmpty');
+    if (empty) empty.hidden = tables.length > 0;
+    setText('tableSummary', tables.length + ' table' + (tables.length === 1 ? '' : 's') + ' · ' + totalSeats + ' seat' + (totalSeats === 1 ? '' : 's'));
+  }
+
+  function makeTableAction(label, tableId, tableName, handler) {
+    return btn('btn btn-small', label, function () { handler(tableId); }, label + ' ' + tableName);
+  }
+
+  function resetTableForm() {
+    editingTableId = null;
+    if ($('tableName')) $('tableName').value = '';
+    if ($('tableShape')) $('tableShape').value = 'round';
+    if ($('tableCapacity')) $('tableCapacity').value = '8';
+    setText('tableFormTitle', 'Add a table');
+    setText('tableSubmit', 'Add table');
+    if ($('tableCancelEdit')) $('tableCancelEdit').hidden = true;
+  }
+
+  function startEditTable(tableId) {
+    var t = SS.tableById(state, tableId);
+    if (!t) return;
+    editingTableId = tableId;
+    $('tableName').value = t.name;
+    $('tableShape').value = t.shape;
+    $('tableCapacity').value = String(t.capacity);
+    setText('tableFormTitle', 'Edit table');
+    setText('tableSubmit', 'Save changes');
+    $('tableCancelEdit').hidden = false;
+    setMsg('tableMsg', 'Editing ' + t.name + '.', false);
+    switchView('tables');
+    focusEl('tableName');
+  }
+
+  function onTableSubmit(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var data = { name: $('tableName').value, shape: $('tableShape').value, capacity: $('tableCapacity').value };
+    var wasEdit = !!editingTableId;
+    var res;
+    if (wasEdit) {
+      res = SS.updateTable(state, editingTableId, data);
+    } else {
+      if (!isPro() && state.tables.length >= FREE_TABLES) {
+        setMsg('tableMsg', 'The Free plan covers ' + FREE_TABLES + ' tables. Unlock Pro for unlimited guests and tables.', true);
+        toast('Free plan limit reached — unlock Pro for unlimited tables.', 'warn');
+        switchView('export');
+        return;
+      }
+      res = SS.addTable(state, data);
+    }
+    if (!res.ok) { setMsg('tableMsg', res.error, true); announce(res.error); return; }
+    pushHistory();
+    state = res.state;
+    var label = wasEdit ? SS.tableById(state, editingTableId).name : SS.tableById(state, res.tableId).name;
+    var msg = wasEdit ? 'Saved ' + label + '.' : 'Added ' + label + '.';
+    resetTableForm();
+    saveState();
+    renderAll();
+    setMsg('tableMsg', msg, false);
+    toast(wasEdit ? 'Table updated.' : 'Table added.', 'ok');
+    announce(msg);
+  }
+
+  function deleteTable(tableId) {
+    var t = SS.tableById(state, tableId);
+    if (!t) return;
+    var name = t.name;
+    var res = SS.removeTable(state, tableId);
+    if (!res.ok) { toast(res.error, 'warn'); return; }
+    pushHistory();
+    state = res.state;
+    if (editingTableId === tableId) { resetTableForm(); setMsg('tableMsg', '', false); }
+    saveState();
+    renderAll();
+    var msg = 'Removed ' + name + (res.unseated ? ' — ' + res.unseated + ' guest' + (res.unseated === 1 ? '' : 's') + ' are now unseated.' : '.');
+    toast(msg, 'ok');
+    announce(msg);
+  }
+
+  /* ------------------------------------------------------------ chart view */
+
+  function formatScore(value) {
+    var v = Math.round(value * 10) / 10;
+    return (Math.round(v) === v) ? String(v) : v.toFixed(1);
+  }
+
+  function perTableFor(stats, tableId) {
+    for (var i = 0; i < stats.perTable.length; i++) if (stats.perTable[i].id === tableId) return stats.perTable[i];
+    return null;
+  }
+
+  function renderKpis(stats) {
+    setText('kpiSeated', stats.seated + ' / ' + state.guests.length);
+    setText('kpiScore', formatScore(stats.score));
+    setText('kpiConflicts', String(stats.hardViolations));
+    var box = $('kpiConflictsBox');
+    if (box) box.className = 'kpi' + (stats.hardViolations > 0 ? ' kpi-bad' : ' kpi-good');
+    setText('kpiSatisfied', stats.satisfied + ' / ' + stats.constraintTotal);
+    setText('kpiUnassigned', String(stats.unseated));
+  }
+
+  function chipLabel(g, hasConflict) {
+    var bits = [g.name];
+    if (SS.partyOf(g) > 1) bits.push('party of ' + SS.partyOf(g));
+    if (g.notes && g.notes.length) bits.push(g.notes.join(', '));
+    if (picked === g.id) bits.push('picked');
+    if (hasConflict) bits.push('never-together conflict at this table');
+    return bits.join(', ');
+  }
+
+  function chipFor(g, hasConflict) {
+    var cls = 'chip' + (picked === g.id ? ' is-picked' : '') + (hasConflict ? ' has-conflict' : '');
+    var c = E('button', cls);
+    c.type = 'button';
+    c.draggable = true;
+    c.setAttribute('data-guest-id', g.id);
+    c.setAttribute('aria-pressed', picked === g.id ? 'true' : 'false');
+    c.setAttribute('aria-label', chipLabel(g, hasConflict));
+    c.appendChild(E('span', 'chip-name', g.name));
+    if (SS.partyOf(g) > 1) c.appendChild(E('span', 'chip-party', '×' + SS.partyOf(g)));
+    var notes = g.notes || [];
+    for (var i = 0; i < notes.length; i++) c.appendChild(E('span', 'chip-note', notes[i]));
+    if (hasConflict) c.appendChild(E('span', 'chip-note', 'conflict'));
+    c.addEventListener('click', function () { onChipClick(g.id); });
+    c.addEventListener('dragstart', function (ev) {
+      picked = g.id;
+      try { if (ev && ev.dataTransfer && ev.dataTransfer.setData) ev.dataTransfer.setData('text/plain', g.id); } catch (e) { /* ignore */ }
+    });
+    c.addEventListener('dragover', function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); });
+    c.addEventListener('drop', function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (picked && picked !== g.id) doSwap(picked, g.id);
+    });
+    return c;
+  }
+
+  function tableCard(t, stats, conflictSet) {
+    var pt = perTableFor(stats, t.id);
+    var occ = pt ? pt.occ : 0;
+    var card = E('article', 'table-card shape-' + t.shape + (occ > t.capacity ? ' is-over' : ''));
+    card.setAttribute('data-table-id', t.id);
+    var head = E('div', 'table-head');
+    var title = E('div', 'table-title');
+    title.appendChild(E('h3', '', t.name));
+    var tags = E('div', 'table-tags');
+    tags.appendChild(E('span', 'badge badge-shape', SS.SHAPE_LABELS[t.shape] || 'Round'));
+    tags.appendChild(E('span', 'seat-meter' + (occ >= t.capacity ? ' is-full' : ''), occ + ' / ' + t.capacity + ' seats'));
+    if (occ > t.capacity) tags.appendChild(E('span', 'badge badge-apart', 'Over capacity'));
+    title.appendChild(tags);
+    head.appendChild(title);
+    var moveBtn = btn('btn btn-small', 'Move here', function () { onMoveHere(t.id); }, 'Move the picked guest to ' + t.name);
+    moveBtn.setAttribute('data-move-table', t.id);
+    head.appendChild(moveBtn);
+    card.appendChild(head);
+    var tray = E('div', 'chip-tray');
+    var list = (pt && pt.list) || [];
+    if (list.length === 0) tray.appendChild(E('span', 'tray-empty', 'Empty table — pick a guest and press Move here.'));
+    for (var i = 0; i < list.length; i++) {
+      var g = SS.guestById(state, list[i]);
+      if (g) tray.appendChild(chipFor(g, conflictSet[g.id] === true));
+    }
+    card.appendChild(tray);
+    card.addEventListener('dragover', function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); });
+    card.addEventListener('drop', function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (picked) onMoveHere(t.id);
+    });
+    return card;
+  }
+
+  function conflictBannerText(stats) {
+    var parts = [];
+    for (var i = 0; i < stats.conflictList.length; i++) {
+      var c = stats.conflictList[i];
+      var ga = SS.guestById(state, c.a);
+      var gb = SS.guestById(state, c.b);
+      var tb = SS.tableById(state, c.tableId);
+      parts.push((ga ? ga.name : '?') + ' & ' + (gb ? gb.name : '?') + ' at ' + (tb ? tb.name : '?'));
+    }
+    var text = '';
+    if (parts.length) text += 'Never-sit-together conflict' + (parts.length === 1 ? '' : 's') + ': ' + parts.slice(0, 4).join('; ') + (parts.length > 4 ? ' and ' + (parts.length - 4) + ' more' : '') + '. ';
+    if (stats.overCapacity > 0) text += stats.overCapacity + ' table' + (stats.overCapacity === 1 ? ' is' : 's are') + ' over the seat limit. ';
+    return text + 'Press Undo or swap a guest to fix it.';
+  }
+
+  function renderUnassigned(stats) {
+    var tray = $('unassignedTray');
+    if (!tray) return;
+    clear(tray);
+    var ids = stats.unassigned || [];
+    setText('unassignedCount', String(ids.length));
+    var empty = $('unassignedEmpty');
+    if (empty) empty.hidden = ids.length > 0;
+    for (var i = 0; i < ids.length; i++) {
+      var g = SS.guestById(state, ids[i]);
+      if (!g) continue;
+      var c = chipFor(g, false);
+      c.className = c.className + ' is-unseated';
+      tray.appendChild(c);
+    }
+  }
+
+  function renderPickedInfo() {
+    var info = $('pickedInfo');
+    if (!info) return;
+    if (picked) {
+      var g = SS.guestById(state, picked);
+      if (!g) { picked = null; }
+      else {
+        info.textContent = 'Picked: ' + g.name + '. Click another guest to swap tables, or press a table\'s Move here button.';
+        info.className = 'picked is-active';
+        return;
+      }
+    }
+    info.textContent = 'Click a guest to pick them up, then click another guest to swap, or press a table\'s Move here button.';
+    info.className = 'picked';
+  }
+
+  function renderChart() {
+    var stats = SS.computeStats(state);
+    renderKpis(stats);
+    var board = $('chartBoard');
+    if (board) {
+      clear(board);
+      if (state.tables.length === 0) {
+        board.appendChild(E('p', 'empty', 'No tables yet. Open step 2 · Tables to add one, then come back and press Auto-seat everyone.'));
+      }
+      var conflictSet = {};
+      for (var i = 0; i < stats.conflictList.length; i++) {
+        conflictSet[stats.conflictList[i].a] = true;
+        conflictSet[stats.conflictList[i].b] = true;
+      }
+      for (var j = 0; j < state.tables.length; j++) board.appendChild(tableCard(state.tables[j], stats, conflictSet));
+    }
+    renderUnassigned(stats);
+    var banner = $('conflictBanner');
+    if (banner) {
+      if (stats.hardViolations > 0) {
+        banner.hidden = false;
+        banner.textContent = conflictBannerText(stats);
+      } else {
+        banner.hidden = true;
+        banner.textContent = '';
+      }
+    }
+    renderPickedInfo();
+  }
+
+  function renderExportBox() {
+    var pro = isPro();
+    var status = $('proStatus');
+    if (status) {
+      status.textContent = pro
+        ? (PREVIEW_BUILD
+            ? 'Pro is unlocked on this device. Every export, print layout and size limit is open.'
+            : 'Full version unlocked — unlimited guests and tables, CSV import and export, JSON backup and restore, and all three print layouts.')
+        : 'You are on the Free plan. Free covers ' + FREE_GUESTS + ' guests, ' + FREE_TABLES + ' tables, the auto-seat solver and click-to-swap fine tuning. Unlock Pro once for ' + (CFG.price || '$14') + ' (regular ' + (CFG.regularPrice || '$19') + ') to lift the limits and unlock CSV import/export, JSON backup and all three print layouts.';
+      status.className = pro ? 'hint pro-active' : 'hint';
+    }
+    setText('proPill', pro ? (PREVIEW_BUILD ? 'Pro unlocked' : 'Full version · licensed') : 'Free plan · Unlock Pro');
+    setText('checkoutLink', 'Unlock Pro — ' + (CFG.price || '$14'));
+    var proBox = $('proTitle');
+    if (proBox) proBox.textContent = (CFG.productName || 'SeatSolver') + ' Pro';
+  }
+
+  /* ---------------------------------------------------------- chart actions */
+
+  function afterSeatingChange(result, okMsg) {
+    pushHistory();
+    state = result.state;
+    picked = null;
+    saveState();
+    renderAll();
+    var text = okMsg || result.message || 'Updated.';
+    if (result.conflict && result.conflicts && result.conflicts.length) {
+      var names = [];
+      for (var i = 0; i < result.conflicts.length; i++) {
+        if (result.conflicts[i].name && names.indexOf(result.conflicts[i].name) === -1) names.push(result.conflicts[i].name);
+      }
+      var warn = 'Warning: ' + names.join(', ') + ' must never sit together. ' + text;
+      toast(warn, 'warn');
+      announce(warn);
+    } else {
+      toast(text, 'ok');
+      announce(text);
+    }
+  }
+
+  function doSwap(aId, bId) {
+    var res = SS.swapGuests(state, aId, bId);
+    if (!res.ok) {
+      toast(res.error, 'warn');
+      announce(res.error);
+      return;
+    }
+    afterSeatingChange(res, res.message);
+  }
+
+  function onChipClick(guestId) {
+    if (!picked) {
+      picked = guestId;
+      renderChart();
+      var g = SS.guestById(state, guestId);
+      announce((g ? g.name : 'Guest') + ' picked. Choose another guest to swap, or a table Move here button.');
+      return;
+    }
+    if (picked === guestId) {
+      picked = null;
+      renderChart();
+      announce('Selection cleared.');
+      return;
+    }
+    doSwap(picked, guestId);
+  }
+
+  function onMoveHere(tableId) {
+    if (!picked) {
+      toast('Pick a guest first, then press Move here.', 'warn');
+      announce('Pick a guest first, then press Move here.');
+      return;
+    }
+    var res = SS.moveGuest(state, picked, tableId);
+    if (!res.ok) {
+      toast(res.error, 'warn');
+      announce(res.error);
+      return;
+    }
+    afterSeatingChange(res, res.message);
+  }
+
+  function onSolve() {
+    if (!state.guests.length) {
+      toast('Add guests first.', 'warn');
+      announce('Add guests first.');
+      switchView('guests');
+      return;
+    }
+    if (!state.tables.length) {
+      toast('Add at least one table first.', 'warn');
+      announce('Add at least one table first.');
+      switchView('tables');
+      return;
+    }
+    var seed = parseInt($('seedInput') ? $('seedInput').value : '1', 10);
+    if (!isFinite(seed) || seed < 0) seed = 1;
+    seed = Math.floor(seed) % 1000000;
+    if ($('seedInput')) $('seedInput').value = String(seed);
+    pushHistory();
+    var res = SS.solve(state, { seed: seed, attempts: 4, iterations: 1400 });
+    state = res.state;
+    state.seed = seed;
+    picked = null;
+    saveState();
+    renderAll();
+    var st = res.stats;
+    var info = 'Seated ' + st.seated + ' of ' + state.guests.length + ' guests · ' + st.satisfied + ' of ' + st.constraintTotal + ' rules satisfied · ' +
+      st.hardViolations + ' hard conflict' + (st.hardViolations === 1 ? '' : 's') +
+      (st.unseated ? ' · ' + st.unseated + ' unseated' : '') + '. Seed ' + seed + '.';
+    setMsg('solveInfo', info, st.hardViolations > 0);
+    toast('Seating chart ready.', 'ok');
+    announce('Auto-seat finished. ' + info);
+  }
+
+  function onReseed() {
+    var seed = Math.floor(Math.random() * 999999) + 1;
+    if ($('seedInput')) $('seedInput').value = String(seed);
+    onSolve();
+  }
+
+  function onUnseat() {
+    var anySeated = false;
+    for (var i = 0; i < state.tables.length; i++) if ((state.tables[i].guests || []).length) anySeated = true;
+    if (!anySeated) { toast('Nothing is seated yet.', 'warn'); announce('Nothing is seated yet.'); return; }
+    pushHistory();
+    state = SS.clearSeating(state).state;
+    picked = null;
+    saveState();
+    renderAll();
+    toast('Seating cleared.', 'ok');
+    announce('Seating cleared. Guests stay on the list.');
+  }
+
+  /* --------------------------------------------------------- export & print */
+
+  function fileStamp() {
+    var d = new Date();
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + '-' + two(d.getHours()) + two(d.getMinutes());
+  }
+
+  function safeFileSlug(text) {
+    var s = String(text || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    return s ? s.slice(0, 40) : 'event';
+  }
+
+  function downloadText(filename, text, mime) {
+    var blob = new Blob([text], { type: mime + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.setAttribute('href', url);
+    a.setAttribute('download', filename);
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 1000);
+  }
+
+  function onExportCsv() {
+    if (!proGate('CSV export')) return;
+    var csv = SS.exportCsv(state);
+    var name = 'seatsolver-' + safeFileSlug(state.eventName) + '-' + fileStamp() + '.csv';
+    downloadText(name, csv, 'text/csv');
+    var rows = Math.max(0, SS.parseCsv(csv).length - 1);
+    toast('CSV exported — ' + rows + ' rows.', 'ok');
+    announce('Seating CSV exported with ' + rows + ' rows.');
+  }
+
+  function onExportJson() {
+    if (!proGate('JSON backup')) return;
+    var json = SS.toBackupJson(state);
+    var name = 'seatsolver-backup-' + safeFileSlug(state.eventName) + '-' + fileStamp() + '.json';
+    downloadText(name, json, 'application/json');
+    toast('JSON backup downloaded.', 'ok');
+    announce('JSON backup downloaded.');
+  }
+
+  function restoreFromText(text) {
+    var res = SS.sanitizeState(text);
+    if (!res.ok) {
+      setMsg('jsonMsg', res.error, true);
+      toast('Restore failed: ' + res.error, 'error');
+      announce('Restore failed. ' + res.error);
+      return false;
+    }
+    pushHistory();
+    var keepPro = state.proUnlocked === true;
+    state = res.state;
+    state.proUnlocked = keepPro || state.proUnlocked === true;
+    picked = null;
+    editingGuestId = null;
+    editingTableId = null;
+    resetGuestForm();
+    resetTableForm();
+    applyTheme(state.theme);
+    if ($('eventName')) $('eventName').value = state.eventName;
+    if ($('seedInput')) $('seedInput').value = String(state.seed || 1);
+    saveState();
+    renderAll();
+    var msg = 'Restored "' + state.eventName + '" — ' + state.guests.length + ' guests, ' + state.tables.length + ' tables.';
+    setMsg('jsonMsg', msg, false);
+    toast('Backup restored.', 'ok');
+    announce(msg);
+    return true;
+  }
+
+  function onImportJson() {
+    if (!proGate('JSON restore')) return;
+    var text = $('jsonText') ? $('jsonText').value : '';
+    if (!SS.cleanText(text, 200000)) {
+      setMsg('jsonMsg', 'Paste backup JSON or choose a file first.', true);
+      return;
+    }
+    if (restoreFromText(text) && $('jsonText')) $('jsonText').value = '';
+  }
+
+  function onJsonFile() {
+    var input = $('jsonFile');
+    var f = input && input.files && input.files[0];
+    if (!f) return;
+    if (typeof FileReader === 'undefined') {
+      setMsg('jsonMsg', 'Reading files is not available here — paste the JSON instead.', true);
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || '');
+      if ($('jsonText')) $('jsonText').value = text;
+      if (!isPro()) { proGate('JSON restore'); return; }
+      restoreFromText(text);
+    };
+    reader.onerror = function () { setMsg('jsonMsg', 'Could not read that file.', true); };
+    reader.readAsText(f);
+  }
+
+  function rulesTextFor(g) {
+    var parts = [];
+    if (g.keepWith.length) parts.push('With: ' + namesFor(g.keepWith));
+    if (g.keepApart.length) parts.push('Never with: ' + namesFor(g.keepApart));
+    return parts.length ? parts.join(' / ') : '—';
+  }
+
+  function buildPrintArea(area, mode) {
+    clear(area);
+    var stats = SS.computeStats(state);
+    var sheet = E('section', 'print-sheet print-' + mode);
+    var title = state.eventName || 'Seating Chart';
+    sheet.appendChild(E('h1', '', title));
+    if (mode === 'roster') {
+      sheet.appendChild(E('p', 'print-sub', 'Master roster · ' + state.guests.length + ' guests · ' + state.tables.length + ' tables · ' + stats.seated + ' seated · ' + stats.seatsRequested + ' seats requested'));
+      for (var i = 0; i < state.tables.length; i++) {
+        var t = state.tables[i];
+        var pt = perTableFor(stats, t.id);
+        var occ = pt ? pt.occ : 0;
+        sheet.appendChild(E('h2', '', t.name + ' · ' + (SS.SHAPE_LABELS[t.shape] || 'Round') + ' · ' + occ + ' / ' + t.capacity + ' seats'));
+        if (!pt || pt.list.length === 0) {
+          sheet.appendChild(E('p', 'print-sub', 'No guests seated at this table yet.'));
+          continue;
+        }
+        var tbl = E('table', '');
+        var thead = E('thead', '');
+        var headRow = E('tr', '');
+        var heads = ['Guest', 'Group', 'Party', 'Notes', 'Must sit with / never sit with'];
+        for (var h = 0; h < heads.length; h++) headRow.appendChild(E('th', '', heads[h]));
+        thead.appendChild(headRow);
+        tbl.appendChild(thead);
+        var tbody = E('tbody', '');
+        for (var k = 0; k < pt.list.length; k++) {
+          var g = SS.guestById(state, pt.list[k]);
+          if (!g) continue;
+          var tr = E('tr', '');
+          tr.appendChild(E('td', '', g.name));
+          tr.appendChild(E('td', '', g.group || '—'));
+          tr.appendChild(E('td', '', 'Party of ' + SS.partyOf(g)));
+          tr.appendChild(E('td', '', (g.notes || []).length ? g.notes.join(', ') : '—'));
+          tr.appendChild(E('td', '', rulesTextFor(g)));
+          tbody.appendChild(tr);
+        }
+        tbl.appendChild(tbody);
+        sheet.appendChild(tbl);
+      }
+      if (stats.unseated > 0) {
+        sheet.appendChild(E('h2', '', 'Not seated (' + stats.unseated + ')'));
+        var names = [];
+        for (var u = 0; u < stats.unassigned.length; u++) {
+          var ug = SS.guestById(state, stats.unassigned[u]);
+          if (ug) names.push(ug.name + (SS.partyOf(ug) > 1 ? ' (party of ' + SS.partyOf(ug) + ')' : ''));
+        }
+        sheet.appendChild(E('p', 'print-sub', names.join(', ')));
+      }
+      area.appendChild(sheet);
+      return stats.seated + ' roster rows';
+    }
+    if (mode === 'placecards') {
+      sheet.appendChild(E('p', 'print-sub', 'Place cards · ' + stats.seated + ' cards · cut along the dashed lines'));
+      var grid = E('div', 'place-grid');
+      for (var ti = 0; ti < state.tables.length; ti++) {
+        var tt = state.tables[ti];
+        for (var gi = 0; gi < (tt.guests || []).length; gi++) {
+          var pg = SS.guestById(state, tt.guests[gi]);
+          if (!pg) continue;
+          var card = E('div', 'place-card');
+          card.appendChild(E('div', 'pc-name', pg.name));
+          card.appendChild(E('div', 'pc-table', 'Table: ' + tt.name));
+          var meta = [];
+          if (SS.partyOf(pg) > 1) meta.push('Party of ' + SS.partyOf(pg));
+          if (pg.group) meta.push(pg.group);
+          if ((pg.notes || []).length) meta.push(pg.notes.join(', '));
+          if (meta.length) card.appendChild(E('div', 'pc-meta', meta.join(' · ')));
+          grid.appendChild(card);
+        }
+      }
+      if (grid.children.length === 0) sheet.appendChild(E('p', 'print-empty', 'No guests are seated yet. Run Auto-seat everyone first.'));
+      else sheet.appendChild(grid);
+      area.appendChild(sheet);
+      return grid.children.length + ' place cards';
+    }
+    sheet.appendChild(E('p', 'print-sub', 'Table tents · ' + stats.seated + ' tents · fold along the dashed line'));
+    var tgrid = E('div', 'tent-grid');
+    for (var tj = 0; tj < state.tables.length; tj++) {
+      var tc = state.tables[tj];
+      for (var gj = 0; gj < (tc.guests || []).length; gj++) {
+        var tg = SS.guestById(state, tc.guests[gj]);
+        if (!tg) continue;
+        var tent = E('div', 'tent-card');
+        var top = E('div', 'tent-top');
+        top.appendChild(E('div', 'tent-name', tg.name));
+        top.appendChild(E('div', 'tent-table', 'Table: ' + tc.name));
+        tent.appendChild(top);
+        tent.appendChild(E('div', 'tent-fold', 'fold here'));
+        var bottom = E('div', 'tent-bottom');
+        bottom.appendChild(E('div', 'tent-name', tg.name));
+        bottom.appendChild(E('div', 'tent-table', 'Table: ' + tc.name));
+        tent.appendChild(bottom);
+        tgrid.appendChild(tent);
+      }
+    }
+    if (tgrid.children.length === 0) sheet.appendChild(E('p', 'print-empty', 'No guests are seated yet. Run Auto-seat everyone first.'));
+    else sheet.appendChild(tgrid);
+    area.appendChild(sheet);
+    return tgrid.children.length + ' table tents';
+  }
+
+  function onPrint() {
+    if (!proGate('Print layouts')) return;
+    var mode = 'roster';
+    if ($('printPlaceCards') && $('printPlaceCards').checked) mode = 'placecards';
+    else if ($('printTents') && $('printTents').checked) mode = 'tents';
+    var area = $('printArea');
+    if (!area) return;
+    var summary = buildPrintArea(area, mode);
+    var label = mode === 'roster' ? 'Master roster' : (mode === 'placecards' ? 'Place cards' : 'Table tents');
+    setMsg('printMsg', label + ' is ready in the print view — ' + summary + '.', false);
+    toast('Print view ready — choose Print, then Save as PDF.', 'ok');
+    announce('Print view ready for ' + label + ', ' + summary + '.');
+    if (typeof window.print === 'function') {
+      try { window.print(); } catch (e) { /* ignore */ }
+    }
+  }
+
+  /* --------------------------------------------------------------- wipe all */
+
+  function onWipe() {
+    var b = $('wipeBtn');
+    if (!wipeArmed) {
+      wipeArmed = true;
+      if (b) b.textContent = 'Click again to delete everything';
+      setMsg('wipeMsg', 'This removes all guests, tables and seating from this browser. Click again to confirm.', true);
+      announce('Press again to confirm deleting all local data.');
+      return;
+    }
+    wipeArmed = false;
+    if (b) b.textContent = 'Delete all local data';
+    pushHistory();
+    state = SS.emptyState();
+    picked = null;
+    editingGuestId = null;
+    editingTableId = null;
+    resetGuestForm();
+    resetTableForm();
+    applyTheme('sand');
+    if ($('eventName')) $('eventName').value = state.eventName;
+    if ($('seedInput')) $('seedInput').value = '1';
+    saveState();
+    renderAll();
+    setMsg('wipeMsg', 'All local data deleted.', false);
+    toast('All local data deleted.', 'ok');
+    announce('All local data deleted.');
+  }
+
+  /* -------------------------------------------------------------- presets */
+
+  function loadPreset(build) {
+    pushHistory();
+    var p = build();
+    p.proUnlocked = state.proUnlocked === true;
+    p.theme = state.theme || 'sand';
+    state = p;
+    picked = null;
+    editingGuestId = null;
+    editingTableId = null;
+    resetGuestForm();
+    resetTableForm();
+    if ($('eventName')) $('eventName').value = state.eventName;
+    saveState();
+    renderAll();
+    var msg = 'Loaded "' + state.eventName + '" — ' + state.guests.length + ' guests, ' + state.tables.length + ' tables.';
+    setMsg('guestFormMsg', msg, false);
+    toast('Sample event loaded.', 'ok');
+    announce(msg);
+  }
+
+  function onPresetClear() {
+    if (state.guests.length === 0 && state.tables.length === 0) {
+      toast('The chart is already empty.', 'warn');
+      return;
+    }
+    pushHistory();
+    var keepPro = state.proUnlocked === true;
+    state = SS.emptyState();
+    state.proUnlocked = keepPro;
+    picked = null;
+    editingGuestId = null;
+    editingTableId = null;
+    resetGuestForm();
+    resetTableForm();
+    if ($('eventName')) $('eventName').value = state.eventName;
+    saveState();
+    renderAll();
+    setMsg('guestFormMsg', 'Started a blank chart.', false);
+    toast('Blank chart ready.', 'ok');
+    announce('Blank chart ready.');
+  }
+
+  /* ------------------------------------------------------------------ misc */
+
+  function onEventNameChange() {
+    var input = $('eventName');
+    if (!input) return;
+    state.eventName = SS.cleanText(input.value, 80) || 'Untitled event';
+    input.value = state.eventName;
+    saveState();
+  }
+
+  function onProPill() {
+    switchView('export');
+    var target = $('proStatus');
+    if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView({ block: 'center' });
+    announce('Pro plan details are on screen.');
+  }
+
+  function onDemoUnlock() {
+    state.proUnlocked = true;
+    saveState();
+    renderAll();
+    toast('Pro unlocked in this browser (demo).', 'ok');
+    announce('Pro unlocked on this device for the demo.');
+  }
+
+  function onLockPro() {
+    state.proUnlocked = false;
+    saveState();
+    renderAll();
+    toast('Back on the Free plan.', 'ok');
+    announce('Returned to the Free plan.');
+  }
+
+  /* ---------------------------------------------------------------- render */
+
+  function renderAll() {
+    renderGuestList();
+    renderTableList();
+    renderChart();
+    renderExportBox();
+    updateUndoButton();
+  }
+
+  function bindEvents() {
+    var themeSel = $('themeSelect');
+    if (themeSel) themeSel.addEventListener('change', onThemeChange);
+    var evInput = $('eventName');
+    if (evInput) evInput.addEventListener('change', onEventNameChange);
+    var undoBtn = $('undoBtn');
+    if (undoBtn) undoBtn.addEventListener('click', undo);
+    var pill = $('proPill');
+    if (pill) pill.addEventListener('click', onProPill);
+
+    for (var i = 0; i < TABS.length; i++) {
+      (function (idx) {
+        var tab = $(TABS[idx][1]);
+        if (!tab) return;
+        tab.addEventListener('click', function () { switchView(TABS[idx][0]); });
+        tab.addEventListener('keydown', function (ev) { onTabKey(ev, idx); });
+      })(i);
+    }
+
+    var pw = $('presetWedding'); if (pw) pw.addEventListener('click', function () { loadPreset(SS.presetWedding); });
+    var po = $('presetOffsite'); if (po) po.addEventListener('click', function () { loadPreset(SS.presetOffsite); });
+    var pc = $('presetClear'); if (pc) pc.addEventListener('click', onPresetClear);
+
+    var gForm = $('guestForm'); if (gForm) gForm.addEventListener('submit', onGuestSubmit);
+    var gSubmit = $('guestSubmit');
+    if (gSubmit) gSubmit.addEventListener('click', function (ev) { onGuestSubmit(ev); });
+    var gCancel = $('guestCancelEdit');
+    if (gCancel) gCancel.addEventListener('click', function () { resetGuestForm(); setMsg('guestFormMsg', '', false); });
+    var csvBtn = $('csvImportBtn'); if (csvBtn) csvBtn.addEventListener('click', onCsvImport);
+    var csvSample = $('csvSampleBtn'); if (csvSample) csvSample.addEventListener('click', onCsvSample);
+
+    var tForm = $('tableForm'); if (tForm) tForm.addEventListener('submit', onTableSubmit);
+    var tSubmit = $('tableSubmit');
+    if (tSubmit) tSubmit.addEventListener('click', function (ev) { onTableSubmit(ev); });
+    var tCancel = $('tableCancelEdit');
+    if (tCancel) tCancel.addEventListener('click', function () { resetTableForm(); setMsg('tableMsg', '', false); });
+
+    var solveBtn = $('solveBtn'); if (solveBtn) solveBtn.addEventListener('click', onSolve);
+    var reseedBtn = $('reseedBtn'); if (reseedBtn) reseedBtn.addEventListener('click', onReseed);
+    var unseatBtn = $('unseatBtn'); if (unseatBtn) unseatBtn.addEventListener('click', onUnseat);
+
+    var csvOut = $('exportCsvBtn'); if (csvOut) csvOut.addEventListener('click', onExportCsv);
+    var jsonOut = $('exportJsonBtn'); if (jsonOut) jsonOut.addEventListener('click', onExportJson);
+    var jsonIn = $('importJsonBtn'); if (jsonIn) jsonIn.addEventListener('click', onImportJson);
+    var jsonFile = $('jsonFile'); if (jsonFile) jsonFile.addEventListener('change', onJsonFile);
+    var demoBtn = $('demoUnlockBtn'); if (demoBtn) demoBtn.addEventListener('click', onDemoUnlock);
+    var lockBtn = $('lockProBtn'); if (lockBtn) lockBtn.addEventListener('click', onLockPro);
+    var printBtn = $('printBtn'); if (printBtn) printBtn.addEventListener('click', onPrint);
+    var wipeBtn = $('wipeBtn'); if (wipeBtn) wipeBtn.addEventListener('click', onWipe);
+
+    var links = [$('checkoutLink'), $('ctaBuy'), $('ctaGumroad')];
+    for (var l = 0; l < links.length; l++) {
+      if (!links[l]) continue;
+      links[l].addEventListener('click', function (ev) {
+        var href = this.getAttribute ? this.getAttribute('href') : '';
+        if (!href || href === '#' || /REPLACE-WITH|example\.com/i.test(href)) {
+          if (ev && ev.preventDefault) ev.preventDefault();
+          toast('Store link not configured yet — replace the URL in window.APP_CONFIG.', 'warn');
+          announce('Checkout link placeholder is not set yet.');
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------ init */
+
+  function init() {
+    setText('brandName', CFG.brandName || 'J. Lee | Strategist');
+    setText('productName', CFG.productName || 'SeatSolver');
+    setText('heroTitle', CFG.productName || 'SeatSolver');
+    setText('priceNow', CFG.price || '$9');
+    setText('priceReg', CFG.regularPrice || '$15');
+    setText('priceNote', CFG.priceNote || '');
+    var co = $('checkoutLink'); if (co) co.setAttribute('href', CFG.checkoutUrl || '#');
+    var cb = $('ctaBuy'); if (cb) cb.setAttribute('href', CFG.checkoutUrl || '#');
+    var cg = $('ctaGumroad'); if (cg) cg.setAttribute('href', CFG.gumroadUrl || '#');
+    setText('ctaProduct', CFG.productName || 'SeatSolver');
+    setText('ctaPrice', CFG.price || '$14');
+    setText('ctaRegular', CFG.regularPrice || '$19');
+    var plist = $('proList');
+    if (plist) {
+      clear(plist);
+      var feats = CFG.proFeatures || [];
+      for (var i = 0; i < feats.length; i++) plist.appendChild(E('li', '', feats[i]));
+    }
+    try { if (!PREVIEW_BUILD) document.title = (CFG.productName || 'SeatSolver') + ' — Seating Chart Auto-Arrangement Studio'; } catch (e) { /* ignore */ }
+
+    var loaded = loadState();
+    if (!loaded) state = SS.emptyState();
+    applyTheme(state.theme || CFG.defaultTheme || 'sand');
+    if ($('eventName')) $('eventName').value = state.eventName || 'Untitled event';
+    if ($('seedInput')) $('seedInput').value = String(state.seed || 1);
+    bindEvents();
+    switchView('guests');
+    renderAll();
+    if (!storage()) toast('Local storage is unavailable — changes stay in this tab only.', 'warn');
+  }
+
+  window.SS_APP = {
+    getState: function () { return SS.cloneState(state); },
+    getPicked: function () { return picked; },
+    undoDepth: function () { return history.length; },
+    isPro: isPro,
+    switchView: switchView,
+    getView: function () { return view; }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
