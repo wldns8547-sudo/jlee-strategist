@@ -1,0 +1,3870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" id="colorScheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Permanent QR Studio — Free Preview · Static QR Codes That Never Expire (SVG &amp; PNG)</title>
+<meta name="description" content="Permanent QR Studio makes static QR codes for web addresses, plain text, Wi-Fi, email, SMS, contact cards, events and map pins. Style the colors, shape, frame and center badge; export crisp SVG or high-resolution PNG, print single codes and label sheets, and build batches from CSV. One HTML file, fully offline — no account, no redirect server, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/qr-studio/">
+<meta property="og:title" content="Permanent QR Studio — Free Preview · Static QR Codes That Never Expire">
+<meta property="og:description" content="Permanent QR Studio makes static QR codes for web addresses, plain text, Wi-Fi, email, SMS, contact cards, events and map pins. Style colors, shape, frame and center badge; export crisp SVG or high-resolution PNG, print codes and label sheets, and build batches from CSV. One offline HTML file — no account, no redirect server, no tracking.">
+<meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/qr-studio/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Permanent QR Studio — Free Preview · Static QR Codes That Never Expire">
+<meta name="twitter:description" content="Permanent QR Studio makes static QR codes for web addresses, plain text, Wi-Fi, email, SMS, contact cards, events and map pins. Style colors, shape, frame and center badge; export crisp SVG or high-resolution PNG, print codes and label sheets, and build batches from CSV. One offline HTML file — no account, no redirect server, no tracking.">
+<meta name="twitter:image" content="https://wldns8547-sudo.github.io/jlee-strategist/qr-studio/og-image.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAA10lEQVR4nO2WsRXCMAxEhadIRZEyozAQQzAQo1BSULFFqNyQk63vl0f8Hr7KkS+nKyRZZgMH4xQhLfO05vPj+S7+Q7hmZokkV9+t3JABT0DFCTds4Bfo24BXRCpOuGEDSqAkSLgZoTZUuF3Om+K63l9Yr6kGVPJSfFcDtSTUxMbAMk+r17tRccXzdNM3SZ1JcsUv6SbvwotR1HT7GURkuBDUdJN3sUfyiC5KQgoxOpRQDURFyUTERVgTp+O4eSXz3gK6klUJqo89YcLNGCtZ3wb+YiUbOBwfHIyb9DkaK9IAAAAASUVORK5CYII=">
+<style>
+/* ==========================================================================
+   Permanent QR Studio — editorial theme tokens (three themes, each AA checked)
+   ========================================================================== */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+body[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f5f0e6;
+  --bg-soft: #ebe3d3;
+  --panel: #fffdf7;
+  --ink: #241d14;
+  --ink-soft: #4a3e2f;
+  --muted: #63533f;
+  --line: #d3c6b0;
+  --accent: #7a3e12;
+  --accent-ink: #ffffff;
+  --accent-soft: #f3e2cf;
+  --focus: #145c87;
+  --ok-bg: #dceccf;
+  --ok-ink: #1c4a1c;
+  --warn-bg: #fbe6ae;
+  --warn-ink: #583900;
+  --bad-bg: #f4d0d5;
+  --bad-ink: #7a1628;
+  --info-bg: #d9e7f6;
+  --info-ink: #17395f;
+  --neutral-bg: #e9dfcc;
+  --neutral-ink: #3a2f22;
+  --danger: #a3261b;
+  --danger-ink: #ffffff;
+  --danger-text: #a3261b;
+  --toast-bg: #241d14;
+  --toast-ink: #fffdf7;
+  --shadow: rgba(70, 48, 22, 0.12);
+}
+
+body[data-theme="ink"] {
+  color-scheme: dark;
+  --bg: #0f141c;
+  --bg-soft: #161d29;
+  --panel: #1b2432;
+  --ink: #eef2f8;
+  --ink-soft: #c7d2e1;
+  --muted: #98a8be;
+  --line: #33425a;
+  --accent: #86b7ff;
+  --accent-ink: #0b1524;
+  --accent-soft: #22344d;
+  --focus: #a3c8ff;
+  --ok-bg: #163a27;
+  --ok-ink: #a8e6bc;
+  --warn-bg: #43340f;
+  --warn-ink: #ffd57a;
+  --bad-bg: #4b1a26;
+  --bad-ink: #ffb1c0;
+  --info-bg: #1b3557;
+  --info-ink: #b3d5ff;
+  --neutral-bg: #27354a;
+  --neutral-ink: #d6e1f0;
+  --danger: #b33225;
+  --danger-ink: #ffffff;
+  --danger-text: #ff9b8f;
+  --toast-bg: #eef2f8;
+  --toast-ink: #0f141c;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+body[data-theme="contrast"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #f2f2f2;
+  --panel: #ffffff;
+  --ink: #000000;
+  --ink-soft: #1a1a1a;
+  --muted: #3d3d3d;
+  --line: #000000;
+  --accent: #0033a0;
+  --accent-ink: #ffffff;
+  --accent-soft: #fff2a8;
+  --focus: #b00000;
+  --ok-bg: #e6f5e6;
+  --ok-ink: #0a3d0a;
+  --warn-bg: #fff3b0;
+  --warn-ink: #4a3600;
+  --bad-bg: #ffe0e0;
+  --bad-ink: #7a0000;
+  --info-bg: #e6efff;
+  --info-ink: #002a66;
+  --neutral-bg: #ececec;
+  --neutral-ink: #111111;
+  --danger: #b00000;
+  --danger-ink: #ffffff;
+  --danger-text: #b00000;
+  --toast-bg: #000000;
+  --toast-ink: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(26px, 4vw, 36px); }
+h2 { font-size: 21px; }
+h3 { font-size: 16px; }
+p { margin: 0; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 0.9em; background: var(--bg-soft); padding: 1px 4px; border-radius: 4px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: -999px; top: 8px; z-index: 50;
+  background: var(--accent); color: var(--accent-ink);
+  padding: 8px 12px; border-radius: 8px; text-decoration: none; font-weight: 600;
+}
+.skip:focus { left: 8px; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px clamp(12px, 2vw, 24px);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 6px; flex: none; position: relative;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 4px 4px / 8px 8px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 18px 4px / 8px 8px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 4px 18px / 8px 8px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 18px 18px / 8px 8px no-repeat;
+  border: 1px solid var(--line);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.brand-name { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.brand-product { font-family: var(--serif); font-weight: 600; font-size: 18px; }
+.top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.inline-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* ---------- main, hero, studio layout ---------- */
+main { max-width: 1180px; margin: 0 auto; padding: 18px clamp(12px, 2vw, 24px) 72px; }
+.hero { padding: 6px 2px 14px; }
+.lede { margin-top: 6px; max-width: 76ch; color: var(--ink-soft); }
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: start; }
+.studio-editor { min-width: 0; }
+.studio-preview { position: sticky; top: 70px; min-width: 0; }
+
+/* ---------- tabs ---------- */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab {
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft);
+  padding: 9px 15px; border-radius: 999px; font-weight: 600; font-size: 14px;
+}
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* ---------- cards & messages ---------- */
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.preset-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 2px var(--shadow);
+}
+.card h3 { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hint { color: var(--muted); font-size: 13px; }
+.empty { color: var(--muted); font-size: 14px; padding: 6px 0; }
+.status-msg { min-height: 20px; font-size: 13px; color: var(--ok-ink); margin-top: 8px; }
+.status-msg.is-error { color: var(--danger-text); font-weight: 600; }
+.notice-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.warning-item {
+  border: 1px solid var(--warn-ink); background: var(--warn-bg); color: var(--warn-ink);
+  border-radius: var(--radius-sm); padding: 8px 10px; font-size: 13px; font-weight: 600;
+}
+
+/* ---------- inputs ---------- */
+.input, input[type="text"], input[type="number"], input[type="file"], select, textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: 14px;
+}
+input[type="file"] { padding: 6px; }
+input[type="color"] {
+  width: 46px; height: 38px; padding: 2px; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: var(--bg); flex: none;
+}
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+input:disabled, select:disabled, textarea:disabled, button:disabled { opacity: 0.55; cursor: not-allowed; }
+textarea { resize: vertical; font-family: var(--mono); font-size: 13px; }
+select.select { appearance: auto; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.label-note { font-weight: 400; color: var(--muted); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.form-grid-3 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+.form-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.mono-input { font-family: var(--mono); font-size: 13px; }
+.color-row { display: flex; gap: 8px; align-items: center; }
+.color-row input[type="text"] { flex: 1 1 auto; min-width: 0; }
+.is-invalid { border-color: var(--danger) !important; }
+
+/* ---------- type picker ---------- */
+.type-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;
+  border: 0; padding: 0; margin: 0 0 12px;
+}
+.type-chip {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: var(--radius-sm); padding: 10px 12px; text-align: left;
+}
+.type-chip:hover { border-color: var(--accent); }
+.type-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; }
+.type-name { font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.type-desc { font-size: 12px; color: var(--muted); }
+.fields-group { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin: 0 0 12px; background: var(--panel); }
+.fields-group legend { font-family: var(--serif); font-size: 17px; font-weight: 600; padding: 0 6px; }
+.fields-group .form-grid { margin-top: 4px; }
+.pro-inline { margin-top: 10px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600;
+  text-decoration: none; line-height: 1.2;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-primary:hover { filter: brightness(1.06); }
+.btn-small { padding: 6px 11px; font-size: 13px; }
+.btn-pro { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); }
+.btn-danger-soft { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--danger); }
+
+/* ---------- badges ---------- */
+.badge {
+  display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+}
+.badge-pro { background: var(--accent-soft); color: var(--ink); border: 1px solid var(--accent); }
+.badge-neutral { background: var(--neutral-bg); color: var(--neutral-ink); }
+.badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.badge-bad { background: var(--bad-bg); color: var(--bad-ink); }
+.badge-info { background: var(--info-bg); color: var(--info-ink); }
+
+/* ---------- contrast box ---------- */
+.contrast-box {
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 10px 12px; margin-top: 12px; background: var(--bg);
+}
+.contrast-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.contrast-label { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.contrast-value { font-family: var(--mono); font-weight: 700; margin-left: auto; }
+.contrast-note { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+.meter { height: 8px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; margin-top: 8px; border: 1px solid var(--line); }
+.meter-fill { height: 100%; width: 0%; background: var(--ok-ink); border-radius: 999px; }
+.contrast-box[data-level="good"] { border-color: var(--ok-ink); }
+.contrast-box[data-level="ok"] { border-color: var(--ok-ink); }
+.contrast-box[data-level="caution"] { border-color: var(--warn-ink); background: var(--warn-bg); }
+.contrast-box[data-level="caution"] .contrast-note, .contrast-box[data-level="caution"] .contrast-label { color: var(--warn-ink); }
+.contrast-box[data-level="bad"] { border-color: var(--danger); background: var(--bad-bg); }
+.contrast-box[data-level="bad"] .contrast-note, .contrast-box[data-level="bad"] .contrast-label { color: var(--bad-ink); }
+.contrast-box[data-level="bad"] .contrast-value { color: var(--bad-ink); }
+.contrast-box[data-level="caution"] .contrast-value { color: var(--warn-ink); }
+.range-out { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
+.pro-gate.is-locked { border-style: dashed; }
+
+/* ---------- preview ---------- */
+.preview-card { padding: 14px; }
+.preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.preview-stage {
+  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px;
+  background:
+    linear-gradient(45deg, var(--bg-soft) 25%, transparent 25%) 0 0 / 16px 16px,
+    linear-gradient(-45deg, var(--bg-soft) 25%, transparent 25%) 0 8px / 16px 16px,
+    linear-gradient(45deg, transparent 75%, var(--bg-soft) 75%) 8px -8px / 16px 16px,
+    linear-gradient(-45deg, transparent 75%, var(--bg-soft) 75%) -8px 0 / 16px 16px,
+    var(--bg);
+  display: flex; align-items: center; justify-content: center; min-height: 220px;
+}
+.qr-canvas { display: block; width: 100%; max-width: 320px; height: auto; border-radius: 4px; }
+.preview-error {
+  margin-top: 10px; border: 1px solid var(--danger); background: var(--bad-bg); color: var(--bad-ink);
+  border-radius: var(--radius-sm); padding: 8px 10px; font-size: 13px; font-weight: 600;
+}
+.meta-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0;
+}
+.meta-grid div { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 8px; background: var(--bg); min-width: 0; }
+.meta-grid dt { font-size: 11px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); }
+.meta-grid dd { margin: 2px 0 0; font-family: var(--mono); font-weight: 700; font-size: 14px; }
+.preview-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+
+/* ---------- pro box ---------- */
+.pro-box { border-color: var(--accent); }
+.pro-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.price-tag { font-family: var(--serif); font-size: 20px; display: inline-flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.price-tag s { color: var(--muted); font-size: 15px; }
+.pro-list { margin: 10px 0 0; padding-left: 20px; }
+.pro-list li { margin: 4px 0; }
+.pro-active { border-color: var(--ok-ink); }
+.banner-ok {
+  border: 1px solid var(--ok-ink); background: var(--ok-bg); color: var(--ok-ink);
+  border-radius: var(--radius-sm); padding: 8px 10px; font-size: 13px; font-weight: 600; margin-top: 10px;
+}
+
+/* ---------- payload ---------- */
+.payload-out { min-height: 76px; }
+.payload-card .form-actions { margin-top: 8px; }
+
+/* ---------- batch ---------- */
+.batch-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.select-inline { width: auto; min-width: 150px; }
+.batch-results { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.batch-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; background: var(--bg);
+}
+.batch-row.is-error { border-color: var(--danger); background: var(--bad-bg); }
+.batch-thumb { width: 58px; height: 58px; border: 1px solid var(--line); border-radius: 4px; flex: none; background: #ffffff; }
+.batch-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 180px; }
+.batch-label { font-weight: 700; overflow-wrap: anywhere; }
+.batch-meta { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.batch-error { font-size: 12px; color: var(--bad-ink); font-weight: 600; }
+.batch-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60;
+  max-width: min(92vw, 520px);
+  background: var(--toast-bg); color: var(--toast-ink);
+  padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  box-shadow: 0 6px 20px var(--shadow);
+}
+.toast-warn { background: var(--warn-bg); color: var(--warn-ink); }
+.toast-error { background: var(--bad-bg); color: var(--bad-ink); }
+.toast-ok { background: var(--ok-bg); color: var(--ok-ink); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .studio { grid-template-columns: 1fr; }
+  .studio-preview { position: static; order: -1; }
+  .qr-canvas { max-width: 260px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 14.5px; }
+  .topbar { padding: 8px 12px; }
+  .top-controls { width: 100%; justify-content: flex-start; }
+  main { padding-bottom: 96px; }
+  .meta-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .btn { padding: 9px 14px; }
+  .type-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+/* ==========================================================================
+   Print views — hidden on screen, shown by @media print
+   ========================================================================== */
+.print-area { display: none; }
+
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #ffffff !important; color: #000000 !important; }
+  body { font-size: 11pt; }
+  .topbar, .skip, #toast, #srStatus, .no-print, main { display: none !important; }
+  .print-area { display: block !important; }
+  .print-sheet { margin-bottom: 8mm; }
+  .print-sheet h1 { font-size: 18pt; margin: 0 0 2mm; color: #000000; }
+  .print-sheet .print-sub { font-size: 10pt; margin-bottom: 3mm; color: #333333; }
+  .print-single {
+    border: 1px dashed #777777; padding: 6mm; width: 92mm;
+    display: flex; flex-direction: column; align-items: center; gap: 3mm;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .print-single img { width: 78mm; height: auto; display: block; }
+  .print-single .print-caption { font-family: Georgia, "Times New Roman", serif; font-size: 13pt; font-weight: 700; }
+  .print-single .print-foot { font-size: 8.5pt; color: #333333; }
+  .label-page { break-after: page; page-break-after: always; }
+  .label-page:last-child { break-after: auto; page-break-after: auto; }
+  .label-grid { display: grid; gap: 0; }
+  .label-grid.layout-2x5 { grid-template-columns: repeat(2, 1fr); }
+  .label-grid.layout-3x4 { grid-template-columns: repeat(3, 1fr); }
+  .label-grid.layout-4x6 { grid-template-columns: repeat(4, 1fr); }
+  .label-cell {
+    border: 1px dashed #777777; padding: 3mm;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5mm;
+    break-inside: avoid; page-break-inside: avoid; overflow: hidden;
+  }
+  .label-grid.layout-2x5 .label-cell { height: 50mm; }
+  .label-grid.layout-3x4 .label-cell { height: 62mm; }
+  .label-grid.layout-4x6 .label-cell { height: 41mm; }
+  .label-cell img { max-width: 100%; height: 72%; width: auto; display: block; }
+  .label-cell .label-name { font-size: 9pt; font-weight: 700; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .label-cell .label-meta { font-size: 7pt; color: #333333; }
+  .print-empty { font-size: 11pt; padding: 6mm 0; }
+}
+
+/* ---------- free preview / full version markers ---------- */
+.preview-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap;
+}
+.cta {
+  max-width: 1140px; margin: 8px auto 48px; padding: 20px clamp(14px, 2vw, 24px);
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--line);
+}
+.cta-text { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; flex: 1 1 420px; }
+.cta-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn[disabled], .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#importJsonFile { width: 1px !important; height: 1px !important; padding: 0 !important; border: 0 !important; }
+</style>
+</head>
+<body data-theme="paper">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar no-print">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div class="brand-text">
+      <span class="brand-name" id="brandName">J. Lee | Strategist</span>
+      <span class="brand-product" id="productName">Permanent QR Studio</span>
+    </div>
+  </div>
+  <div class="top-controls">
+    <span class="preview-badge" id="previewBadge">FREE PREVIEW</span>
+    <label class="inline-label" for="themeSelect">Theme</label>
+    <select id="themeSelect" class="select" aria-label="Color theme">
+      <option value="paper">Warm Paper</option>
+      <option value="ink">Ink Studio</option>
+      <option value="contrast">High Contrast</option>
+    </select>
+    <button type="button" class="btn btn-pro" id="proPill">Free plan · Unlock Pro</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <h1 id="heroTitle">Permanent QR Studio</h1>
+    <p class="lede">Make a static QR code that never expires. There is no redirect server, no short-link account and no dashboard between the printed pattern and your content — the code is simply the data itself. Style it, export crisp SVG or PNG, and print it. Everything runs in this browser; nothing is uploaded.</p>
+  </section>
+
+  <div class="studio">
+    <div class="studio-editor">
+      <nav class="tabs" id="tabList" role="tablist" aria-label="Permanent QR Studio sections">
+        <button type="button" class="tab" id="tabContent" role="tab" aria-selected="true" aria-controls="panelContent">1 · Content</button>
+        <button type="button" class="tab" id="tabStyle" role="tab" aria-selected="false" aria-controls="panelStyle" tabindex="-1">2 · Style</button>
+        <button type="button" class="tab" id="tabExport" role="tab" aria-selected="false" aria-controls="panelExport" tabindex="-1">3 · Export &amp; Batch</button>
+        <button type="button" class="tab" id="tabPro" role="tab" aria-selected="false" aria-controls="panelPro" tabindex="-1">4 · Pro</button>
+      </nav>
+
+      <!-- ============================== CONTENT ============================== -->
+      <section class="panel" id="panelContent" role="tabpanel" aria-labelledby="tabContent">
+        <div class="panel-head">
+          <h2>What should the code say?</h2>
+        </div>
+
+        <fieldset class="type-grid" id="typeGrid">
+          <legend class="sr-only">QR payload type</legend>
+          <button type="button" class="type-chip" id="typeUrl" data-type="url" aria-pressed="true">
+            <span class="type-name">URL</span>
+            <span class="type-desc">Website or landing page</span>
+          </button>
+          <button type="button" class="type-chip" id="typeText" data-type="text" aria-pressed="false">
+            <span class="type-name">Plain Text</span>
+            <span class="type-desc">Notes, serials, instructions</span>
+          </button>
+          <button type="button" class="type-chip" id="typeWifi" data-type="wifi" aria-pressed="false">
+            <span class="type-name">Wi-Fi</span>
+            <span class="type-desc">Join a network on scan</span>
+          </button>
+          <button type="button" class="type-chip" id="typeEmail" data-type="email" aria-pressed="false">
+            <span class="type-name">Email</span>
+            <span class="type-desc">Pre-filled message</span>
+          </button>
+          <button type="button" class="type-chip" id="typeSms" data-type="sms" data-pro="1" aria-pressed="false">
+            <span class="type-name">SMS <span class="badge badge-pro">Pro</span></span>
+            <span class="type-desc">Text a number on scan</span>
+          </button>
+          <button type="button" class="type-chip" id="typeVcard" data-type="vcard" data-pro="1" aria-pressed="false">
+            <span class="type-name">vCard 3.0 <span class="badge badge-pro">Pro</span></span>
+            <span class="type-desc">Contact card</span>
+          </button>
+          <button type="button" class="type-chip" id="typeEvent" data-type="event" data-pro="1" aria-pressed="false">
+            <span class="type-name">Event <span class="badge badge-pro">Pro</span></span>
+            <span class="type-desc">Calendar invitation</span>
+          </button>
+          <button type="button" class="type-chip" id="typeGeo" data-type="geo" data-pro="1" aria-pressed="false">
+            <span class="type-name">Geo <span class="badge badge-pro">Pro</span></span>
+            <span class="type-desc">Map pin coordinates</span>
+          </button>
+        </fieldset>
+
+        <p class="hint" id="typeHint">A web address. The code stores the full link itself — no shortener in the middle.</p>
+
+        <!-- URL -->
+        <fieldset class="fields-group" id="fieldsUrl" data-for="url">
+          <legend>URL</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="urlInput">Web address</label>
+              <input id="urlInput" type="text" inputmode="url" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="https://example.com/your-page" value="https://example.com">
+            </div>
+          </div>
+          <p class="hint">If you leave out the scheme, https:// is added for you. Avoid link shorteners: they can expire or be edited, which defeats a permanent code.</p>
+        </fieldset>
+
+        <!-- TEXT -->
+        <fieldset class="fields-group" id="fieldsText" data-for="text" hidden>
+          <legend>Plain Text</legend>
+          <div class="field">
+            <label for="textInput">Text to encode</label>
+            <textarea id="textInput" rows="4" maxlength="1200" spellcheck="false" placeholder="Table 12 · Ask about the seasonal menu"></textarea>
+          </div>
+          <p class="hint">Any plain text that fits the capacity of the code. Accented letters and emoji use several bytes each.</p>
+        </fieldset>
+
+        <!-- WI-FI -->
+        <fieldset class="fields-group" id="fieldsWifi" data-for="wifi" hidden>
+          <legend>Wi-Fi network</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="wifiSsid">Network name (SSID)</label>
+              <input id="wifiSsid" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Cafe Guest">
+            </div>
+            <div class="field">
+              <label for="wifiPassword">Password</label>
+              <input id="wifiPassword" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="Leave blank for open networks">
+            </div>
+            <div class="field">
+              <label for="wifiSecurity">Security</label>
+              <select id="wifiSecurity" class="select">
+                <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP (older routers)</option>
+                <option value="nopass">Open (no password)</option>
+              </select>
+            </div>
+          </div>
+          <label class="check pro-inline"><input type="checkbox" id="wifiHidden"> Hidden network (SSID is not broadcast)</label>
+          <p class="hint">Most phones join the network as soon as the code is scanned. Semicolons, commas, colons and quotes in names or passwords are escaped automatically.</p>
+        </fieldset>
+
+        <!-- EMAIL -->
+        <fieldset class="fields-group" id="fieldsEmail" data-for="email" hidden>
+          <legend>Email</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="emailTo">Send to</label>
+              <input id="emailTo" type="text" inputmode="email" maxlength="120" autocomplete="off" spellcheck="false" placeholder="hello@example.com">
+            </div>
+            <div class="field">
+              <label for="emailSubject">Subject <span class="label-note">(optional)</span></label>
+              <input id="emailSubject" type="text" maxlength="200" autocomplete="off" placeholder="Reservation request">
+            </div>
+          </div>
+          <div class="field pro-inline">
+            <label for="emailBody">Message <span class="label-note">(optional)</span></label>
+            <textarea id="emailBody" rows="3" maxlength="900" spellcheck="false" placeholder="Hi, I would like to book a table for two on Friday."></textarea>
+          </div>
+          <p class="hint">Opens the phone's mail app with the address, subject and message ready to send.</p>
+        </fieldset>
+
+        <!-- SMS -->
+        <fieldset class="fields-group" id="fieldsSms" data-for="sms" hidden>
+          <legend>SMS</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="smsNumber">Phone number <span class="label-note">(with country code)</span></label>
+              <input id="smsNumber" type="text" inputmode="tel" maxlength="30" autocomplete="off" spellcheck="false" placeholder="+15550101234">
+            </div>
+          </div>
+          <div class="field pro-inline">
+            <label for="smsMessage">Message <span class="label-note">(optional)</span></label>
+            <textarea id="smsMessage" rows="3" maxlength="300" spellcheck="false" placeholder="TABLE2 to book a table for two"></textarea>
+          </div>
+          <p class="hint">Uses the smsto: format: scanning opens the messaging app with your number and text ready.</p>
+        </fieldset>
+
+        <!-- VCARD -->
+        <fieldset class="fields-group" id="fieldsVcard" data-for="vcard" hidden>
+          <legend>vCard 3.0 contact card</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="vcardName">Full name</label>
+              <input id="vcardName" type="text" maxlength="80" autocomplete="off" placeholder="Jordan Lee">
+            </div>
+            <div class="field">
+              <label for="vcardOrg">Organization <span class="label-note">(optional)</span></label>
+              <input id="vcardOrg" type="text" maxlength="80" autocomplete="off" placeholder="Harbor Coffee">
+            </div>
+            <div class="field">
+              <label for="vcardTitle">Job title <span class="label-note">(optional)</span></label>
+              <input id="vcardTitle" type="text" maxlength="80" autocomplete="off" placeholder="Owner">
+            </div>
+            <div class="field">
+              <label for="vcardPhone">Phone <span class="label-note">(optional)</span></label>
+              <input id="vcardPhone" type="text" inputmode="tel" maxlength="40" autocomplete="off" placeholder="+15550101234">
+            </div>
+            <div class="field">
+              <label for="vcardEmail">Email <span class="label-note">(optional)</span></label>
+              <input id="vcardEmail" type="text" inputmode="email" maxlength="120" autocomplete="off" placeholder="hello@example.com">
+            </div>
+            <div class="field">
+              <label for="vcardWebsite">Website <span class="label-note">(optional)</span></label>
+              <input id="vcardWebsite" type="text" inputmode="url" maxlength="200" autocomplete="off" placeholder="https://example.com">
+            </div>
+          </div>
+          <p class="hint">Scanning offers to add the person straight to the phone's address book.</p>
+        </fieldset>
+
+        <!-- EVENT -->
+        <fieldset class="fields-group" id="fieldsEvent" data-for="event" hidden>
+          <legend>Calendar event</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="eventTitle">Event title</label>
+              <input id="eventTitle" type="text" maxlength="120" autocomplete="off" placeholder="Opening night">
+            </div>
+            <div class="field">
+              <label for="eventStart">Starts</label>
+              <input id="eventStart" type="datetime-local">
+            </div>
+            <div class="field">
+              <label for="eventEnd">Ends <span class="label-note">(optional)</span></label>
+              <input id="eventEnd" type="datetime-local">
+            </div>
+            <div class="field">
+              <label for="eventLocation">Location <span class="label-note">(optional)</span></label>
+              <input id="eventLocation" type="text" maxlength="120" autocomplete="off" placeholder="12 Harbor Street, Studio B">
+            </div>
+          </div>
+          <div class="field pro-inline">
+            <label for="eventDescription">Notes <span class="label-note">(optional)</span></label>
+            <textarea id="eventDescription" rows="3" maxlength="400" spellcheck="false" placeholder="Doors open at 6:30 pm."></textarea>
+          </div>
+          <p class="hint">Enter times in your own time zone; they are stored as UTC in the iCalendar data so the invitation works anywhere.</p>
+        </fieldset>
+
+        <!-- GEO -->
+        <fieldset class="fields-group" id="fieldsGeo" data-for="geo" hidden>
+          <legend>Map pin (Geo)</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="geoLat">Latitude <span class="label-note">(-90 to 90)</span></label>
+              <input id="geoLat" type="text" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="37.7749">
+            </div>
+            <div class="field">
+              <label for="geoLng">Longitude <span class="label-note">(-180 to 180)</span></label>
+              <input id="geoLng" type="text" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="-122.4194">
+            </div>
+          </div>
+          <p class="hint">Scanning opens the map app at these coordinates (geo:latitude,longitude).</p>
+        </fieldset>
+
+        <div class="card payload-card">
+          <h3>Encoded payload</h3>
+          <label class="sr-only" for="payloadOut">Payload text the QR code will contain</label>
+          <textarea id="payloadOut" class="payload-out" rows="4" readonly aria-label="Payload text the QR code will contain"></textarea>
+          <div class="form-actions">
+            <button type="button" class="btn btn-small" id="copyPayloadBtn">Copy payload</button>
+            <span class="hint" id="payloadStats">0 bytes</span>
+          </div>
+        </div>
+
+        <p class="status-msg" id="contentMsg" role="status" aria-live="polite"></p>
+        <div class="notice-list" id="contentWarnings" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- ============================== STYLE ============================== -->
+      <section class="panel" id="panelStyle" role="tabpanel" aria-labelledby="tabStyle" hidden>
+        <div class="panel-head">
+          <h2>Colours &amp; scannability</h2>
+        </div>
+
+        <div class="card">
+          <h3>Colors</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fgColor">Module color</label>
+              <div class="color-row">
+                <input type="color" id="fgColor" value="#111111">
+                <input type="text" id="fgHex" class="input mono-input" value="#111111" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Module color hex value">
+              </div>
+            </div>
+            <div class="field">
+              <label for="bgColor">Background color</label>
+              <div class="color-row">
+                <input type="color" id="bgColor" value="#FFFFFF">
+                <input type="text" id="bgHex" class="input mono-input" value="#FFFFFF" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Background color hex value">
+              </div>
+            </div>
+          </div>
+          <div class="preset-row">
+            <span class="hint">Presets:</span>
+            <button type="button" class="btn btn-small" id="presetInk" data-fg="#111111" data-bg="#FFFFFF">Classic ink</button>
+            <button type="button" class="btn btn-small" id="presetNavy" data-fg="#14284B" data-bg="#FFF8EC">Studio navy</button>
+            <button type="button" class="btn btn-small" id="presetForest" data-fg="#123D2B" data-bg="#F4F7EF">Forest</button>
+            <button type="button" class="btn btn-small" id="presetPlum" data-fg="#3E1F47" data-bg="#FBF3F7">Plum</button>
+          </div>
+          <div class="contrast-box" id="contrastBox" data-level="good">
+            <div class="contrast-head">
+              <span class="contrast-label">Scannability contrast</span>
+              <span class="contrast-value" id="contrastValue">18.88:1</span>
+              <span class="badge badge-ok" id="contrastBadge">Strong</span>
+            </div>
+            <div class="meter" aria-hidden="true"><div class="meter-fill" id="contrastFill"></div></div>
+            <p class="contrast-note" id="contrastNote" role="status" aria-live="polite">High contrast — easy for cameras to read.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Shape &amp; spacing</h3>
+          <div class="form-grid form-grid-3">
+            <div class="field">
+              <label for="shapeSelect">Module shape</label>
+              <select id="shapeSelect" class="select">
+                <option value="square" selected>Square</option>
+                <option value="rounded">Rounded</option>
+                <option value="dot">Dot</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quietZone">Quiet zone <span class="label-note">(modules)</span></label>
+              <input type="range" id="quietZone" min="0" max="12" step="1" value="4">
+              <output for="quietZone" id="quietZoneOut" class="range-out">4 modules</output>
+            </div>
+            <div class="field">
+              <label for="eccSelect">Error correction</label>
+              <select id="eccSelect" class="select">
+                <option value="L">L · ~7% recoverable</option>
+                <option value="M" selected>M · ~15% recoverable</option>
+                <option value="Q">Q · ~25% recoverable</option>
+                <option value="H">H · ~30% recoverable</option>
+              </select>
+            </div>
+          </div>
+          <p class="hint" id="eccNote">Higher correction survives smudges and badges but holds less text at the same version.</p>
+          <p class="hint" id="quietNote">4 modules is the standard quiet zone. Values below 4 can hurt scan reliability.</p>
+        </div>
+
+        <div class="card">
+          <h3>Frame banner</h3>
+          <label class="check"><input type="checkbox" id="frameEnabled"> Add a text banner under the code</label>
+          <div class="field pro-inline">
+            <label for="frameText">Banner text <span class="label-note">(up to 24 characters)</span></label>
+            <input id="frameText" type="text" maxlength="24" value="SCAN ME" autocomplete="off">
+          </div>
+          <p class="hint">One or two words work best: "SCAN ME", "FREE WI-FI", "MENU". The text is drawn in the module color inside the frame.</p>
+        </div>
+
+        <div class="card pro-gate" id="badgeCard">
+          <h3>Center badge &amp; logo <span class="badge badge-pro">Pro</span></h3>
+          <label class="check"><input type="checkbox" id="badgeEnabled"> Add a center badge (error correction auto-sets to H)</label>
+          <div class="form-grid pro-inline">
+            <div class="field">
+              <label for="badgeText">Badge text <span class="label-note">(initials, up to 6 characters)</span></label>
+              <input id="badgeText" type="text" maxlength="6" autocomplete="off" placeholder="JL">
+            </div>
+            <div class="field">
+              <label for="logoFile">Logo image <span class="label-note">(PNG, JPG, WebP or GIF · up to 150 KB)</span></label>
+              <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/gif">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-small" id="logoClearBtn">Remove logo</button>
+            <span class="hint" id="badgeStatus">Center badge and logo are part of the full version ($9).</span>
+          </div>
+          <p class="hint">The badge covers a small square of the middle modules and error correction jumps to H, which recovers about 30% of the code. Keep logos simple and the badge small.</p>
+        </div>
+      </section>
+
+      <!-- ============================== EXPORT ============================== -->
+      <section class="panel" id="panelExport" role="tabpanel" aria-labelledby="tabExport" hidden>
+        <div class="panel-head">
+          <h2>Export, print &amp; batch</h2>
+        </div>
+
+        <div class="card">
+          <h3>Download this code</h3>
+          <div class="form-grid form-grid-3">
+            <div class="field">
+              <label for="pngSize">PNG size</label>
+              <select id="pngSize" class="select">
+                <option value="512">512 px · web &amp; chat</option>
+                <option value="1024" selected>1024 px · flyers</option>
+                <option value="2048">2048 px · large print</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fileName">File name</label>
+              <input id="fileName" type="text" maxlength="48" value="my-qr-code" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="downloadSvgBtn">Download SVG</button>
+            <button type="button" class="btn btn-primary" id="downloadPngBtn">Download PNG</button>
+            <button type="button" class="btn" id="printBtn">Print this code</button>
+          </div>
+          <p class="hint">SVG is vector and stays sharp at any size. PNG is drawn in your browser from the exact same pattern — nothing is uploaded or requested from a server.</p>
+          <p class="status-msg" id="exportMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="card pro-gate" id="batchCard">
+          <h3>Batch generator <span class="badge badge-pro">Pro</span></h3>
+          <p class="hint">Paste CSV rows under the header <code>label,type,payload,ecc</code>. Types: <code>url</code>, <code>text</code>, <code>wifi</code>, <code>email</code>, <code>sms</code>, <code>vcard</code>, <code>event</code>, <code>geo</code>. Separate fields inside a payload with <code>;</code> — for example <code>GuestNet;welcome123;WPA;false</code> for Wi-Fi (name; password; security; hidden). Wrap any cell that contains a comma, quote or line break in double quotes (RFC 4180).</p>
+          <label class="sr-only" for="batchCsv">Batch CSV rows</label>
+          <textarea id="batchCsv" rows="7" spellcheck="false" placeholder="label,type,payload,ecc&#10;Menu,url,https://example.com/menu,L&#10;Guest Wi-Fi,wifi,GuestNet;welcome123;WPA;false,M&#10;Call us,sms,+15550101234;Book a table,M"></textarea>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="batchRunBtn">Generate batch</button>
+            <button type="button" class="btn btn-small" id="batchSampleBtn">Fill a sample</button>
+            <button type="button" class="btn btn-small" id="batchClearBtn">Clear</button>
+            <span class="status-msg" id="batchMsg" role="status" aria-live="polite"></span>
+          </div>
+          <div class="batch-controls">
+            <label class="inline-label" for="sheetLayout">Label sheet</label>
+            <select id="sheetLayout" class="select select-inline">
+              <option value="2x5" selected>2 × 5 · 10 per page</option>
+              <option value="3x4">3 × 4 · 12 per page</option>
+              <option value="4x6">4 × 6 · 24 per page</option>
+            </select>
+            <button type="button" class="btn" id="batchSheetBtn">Print label sheet</button>
+            <button type="button" class="btn" id="batchCsvBtn">Download batch CSV</button>
+          </div>
+          <p class="status-msg" id="batchStatus" role="status" aria-live="polite"></p>
+          <div id="batchResults" class="batch-results"></div>
+        </div>
+
+        <div class="card pro-gate" id="jsonCard">
+          <h3>Project backup <span class="badge badge-pro">Pro</span></h3>
+          <p class="hint">Save every field, color and frame choice as a small JSON file, then restore it on any computer. Only the known project fields are read back when you import.</p>
+          <div class="form-actions">
+            <button type="button" class="btn" id="exportJsonBtn">Export project JSON</button>
+            <button type="button" class="btn" id="importJsonBtn">Import project JSON</button>
+            <input type="file" id="importJsonFile" class="sr-only" accept="application/json,.json" aria-label="Choose a project JSON file">
+            <span class="status-msg" id="jsonMsg" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== PRO ============================== -->
+      <section class="panel" id="panelPro" role="tabpanel" aria-labelledby="tabPro" hidden>
+        <div class="card pro-box" id="proCard">
+          <div class="pro-head">
+            <h2 id="proTitle">Permanent QR Studio Pro</h2>
+            <span class="price-tag"><strong id="priceNow">$9</strong> <s id="priceReg">$19</s> <span class="hint" id="priceNote">one-time · lifetime file</span></span>
+          </div>
+          <p class="hint" id="proIntro">Free preview covers single codes for URL, plain text, Wi-Fi and email with SVG and PNG export. The full version adds the production tools:</p>
+          <ul class="pro-list" id="proList"></ul>
+          <div class="form-actions">
+            <a class="btn btn-primary" id="checkoutLink" href="#" rel="noopener">Get the full version — $9</a>
+            <a class="btn" id="gumroadLink" href="#" rel="noopener">Also on Gumroad</a>
+          </div>
+          <p class="hint" id="proStateNote" role="status" aria-live="polite">Free preview: single codes for URL, text, Wi-Fi and email with SVG and PNG export.</p>
+        </div>
+
+        <div class="card">
+          <h3>Why a static code never expires</h3>
+          <p>A static QR code is just the data itself, written as a pattern of squares. There is no redirect server, no short-link account and no subscription dashboard that can be switched off or stop renewing. The pattern you print today decodes to exactly the same text in ten years — as long as the page, Wi-Fi network or phone number you point it at stays live.</p>
+          <p class="hint">Dynamic QR codes sold by subscription services send every scan through their own redirect server so the destination can be edited or counted; when the subscription ends, those codes usually stop working. A static code has nothing in the middle that can expire.</p>
+        </div>
+
+        <div class="card">
+          <h3>Privacy &amp; storage</h3>
+          <p class="hint">No analytics, no cookies, no network calls. Your settings stay in this browser's local storage and every file is generated in memory. Use "Export project JSON" (Pro) to keep a backup you can restore anywhere.</p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-danger-soft" id="wipeBtn">Reset everything</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="studio-preview no-print" aria-label="Live preview">
+      <div class="card preview-card">
+        <div class="preview-head">
+          <h2>Live preview</h2>
+          <span class="badge badge-info" id="eccBadge">M · 15%</span>
+        </div>
+        <div class="preview-stage" id="previewStage">
+          <canvas id="qrCanvas" class="qr-canvas" width="384" height="384" role="img" aria-label="QR code preview"></canvas>
+        </div>
+        <p class="preview-error" id="previewError" hidden></p>
+        <dl class="meta-grid">
+          <div><dt>Version</dt><dd id="metaVersion">—</dd></div>
+          <div><dt>Grid</dt><dd id="metaGrid">—</dd></div>
+          <div><dt>Bytes</dt><dd id="metaBytes">—</dd></div>
+          <div><dt>Capacity</dt><dd id="metaCapacity">—</dd></div>
+          <div><dt>Mask</dt><dd id="metaMask">—</dd></div>
+          <div><dt>Penalty</dt><dd id="metaPenalty">—</dd></div>
+        </dl>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-primary btn-small" id="quickSvgBtn">SVG</button>
+          <button type="button" class="btn btn-primary btn-small" id="quickPngBtn">PNG</button>
+          <button type="button" class="btn btn-small" id="quickPrintBtn">Print</button>
+        </div>
+        <p class="hint" id="previewHint">Static code · no redirect · no expiry</p>
+      </div>
+    </aside>
+  <section class="card" id="editionNote" aria-label="Free preview limits">
+    <h3>Free preview limits</h3>
+    <p class="hint">This free preview covers single codes for URL, plain text, Wi-Fi and email, with SVG and PNG export, three themes, three module shapes and a text frame banner. The full version ($9, regular price $19) unlocks the batch CSV generator, print-ready label sheets, the center badge and logo upload, SMS, vCard, Event and Geo presets, and project JSON backup and restore — still one offline HTML file with no account, no upload and no tracking.</p>
+  </section>
+</main>
+
+<footer class="cta no-print" id="ctaBar">
+  <p class="cta-text"><strong id="ctaProduct">Permanent QR Studio</strong> full version: <span id="ctaPrice">$9</span> one-time (regular price <span id="ctaRegular">$19</span>). Unlock batch CSV, label sheets, center badge &amp; logo, SMS/vCard/Event/Geo presets and project backup — one offline HTML file, no account, no subscription.</p>
+  <div class="cta-actions">
+    <a id="ctaBuy" class="btn btn-primary" href="#" rel="noopener">Get the full version — $9</a>
+    <a id="ctaGumroad" class="btn" href="#" rel="noopener">Also on Gumroad</a>
+  </div>
+</footer>
+
+<div id="printArea" class="print-area" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="srStatus" class="sr-only" aria-live="polite"></div>
+<script>
+/* ==========================================================================
+   Permanent QR Studio — window.APP_CONFIG
+   The single place for brand, pricing, checkout link, storage key and limits.
+   Store links are read from payhipUrl (primary) and gumroadUrl (backup).
+   ========================================================================== */
+window.APP_CONFIG = {
+  version: "1.0.0",
+  brandName: "J. Lee | Strategist",
+  productName: "Permanent QR Studio",
+  slug: "qr-studio",
+  price: "$9",
+  regularPrice: "$19",
+  priceNote: "one-time · lifetime file",
+  payhipUrl: "https://payhip.com/b/GnNtu",
+  gumroadUrl: "https://jleedigitalstudio.gumroad.com/l/qr-studio",
+  checkoutUrl: "https://payhip.com/b/GnNtu",
+  storageKey: "permanentqr.v1.state",
+  defaultTheme: "paper",
+  maxVersion: 10,
+  batchLimit: 100,
+  logoMaxKb: 150,
+  previewBuild: true,
+  freeLimits: { payloadTypes: 4, batchRows: 0, sheetLayouts: 0 },
+  proFeatures: [
+    "Batch CSV generator — up to 100 codes at once with per-code SVG and PNG",
+    "Print-ready label sheet layouts (2×5, 3×4 and 4×6 grids with cut guides)",
+    "Center badge and uploaded logo overlay (error correction auto-sets to H)",
+    "SMS, vCard 3.0, Event and Geo payload presets",
+    "Project JSON backup and restore"
+  ]
+};
+</script>
+<script>
+/* ==========================================================================
+   Permanent QR Studio core (window.PQR)
+   Pure logic, no DOM, no network, no storage:
+     - ISO/IEC 18004 QR Code generator (byte mode, versions 1–10, ECC L/M/Q/H)
+       with GF(256) Reed-Solomon, BCH format/version info and mask evaluation
+     - Payload builders: URL, text, Wi-Fi, email, SMS, vCard 3.0, event, geo
+     - Styling: SVG serializer and Canvas 2D renderer (handles, frames, badges)
+     - Contrast analysis, RFC 4180 CSV, batch parsing and JSON project checks
+   ========================================================================== */
+(function (root) {
+  'use strict';
+
+  /* ------------------------------------------------------------------ const */
+
+  var VERSION_MIN = 1;
+  var VERSION_MAX = 10;
+  var ECC_LEVELS = ['L', 'M', 'Q', 'H'];
+
+  // Two-bit format indicator per error correction level (ISO/IEC 18004 Table 12)
+  var ECC_FORMAT = { L: 1, M: 0, Q: 3, H: 2 };
+  var ECC_RECOVERY = { L: '7%', M: '15%', Q: '25%', H: '30%' };
+
+  // Version table: [ecCodewordsPerBlock, group1Blocks, group1DataCw, group2Blocks, group2DataCw]
+  var VERSION_TABLE = {
+    1: { L: [7, 1, 19, 0, 0], M: [10, 1, 16, 0, 0], Q: [13, 1, 13, 0, 0], H: [17, 1, 9, 0, 0] },
+    2: { L: [10, 1, 34, 0, 0], M: [16, 1, 28, 0, 0], Q: [22, 1, 22, 0, 0], H: [28, 1, 16, 0, 0] },
+    3: { L: [15, 1, 55, 0, 0], M: [26, 1, 44, 0, 0], Q: [18, 2, 17, 0, 0], H: [22, 2, 13, 0, 0] },
+    4: { L: [20, 1, 80, 0, 0], M: [18, 2, 32, 0, 0], Q: [26, 2, 24, 0, 0], H: [16, 4, 9, 0, 0] },
+    5: { L: [26, 1, 108, 0, 0], M: [24, 2, 43, 0, 0], Q: [18, 2, 15, 2, 16], H: [22, 2, 11, 2, 12] },
+    6: { L: [18, 2, 68, 0, 0], M: [16, 4, 27, 0, 0], Q: [24, 4, 19, 0, 0], H: [28, 4, 15, 0, 0] },
+    7: { L: [20, 2, 78, 0, 0], M: [18, 4, 31, 0, 0], Q: [18, 2, 14, 4, 15], H: [26, 4, 13, 1, 14] },
+    8: { L: [24, 2, 97, 0, 0], M: [22, 2, 38, 2, 39], Q: [22, 4, 18, 2, 19], H: [26, 4, 14, 2, 15] },
+    9: { L: [30, 2, 116, 0, 0], M: [22, 3, 36, 2, 37], Q: [20, 4, 16, 4, 17], H: [24, 4, 12, 4, 13] },
+    10: { L: [18, 2, 68, 2, 69], M: [26, 4, 43, 1, 44], Q: [24, 6, 19, 2, 20], H: [28, 6, 15, 2, 16] }
+  };
+  var TOTAL_CODEWORDS = { 1: 26, 2: 44, 3: 70, 4: 100, 5: 134, 6: 172, 7: 196, 8: 242, 9: 292, 10: 346 };
+  var ALIGN_POS = {
+    1: [], 2: [6, 18], 3: [6, 22], 4: [6, 26], 5: [6, 30], 6: [6, 34],
+    7: [6, 22, 38], 8: [6, 24, 42], 9: [6, 26, 46], 10: [6, 28, 50]
+  };
+  var REMAINDER_BITS = { 1: 0, 2: 7, 3: 7, 4: 7, 5: 7, 6: 7, 7: 0, 8: 0, 9: 0, 10: 0 };
+
+  var PAYLOAD_TYPES = [
+    { key: 'url', label: 'URL', pro: false },
+    { key: 'text', label: 'Plain Text', pro: false },
+    { key: 'wifi', label: 'Wi-Fi', pro: false },
+    { key: 'email', label: 'Email', pro: false },
+    { key: 'sms', label: 'SMS', pro: true },
+    { key: 'vcard', label: 'vCard 3.0', pro: true },
+    { key: 'event', label: 'Event', pro: true },
+    { key: 'geo', label: 'Geo', pro: true }
+  ];
+  var PAYLOAD_KEYS = ['url', 'text', 'wifi', 'email', 'sms', 'vcard', 'event', 'geo'];
+  var PRO_TYPES = ['sms', 'vcard', 'event', 'geo'];
+
+  var TYPE_HINTS = {
+    url: 'A web address. The code stores the full link itself — no shortener in the middle.',
+    text: 'Any plain text that fits the capacity of the code. Accented letters and emoji use several bytes each.',
+    wifi: 'Guests scan to join the network. WPA covers WPA, WPA2 and WPA3 routers.',
+    email: 'Opens the mail app with your address, subject and message ready to send.',
+    sms: 'Uses the smsto: format: scanning opens the messaging app with your number and text ready.',
+    vcard: 'A contact card the phone can add straight to its address book.',
+    event: 'A calendar event with title, start and end time, location and notes (iCalendar).',
+    geo: 'Opens the map app at the latitude and longitude you enter.'
+  };
+
+  var SHORTENERS = [
+    'bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly', 'rebrand.ly',
+    'cutt.ly', 'shorturl.at', 'rb.gy', 'amzn.to', 'lnkd.in', 'tiny.cc', 'bl.ink', 'short.io', 's.id', 'trib.al'
+  ];
+
+  var THEMES = ['paper', 'ink', 'contrast'];
+  var SHAPES = ['square', 'rounded', 'dot'];
+
+  var FIELD_SPEC = {
+    url: ['string', 2000],
+    text: ['string', 1200],
+    wifiSsid: ['string', 64],
+    wifiPassword: ['string', 64],
+    wifiSecurity: ['enum', ['WPA', 'WEP', 'nopass']],
+    wifiHidden: ['bool'],
+    emailTo: ['string', 120],
+    emailSubject: ['string', 200],
+    emailBody: ['string', 900],
+    smsNumber: ['string', 30],
+    smsMessage: ['string', 300],
+    vcardName: ['string', 80],
+    vcardOrg: ['string', 80],
+    vcardTitle: ['string', 80],
+    vcardPhone: ['string', 40],
+    vcardEmail: ['string', 120],
+    vcardWebsite: ['string', 200],
+    eventTitle: ['string', 120],
+    eventStart: ['string', 32],
+    eventEnd: ['string', 32],
+    eventLocation: ['string', 120],
+    eventDescription: ['string', 400],
+    geoLat: ['string', 20],
+    geoLng: ['string', 20]
+  };
+
+  /* ------------------------------------------------------------------ utils */
+
+  function own(obj, key) {
+    return (obj && Object.prototype.hasOwnProperty.call(obj, key)) ? obj[key] : undefined;
+  }
+  function clampInt(value, min, max, fallback) {
+    var n = parseInt(value, 10);
+    if (!isFinite(n)) return fallback;
+    return Math.max(min, Math.min(max, n));
+  }
+  function cleanText(value, maxLen) {
+    if (value === null || value === undefined) return '';
+    var s = String(value).replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (maxLen && s.length > maxLen) s = s.slice(0, maxLen);
+    return s;
+  }
+  function cleanMulti(value, maxLen) {
+    if (value === null || value === undefined) return '';
+    var s = String(value).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+    if (maxLen && s.length > maxLen) s = s.slice(0, maxLen);
+    return s;
+  }
+  function makeError(code, message) {
+    var e = new Error(message);
+    e.code = code;
+    return e;
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ======================================================================
+     GF(256) arithmetic and Reed-Solomon (primitive polynomial 0x11D)
+     ====================================================================== */
+
+  var GF_EXP = new Array(512);
+  var GF_LOG = new Array(256);
+  (function () {
+    var x = 1, i;
+    for (i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11D;
+    }
+    for (i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+    GF_LOG[0] = 0;
+  })();
+
+  function gfMul(a, b) {
+    return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  var generatorCache = {};
+  function rsGenerator(degree) {
+    if (generatorCache[degree]) return generatorCache[degree];
+    var g = [1];
+    for (var i = 0; i < degree; i++) {
+      var next = new Array(g.length + 1);
+      for (var z = 0; z < next.length; z++) next[z] = 0;
+      var root = GF_EXP[i];
+      for (var j = 0; j < g.length; j++) {
+        next[j] ^= g[j];
+        next[j + 1] ^= gfMul(g[j], root);
+      }
+      g = next;
+    }
+    generatorCache[degree] = g;
+    return g;
+  }
+
+  function rsRemainder(data, ecLen) {
+    var gen = rsGenerator(ecLen);
+    var rem = new Array(ecLen), i;
+    for (i = 0; i < ecLen; i++) rem[i] = 0;
+    for (var d = 0; d < data.length; d++) {
+      var factor = data[d] ^ rem[0];
+      for (i = 0; i < ecLen - 1; i++) rem[i] = rem[i + 1];
+      rem[ecLen - 1] = 0;
+      if (factor !== 0) {
+        for (i = 0; i < ecLen; i++) rem[i] ^= gfMul(gen[i + 1], factor);
+      }
+    }
+    return rem;
+  }
+
+  /* ======================================================================
+     Version, capacity and codeword construction
+     ====================================================================== */
+
+  function eccSpec(version, ecc) {
+    var row = VERSION_TABLE[version];
+    return row ? row[ecc] : null;
+  }
+  function dataCodewords(version, ecc) {
+    var s = eccSpec(version, ecc);
+    if (!s) return 0;
+    return s[1] * s[2] + s[3] * s[4];
+  }
+  function ecCodewordsTotal(version, ecc) {
+    var s = eccSpec(version, ecc);
+    if (!s) return 0;
+    return s[0] * (s[1] + s[3]);
+  }
+  function blockCount(version, ecc) {
+    var s = eccSpec(version, ecc);
+    return s ? s[1] + s[3] : 0;
+  }
+  function byteCapacity(version, ecc) {
+    if (version < VERSION_MIN || version > VERSION_MAX) return -1;
+    if (ECC_LEVELS.indexOf(ecc) < 0) return -1;
+    var bits = dataCodewords(version, ecc) * 8;
+    var countBits = version <= 9 ? 8 : 16;
+    return Math.floor((bits - 4 - countBits) / 8);
+  }
+  function maxPayloadBytes(ecc) {
+    return byteCapacity(VERSION_MAX, ecc);
+  }
+
+  function sizeOf(version) { return 17 + 4 * version; }
+  function isFunctionModule(version, x, y) {
+    var size = sizeOf(version);
+    if (x < 0 || y < 0 || x >= size || y >= size) return true;
+    // Finder patterns + separators (9x9 corners around the three centers)
+    if (x <= 7 && y <= 7) return true;
+    if (x >= size - 8 && y <= 7) return true;
+    if (x <= 7 && y >= size - 8) return true;
+    // Timing patterns
+    if (y === 6 || x === 6) return true;
+    // Format information (both copies) + dark module
+    if (x === 8 && (y <= 8 || y >= size - 8)) return true;
+    if (y === 8 && (x <= 8 || x >= size - 8)) return true;
+    // Version information blocks
+    if (version >= 7) {
+      if (x >= size - 11 && x <= size - 9 && y <= 5) return true;
+      if (y >= size - 11 && y <= size - 9 && x <= 5) return true;
+    }
+    // Alignment patterns
+    var pos = ALIGN_POS[version], last = pos.length - 1, a, b;
+    for (a = 0; a <= last; a++) {
+      for (b = 0; b <= last; b++) {
+        if ((a === 0 && b === 0) || (a === 0 && b === last) || (a === last && b === 0)) continue;
+        if (Math.abs(x - pos[a]) <= 2 && Math.abs(y - pos[b]) <= 2) return true;
+      }
+    }
+    return false;
+  }
+
+  function utf8Encode(text) {
+    var str = String(text === null || text === undefined ? '' : text);
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var code = str.charCodeAt(i);
+      if (code >= 0xD800 && code <= 0xDBFF) {
+        var next = i + 1 < str.length ? str.charCodeAt(i + 1) : 0;
+        if (next >= 0xDC00 && next <= 0xDFFF) {
+          code = 0x10000 + ((code - 0xD800) << 10) + (next - 0xDC00);
+          i++;
+        } else {
+          code = 0xFFFD;
+        }
+      } else if (code >= 0xDC00 && code <= 0xDFFF) {
+        code = 0xFFFD;
+      }
+      if (code < 0x80) out.push(code);
+      else if (code < 0x800) out.push(0xC0 | (code >> 6), 0x80 | (code & 0x3F));
+      else if (code < 0x10000) out.push(0xE0 | (code >> 12), 0x80 | ((code >> 6) & 0x3F), 0x80 | (code & 0x3F));
+      else out.push(0xF0 | (code >> 18), 0x80 | ((code >> 12) & 0x3F), 0x80 | ((code >> 6) & 0x3F), 0x80 | (code & 0x3F));
+    }
+    return out;
+  }
+
+  function utf8Decode(bytes) {
+    var out = '', i = 0, n = bytes.length;
+    while (i < n) {
+      var b = bytes[i++];
+      if (b < 0x80) { out += String.fromCharCode(b); continue; }
+      var cp = 0, extra = 0, k, ok = true;
+      if ((b & 0xE0) === 0xC0) { cp = b & 0x1F; extra = 1; }
+      else if ((b & 0xF0) === 0xE0) { cp = b & 0x0F; extra = 2; }
+      else if ((b & 0xF8) === 0xF0) { cp = b & 0x07; extra = 3; }
+      else { out += '\uFFFD'; continue; }
+      for (k = 0; k < extra; k++) {
+        if (i >= n) { ok = false; break; }
+        var c = bytes[i];
+        if ((c & 0xC0) !== 0x80) { ok = false; break; }
+        cp = (cp << 6) | (c & 0x3F);
+        i++;
+      }
+      if (!ok) { out += '\uFFFD'; continue; }
+      if (cp <= 0xFFFF) out += String.fromCharCode(cp);
+      else {
+        cp -= 0x10000;
+        out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF));
+      }
+    }
+    return out;
+  }
+
+  function buildCodewordBlocks(bytes, version, ecc) {
+    var spec = eccSpec(version, ecc);
+    var ecLen = spec[0], g1b = spec[1], g1d = spec[2], g2b = spec[3], g2d = spec[4];
+    var totalData = g1b * g1d + g2b * g2d;
+    var maxDataBits = totalData * 8;
+    var bits = [];
+    function push(value, len) {
+      for (var b = len - 1; b >= 0; b--) bits.push((value >>> b) & 1);
+    }
+    // Byte mode indicator 0100, then the character count (8 bits for v1–9, 16 for v10+)
+    push(0x4, 4);
+    var countBits = version <= 9 ? 8 : 16;
+    push(bytes.length, countBits);
+    for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);
+    // Terminator (up to four zero bits), then pad to a byte boundary
+    var term = Math.min(4, maxDataBits - bits.length);
+    for (var t = 0; t < term; t++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    // Alternating pad codewords 0xEC / 0x11
+    var pad = [0xEC, 0x11], p = 0;
+    while (bits.length < maxDataBits) { push(pad[p], 8); p ^= 1; }
+    // Pack bits into data codewords
+    var dataCw = [], bIdx, q, v;
+    for (bIdx = 0; bIdx < bits.length; bIdx += 8) {
+      v = 0;
+      for (q = 0; q < 8; q++) v = (v << 1) | bits[bIdx + q];
+      dataCw.push(v);
+    }
+    // Split into blocks and compute Reed-Solomon error correction per block
+    var blocks = [], offset = 0, bi, d;
+    for (bi = 0; bi < g1b; bi++) {
+      d = dataCw.slice(offset, offset + g1d);
+      offset += g1d;
+      blocks.push({ data: d, ec: rsRemainder(d, ecLen) });
+    }
+    for (bi = 0; bi < g2b; bi++) {
+      d = dataCw.slice(offset, offset + g2d);
+      offset += g2d;
+      blocks.push({ data: d, ec: rsRemainder(d, ecLen) });
+    }
+    // Interleave data codewords first, then error correction codewords
+    var interleaved = [];
+    var maxLen = Math.max(g1d, g2d);
+    for (var idx = 0; idx < maxLen; idx++) {
+      for (bi = 0; bi < blocks.length; bi++) {
+        if (idx < blocks[bi].data.length) interleaved.push(blocks[bi].data[idx]);
+      }
+    }
+    for (var e = 0; e < ecLen; e++) {
+      for (bi = 0; bi < blocks.length; bi++) interleaved.push(blocks[bi].ec[e]);
+    }
+    return {
+      blocks: blocks,
+      dataCodewords: dataCw,
+      interleaved: interleaved,
+      ecPerBlock: ecLen,
+      totalCodewords: interleaved.length
+    };
+  }
+
+  /* ======================================================================
+     Matrix construction (function patterns, placement, masking, penalties)
+     ====================================================================== */
+
+  var MASK_FNS = [
+    function (y, x) { return (y + x) % 2 === 0; },
+    function (y, x) { return y % 2 === 0; },
+    function (y, x) { return x % 3 === 0; },
+    function (y, x) { return (y + x) % 3 === 0; },
+    function (y, x) { return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0; },
+    function (y, x) { return ((y * x) % 2) + ((y * x) % 3) === 0; },
+    function (y, x) { return (((y * x) % 2) + ((y * x) % 3)) % 2 === 0; },
+    function (y, x) { return (((y + x) % 2) + ((y * x) % 3)) % 2 === 0; }
+  ];
+
+  // BCH(15,5) format information with generator 0x537 and XOR mask 0x5412
+  function formatInformation(ecc, mask) {
+    var data = (ECC_FORMAT[ecc] << 3) | mask;
+    var rem = data;
+    for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+  // BCH(18,6) version information with generator 0x1F25
+  function versionInformation(version) {
+    var rem = version;
+    for (var i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+    return (version << 12) | rem;
+  }
+
+  function buildBase(version, ecc) {
+    var size = sizeOf(version);
+    var matrix = [], fn = [], y, x;
+    for (y = 0; y < size; y++) {
+      matrix.push(new Array(size).fill(0));
+      fn.push(new Array(size).fill(false));
+    }
+    function setFn(fx, fy, dark) {
+      if (fx < 0 || fy < 0 || fx >= size || fy >= size) return;
+      matrix[fy][fx] = dark ? 1 : 0;
+      fn[fy][fx] = true;
+    }
+    // Finder patterns with the light separator ring (dist 2 and 4 are light)
+    var centers = [[3, 3], [size - 4, 3], [3, size - 4]];
+    for (var c = 0; c < centers.length; c++) {
+      var cx = centers[c][0], cy = centers[c][1];
+      for (var dy = -4; dy <= 4; dy++) {
+        for (var dx = -4; dx <= 4; dx++) {
+          var dist = Math.max(Math.abs(dx), Math.abs(dy));
+          setFn(cx + dx, cy + dy, dist !== 2 && dist !== 4);
+        }
+      }
+    }
+    // Timing patterns on row 6 and column 6
+    for (var i = 8; i < size - 8; i++) {
+      setFn(i, 6, i % 2 === 0);
+      setFn(6, i, i % 2 === 0);
+    }
+    // Alignment patterns
+    var pos = ALIGN_POS[version], last = pos.length - 1;
+    for (var a = 0; a <= last; a++) {
+      for (var b = 0; b <= last; b++) {
+        if ((a === 0 && b === 0) || (a === 0 && b === last) || (a === last && b === 0)) continue;
+        var ax = pos[a], ay = pos[b];
+        for (var ey = -2; ey <= 2; ey++) {
+          for (var ex = -2; ex <= 2; ex++) {
+            setFn(ax + ex, ay + ey, Math.max(Math.abs(ex), Math.abs(ey)) !== 1);
+          }
+        }
+      }
+    }
+    // Dark module and reserved format information cells
+    setFn(8, size - 8, true);
+    for (var f = 0; f <= 5; f++) setFn(8, f, false);
+    setFn(8, 7, false);
+    setFn(8, 8, false);
+    setFn(7, 8, false);
+    for (var f2 = 9; f2 < 15; f2++) setFn(14 - f2, 8, false);
+    for (var f3 = 0; f3 < 8; f3++) setFn(size - 1 - f3, 8, false);
+    for (var f4 = 8; f4 < 15; f4++) setFn(8, size - 15 + f4, false);
+    // Reserved version information blocks for version 7 and above
+    if (version >= 7) {
+      for (var vi = 0; vi < 18; vi++) {
+        var va = size - 11 + (vi % 3);
+        var vb = Math.floor(vi / 3);
+        setFn(va, vb, false);
+        setFn(vb, va, false);
+      }
+    }
+    return { size: size, matrix: matrix, fn: fn };
+  }
+
+  function placeData(base, codewords) {
+    var size = base.size, matrix = base.matrix, fn = base.fn;
+    var totalBits = codewords.length * 8;
+    var bitIndex = 0;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      var upward = ((right + 1) & 2) === 0;
+      for (var vert = 0; vert < size; vert++) {
+        for (var j = 0; j < 2; j++) {
+          var x = right - j;
+          var y = upward ? size - 1 - vert : vert;
+          if (!fn[y][x]) {
+            var bit = 0;
+            if (bitIndex < totalBits) {
+              bit = (codewords[bitIndex >>> 3] >>> (7 - (bitIndex & 7))) & 1;
+              bitIndex++;
+            }
+            matrix[y][x] = bit;
+          }
+        }
+      }
+    }
+    return bitIndex;
+  }
+
+  function drawFormatBits(matrix, size, ecc, mask) {
+    var bits = formatInformation(ecc, mask);
+    function bit(i) { return (bits >>> i) & 1; }
+    var i;
+    for (i = 0; i <= 5; i++) matrix[i][8] = bit(i);
+    matrix[7][8] = bit(6);
+    matrix[8][8] = bit(7);
+    matrix[8][7] = bit(8);
+    for (i = 9; i < 15; i++) matrix[8][14 - i] = bit(i);
+    for (i = 0; i < 8; i++) matrix[8][size - 1 - i] = bit(i);
+    for (i = 8; i < 15; i++) matrix[size - 15 + i][8] = bit(i);
+  }
+
+  function drawVersionBits(matrix, size, version) {
+    if (version < 7) return;
+    var bits = versionInformation(version);
+    for (var i = 0; i < 18; i++) {
+      var b = (bits >>> i) & 1;
+      var a = size - 11 + (i % 3);
+      var c = Math.floor(i / 3);
+      matrix[c][a] = b;
+      matrix[a][c] = b;
+    }
+  }
+
+  function applyMask(baseMatrix, fn, size, mask) {
+    var out = [], y, x;
+    for (y = 0; y < size; y++) {
+      var row = new Array(size);
+      for (x = 0; x < size; x++) {
+        var v = baseMatrix[y][x];
+        if (!fn[y][x] && MASK_FNS[mask](y, x)) v ^= 1;
+        row[x] = v;
+      }
+      out.push(row);
+    }
+    return out;
+  }
+
+  // ISO/IEC 18004 mask penalty score: N1=3, N2=3, N3=40, N4=10
+  function penaltyScore(m, size) {
+    if (!size) size = m.length;
+    var score = 0, x, y, run;
+    // Rule 1: runs of five or more same-coloured modules in rows and columns
+    for (y = 0; y < size; y++) {
+      run = 1;
+      for (x = 1; x < size; x++) {
+        if (m[y][x] === m[y][x - 1]) run++;
+        else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    for (x = 0; x < size; x++) {
+      run = 1;
+      for (y = 1; y < size; y++) {
+        if (m[y][x] === m[y - 1][x]) run++;
+        else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    // Rule 2: 2x2 blocks of the same colour
+    for (y = 0; y < size - 1; y++) {
+      for (x = 0; x < size - 1; x++) {
+        var c = m[y][x];
+        if (c === m[y][x + 1] && c === m[y + 1][x] && c === m[y + 1][x + 1]) score += 3;
+      }
+    }
+    // Rule 3: finder-like 1:1:3:1:1 patterns preceded or followed by four light modules
+    var P1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+    var P2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+    var k, ok1, ok2, v;
+    for (y = 0; y < size; y++) {
+      for (x = 0; x <= size - 11; x++) {
+        ok1 = true; ok2 = true;
+        for (k = 0; k < 11; k++) {
+          v = m[y][x + k];
+          if (v !== P1[k]) ok1 = false;
+          if (v !== P2[k]) ok2 = false;
+          if (!ok1 && !ok2) break;
+        }
+        if (ok1) score += 40;
+        if (ok2) score += 40;
+      }
+    }
+    for (x = 0; x < size; x++) {
+      for (y = 0; y <= size - 11; y++) {
+        ok1 = true; ok2 = true;
+        for (k = 0; k < 11; k++) {
+          v = m[y + k][x];
+          if (v !== P1[k]) ok1 = false;
+          if (v !== P2[k]) ok2 = false;
+          if (!ok1 && !ok2) break;
+        }
+        if (ok1) score += 40;
+        if (ok2) score += 40;
+      }
+    }
+    // Rule 4: deviation of the dark-module share from 50% in 5% steps
+    var dark = 0;
+    for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (m[y][x]) dark++;
+    var total = size * size;
+    var step = Math.floor(Math.abs(dark * 100 / total - 50) / 5);
+    score += step * 10;
+    return score;
+  }
+
+  /* ======================================================================
+     Public encoder
+     ====================================================================== */
+
+  function encode(input, options) {
+    options = options || {};
+    var ecc = String(options.ecc || 'M').toUpperCase();
+    if (ECC_LEVELS.indexOf(ecc) < 0) throw makeError('INVALID_ECC', 'Unknown error correction level.');
+    var bytes;
+    if (typeof input === 'string') bytes = utf8Encode(input);
+    else if (input && typeof input.length === 'number') bytes = Array.prototype.slice.call(input);
+    else bytes = [];
+    for (var bi = 0; bi < bytes.length; bi++) {
+      if (typeof bytes[bi] !== 'number' || bytes[bi] < 0 || bytes[bi] > 255 || bytes[bi] !== Math.floor(bytes[bi])) {
+        throw makeError('INVALID_INPUT', 'Payload contains invalid bytes.');
+      }
+    }
+    var maxV = clampInt(options.maxVersion, VERSION_MIN, VERSION_MAX, VERSION_MAX);
+    var minV = clampInt(options.minVersion, VERSION_MIN, maxV, VERSION_MIN);
+    var version = 0;
+    if (options.forceVersion) {
+      version = options.forceVersion;
+      if (version < VERSION_MIN || version > VERSION_MAX) throw makeError('INVALID_VERSION', 'Version out of range (1–10).');
+      var capForced = byteCapacity(version, ecc);
+      if (bytes.length > capForced) {
+        throw makeError('CAPACITY', 'Payload needs ' + bytes.length + ' bytes; version ' + version + ' at ECC ' + ecc + ' holds ' + capForced + '.');
+      }
+    } else {
+      for (var v = minV; v <= maxV; v++) {
+        if (bytes.length <= byteCapacity(v, ecc)) { version = v; break; }
+      }
+      if (!version) {
+        throw makeError('CAPACITY', 'Payload is ' + bytes.length + ' bytes; the largest code at ECC ' + ecc + ' holds ' + byteCapacity(maxV, ecc) + ' bytes.');
+      }
+    }
+    var cw = buildCodewordBlocks(bytes, version, ecc);
+    var base = buildBase(version, ecc);
+    placeData(base, cw.interleaved);
+    drawVersionBits(base.matrix, base.size, version);
+
+    var candidates = [];
+    if (options.mask === undefined || options.mask === null) candidates = [0, 1, 2, 3, 4, 5, 6, 7];
+    else candidates = [clampInt(options.mask, 0, 7, 0)];
+    var best = null;
+    for (var mi = 0; mi < candidates.length; mi++) {
+      var m = candidates[mi];
+      var mat = applyMask(base.matrix, base.fn, base.size, m);
+      drawFormatBits(mat, base.size, ecc, m);
+      var pen = penaltyScore(mat, base.size);
+      if (!best || pen < best.penalty) best = { mask: m, matrix: mat, penalty: pen };
+    }
+    return {
+      version: version,
+      ecc: ecc,
+      size: base.size,
+      mask: best.mask,
+      penalty: best.penalty,
+      matrix: best.matrix,
+      byteLength: bytes.length,
+      capacity: byteCapacity(version, ecc),
+      dataCodewords: cw.dataCodewords.length,
+      ecPerBlock: cw.ecPerBlock,
+      totalCodewords: cw.totalCodewords,
+      blocks: cw.blocks,
+      interleaved: cw.interleaved,
+      remainderBits: REMAINDER_BITS[version]
+    };
+  }
+
+  /* ======================================================================
+     Payload builders
+     ====================================================================== */
+
+  function emailLooksValid(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+
+  function parseEventDate(value) {
+    var s = cleanText(value, 40);
+    if (!s) return '';
+    var m = s.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
+    if (m) {
+      var mo = +m[2], d = +m[3], h = +m[4], mi = +m[5], se = +m[6];
+      if (mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59 || se > 60) return '';
+      return s;
+    }
+    var dt;
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s)) dt = new Date(s + ':00');
+    else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(s)) dt = new Date(s);
+    else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})$/.test(s)) dt = new Date(s);
+    else return '';
+    if (isNaN(dt.getTime())) return '';
+    return String(dt.getUTCFullYear()) + pad2(dt.getUTCMonth() + 1) + pad2(dt.getUTCDate()) +
+      'T' + pad2(dt.getUTCHours()) + pad2(dt.getUTCMinutes()) + pad2(dt.getUTCSeconds()) + 'Z';
+  }
+
+  function buildUrlPayload(f, out) {
+    var raw = cleanText(f.url, 2000);
+    if (!raw) { out.errors.push('Enter a web address.'); return; }
+    if (/\s/.test(raw)) { out.errors.push('A web address cannot contain spaces.'); return; }
+    var url = raw;
+    if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url)) url = 'https://' + url;
+    var m = url.match(/^(https?):\/\/([^\/?#]+)([^\s]*)$/i);
+    if (!m) { out.errors.push('Use a full http:// or https:// web address.'); return; }
+    var host = m[2].replace(/^[^@]*@/, '').replace(/:\d+$/, '').toLowerCase();
+    if (host !== 'localhost' && !/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/.test(host)) {
+      out.errors.push('That does not look like a valid domain name.');
+      return;
+    }
+    for (var i = 0; i < SHORTENERS.length; i++) {
+      var s = SHORTENERS[i];
+      if (host === s || host.slice(-(s.length + 1)) === '.' + s) {
+        out.warnings.push('"' + host + '" is a link shortener. Short links can expire or be edited by their owner — for a permanent code, point the QR straight at your own full address.');
+        break;
+      }
+    }
+    if (m[1].toLowerCase() === 'http') out.warnings.push('This address uses http:// (unencrypted). Use https:// if your site supports it.');
+    if (url.length > 180) out.warnings.push('Long addresses need a larger QR version. A short official link keeps each module bigger and easier to scan.');
+    out.text = url;
+  }
+
+  function buildWifiPayload(f, out) {
+    var ssid = cleanText(f.wifiSsid, 64);
+    var pass = String(f.wifiPassword === null || f.wifiPassword === undefined ? '' : f.wifiPassword).slice(0, 64);
+    var sec = cleanText(f.wifiSecurity, 10).toUpperCase();
+    if (['WPA', 'WEP', 'NOPASS'].indexOf(sec) < 0) sec = 'WPA';
+    var hidden = !!f.wifiHidden;
+    if (!ssid) { out.errors.push('Enter the network name (SSID).'); return; }
+    if (ssid.length > 32) out.warnings.push('Wi-Fi network names are usually 32 characters or fewer.');
+    if (sec !== 'NOPASS' && !pass) out.warnings.push('No password entered. Leave it blank only for open networks, and pick "Open (no password)" in that case.');
+    if (pass.length > 63) out.warnings.push('WPA passwords are usually 63 characters or fewer.');
+    var esc = function (v) { return String(v).replace(/([\\;,:"])/g, '\\$1'); };
+    out.text = 'WIFI:T:' + (sec === 'NOPASS' ? 'nopass' : sec) + ';S:' + esc(ssid) +
+      (sec === 'NOPASS' ? '' : ';P:' + esc(pass)) +
+      (hidden ? ';H:true' : '') + ';;';
+  }
+
+  function buildEmailPayload(f, out) {
+    var to = cleanText(f.emailTo, 120);
+    if (!to) { out.errors.push('Enter the recipient email address.'); return; }
+    if (!emailLooksValid(to)) { out.errors.push('Enter a valid email address like name@example.com.'); return; }
+    var subject = cleanText(f.emailSubject, 200);
+    var body = cleanMulti(f.emailBody, 900);
+    var qs = [];
+    if (subject) qs.push('subject=' + encodeURIComponent(subject));
+    if (body) qs.push('body=' + encodeURIComponent(body.replace(/\n/g, '\r\n')));
+    out.text = 'mailto:' + to + (qs.length ? '?' + qs.join('&') : '');
+  }
+
+  function buildSmsPayload(f, out) {
+    var num = cleanText(f.smsNumber, 30).replace(/[\s().-]/g, '');
+    var msg = cleanMulti(f.smsMessage, 300).replace(/\n+/g, ' ');
+    if (!num) { out.errors.push('Enter a phone number with country code, e.g. +15550101234.'); return; }
+    if (!/^\+?\d{6,15}$/.test(num)) { out.errors.push('Use digits only, with country code: +15550101234.'); return; }
+    out.text = 'smsto:' + num + (msg ? ':' + msg : '');
+  }
+
+  function buildVcardPayload(f, out) {
+    var name = cleanText(f.vcardName, 80);
+    if (!name) { out.errors.push('Enter the contact name.'); return; }
+    var org = cleanText(f.vcardOrg, 80);
+    var title = cleanText(f.vcardTitle, 80);
+    var phone = cleanText(f.vcardPhone, 40);
+    var email = cleanText(f.vcardEmail, 120);
+    var web = cleanText(f.vcardWebsite, 200);
+    if (email && !emailLooksValid(email)) { out.errors.push('The contact email address is not valid.'); return; }
+    if (web && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(web)) web = 'https://' + web;
+    var ev = function (s) {
+      return String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+    };
+    var lines = ['BEGIN:VCARD', 'VERSION:3.0'];
+    var tokens = name.split(/\s+/);
+    if (tokens.length >= 2) {
+      var first = tokens[0];
+      var last = tokens.slice(1).join(' ');
+      lines.push('N:' + ev(last) + ';' + ev(first) + ';;;');
+    } else {
+      lines.push('N:;' + ev(name) + ';;;');
+    }
+    lines.push('FN:' + ev(name));
+    if (org) lines.push('ORG:' + ev(org));
+    if (title) lines.push('TITLE:' + ev(title));
+    if (phone) lines.push('TEL;TYPE=CELL:' + ev(phone));
+    if (email) lines.push('EMAIL;TYPE=INTERNET:' + ev(email));
+    if (web) lines.push('URL:' + ev(web));
+    lines.push('END:VCARD');
+    out.text = lines.join('\r\n');
+  }
+
+  function buildEventPayload(f, out) {
+    var title = cleanText(f.eventTitle, 120);
+    if (!title) { out.errors.push('Enter an event title.'); return; }
+    var startRaw = cleanText(f.eventStart, 40);
+    var endRaw = cleanText(f.eventEnd, 40);
+    var start = parseEventDate(startRaw);
+    var end = endRaw ? parseEventDate(endRaw) : '';
+    if (!start) out.errors.push('Enter a valid start date and time.');
+    if (endRaw && !end) out.errors.push('Enter a valid end date and time.');
+    if (start && end && end < start) out.errors.push('The end time must come after the start time.');
+    if (out.errors.length) return;
+    var loc = cleanText(f.eventLocation, 120);
+    var desc = cleanMulti(f.eventDescription, 400);
+    var ei = function (s) {
+      return String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+    };
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Permanent QR Studio//Event//EN', 'BEGIN:VEVENT',
+      'SUMMARY:' + ei(title), 'DTSTART:' + start];
+    if (end) lines.push('DTEND:' + end);
+    if (loc) lines.push('LOCATION:' + ei(loc));
+    if (desc) lines.push('DESCRIPTION:' + ei(desc));
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    out.text = lines.join('\r\n');
+  }
+
+  function buildGeoPayload(f, out) {
+    var latRaw = cleanText(f.geoLat, 20);
+    var lngRaw = cleanText(f.geoLng, 20);
+    var numRe = /^[+-]?\d+(\.\d+)?$/;
+    var latOk = numRe.test(latRaw), lngOk = numRe.test(lngRaw);
+    var lat = parseFloat(latRaw), lng = parseFloat(lngRaw);
+    if (!latOk || !isFinite(lat)) out.errors.push('Enter a latitude between -90 and 90.');
+    else if (lat < -90 || lat > 90) out.errors.push('Latitude must be between -90 and 90.');
+    if (!lngOk || !isFinite(lng)) out.errors.push('Enter a longitude between -180 and 180.');
+    else if (lng < -180 || lng > 180) out.errors.push('Longitude must be between -180 and 180.');
+    if (out.errors.length) return;
+    out.text = 'geo:' + String(lat) + ',' + String(lng);
+  }
+
+  function buildPayload(type, fields) {
+    var f = fields || {};
+    var out = { ok: false, type: type, text: '', errors: [], warnings: [] };
+    switch (type) {
+      case 'url': buildUrlPayload(f, out); break;
+      case 'text':
+        out.text = cleanMulti(f.text, 1200);
+        if (!out.text) out.errors.push('Enter some text to encode.');
+        break;
+      case 'wifi': buildWifiPayload(f, out); break;
+      case 'email': buildEmailPayload(f, out); break;
+      case 'sms': buildSmsPayload(f, out); break;
+      case 'vcard': buildVcardPayload(f, out); break;
+      case 'event': buildEventPayload(f, out); break;
+      case 'geo': buildGeoPayload(f, out); break;
+      default: out.errors.push('Choose a payload type.');
+    }
+    out.ok = out.errors.length === 0;
+    if (!out.ok) out.text = '';
+    return out;
+  }
+
+  /* ======================================================================
+     Colour & contrast helpers
+     ====================================================================== */
+
+  function normalizeHex(value, fallback) {
+    if (typeof value !== 'string') return fallback;
+    var s = value.trim();
+    if (/^#[0-9a-fA-F]{3}$/.test(s)) s = '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+    if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toUpperCase();
+    return fallback;
+  }
+  function hexToRgb(hex) {
+    var h = normalizeHex(hex, '#000000');
+    return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  }
+  function channelLum(v) {
+    var c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  }
+  function relativeLuminance(hex) {
+    var rgb = hexToRgb(hex);
+    return 0.2126 * channelLum(rgb[0]) + 0.7152 * channelLum(rgb[1]) + 0.0722 * channelLum(rgb[2]);
+  }
+  function contrastRatio(a, b) {
+    var la = relativeLuminance(a), lb = relativeLuminance(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+  function roundTo(v, places) {
+    var p = Math.pow(10, places || 2);
+    return Math.round(v * p) / p;
+  }
+  function analyzeContrast(fg, bg) {
+    var f = normalizeHex(fg, '#111111');
+    var b = normalizeHex(bg, '#FFFFFF');
+    var lf = relativeLuminance(f), lb = relativeLuminance(b);
+    var ratio = (Math.max(lf, lb) + 0.05) / (Math.min(lf, lb) + 0.05);
+    var inverted = lf > lb;
+    var level, badge, message;
+    if (inverted) {
+      level = 'bad'; badge = 'Inverted';
+      message = 'Light modules on a dark background: many phone cameras cannot read inverted codes. Swap the colours before printing.';
+    } else if (ratio >= 7) {
+      level = 'good'; badge = 'Strong';
+      message = 'High contrast (' + ratio.toFixed(2) + ':1) — easy for cameras to read.';
+    } else if (ratio >= 4.5) {
+      level = 'ok'; badge = 'Good';
+      message = 'Good contrast (' + ratio.toFixed(2) + ':1). 7:1 or higher scans most easily in low light.';
+    } else if (ratio >= 3) {
+      level = 'caution'; badge = 'Low';
+      message = 'Low contrast (' + ratio.toFixed(2) + ':1). Aim for at least 4.5:1 — darken the modules or lighten the background.';
+    } else {
+      level = 'bad'; badge = 'Very low';
+      message = 'Very low contrast (' + ratio.toFixed(2) + ':1). Most scanners will miss this code.';
+    }
+    return {
+      fg: f, bg: b, ratio: roundTo(ratio, 2), inverted: inverted, level: level,
+      badge: badge, scannable: !inverted && ratio >= 3, message: message
+    };
+  }
+
+  /* ======================================================================
+     Style, layout, SVG and Canvas 2D rendering
+     ====================================================================== */
+
+  function validateLogoDataUrl(v) {
+    if (typeof v !== 'string') return false;
+    if (v.length > 240000) return false;
+    return /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v);
+  }
+
+  function normalizeStyle(style) {
+    var s = style || {};
+    var shape = SHAPES.indexOf(s.shape) >= 0 ? s.shape : 'square';
+    var qz = parseInt(s.quietZone, 10);
+    if (!isFinite(qz)) qz = 4;
+    qz = Math.max(0, Math.min(16, qz));
+    return {
+      fg: normalizeHex(s.fg, '#111111'),
+      bg: normalizeHex(s.bg, '#FFFFFF'),
+      quietZone: qz,
+      shape: shape,
+      frameEnabled: !!s.frameEnabled,
+      frameText: cleanText(s.frameText, 24),
+      badgeEnabled: !!s.badgeEnabled,
+      badgeText: cleanText(s.badgeText, 6),
+      logoDataUrl: validateLogoDataUrl(s.logoDataUrl) ? String(s.logoDataUrl) : ''
+    };
+  }
+
+  function computeLayout(qr, style) {
+    var st = normalizeStyle(style);
+    var n = qr.size;
+    var q = st.quietZone;
+    var outerPad = st.frameEnabled ? 3 : 0;
+    var bannerH = st.frameEnabled ? 7 : 0;
+    var w = n + 2 * q + 2 * outerPad;
+    var h = w + bannerH;
+    var qx = outerPad + q;
+    var qy = outerPad + q;
+    var layout = {
+      style: st, n: n, q: q, outerPad: outerPad, bannerH: bannerH,
+      width: w, height: h, qrX: qx, qrY: qy, frame: null, badge: null
+    };
+    if (st.frameEnabled) {
+      layout.frame = {
+        x: 0.5, y: 0.5, w: w - 1, h: h - 1,
+        rx: Math.min(2.6, w * 0.04), stroke: 1, ruleY: w,
+        textX: w / 2, textY: w + bannerH * 0.52, fontSize: 3.4
+      };
+    }
+    if (st.badgeEnabled && (st.badgeText || st.logoDataUrl)) {
+      var bs = Math.max(5, Math.round(n * 0.22));
+      var bx = qx + (n - bs) / 2;
+      var by = qy + (n - bs) / 2;
+      var txt = st.badgeText;
+      var badge = {
+        x: bx, y: by, size: bs, rx: bs * 0.2, pad: bs * 0.12,
+        text: txt,
+        fontSize: bs * (txt.length <= 2 ? 0.52 : txt.length <= 4 ? 0.36 : 0.26),
+        textX: bx + bs / 2, textY: by + bs / 2, logo: null
+      };
+      if (st.logoDataUrl) {
+        var inner = bs - 2 * (bs * 0.12);
+        badge.logo = { x: bx + (bs - inner) / 2, y: by + (bs - inner) / 2, w: inner, h: inner };
+      }
+      layout.badge = badge;
+    }
+    return layout;
+  }
+
+  function fmtNum(v) {
+    return String(Math.round(v * 1000) / 1000);
+  }
+  function escapeXml(v) {
+    return String(v === null || v === undefined ? '' : v)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+  function qrAriaLabel(qr) {
+    return 'QR code, version ' + qr.version + ', ' + qr.size + ' by ' + qr.size + ' modules, error correction ' + qr.ecc;
+  }
+
+  function isFinderArea(x, y, n) {
+    return (x <= 7 && y <= 7) || (x >= n - 8 && y <= 7) || (x <= 7 && y >= n - 8);
+  }
+
+  // XML namespace identifier for standalone SVG files (never fetched)
+  var SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+  var SVG_FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
+
+  function toSvg(qr, style, opts) {
+    opts = opts || {};
+    var lay = computeLayout(qr, style);
+    var st = lay.style;
+    var m = qr.matrix, n = lay.n, x, y;
+    var pxW = clampInt(opts.pixelWidth, 64, 8192, 1024);
+    var pxH = Math.round(pxW * lay.height / lay.width);
+    var out = [];
+    out.push('<svg xmlns="' + SVG_NAMESPACE + '" viewBox="0 0 ' + fmtNum(lay.width) + ' ' + fmtNum(lay.height) +
+      '" width="' + pxW + '" height="' + pxH + '" role="img" aria-label="' + escapeXml(qrAriaLabel(qr)) + '">');
+    out.push('<rect x="0" y="0" width="' + fmtNum(lay.width) + '" height="' + fmtNum(lay.height) + '" fill="' + st.bg + '"/>');
+    if (st.shape === 'square') {
+      var d = [];
+      for (y = 0; y < n; y++) {
+        for (x = 0; x < n; x++) {
+          if (m[y][x]) d.push('M' + fmtNum(lay.qrX + x) + ' ' + fmtNum(lay.qrY + y) + 'h1v1h-1z');
+        }
+      }
+      out.push('<path d="' + d.join('') + '" fill="' + st.fg + '" shape-rendering="crispEdges"/>');
+    } else if (st.shape === 'rounded') {
+      // Slightly enlarged rounded modules overlap into soft blocks, keeping the grid solid for scanners.
+      out.push('<g fill="' + st.fg + '">');
+      for (y = 0; y < n; y++) {
+        for (x = 0; x < n; x++) {
+          if (m[y][x]) out.push('<rect x="' + fmtNum(lay.qrX + x - 0.05) + '" y="' + fmtNum(lay.qrY + y - 0.05) + '" width="1.1" height="1.1" rx="0.32"/>');
+        }
+      }
+      out.push('</g>');
+    } else {
+      // Dot style: data modules become circles, while the three finder patterns stay square so
+      // camera detectors can lock on to the classic 7×7 target.
+      out.push('<g fill="' + st.fg + '">');
+      for (y = 0; y < n; y++) {
+        for (x = 0; x < n; x++) {
+          if (!m[y][x]) continue;
+          if (isFinderArea(x, y, n)) {
+            out.push('<rect x="' + fmtNum(lay.qrX + x) + '" y="' + fmtNum(lay.qrY + y) + '" width="1" height="1"/>');
+          } else {
+            out.push('<circle cx="' + fmtNum(lay.qrX + x + 0.5) + '" cy="' + fmtNum(lay.qrY + y + 0.5) + '" r="0.46"/>');
+          }
+        }
+      }
+      out.push('</g>');
+    }
+    if (lay.frame) {
+      var fr = lay.frame;
+      out.push('<rect x="' + fmtNum(fr.x) + '" y="' + fmtNum(fr.y) + '" width="' + fmtNum(fr.w) + '" height="' + fmtNum(fr.h) +
+        '" rx="' + fmtNum(fr.rx) + '" fill="none" stroke="' + st.fg + '" stroke-width="' + fmtNum(fr.stroke) + '"/>');
+      out.push('<line x1="' + fmtNum(lay.outerPad + 0.4) + '" y1="' + fmtNum(fr.ruleY) + '" x2="' + fmtNum(lay.width - lay.outerPad - 0.4) +
+        '" y2="' + fmtNum(fr.ruleY) + '" stroke="' + st.fg + '" stroke-width="0.35"/>');
+      if (st.frameText) {
+        out.push('<text x="' + fmtNum(fr.textX) + '" y="' + fmtNum(fr.textY) + '" text-anchor="middle" dominant-baseline="central" font-family="' +
+          SVG_FONT + '" font-size="' + fmtNum(fr.fontSize) + '" font-weight="700" letter-spacing="0.35" fill="' + st.fg + '">' + escapeXml(st.frameText) + '</text>');
+      }
+    }
+    if (lay.badge) {
+      var b = lay.badge;
+      out.push('<rect x="' + fmtNum(b.x) + '" y="' + fmtNum(b.y) + '" width="' + fmtNum(b.size) + '" height="' + fmtNum(b.size) +
+        '" rx="' + fmtNum(b.rx) + '" fill="' + st.bg + '"/>');
+      if (b.logo && st.logoDataUrl) {
+        out.push('<image href="' + escapeXml(st.logoDataUrl) + '" x="' + fmtNum(b.logo.x) + '" y="' + fmtNum(b.logo.y) +
+          '" width="' + fmtNum(b.logo.w) + '" height="' + fmtNum(b.logo.h) + '" preserveAspectRatio="xMidYMid meet"/>');
+      } else if (b.text) {
+        out.push('<text x="' + fmtNum(b.textX) + '" y="' + fmtNum(b.textY) + '" text-anchor="middle" dominant-baseline="central" font-family="' +
+          SVG_FONT + '" font-size="' + fmtNum(b.fontSize) + '" font-weight="800" fill="' + st.fg + '">' + escapeXml(b.text) + '</text>');
+      }
+    }
+    out.push('</svg>');
+    return out.join('');
+  }
+
+  // Adds a rounded-rectangle subpath to the current canvas path (no beginPath)
+  function roundedRectSub(ctx, x, y, w, h, r) {
+    if (r > w / 2) r = w / 2;
+    if (r > h / 2) r = h / 2;
+    if (r < 0) r = 0;
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function roundedRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    roundedRectSub(ctx, x, y, w, h, r);
+  }
+
+  function drawToCanvas(canvas, qr, style, opts) {
+    opts = opts || {};
+    var lay = computeLayout(qr, style);
+    var st = lay.style;
+    var unit = (opts.modulePx && opts.modulePx > 0) ? opts.modulePx : Math.max(1, Math.floor((opts.targetSize || 1024) / lay.width));
+    var wpx = Math.round(lay.width * unit), hpx = Math.round(lay.height * unit);
+    canvas.width = wpx;
+    canvas.height = hpx;
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return { width: wpx, height: hpx, modulePx: unit };
+    function px(v) { return Math.round(v * unit); }
+    ctx.fillStyle = st.bg;
+    ctx.fillRect(0, 0, wpx, hpx);
+    var m = qr.matrix, n = lay.n, x, y;
+    var ox = lay.qrX, oy = lay.qrY;
+    ctx.fillStyle = st.fg;
+    if (st.shape === 'square') {
+      if (typeof ctx.rect === 'function') {
+        ctx.beginPath();
+        for (y = 0; y < n; y++) {
+          for (x = 0; x < n; x++) {
+            if (!m[y][x]) continue;
+            var rx0 = px(ox + x), ry0 = px(oy + y);
+            ctx.rect(rx0, ry0, px(ox + x + 1) - rx0, px(oy + y + 1) - ry0);
+          }
+        }
+        ctx.fill();
+      } else {
+        for (y = 0; y < n; y++) {
+          for (x = 0; x < n; x++) {
+            if (!m[y][x]) continue;
+            ctx.fillRect(px(ox + x), px(oy + y), px(ox + x + 1) - px(ox + x), px(oy + y + 1) - px(oy + y));
+          }
+        }
+      }
+    } else if (st.shape === 'rounded') {
+      ctx.beginPath();
+      for (y = 0; y < n; y++) {
+        for (x = 0; x < n; x++) {
+          if (!m[y][x]) continue;
+          var a0x = px(ox + x - 0.05), a0y = px(oy + y - 0.05);
+          var a1x = px(ox + x + 1.05), a1y = px(oy + y + 1.05);
+          roundedRectSub(ctx, a0x, a0y, a1x - a0x, a1y - a0y, (a1x - a0x) * 0.3);
+        }
+      }
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      for (y = 0; y < n; y++) {
+        for (x = 0; x < n; x++) {
+          if (!m[y][x]) continue;
+          if (isFinderArea(x, y, n)) {
+            var fx0 = px(ox + x), fy0 = px(oy + y);
+            if (typeof ctx.rect === 'function') ctx.rect(fx0, fy0, px(ox + x + 1) - fx0, px(oy + y + 1) - fy0);
+            else ctx.fillRect(fx0, fy0, px(ox + x + 1) - fx0, px(oy + y + 1) - fy0);
+          } else {
+            var cx = px(ox + x + 0.5), cy = px(oy + y + 0.5);
+            var r = (px(ox + x + 1) - px(ox + x)) * 0.46;
+            ctx.moveTo(cx + r, cy);
+            ctx.arc(cx, cy, r, 0, Math.PI * 2, false);
+          }
+        }
+      }
+      ctx.fill();
+    }
+    if (lay.frame) {
+      var fr = lay.frame;
+      ctx.strokeStyle = st.fg;
+      ctx.lineWidth = Math.max(1, Math.round(fr.stroke * unit));
+      roundedRectPath(ctx, px(fr.x), px(fr.y), px(fr.w), px(fr.h), fr.rx * unit);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(px(lay.outerPad + 0.4), px(fr.ruleY));
+      ctx.lineTo(px(lay.width - lay.outerPad - 0.4), px(fr.ruleY));
+      ctx.lineWidth = Math.max(1, Math.round(0.35 * unit));
+      ctx.stroke();
+      if (st.frameText) {
+        ctx.fillStyle = st.fg;
+        ctx.font = '700 ' + Math.round(fr.fontSize * unit) + 'px ' + SVG_FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(st.frameText, px(fr.textX), px(fr.textY));
+      }
+    }
+    if (lay.badge) {
+      var b = lay.badge;
+      ctx.fillStyle = st.bg;
+      roundedRectPath(ctx, px(b.x), px(b.y), px(b.x + b.size) - px(b.x), px(b.y + b.size) - px(b.y), b.rx * unit);
+      ctx.fill();
+      var logoImg = opts.logoImage || null;
+      if (b.logo && logoImg && typeof ctx.drawImage === 'function') {
+        ctx.drawImage(logoImg, px(b.logo.x), px(b.logo.y), px(b.logo.x + b.logo.w) - px(b.logo.x), px(b.logo.y + b.logo.h) - px(b.logo.y));
+      } else if (b.text) {
+        ctx.fillStyle = st.fg;
+        ctx.font = '800 ' + Math.round(b.fontSize * unit) + 'px ' + SVG_FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.text, px(b.textX), px(b.textY));
+      }
+    }
+    return { width: wpx, height: hpx, modulePx: unit };
+  }
+
+  /* ======================================================================
+     CSV (RFC 4180), formula-injection defense and batch parsing
+     ====================================================================== */
+
+  function parseCsv(text, opts) {
+    opts = opts || {};
+    var maxRows = opts.maxRows || 2000;
+    var maxCell = opts.maxCell || 4096;
+    var s = String(text === null || text === undefined ? '' : text);
+    if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
+    var rows = [], row = [], cell = '', inQuotes = false, i = 0, n = s.length;
+    var errors = [];
+    while (i < n) {
+      var ch = s[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (s[i + 1] === '"') { cell += '"'; i += 2; continue; }
+          inQuotes = false; i++; continue;
+        }
+        cell += ch; i++;
+        if (cell.length > maxCell) { errors.push('A cell is longer than ' + maxCell + ' characters.'); break; }
+        continue;
+      }
+      if (ch === '"' && cell === '') { inQuotes = true; i++; continue; }
+      if (ch === ',') { row.push(cell); cell = ''; i++; continue; }
+      if (ch === '\r' || ch === '\n') {
+        if (ch === '\r' && s[i + 1] === '\n') i++;
+        row.push(cell); cell = ''; rows.push(row); row = [];
+        i++;
+        if (rows.length > maxRows) { errors.push('Too many rows (limit ' + maxRows + ').'); break; }
+        continue;
+      }
+      cell += ch; i++;
+    }
+    if (inQuotes) errors.push('Unclosed quoted field.');
+    if (cell !== '' || row.length > 0) {
+      row.push(cell);
+      rows.push(row);
+      if (rows.length > maxRows) errors.push('Too many rows (limit ' + maxRows + ').');
+    }
+    // Drop blank trailing rows
+    rows = rows.filter(function (r) { return !(r.length === 1 && r[0] === ''); });
+    return { ok: errors.length === 0, rows: rows, errors: errors };
+  }
+
+  // Prefix cells that a spreadsheet could treat as a formula with a single quote
+  function sanitizeCsvCell(value) {
+    var s = (value === null || value === undefined) ? '' : String(value);
+    if (/^[\t\r]/.test(s) || /^[ ]*[=+\-@]/.test(s)) return "'" + s;
+    return s;
+  }
+  function csvCell(value) {
+    var s = sanitizeCsvCell(value);
+    if (/[",\r\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function csvRow(values) {
+    var out = [];
+    for (var i = 0; i < values.length; i++) out.push(csvCell(values[i]));
+    return out.join(',');
+  }
+
+  function splitBatchFields(payload) {
+    return String(payload === null || payload === undefined ? '' : payload).split(';');
+  }
+
+  function batchBuildPayload(type, payload) {
+    var p = String(payload === null || payload === undefined ? '' : payload);
+    var f = {};
+    var parts;
+    switch (type) {
+      case 'url': f.url = p; break;
+      case 'text': f.text = p; break;
+      case 'wifi':
+        parts = splitBatchFields(p);
+        f.wifiSsid = (parts[0] || '').trim();
+        f.wifiPassword = parts.length > 1 ? parts[1] : '';
+        f.wifiSecurity = (parts[2] || 'WPA').trim();
+        f.wifiHidden = /^(true|1|yes)$/i.test((parts[3] || '').trim());
+        break;
+      case 'email':
+        parts = p.split(';');
+        f.emailTo = (parts[0] || '').trim();
+        f.emailSubject = parts.length > 1 ? parts[1] : '';
+        f.emailBody = parts.length > 2 ? parts.slice(2).join(';') : '';
+        break;
+      case 'sms':
+        parts = p.split(';');
+        f.smsNumber = (parts[0] || '').trim();
+        f.smsMessage = parts.length > 1 ? parts.slice(1).join(';') : '';
+        break;
+      case 'vcard':
+        parts = p.split(';');
+        f.vcardName = (parts[0] || '').trim();
+        f.vcardOrg = parts.length > 1 ? parts[1] : '';
+        f.vcardTitle = parts.length > 2 ? parts[2] : '';
+        f.vcardPhone = parts.length > 3 ? parts[3] : '';
+        f.vcardEmail = parts.length > 4 ? parts[4] : '';
+        f.vcardWebsite = parts.length > 5 ? parts[5] : '';
+        break;
+      case 'event':
+        parts = p.split(';');
+        f.eventTitle = (parts[0] || '').trim();
+        f.eventStart = parts.length > 1 ? parts[1] : '';
+        f.eventEnd = parts.length > 2 ? parts[2] : '';
+        f.eventLocation = parts.length > 3 ? parts[3] : '';
+        f.eventDescription = parts.length > 4 ? parts.slice(4).join(';') : '';
+        break;
+      case 'geo':
+        parts = p.split(',');
+        f.geoLat = (parts[0] || '').trim();
+        f.geoLng = parts.length > 1 ? (parts[1] || '').trim() : '';
+        break;
+      default:
+        return { ok: false, type: type, text: '', errors: ['Unknown type "' + type + '". Use url, text, wifi, email, sms, vcard, event or geo.'], warnings: [] };
+    }
+    return buildPayload(type, f);
+  }
+
+  function parseBatchCsv(csvText, opts) {
+    opts = opts || {};
+    var limit = clampInt(opts.limit, 1, 500, 100);
+    var defaultEcc = ECC_LEVELS.indexOf(String(opts.defaultEcc || '').toUpperCase()) >= 0 ? String(opts.defaultEcc).toUpperCase() : 'M';
+    var parsed = parseCsv(csvText, { maxRows: limit + 2, maxCell: 2000 });
+    var result = { ok: false, error: '', items: [], skipped: 0 };
+    if (!parsed.ok) { result.error = parsed.errors.join(' '); return result; }
+    if (parsed.rows.length === 0) { result.error = 'Paste a CSV table with a header row: label,type,payload,ecc'; return result; }
+    var header = parsed.rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
+    if (header.length < 3 || header[0] !== 'label' || header[1] !== 'type' || header[2] !== 'payload') {
+      result.error = 'The first row must be the header label,type,payload,ecc';
+      return result;
+    }
+    var dataRows = parsed.rows.slice(1).filter(function (r) {
+      return r.some(function (c) { return String(c).trim() !== ''; });
+    });
+    if (dataRows.length === 0) { result.error = 'The table has a header but no data rows.'; return result; }
+    if (dataRows.length > limit) {
+      result.error = 'This batch has ' + dataRows.length + ' rows; the limit is ' + limit + ' codes at once.';
+      return result;
+    }
+    var items = [];
+    for (var i = 0; i < dataRows.length; i++) {
+      var r = dataRows[i];
+      var rowNo = i + 2;
+      var label = cleanText(r[0], 60) || ('Code ' + (i + 1));
+      var type = String(r[1] === undefined ? '' : r[1]).trim().toLowerCase();
+      var payload = r[2] === undefined ? '' : String(r[2]);
+      var eccRaw = String(r[3] === undefined ? '' : r[3]).trim().toUpperCase();
+      var warnings = [];
+      var ecc = eccRaw;
+      if (!ecc) ecc = defaultEcc;
+      else if (ECC_LEVELS.indexOf(ecc) < 0) { warnings.push('Unknown ECC "' + eccRaw + '"; using ' + defaultEcc + '.'); ecc = defaultEcc; }
+      var item = { index: i, row: rowNo, label: label, type: type, payload: '', ecc: ecc, ok: false, error: '', warnings: warnings };
+      if (PAYLOAD_KEYS.indexOf(type) < 0) {
+        item.error = 'Unknown type "' + type + '" (use url, text, wifi, email, sms, vcard, event or geo).';
+        items.push(item);
+        continue;
+      }
+      var built = batchBuildPayload(type, payload);
+      item.payload = built.text;
+      for (var w = 0; w < built.warnings.length; w++) item.warnings.push(built.warnings[w]);
+      if (!built.ok) item.error = built.errors.join(' ');
+      else item.ok = true;
+      items.push(item);
+    }
+    result.ok = true;
+    result.items = items;
+    return result;
+  }
+
+  function runBatch(batchResult, opts) {
+    opts = opts || {};
+    var maxV = clampInt(opts.maxVersion, VERSION_MIN, VERSION_MAX, VERSION_MAX);
+    if (!batchResult || !batchResult.items) return { ok: false, items: [], ready: 0, failed: 0 };
+    var out = [], ready = 0, failed = 0;
+    for (var i = 0; i < batchResult.items.length; i++) {
+      var it = batchResult.items[i];
+      var row = { label: it.label, type: it.type, payload: it.payload, ecc: it.ecc, ok: false, error: it.error, version: 0, size: 0, mask: 0, penalty: 0, matrix: null };
+      if (it.ok) {
+        try {
+          var qr = encode(it.payload, { ecc: it.ecc, maxVersion: maxV });
+          row.ok = true;
+          row.version = qr.version;
+          row.size = qr.size;
+          row.mask = qr.mask;
+          row.penalty = qr.penalty;
+          row.matrix = qr.matrix;
+          ready++;
+        } catch (e) {
+          row.error = e && e.message ? e.message : 'This payload is too large for one code.';
+          failed++;
+        }
+      } else {
+        failed++;
+      }
+      out.push(row);
+    }
+    return { ok: true, items: out, ready: ready, failed: failed };
+  }
+
+  /* ======================================================================
+     State, styling default and JSON project allowlist
+     ====================================================================== */
+
+  function defaultStyle() {
+    return {
+      fg: '#111111', bg: '#FFFFFF', quietZone: 4, shape: 'square',
+      frameEnabled: false, frameText: 'SCAN ME',
+      badgeEnabled: false, badgeText: '', logoDataUrl: ''
+    };
+  }
+  function defaultFields() {
+    return {
+      url: 'https://example.com', text: '',
+      wifiSsid: '', wifiPassword: '', wifiSecurity: 'WPA', wifiHidden: false,
+      emailTo: '', emailSubject: '', emailBody: '',
+      smsNumber: '', smsMessage: '',
+      vcardName: '', vcardOrg: '', vcardTitle: '', vcardPhone: '', vcardEmail: '', vcardWebsite: '',
+      eventTitle: '', eventStart: '', eventEnd: '', eventLocation: '', eventDescription: '',
+      geoLat: '', geoLng: ''
+    };
+  }
+  function emptyState() {
+    return {
+      theme: 'paper', type: 'url', fields: defaultFields(), ecc: 'M',
+      style: defaultStyle(), proDemo: false
+    };
+  }
+
+  function sanitizeFields(input) {
+    var out = defaultFields();
+    if (!input || typeof input !== 'object') return out;
+    var keys = Object.keys(FIELD_SPEC);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      if (!Object.prototype.hasOwnProperty.call(input, key)) continue;
+      var spec = FIELD_SPEC[key];
+      var val = input[key];
+      if (spec[0] === 'bool') {
+        out[key] = val === true;
+      } else if (spec[0] === 'enum') {
+        var sv = String(val);
+        out[key] = spec[1].indexOf(sv) >= 0 ? sv : spec[1][0];
+      } else {
+        out[key] = String(val === null || val === undefined ? '' : val).slice(0, spec[1]);
+      }
+    }
+    return out;
+  }
+
+  function sanitizeStyle(input) {
+    var out = defaultStyle();
+    if (!input || typeof input !== 'object') return out;
+    if (Object.prototype.hasOwnProperty.call(input, 'fg')) out.fg = normalizeHex(input.fg, out.fg);
+    if (Object.prototype.hasOwnProperty.call(input, 'bg')) out.bg = normalizeHex(input.bg, out.bg);
+    if (Object.prototype.hasOwnProperty.call(input, 'quietZone')) out.quietZone = clampInt(input.quietZone, 0, 12, 4);
+    if (Object.prototype.hasOwnProperty.call(input, 'shape')) out.shape = SHAPES.indexOf(input.shape) >= 0 ? input.shape : 'square';
+    if (Object.prototype.hasOwnProperty.call(input, 'frameEnabled')) out.frameEnabled = input.frameEnabled === true;
+    if (Object.prototype.hasOwnProperty.call(input, 'frameText')) out.frameText = cleanText(input.frameText, 24) || 'SCAN ME';
+    if (Object.prototype.hasOwnProperty.call(input, 'badgeEnabled')) out.badgeEnabled = input.badgeEnabled === true;
+    if (Object.prototype.hasOwnProperty.call(input, 'badgeText')) out.badgeText = cleanText(input.badgeText, 6);
+    if (Object.prototype.hasOwnProperty.call(input, 'logoDataUrl')) out.logoDataUrl = validateLogoDataUrl(input.logoDataUrl) ? String(input.logoDataUrl) : '';
+    return out;
+  }
+
+  function sanitizeState(raw) {
+    var obj = raw;
+    if (typeof raw === 'string') {
+      try { obj = JSON.parse(raw); } catch (e) { return { ok: false, error: 'Saved state is not valid JSON.', state: emptyState() }; }
+    }
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { ok: false, error: 'Saved state must be an object.', state: emptyState() };
+    var st = emptyState();
+    var theme = own(obj, 'theme');
+    st.theme = THEMES.indexOf(theme) >= 0 ? theme : 'paper';
+    var type = own(obj, 'type');
+    st.type = PAYLOAD_KEYS.indexOf(type) >= 0 ? type : 'url';
+    var ecc = own(obj, 'ecc');
+    st.ecc = ECC_LEVELS.indexOf(ecc) >= 0 ? ecc : 'M';
+    st.fields = sanitizeFields(own(obj, 'fields'));
+    st.style = sanitizeStyle(own(obj, 'style'));
+    st.proDemo = own(obj, 'proDemo') === true;
+    return { ok: true, error: '', state: st };
+  }
+
+  function exportProject(state, extra) {
+    var s = sanitizeState(state).state;
+    var project = {
+      theme: s.theme,
+      type: s.type,
+      ecc: s.ecc,
+      fields: sanitizeFields(s.fields),
+      style: sanitizeStyle(s.style)
+    };
+    if (extra && typeof extra.batchCsv === 'string' && extra.batchCsv.trim() !== '') {
+      project.batchCsv = extra.batchCsv.slice(0, 20000);
+    }
+    var doc = {
+      format: 'permanent-qr-studio-project',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      project: project
+    };
+    return JSON.stringify(doc, null, 2);
+  }
+
+  function parseProjectJson(text) {
+    var res = { ok: false, error: '', project: null };
+    if (typeof text !== 'string') { res.error = 'The file is empty.'; return res; }
+    if (text.length > 400000) { res.error = 'That file is too large for a project backup (400 KB max).'; return res; }
+    var doc;
+    try { doc = JSON.parse(text); } catch (e) { res.error = 'That file is not valid JSON.'; return res; }
+    if (!doc || typeof doc !== 'object' || Array.isArray(doc)) { res.error = 'That file is not a project backup.'; return res; }
+    if (own(doc, 'format') !== 'permanent-qr-studio-project') { res.error = 'This JSON file is not a Permanent QR Studio project (missing format tag).'; return res; }
+    if (own(doc, 'version') !== 1) { res.error = 'This project backup was made by an unsupported version.'; return res; }
+    var p = own(doc, 'project');
+    if (!p || typeof p !== 'object' || Array.isArray(p)) { res.error = 'The project section is missing.'; return res; }
+    // Only allowlisted keys are copied into fresh objects; anything else is dropped.
+    var themeVal = own(p, 'theme');
+    var typeVal = own(p, 'type');
+    var eccVal = own(p, 'ecc');
+    if (PAYLOAD_KEYS.indexOf(typeVal) < 0) typeVal = 'url';
+    if (ECC_LEVELS.indexOf(eccVal) < 0) eccVal = 'M';
+    var proj = {
+      theme: THEMES.indexOf(themeVal) >= 0 ? themeVal : 'paper',
+      type: typeVal,
+      ecc: eccVal,
+      fields: sanitizeFields(own(p, 'fields')),
+      style: sanitizeStyle(own(p, 'style'))
+    };
+    var batch = own(p, 'batchCsv');
+    if (typeof batch === 'string' && batch.trim() !== '') proj.batchCsv = batch.slice(0, 20000);
+    res.ok = true;
+    res.project = proj;
+    return res;
+  }
+
+  /* ======================================================================
+     Public API
+     ====================================================================== */
+
+  root.PQR = {
+    VERSION_MIN: VERSION_MIN,
+    VERSION_MAX: VERSION_MAX,
+    ECC_LEVELS: ECC_LEVELS,
+    ECC_RECOVERY: ECC_RECOVERY,
+    PAYLOAD_TYPES: PAYLOAD_TYPES,
+    PAYLOAD_KEYS: PAYLOAD_KEYS,
+    PRO_TYPES: PRO_TYPES,
+    TYPE_HINTS: TYPE_HINTS,
+    THEMES: THEMES,
+    SHAPES: SHAPES,
+    byteCapacity: byteCapacity,
+    maxPayloadBytes: maxPayloadBytes,
+    dataCodewords: dataCodewords,
+    ecCodewordsTotal: ecCodewordsTotal,
+    blockCount: blockCount,
+    encode: encode,
+    utf8Encode: utf8Encode,
+    utf8Decode: utf8Decode,
+    formatInformation: formatInformation,
+    versionInformation: versionInformation,
+    penaltyScore: function (matrix) { return penaltyScore(matrix, matrix.length); },
+    isFunctionModule: isFunctionModule,
+    buildPayload: buildPayload,
+    normalizeHex: normalizeHex,
+    contrastRatio: contrastRatio,
+    relativeLuminance: relativeLuminance,
+    analyzeContrast: analyzeContrast,
+    validateLogoDataUrl: validateLogoDataUrl,
+    normalizeStyle: normalizeStyle,
+    computeLayout: computeLayout,
+    escapeXml: escapeXml,
+    toSvg: toSvg,
+    drawToCanvas: drawToCanvas,
+    parseCsv: parseCsv,
+    sanitizeCsvCell: sanitizeCsvCell,
+    csvCell: csvCell,
+    csvRow: csvRow,
+    parseBatchCsv: parseBatchCsv,
+    runBatch: runBatch,
+    defaultFields: defaultFields,
+    defaultStyle: defaultStyle,
+    emptyState: emptyState,
+    sanitizeFields: sanitizeFields,
+    sanitizeStyle: sanitizeStyle,
+    sanitizeState: sanitizeState,
+    exportProject: exportProject,
+    parseProjectJson: parseProjectJson
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* ==========================================================================
+   Permanent QR Studio UI — DOM wiring, live preview, export, print sheets,
+   batch generator, project JSON and the Pro demo gate.
+   Every DOM node is built with createElement / textContent; no markup strings
+   are ever written into the page.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  var CFG = window.APP_CONFIG || {};
+  var PREVIEW_BUILD = CFG.previewBuild === true;
+  var PQR = window.PQR;
+  var STORAGE_KEY = CFG.storageKey || 'permanentqr.v1.state';
+  var BATCH_LIMIT = CFG.batchLimit || 100;
+  var LOGO_MAX_BYTES = (CFG.logoMaxKb || 150) * 1024;
+  var MAX_VERSION = CFG.maxVersion || 10;
+
+  var TABS = [
+    ['content', 'tabContent', 'panelContent', 'Content'],
+    ['style', 'tabStyle', 'panelStyle', 'Style'],
+    ['export', 'tabExport', 'panelExport', 'Export and batch'],
+    ['pro', 'tabPro', 'panelPro', 'Pro']
+  ];
+
+  var TYPE_CHIPS = {
+    url: 'typeUrl', text: 'typeText', wifi: 'typeWifi', email: 'typeEmail',
+    sms: 'typeSms', vcard: 'typeVcard', event: 'typeEvent', geo: 'typeGeo'
+  };
+  var FIELD_GROUPS = {
+    url: 'fieldsUrl', text: 'fieldsText', wifi: 'fieldsWifi', email: 'fieldsEmail',
+    sms: 'fieldsSms', vcard: 'fieldsVcard', event: 'fieldsEvent', geo: 'fieldsGeo'
+  };
+  var FIELD_BINDINGS = [
+    ['url', 'urlInput', 'value'],
+    ['text', 'textInput', 'value'],
+    ['wifiSsid', 'wifiSsid', 'value'],
+    ['wifiPassword', 'wifiPassword', 'value'],
+    ['wifiSecurity', 'wifiSecurity', 'value'],
+    ['wifiHidden', 'wifiHidden', 'checked'],
+    ['emailTo', 'emailTo', 'value'],
+    ['emailSubject', 'emailSubject', 'value'],
+    ['emailBody', 'emailBody', 'value'],
+    ['smsNumber', 'smsNumber', 'value'],
+    ['smsMessage', 'smsMessage', 'value'],
+    ['vcardName', 'vcardName', 'value'],
+    ['vcardOrg', 'vcardOrg', 'value'],
+    ['vcardTitle', 'vcardTitle', 'value'],
+    ['vcardPhone', 'vcardPhone', 'value'],
+    ['vcardEmail', 'vcardEmail', 'value'],
+    ['vcardWebsite', 'vcardWebsite', 'value'],
+    ['eventTitle', 'eventTitle', 'value'],
+    ['eventStart', 'eventStart', 'value'],
+    ['eventEnd', 'eventEnd', 'value'],
+    ['eventLocation', 'eventLocation', 'value'],
+    ['eventDescription', 'eventDescription', 'value'],
+    ['geoLat', 'geoLat', 'value'],
+    ['geoLng', 'geoLng', 'value']
+  ];
+  var PRO_CONTROL_IDS = [
+    'badgeEnabled', 'badgeText', 'logoFile', 'logoClearBtn',
+    'batchCsv', 'batchRunBtn', 'batchSampleBtn', 'batchClearBtn', 'sheetLayout', 'batchSheetBtn', 'batchCsvBtn',
+    'exportJsonBtn', 'importJsonBtn'
+  ];
+
+  var BATCH_SAMPLE = [
+    'label,type,payload,ecc',
+    'Weekly Menu,url,https://example.com/menu,L',
+    'Guest Wi-Fi,wifi,GuestNet;welcome123;WPA;false,M',
+    'Reservations,email,"hello@example.com;Table request;Hi, I would like a table for two on Friday.",M',
+    'Text to book,sms,+15550101234;TABLE2 to book a table for two,M',
+    'Jordan Lee,vcard,Jordan Lee;Harbor Coffee;Owner;+15550101234;jordan@example.com;https://example.com,M',
+    'Opening Night,event,Opening Night;2027-03-01T18:30;2027-03-01T21:00;Studio B;Doors 6 pm,L',
+    'Harbor Studio,geo,"37.7749,-122.4194",L'
+  ].join('\n');
+
+  var state = PQR.emptyState();
+  var currentView = 'content';
+  var currentQr = null;
+  var currentSvg = '';
+  var currentPayload = '';
+  var currentBuilt = null;
+  var batchResults = [];
+  var logoCache = { dataUrl: '', img: null };
+  var wipeArmed = false;
+  var toastTimer = null;
+  var lastAnnounce = '';
+
+  /* ------------------------------------------------------------- helpers */
+
+  function $(id) { return document.getElementById(id); }
+
+  function E(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function btn(className, text, onClick, ariaLabel) {
+    var b = E('button', className, text);
+    b.type = 'button';
+    if (ariaLabel) b.setAttribute('aria-label', ariaLabel);
+    if (onClick) b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function clear(node) {
+    if (!node) return;
+    while (node.children.length > 0) node.removeChild(node.children[0]);
+  }
+
+  function setText(id, text) {
+    var node = $(id);
+    if (node) node.textContent = String(text);
+  }
+
+  function setMsg(id, message, isError) {
+    var node = $(id);
+    if (!node) return;
+    node.textContent = message || '';
+    var base = node.getAttribute && node.getAttribute('data-base-class');
+    node.className = (base || 'status-msg') + (isError ? ' is-error' : '');
+  }
+
+  function markInvalid(el, on) {
+    if (!el) return;
+    if (el.classList) { if (on) el.classList.add('is-invalid'); else el.classList.remove('is-invalid'); }
+  }
+
+  function toast(message, kind) {
+    var node = $('toast');
+    if (!node) return;
+    node.textContent = message;
+    node.className = 'toast' + (kind ? ' toast-' + kind : '');
+    node.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { node.hidden = true; }, 4200);
+  }
+
+  function announce(message) {
+    var node = $('srStatus');
+    if (!node) return;
+    var text = String(message);
+    lastAnnounce = (text === lastAnnounce) ? text + ' ' : text;
+    node.textContent = lastAnnounce;
+  }
+
+  function typeLabel(type) {
+    for (var i = 0; i < PQR.PAYLOAD_TYPES.length; i++) {
+      if (PQR.PAYLOAD_TYPES[i].key === type) return PQR.PAYLOAD_TYPES[i].label;
+    }
+    return type;
+  }
+
+  function isPro() { return !PREVIEW_BUILD; }
+
+  function effectiveEcc() {
+    return (isPro() && state.style.badgeEnabled) ? 'H' : state.ecc;
+  }
+
+  function renderStyle() {
+    var st = PQR.normalizeStyle(state.style);
+    if (!isPro()) st.badgeEnabled = false;
+    return st;
+  }
+
+  /* ------------------------------------------------------- storage */
+
+  function storage() {
+    try { return window.localStorage || null; } catch (e) { return null; }
+  }
+
+  function loadState() {
+    var s = storage();
+    if (!s) return false;
+    var raw = null;
+    try { raw = s.getItem(STORAGE_KEY); } catch (e) { return false; }
+    if (!raw) return false;
+    var res = PQR.sanitizeState(raw);
+    if (!res.ok) return false;
+    state = res.state;
+    if (!isPro()) {
+      if (PQR.PRO_TYPES.indexOf(state.type) >= 0) state.type = 'url';
+      state.style.badgeEnabled = false;
+    }
+    return true;
+  }
+
+  function saveState() {
+    var s = storage();
+    if (!s) return;
+    try { s.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage full or blocked */ }
+  }
+
+  /* ------------------------------------------------------- theme & tabs */
+
+  function applyTheme(theme) {
+    var t = PQR.THEMES.indexOf(theme) >= 0 ? theme : (CFG.defaultTheme || 'paper');
+    if (PQR.THEMES.indexOf(t) < 0) t = 'paper';
+    if (document.body && document.body.setAttribute) document.body.setAttribute('data-theme', t);
+    var ts = $('themeSelect');
+    if (ts) ts.value = t;
+    var cs = $('colorScheme');
+    if (cs) cs.setAttribute('content', t === 'ink' ? 'dark' : 'light');
+  }
+
+  function viewLabel(view) {
+    for (var i = 0; i < TABS.length; i++) if (TABS[i][0] === view) return TABS[i][3];
+    return view;
+  }
+
+  function switchView(view) {
+    var known = false, i;
+    for (i = 0; i < TABS.length; i++) if (TABS[i][0] === view) known = true;
+    if (!known) return;
+    currentView = view;
+    for (i = 0; i < TABS.length; i++) {
+      var t = TABS[i];
+      var tab = $(t[1]), panel = $(t[2]);
+      var selected = (t[0] === view);
+      if (tab) {
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.tabIndex = selected ? 0 : -1;
+      }
+      if (panel) panel.hidden = !selected;
+    }
+    announce(viewLabel(view) + ' section.');
+  }
+
+  /* ------------------------------------------------------- type picker */
+
+  function updateTypeUI() {
+    for (var i = 0; i < PQR.PAYLOAD_KEYS.length; i++) {
+      var key = PQR.PAYLOAD_KEYS[i];
+      var chip = $(TYPE_CHIPS[key]);
+      var group = $(FIELD_GROUPS[key]);
+      if (chip) chip.setAttribute('aria-pressed', key === state.type ? 'true' : 'false');
+      if (group) group.hidden = (key !== state.type);
+    }
+    setText('typeHint', PQR.TYPE_HINTS[state.type] || '');
+  }
+
+  function selectType(type) {
+    if (PQR.PAYLOAD_KEYS.indexOf(type) < 0) return;
+    if (PQR.PRO_TYPES.indexOf(type) >= 0 && !isPro()) {
+      var label = typeLabel(type);
+      setMsg('contentMsg', label + ' is part of the full version (' + (CFG.price || '$9') + ' one-time, regular ' + (CFG.regularPrice || '$19') + '). Open the Pro tab to get it.', true);
+      toast(label + ' is part of the full version — see the Pro tab.', 'warn');
+      announce(label + ' is a Pro preset.');
+      return;
+    }
+    state.type = type;
+    updateTypeUI();
+    setMsg('contentMsg', '', false);
+    saveState();
+    renderPayload();
+    announce(typeLabel(type) + ' selected.');
+  }
+
+  /* ------------------------------------------------------- hints & status */
+
+  function renderWarnings(list) {
+    var box = $('contentWarnings');
+    if (!box) return;
+    clear(box);
+    if (!list) return;
+    for (var i = 0; i < list.length; i++) box.appendChild(E('p', 'warning-item', list[i]));
+  }
+
+  function showPreviewError(msg) {
+    var el = $('previewError');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function hidePreviewError() {
+    var el = $('previewError');
+    if (!el) return;
+    el.textContent = '';
+    el.hidden = true;
+  }
+
+  function clearCanvas() {
+    var c = $('qrCanvas');
+    if (!c || typeof c.getContext !== 'function') return;
+    var ctx = c.getContext('2d');
+    if (ctx && typeof ctx.clearRect === 'function') ctx.clearRect(0, 0, c.width, c.height);
+  }
+
+  function renderContrast() {
+    var res = PQR.analyzeContrast(state.style.fg, state.style.bg);
+    var box = $('contrastBox');
+    if (box) box.setAttribute('data-level', res.level);
+    setText('contrastValue', res.ratio.toFixed(2) + ':1');
+    var badge = $('contrastBadge');
+    if (badge) {
+      badge.textContent = res.badge;
+      badge.className = 'badge ' + (res.level === 'bad' ? 'badge-bad' : res.level === 'caution' ? 'badge-warn' : res.level === 'ok' ? 'badge-info' : 'badge-ok');
+    }
+    setText('contrastNote', res.message);
+    var fill = $('contrastFill');
+    if (fill && fill.style) {
+      fill.style.width = Math.max(4, Math.min(100, Math.round(res.ratio / 21 * 100))) + '%';
+      fill.style.background = res.level === 'bad' ? 'var(--danger)' : res.level === 'caution' ? 'var(--warn-ink)' : 'var(--ok-ink)';
+    }
+    return res;
+  }
+
+  function setBadgeStatus() {
+    var el = $('badgeStatus');
+    if (!el) return;
+    if (!isPro()) { el.textContent = 'Center badge and logo are part of the full version (' + (CFG.price || '$9') + ').'; return; }
+    if (state.style.logoDataUrl) el.textContent = 'Logo loaded and drawn in the center badge.';
+    else if (state.style.badgeEnabled && state.style.badgeText) el.textContent = 'Badge on with "' + state.style.badgeText + '" — error correction is H.';
+    else if (state.style.badgeEnabled) el.textContent = 'Badge on — add initials or upload a logo. Error correction is H.';
+    else el.textContent = 'Badge off. Turn it on to add initials or a logo (error correction jumps to H).';
+  }
+
+  function updateStyleHints() {
+    var qz = PQR.normalizeStyle(state.style).quietZone;
+    var qOut = $('quietZoneOut');
+    if (qOut) qOut.textContent = qz + ' module' + (qz === 1 ? '' : 's');
+    setText('quietNote', qz < 4
+      ? 'A quiet zone below 4 modules can hurt scan reliability — 4 or more is the standard.'
+      : '4 modules is the standard quiet zone. Values below 4 can hurt scan reliability.');
+    var eccSel = $('eccSelect');
+    var autoBump = isPro() && state.style.badgeEnabled;
+    if (eccSel) eccSel.disabled = autoBump;
+    setText('eccNote', autoBump
+      ? 'Badge is on, so error correction is fixed at H (about 30% recoverable) to protect the covered modules.'
+      : 'Higher correction survives smudges and badges but holds less text at the same version.');
+  }
+
+  function updateEccBadge(ecc, autoBump) {
+    var el = $('eccBadge');
+    if (!el) return;
+    el.textContent = ecc + ' · ' + PQR.ECC_RECOVERY[ecc] + (autoBump ? ' · badge' : '');
+    el.className = 'badge ' + (autoBump ? 'badge-pro' : 'badge-info');
+  }
+
+  function updateMeta(qr, bytesLen, ecc, cap) {
+    if (qr) {
+      setText('metaVersion', 'v' + qr.version);
+      setText('metaGrid', qr.size + ' × ' + qr.size);
+      setText('metaBytes', bytesLen + ' B');
+      setText('metaCapacity', cap + ' B');
+      setText('metaMask', '#' + qr.mask);
+      setText('metaPenalty', String(qr.penalty));
+    } else {
+      setText('metaVersion', '—');
+      setText('metaGrid', '—');
+      setText('metaBytes', bytesLen > 0 ? bytesLen + ' B' : '—');
+      setText('metaCapacity', cap > 0 ? cap + ' B' : '—');
+      setText('metaMask', '—');
+      setText('metaPenalty', '—');
+    }
+  }
+
+  /* ------------------------------------------------------- logo cache */
+
+  function activeLogoImage(dataUrl) {
+    if (!dataUrl) return null;
+    return (logoCache.dataUrl === dataUrl && logoCache.img) ? logoCache.img : null;
+  }
+
+  function requestLogoLoad(dataUrl) {
+    if (!dataUrl) {
+      if (logoCache.dataUrl) logoCache = { dataUrl: '', img: null };
+      return;
+    }
+    if (logoCache.dataUrl === dataUrl) return;
+    logoCache = { dataUrl: dataUrl, img: null };
+    if (typeof Image !== 'function') return;
+    try {
+      var img = new Image();
+      img.onload = function () {
+        if (state.style.logoDataUrl !== dataUrl) return;
+        logoCache.img = img;
+        renderPayload();
+      };
+      img.onerror = function () {
+        if (state.style.logoDataUrl !== dataUrl) return;
+        state.style.logoDataUrl = '';
+        logoCache = { dataUrl: '', img: null };
+        saveState();
+        setBadgeStatus();
+        toast('That logo image could not be read. Try a PNG or JPG under 150 KB.', 'warn');
+        renderPayload();
+      };
+      img.src = dataUrl;
+    } catch (e) { /* image loading unavailable */ }
+  }
+
+  /* ------------------------------------------------------- render */
+
+  function renderPayload() {
+    var styleForLogo = renderStyle();
+    requestLogoLoad(styleForLogo.badgeEnabled ? styleForLogo.logoDataUrl : '');
+    var built = PQR.buildPayload(state.type, state.fields);
+    currentBuilt = built;
+    var payloadEl = $('payloadOut');
+    renderWarnings(built.warnings);
+    updateStyleHints();
+    renderContrast();
+    setBadgeStatus();
+    var ecc = effectiveEcc();
+    var autoBump = isPro() && state.style.badgeEnabled;
+    updateEccBadge(ecc, autoBump);
+
+    if (!built.ok) {
+      currentQr = null; currentSvg = ''; currentPayload = '';
+      if (payloadEl) payloadEl.value = '';
+      setMsg('contentMsg', built.errors.join(' '), true);
+      showPreviewError(built.errors.join(' '));
+      updateMeta(null, 0, ecc, 0);
+      setText('payloadStats', '0 bytes');
+      clearCanvas();
+      return;
+    }
+    currentPayload = built.text;
+    if (payloadEl) payloadEl.value = currentPayload;
+    var bytesLen = PQR.utf8Encode(currentPayload).length;
+    var cap = PQR.byteCapacity(MAX_VERSION, ecc);
+    if (bytesLen > cap) {
+      currentQr = null; currentSvg = '';
+      var overMsg = 'This payload is ' + bytesLen + ' bytes, but the largest code holds ' + cap + ' bytes at ECC ' + ecc + '. Shorten the content or choose a lower error correction.';
+      setMsg('contentMsg', overMsg, true);
+      showPreviewError(overMsg);
+      updateMeta(null, bytesLen, ecc, cap);
+      setText('payloadStats', bytesLen + ' bytes · over capacity');
+      clearCanvas();
+      return;
+    }
+    var qr;
+    try {
+      qr = PQR.encode(currentPayload, { ecc: ecc, maxVersion: MAX_VERSION });
+    } catch (e) {
+      currentQr = null; currentSvg = '';
+      var encMsg = (e && e.message) ? e.message : 'This payload could not be encoded.';
+      setMsg('contentMsg', encMsg, true);
+      showPreviewError(encMsg);
+      updateMeta(null, bytesLen, ecc, cap);
+      setText('payloadStats', bytesLen + ' bytes');
+      clearCanvas();
+      return;
+    }
+    currentQr = qr;
+    var style = renderStyle();
+    currentSvg = PQR.toSvg(qr, style, { pixelWidth: 1024 });
+    var canvas = $('qrCanvas');
+    if (canvas && typeof canvas.getContext === 'function') {
+      PQR.drawToCanvas(canvas, qr, style, { targetSize: 512, logoImage: activeLogoImage(style.badgeEnabled ? style.logoDataUrl : '') });
+      if (canvas.setAttribute) canvas.setAttribute('aria-label', 'QR code preview, version ' + qr.version + ', ' + qr.size + ' by ' + qr.size + ' modules, error correction ' + qr.ecc);
+    }
+    hidePreviewError();
+    setMsg('contentMsg', '', false);
+    updateMeta(qr, bytesLen, ecc, cap);
+    setText('payloadStats', bytesLen + ' bytes · ' + Math.round(bytesLen / cap * 100) + '% of ECC ' + ecc + ' capacity');
+  }
+
+  /* ------------------------------------------------------- inputs <-> state */
+
+  function syncInputsFromState() {
+    applyTheme(state.theme);
+    var i, b, el;
+    for (i = 0; i < FIELD_BINDINGS.length; i++) {
+      b = FIELD_BINDINGS[i];
+      el = $(b[1]);
+      if (!el) continue;
+      if (b[2] === 'checked') el.checked = !!state.fields[b[0]];
+      else el.value = (state.fields[b[0]] === null || state.fields[b[0]] === undefined) ? '' : String(state.fields[b[0]]);
+    }
+    updateTypeUI();
+    var s = state.style;
+    if ($('fgColor')) $('fgColor').value = s.fg;
+    if ($('fgHex')) { $('fgHex').value = s.fg; markInvalid($('fgHex'), false); }
+    if ($('bgColor')) $('bgColor').value = s.bg;
+    if ($('bgHex')) { $('bgHex').value = s.bg; markInvalid($('bgHex'), false); }
+    if ($('shapeSelect')) $('shapeSelect').value = s.shape;
+    if ($('quietZone')) $('quietZone').value = String(s.quietZone);
+    if ($('eccSelect')) $('eccSelect').value = state.ecc;
+    if ($('frameEnabled')) $('frameEnabled').checked = !!s.frameEnabled;
+    if ($('frameText')) $('frameText').value = s.frameText;
+    if ($('badgeEnabled')) $('badgeEnabled').checked = !!s.badgeEnabled && isPro();
+    if ($('badgeText')) $('badgeText').value = s.badgeText;
+    if ($('logoFile')) $('logoFile').value = '';
+    logoCache = { dataUrl: '', img: null };
+  }
+
+  function syncProGate() {
+    var pro = isPro(), i, el;
+    var pill = $('proPill');
+    if (pill) {
+      pill.textContent = pro ? 'Full version · Pro unlocked' : 'Free preview · Get full version';
+      pill.className = 'btn btn-pro' + (pro ? ' pro-active' : '');
+    }
+    for (i = 0; i < PRO_CONTROL_IDS.length; i++) {
+      el = $(PRO_CONTROL_IDS[i]);
+      if (el) el.disabled = !pro;
+    }
+    var note = $('proStateNote');
+    if (note) {
+      note.textContent = pro
+        ? 'Full version unlocked: batch CSV, label sheets, center badge and logo, SMS/vCard/Event/Geo presets and project backup are all active on this copy.'
+        : 'Free preview: single codes for URL, plain text, Wi-Fi and email with SVG and PNG export. The full version (' + (CFG.price || '$9') + ' one-time, regular ' + (CFG.regularPrice || '$19') + ') unlocks batch CSV, label sheets, center badge and logo, SMS/vCard/Event/Geo presets and project backup.';
+    }
+    var card = $('proCard');
+    if (card) card.className = 'card pro-box' + (pro ? ' pro-active' : '');
+    var badgeCard = $('badgeCard');
+    if (badgeCard) badgeCard.className = 'card pro-gate' + (pro ? '' : ' is-locked');
+    var batchCard = $('batchCard');
+    if (batchCard) batchCard.className = 'card pro-gate' + (pro ? '' : ' is-locked');
+    var jsonCard = $('jsonCard');
+    if (jsonCard) jsonCard.className = 'card pro-gate' + (pro ? '' : ' is-locked');
+    setBadgeStatus();
+  }
+
+  function setPro(on) {
+    var was = state.proDemo;
+    state.proDemo = !!on;
+    if (!state.proDemo) {
+      if (PQR.PRO_TYPES.indexOf(state.type) >= 0) { state.type = 'url'; updateTypeUI(); }
+      state.style.badgeEnabled = false;
+      if ($('badgeEnabled')) $('badgeEnabled').checked = false;
+      batchResults = [];
+      renderBatchResults();
+      setMsg('batchMsg', '', false);
+      setMsg('batchStatus', '', false);
+    }
+    syncProGate();
+    saveState();
+    renderPayload();
+    if (was !== state.proDemo) {
+      toast(state.proDemo ? 'Preview Pro is on — every Pro tool is unlocked in this browser.' : 'Back on the Free plan.', state.proDemo ? 'ok' : '');
+      announce(state.proDemo ? 'Pro preview on.' : 'Free plan restored.');
+    }
+  }
+
+  /* ------------------------------------------------------- downloads */
+
+  function safeFileName(value) {
+    var s = String(value === null || value === undefined ? '' : value).trim();
+    s = s.replace(/[^A-Za-z0-9._ -]+/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').replace(/^[-.]+|[-.]+$/g, '');
+    if (!s) s = 'qr-code';
+    return s.slice(0, 48);
+  }
+
+  function downloadText(filename, text, mime) {
+    var blob = new Blob([text], { type: mime + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.setAttribute('href', url);
+    a.setAttribute('download', filename);
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 1000);
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    try {
+      var comma = dataUrl.indexOf(',');
+      if (comma < 0) return null;
+      var meta = dataUrl.slice(5, comma);
+      var mime = (meta.split(';')[0]) || 'image/png';
+      if (typeof atob !== 'function') return new Blob([dataUrl], { type: mime });
+      var bin = atob(dataUrl.slice(comma + 1));
+      var len = bin.length, bytes = new Uint8Array(len);
+      for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: mime });
+    } catch (e) { return null; }
+  }
+
+  function rasterDataUrl(qrObj, size) {
+    var c = document.createElement('canvas');
+    var style = renderStyle();
+    try {
+      PQR.drawToCanvas(c, qrObj, style, { targetSize: size, logoImage: activeLogoImage(style.badgeEnabled ? style.logoDataUrl : '') });
+    } catch (e) { return ''; }
+    if (typeof c.toDataURL === 'function') {
+      try { return c.toDataURL('image/png'); } catch (e) { return ''; }
+    }
+    return '';
+  }
+
+  function downloadSvg() {
+    if (!currentQr || !currentSvg) {
+      setMsg('exportMsg', 'There is no valid code to download yet — fix the payload first.', true);
+      toast('Fix the payload first — there is no valid code to download.', 'warn');
+      return;
+    }
+    var name = safeFileName(($('fileName') && $('fileName').value) || 'qr-code');
+    downloadText(name + '.svg', currentSvg, 'image/svg+xml');
+    setMsg('exportMsg', 'SVG saved as ' + name + '.svg (vector, scales to any size).', false);
+    toast('SVG downloaded.', 'ok');
+    announce('SVG downloaded.');
+  }
+
+  function downloadPng() {
+    if (!currentQr) {
+      setMsg('exportMsg', 'There is no valid code to download yet — fix the payload first.', true);
+      toast('Fix the payload first — there is no valid code to download.', 'warn');
+      return;
+    }
+    var size = parseInt(($('pngSize') && $('pngSize').value) || '1024', 10);
+    if ([512, 1024, 2048].indexOf(size) < 0) size = 1024;
+    var dataUrl = rasterDataUrl(currentQr, size);
+    if (!dataUrl || dataUrl.indexOf('data:image/png') !== 0) {
+      setMsg('exportMsg', 'PNG export is not available in this browser.', true);
+      toast('PNG export is not available in this browser.', 'warn');
+      return;
+    }
+    var blob = dataUrlToBlob(dataUrl);
+    if (!blob) { setMsg('exportMsg', 'PNG export failed.', true); return; }
+    var url = URL.createObjectURL(blob);
+    var name = safeFileName(($('fileName') && $('fileName').value) || 'qr-code') + '-' + size + '.png';
+    var a = document.createElement('a');
+    a.setAttribute('href', url);
+    a.setAttribute('download', name);
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 1500);
+    setMsg('exportMsg', 'PNG saved as ' + name + ' (' + size + ' px).', false);
+    toast('PNG downloaded (' + size + ' px).', 'ok');
+    announce('PNG downloaded.');
+  }
+
+  function copyText(text, okMessage) {
+    if (!text) { toast('Nothing to copy yet.', 'warn'); return; }
+    var done = function () { toast(okMessage || 'Copied to clipboard.', 'ok'); announce('Copied to clipboard.'); };
+    var fallback = function () {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        if (typeof ta.select === 'function') ta.select();
+        var ok = (typeof document.execCommand === 'function') && document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) done();
+        else toast('Copy is not available here — select the text and copy it manually.', 'warn');
+      } catch (e) { toast('Copy is not available here — select the text and copy it manually.', 'warn'); }
+    };
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(done, fallback);
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    fallback();
+  }
+
+  /* ------------------------------------------------------- print */
+
+  function doPrint() {
+    if (typeof window.print === 'function') {
+      try { window.print(); return; } catch (e) { /* ignore */ }
+    }
+    toast('Printing is not available in this browser.', 'warn');
+  }
+
+  function printSingle() {
+    if (!currentQr) {
+      setMsg('exportMsg', 'There is no valid code to print yet — fix the payload first.', true);
+      toast('Fix the payload before printing.', 'warn');
+      return;
+    }
+    var area = $('printArea');
+    if (!area) return;
+    clear(area);
+    var label = typeLabel(state.type);
+    var sheet = E('div', 'print-sheet');
+    sheet.appendChild(E('h1', '', 'Permanent QR Studio'));
+    var sub = label + ' · ' + (currentPayload.length > 120 ? currentPayload.slice(0, 120) + '…' : currentPayload);
+    sheet.appendChild(E('p', 'print-sub', sub));
+    var single = E('div', 'print-single');
+    var img = E('img');
+    img.setAttribute('src', rasterDataUrl(currentQr, 1024));
+    img.setAttribute('alt', 'QR code for ' + label);
+    single.appendChild(img);
+    single.appendChild(E('div', 'print-caption', label));
+    single.appendChild(E('div', 'print-foot', 'Static QR · no redirect · no expiry · ECC ' + currentQr.ecc + ' · v' + currentQr.version));
+    sheet.appendChild(single);
+    area.appendChild(sheet);
+    setMsg('exportMsg', 'Print view ready — pick a printer or "Save as PDF" in the print dialog.', false);
+    doPrint();
+  }
+
+  /* ------------------------------------------------------- batch */
+
+  function batchQrObject(item) {
+    return { version: item.version, ecc: item.ecc, size: item.size, mask: item.mask, penalty: item.penalty, matrix: item.matrix };
+  }
+
+  function renderBatchResults() {
+    var box = $('batchResults');
+    if (!box) return;
+    clear(box);
+    for (var i = 0; i < batchResults.length; i++) {
+      var it = batchResults[i];
+      var row = E('div', 'batch-row' + (it.ok ? '' : ' is-error'));
+      if (it.ok) {
+        var thumb = E('canvas', 'batch-thumb');
+        thumb.width = 116;
+        thumb.height = 116;
+        try { PQR.drawToCanvas(thumb, batchQrObject(it), renderStyle(), { targetSize: 116 }); } catch (e) { /* blank thumb */ }
+        row.appendChild(thumb);
+      }
+      var main = E('div', 'batch-main');
+      main.appendChild(E('span', 'batch-label', it.label));
+      if (it.ok) {
+        main.appendChild(E('span', 'batch-meta', typeLabel(it.type) + ' · v' + it.version + ' · ' + it.size + '×' + it.size + ' · ECC ' + it.ecc));
+        if (it.payload) main.appendChild(E('span', 'batch-meta', it.payload.length > 90 ? it.payload.slice(0, 90) + '…' : it.payload));
+      } else {
+        main.appendChild(E('span', 'batch-meta', typeLabel(it.type) + ' · row ' + (i + 2)));
+        if (it.error) main.appendChild(E('span', 'batch-error', it.error));
+      }
+      row.appendChild(main);
+      if (it.ok) {
+        var acts = E('div', 'batch-actions');
+        acts.appendChild(btn('btn btn-small', 'SVG', (function (item) { return function () { downloadBatchSvg(item); }; })(it)));
+        acts.appendChild(btn('btn btn-small', 'PNG', (function (item) { return function () { downloadBatchPng(item); }; })(it)));
+        row.appendChild(acts);
+      }
+      box.appendChild(row);
+    }
+  }
+
+  function runBatchUI() {
+    if (!isPro()) {
+      setMsg('batchMsg', 'Batch CSV generation is part of the full version (' + (CFG.price || '$9') + ' one-time, regular ' + (CFG.regularPrice || '$19') + '). See the Pro tab.', true);
+      toast('Batch generation is part of the full version.', 'warn');
+      return null;
+    }
+    var text = $('batchCsv') ? $('batchCsv').value : '';
+    var parsed = PQR.parseBatchCsv(text, { limit: BATCH_LIMIT, defaultEcc: state.ecc });
+    if (!parsed.ok) {
+      batchResults = [];
+      renderBatchResults();
+      setMsg('batchMsg', parsed.error, true);
+      setMsg('batchStatus', '', false);
+      announce('Batch error: ' + parsed.error);
+      return null;
+    }
+    var run = PQR.runBatch(parsed, { maxVersion: MAX_VERSION });
+    batchResults = run.items;
+    renderBatchResults();
+    var msg = run.ready + ' of ' + run.items.length + ' code' + (run.items.length === 1 ? '' : 's') + ' ready';
+    if (run.failed > 0) msg += ' · ' + run.failed + ' row' + (run.failed === 1 ? ' needs attention' : 's need attention');
+    setMsg('batchMsg', msg + '.', run.failed > 0);
+    setMsg('batchStatus', run.failed > 0
+      ? 'Fix the highlighted rows, then generate again.'
+      : 'Use "Download batch CSV" or "Print label sheet" below.', run.failed > 0);
+    announce(msg + '.');
+    return run;
+  }
+
+  function downloadBatchSvg(item) {
+    if (!item || !item.ok) return;
+    var svg = PQR.toSvg(batchQrObject(item), renderStyle(), { pixelWidth: 1024 });
+    downloadText(safeFileName(item.label) + '.svg', svg, 'image/svg+xml');
+    toast('SVG downloaded for "' + item.label + '".', 'ok');
+  }
+
+  function downloadBatchPng(item) {
+    if (!item || !item.ok) return;
+    var dataUrl = rasterDataUrl(batchQrObject(item), 1024);
+    if (!dataUrl || dataUrl.indexOf('data:image/png') !== 0) { toast('PNG export is not available in this browser.', 'warn'); return; }
+    var blob = dataUrlToBlob(dataUrl);
+    if (!blob) return;
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.setAttribute('href', url);
+    a.setAttribute('download', safeFileName(item.label) + '.png');
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { /* ignore */ } }, 1500);
+    toast('PNG downloaded for "' + item.label + '".', 'ok');
+  }
+
+  function downloadBatchCsv() {
+    if (!isPro()) {
+      setMsg('batchStatus', 'Batch CSV export is part of the full version (' + (CFG.price || '$9') + '). See the Pro tab.', true);
+      return;
+    }
+    if (!batchResults.length) {
+      var run = runBatchUI();
+      if (!run) return;
+    }
+    var lines = [PQR.csvRow(['label', 'type', 'payload', 'ecc', 'version', 'grid', 'status'])];
+    for (var i = 0; i < batchResults.length; i++) {
+      var it = batchResults[i];
+      lines.push(PQR.csvRow([
+        it.label, it.type, it.payload, it.ecc,
+        it.ok ? String(it.version) : '',
+        it.ok ? it.size + 'x' + it.size : '',
+        it.ok ? 'ready' : (it.error || 'error')
+      ]));
+    }
+    downloadText('batch-qr-codes.csv', lines.join('\r\n') + '\r\n', 'text/csv');
+    setMsg('batchStatus', batchResults.length + ' rows exported to CSV. Cells that start with = + - @ are prefixed with an apostrophe so spreadsheets treat them as text.', false);
+    toast('Batch CSV downloaded.', 'ok');
+    announce('Batch CSV downloaded.');
+  }
+
+  function printBatchSheet() {
+    if (!isPro()) {
+      setMsg('batchStatus', 'Label sheet printing is part of the full version (' + (CFG.price || '$9') + '). See the Pro tab.', true);
+      return;
+    }
+    if (!batchResults.length) {
+      var run = runBatchUI();
+      if (!run) return;
+    }
+    var ok = [];
+    for (var i = 0; i < batchResults.length; i++) if (batchResults[i].ok) ok.push(batchResults[i]);
+    if (!ok.length) {
+      setMsg('batchStatus', 'No ready codes to print — fix the highlighted rows first.', true);
+      return;
+    }
+    var layout = ($('sheetLayout') && $('sheetLayout').value) || '2x5';
+    var dims = ({ '2x5': [2, 5], '3x4': [3, 4], '4x6': [4, 6] })[layout] || [2, 5];
+    var perPage = dims[0] * dims[1];
+    var area = $('printArea');
+    if (!area) return;
+    clear(area);
+    for (var start = 0; start < ok.length; start += perPage) {
+      var page = E('div', 'label-page');
+      var grid = E('div', 'label-grid layout-' + layout);
+      var slice = ok.slice(start, start + perPage);
+      for (var j = 0; j < slice.length; j++) {
+        var it = slice[j];
+        var cell = E('div', 'label-cell');
+        var img = E('img');
+        img.setAttribute('src', rasterDataUrl(batchQrObject(it), 512));
+        img.setAttribute('alt', 'QR code: ' + it.label);
+        cell.appendChild(img);
+        cell.appendChild(E('div', 'label-name', it.label));
+        cell.appendChild(E('div', 'label-meta', typeLabel(it.type) + ' · ' + it.size + '×' + it.size + ' · ECC ' + it.ecc));
+        grid.appendChild(cell);
+      }
+      page.appendChild(grid);
+      area.appendChild(page);
+    }
+    var pages = Math.ceil(ok.length / perPage);
+    setMsg('batchStatus', ok.length + ' code' + (ok.length === 1 ? '' : 's') + ' laid out on ' + pages + ' page' + (pages === 1 ? '' : 's') + ' (' + layout.replace('x', ' × ') + ' grid with cut guides).', false);
+    doPrint();
+  }
+
+  /* ------------------------------------------------------- JSON project */
+
+  function exportProjectJson() {
+    if (!isPro()) {
+      setMsg('jsonMsg', 'Project backup is part of the full version (' + (CFG.price || '$9') + '). See the Pro tab.', true);
+      return;
+    }
+    var batchText = $('batchCsv') ? $('batchCsv').value : '';
+    var json = PQR.exportProject(state, { batchCsv: batchText });
+    downloadText('permanent-qr-project.json', json, 'application/json');
+    setMsg('jsonMsg', 'Project saved as permanent-qr-project.json.', false);
+    toast('Project JSON downloaded.', 'ok');
+  }
+
+  function applyImportedProject(text) {
+    var res = PQR.parseProjectJson(text);
+    if (!res.ok) {
+      setMsg('jsonMsg', res.error, true);
+      toast('Import failed: ' + res.error, 'error');
+      return;
+    }
+    var proj = res.project;
+    var pro = isPro();
+    var next = PQR.emptyState();
+    next.theme = proj.theme;
+    next.type = proj.type;
+    next.ecc = proj.ecc;
+    next.fields = PQR.sanitizeFields(proj.fields);
+    next.style = PQR.sanitizeStyle(proj.style);
+    next.proDemo = pro;
+    if (!pro) {
+      if (PQR.PRO_TYPES.indexOf(next.type) >= 0) next.type = 'url';
+      next.style.badgeEnabled = false;
+    }
+    state = next;
+    if (proj.batchCsv && $('batchCsv')) $('batchCsv').value = proj.batchCsv;
+    syncInputsFromState();
+    syncProGate();
+    saveState();
+    renderPayload();
+    setMsg('jsonMsg', 'Project restored: ' + typeLabel(state.type) + ', ECC ' + state.ecc + '.', false);
+    toast('Project JSON imported.', 'ok');
+    announce('Project imported.');
+  }
+
+  function onImportFileChange() {
+    var input = $('importJsonFile');
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    if (file.size > 400000) {
+      setMsg('jsonMsg', 'That file is larger than 400 KB — it does not look like a project backup from this studio.', true);
+      input.value = '';
+      return;
+    }
+    var finish = function (text) {
+      applyImportedProject(text);
+      if (input) input.value = '';
+    };
+    if (typeof file.text === 'function') {
+      file.text().then(finish, function () {
+        setMsg('jsonMsg', 'That file could not be read.', true);
+        if (input) input.value = '';
+      });
+    } else if (typeof FileReader === 'function') {
+      try {
+        var fr = new FileReader();
+        fr.onload = function () { finish(String(fr.result || '')); };
+        fr.onerror = function () { setMsg('jsonMsg', 'That file could not be read.', true); if (input) input.value = ''; };
+        fr.readAsText(file);
+      } catch (e) {
+        setMsg('jsonMsg', 'That file could not be read.', true);
+        if (input) input.value = '';
+      }
+    } else {
+      setMsg('jsonMsg', 'This browser cannot read local files here.', true);
+      if (input) input.value = '';
+    }
+  }
+
+  function onLogoFileChange(input) {
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    if (!isPro()) { input.value = ''; return; }
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type || '')) {
+      setMsg('exportMsg', 'Logos must be PNG, JPG, WebP or GIF images.', true);
+      toast('Logos must be PNG, JPG, WebP or GIF images.', 'warn');
+      input.value = '';
+      return;
+    }
+    if (file.size > LOGO_MAX_BYTES) {
+      toast('That logo is larger than ' + (CFG.logoMaxKb || 150) + ' KB. Use a smaller image.', 'warn');
+      announce('Logo file is too large.');
+      input.value = '';
+      return;
+    }
+    var accept = function (dataUrl) {
+      if (!PQR.validateLogoDataUrl(dataUrl)) {
+        toast('That logo image could not be used. Try a PNG or JPG.', 'warn');
+        return;
+      }
+      state.style.logoDataUrl = dataUrl;
+      state.style.badgeEnabled = true;
+      if ($('badgeEnabled')) $('badgeEnabled').checked = true;
+      saveState();
+      renderPayload();
+      toast('Logo added to the center badge — error correction is H.', 'ok');
+      announce('Logo added.');
+    };
+    if (typeof FileReader === 'function') {
+      try {
+        var fr = new FileReader();
+        fr.onload = function () { accept(String(fr.result || '')); };
+        fr.onerror = function () { toast('That logo image could not be read.', 'warn'); };
+        fr.readAsDataURL(file);
+      } catch (e) { toast('That logo image could not be read.', 'warn'); }
+    } else {
+      toast('This browser cannot read local files here.', 'warn');
+    }
+  }
+
+  /* ------------------------------------------------------- wipe */
+
+  function onWipe() {
+    if (!wipeArmed) {
+      wipeArmed = true;
+      toast('Press "Reset everything" again to clear all settings in this browser.', 'warn');
+      announce('Press reset again to confirm.');
+      setTimeout(function () { wipeArmed = false; }, 5000);
+      return;
+    }
+    wipeArmed = false;
+    state = PQR.emptyState();
+    var s = storage();
+    if (s) { try { s.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ } }
+    batchResults = [];
+    renderBatchResults();
+    if ($('batchCsv')) $('batchCsv').value = '';
+    if ($('fileName')) $('fileName').value = 'my-qr-code';
+    syncInputsFromState();
+    syncProGate();
+    renderPayload();
+    setMsg('jsonMsg', '', false);
+    setMsg('batchMsg', '', false);
+    setMsg('batchStatus', '', false);
+    setMsg('exportMsg', '', false);
+    toast('Everything reset to the starting sample.', 'ok');
+    announce('All settings cleared.');
+  }
+
+  /* ------------------------------------------------------- bind events */
+
+  function onFieldEvent(key, prop, el) {
+    if (prop === 'checked') state.fields[key] = !!el.checked;
+    else state.fields[key] = el.value === null || el.value === undefined ? '' : String(el.value);
+    saveState();
+    renderPayload();
+  }
+
+  function bindColorInput(pickerId, hexId, key) {
+    var picker = $(pickerId), hex = $(hexId);
+    if (picker) {
+      picker.addEventListener('input', function () {
+        state.style[key] = PQR.normalizeHex(picker.value, state.style[key]);
+        if (hex) { hex.value = state.style[key]; markInvalid(hex, false); }
+        saveState();
+        renderPayload();
+      });
+      picker.addEventListener('change', function () {
+        state.style[key] = PQR.normalizeHex(picker.value, state.style[key]);
+        if (hex) { hex.value = state.style[key]; markInvalid(hex, false); }
+        saveState();
+        renderPayload();
+      });
+    }
+    if (hex) {
+      hex.addEventListener('input', function () {
+        var v = String(hex.value || '').trim();
+        if (v.charAt(0) !== '#' && v !== '') v = '#' + v;
+        var n = PQR.normalizeHex(v, '');
+        if (n) {
+          state.style[key] = n;
+          markInvalid(hex, false);
+          if (picker) picker.value = n;
+          saveState();
+          renderPayload();
+        } else {
+          markInvalid(hex, true);
+        }
+      });
+    }
+  }
+
+  function bindEvents() {
+    var i, el;
+
+    /* theme */
+    var ts = $('themeSelect');
+    if (ts) ts.addEventListener('change', function () {
+      var t = PQR.THEMES.indexOf(ts.value) >= 0 ? ts.value : 'paper';
+      state.theme = t;
+      applyTheme(t);
+      saveState();
+      announce('Theme: ' + t + '.');
+    });
+
+    /* tabs */
+    for (i = 0; i < TABS.length; i++) {
+      (function (t) {
+        var tab = $(t[1]);
+        if (!tab) return;
+        tab.addEventListener('click', function () { switchView(t[0]); });
+        tab.addEventListener('keydown', function (ev) {
+          var key = ev && ev.key;
+          var idx = 0;
+          for (var k = 0; k < TABS.length; k++) if (TABS[k][0] === currentView) idx = k;
+          var next = -1;
+          if (key === 'ArrowRight') next = (idx + 1) % TABS.length;
+          else if (key === 'ArrowLeft') next = (idx - 1 + TABS.length) % TABS.length;
+          else if (key === 'Home') next = 0;
+          else if (key === 'End') next = TABS.length - 1;
+          if (next >= 0) {
+            if (ev.preventDefault) ev.preventDefault();
+            switchView(TABS[next][0]);
+            var target = $(TABS[next][1]);
+            if (target && typeof target.focus === 'function') target.focus();
+          }
+        });
+      })(TABS[i]);
+    }
+
+    /* type chips */
+    for (i = 0; i < PQR.PAYLOAD_KEYS.length; i++) {
+      (function (key) {
+        var chip = $(TYPE_CHIPS[key]);
+        if (chip) chip.addEventListener('click', function () { selectType(key); });
+      })(PQR.PAYLOAD_KEYS[i]);
+    }
+
+    /* payload fields */
+    for (i = 0; i < FIELD_BINDINGS.length; i++) {
+      (function (b) {
+        var node = $(b[1]);
+        if (!node) return;
+        var handler = function () { onFieldEvent(b[0], b[2], node); };
+        node.addEventListener('input', handler);
+        node.addEventListener('change', handler);
+      })(FIELD_BINDINGS[i]);
+    }
+
+    /* colours */
+    bindColorInput('fgColor', 'fgHex', 'fg');
+    bindColorInput('bgColor', 'bgHex', 'bg');
+    var presets = ['presetInk', 'presetNavy', 'presetForest', 'presetPlum'];
+    for (i = 0; i < presets.length; i++) {
+      (function (id) {
+        var p = $(id);
+        if (!p) return;
+        p.addEventListener('click', function () {
+          state.style.fg = PQR.normalizeHex(p.getAttribute('data-fg'), '#111111');
+          state.style.bg = PQR.normalizeHex(p.getAttribute('data-bg'), '#FFFFFF');
+          if ($('fgColor')) $('fgColor').value = state.style.fg;
+          if ($('fgHex')) { $('fgHex').value = state.style.fg; markInvalid($('fgHex'), false); }
+          if ($('bgColor')) $('bgColor').value = state.style.bg;
+          if ($('bgHex')) { $('bgHex').value = state.style.bg; markInvalid($('bgHex'), false); }
+          saveState();
+          renderPayload();
+          announce('Colour preset applied.');
+        });
+      })(presets[i]);
+    }
+
+    /* style controls */
+    var shapeSel = $('shapeSelect');
+    if (shapeSel) shapeSel.addEventListener('change', function () {
+      state.style.shape = PQR.SHAPES.indexOf(shapeSel.value) >= 0 ? shapeSel.value : 'square';
+      saveState();
+      renderPayload();
+    });
+    var qz = $('quietZone');
+    if (qz) qz.addEventListener('input', function () {
+      state.style.quietZone = Math.max(0, Math.min(12, parseInt(qz.value, 10) || 0));
+      saveState();
+      renderPayload();
+    });
+    var eccSel = $('eccSelect');
+    if (eccSel) eccSel.addEventListener('change', function () {
+      state.ecc = PQR.ECC_LEVELS.indexOf(eccSel.value) >= 0 ? eccSel.value : 'M';
+      saveState();
+      renderPayload();
+    });
+    var frameEn = $('frameEnabled');
+    if (frameEn) frameEn.addEventListener('change', function () {
+      state.style.frameEnabled = !!frameEn.checked;
+      saveState();
+      renderPayload();
+    });
+    var frameText = $('frameText');
+    if (frameText) frameText.addEventListener('input', function () {
+      state.style.frameText = PQR.normalizeStyle({ frameText: frameText.value }).frameText;
+      saveState();
+      renderPayload();
+    });
+    var badgeEn = $('badgeEnabled');
+    if (badgeEn) badgeEn.addEventListener('change', function () {
+      if (!isPro()) { badgeEn.checked = false; return; }
+      state.style.badgeEnabled = !!badgeEn.checked;
+      saveState();
+      renderPayload();
+      announce(state.style.badgeEnabled ? 'Center badge on. Error correction set to H.' : 'Center badge off.');
+    });
+    var badgeText = $('badgeText');
+    if (badgeText) badgeText.addEventListener('input', function () {
+      state.style.badgeText = String(badgeText.value || '').slice(0, 6);
+      saveState();
+      renderPayload();
+    });
+    var logoFile = $('logoFile');
+    if (logoFile) logoFile.addEventListener('change', function () { onLogoFileChange(logoFile); });
+    var logoClear = $('logoClearBtn');
+    if (logoClear) logoClear.addEventListener('click', function () {
+      state.style.logoDataUrl = '';
+      logoCache = { dataUrl: '', img: null };
+      if (logoFile) logoFile.value = '';
+      saveState();
+      renderPayload();
+      toast('Logo removed from the badge.', '');
+    });
+
+    /* payload & exports */
+    var copyBtn = $('copyPayloadBtn');
+    if (copyBtn) copyBtn.addEventListener('click', function () { copyText(currentPayload, 'Payload copied to clipboard.'); });
+    var dSvg = $('downloadSvgBtn'); if (dSvg) dSvg.addEventListener('click', downloadSvg);
+    var dPng = $('downloadPngBtn'); if (dPng) dPng.addEventListener('click', downloadPng);
+    var pBtn = $('printBtn'); if (pBtn) pBtn.addEventListener('click', printSingle);
+    var qSvg = $('quickSvgBtn'); if (qSvg) qSvg.addEventListener('click', downloadSvg);
+    var qPng = $('quickPngBtn'); if (qPng) qPng.addEventListener('click', downloadPng);
+    var qPrint = $('quickPrintBtn'); if (qPrint) qPrint.addEventListener('click', printSingle);
+
+    /* batch */
+    var bRun = $('batchRunBtn'); if (bRun) bRun.addEventListener('click', runBatchUI);
+    var bSample = $('batchSampleBtn');
+    if (bSample) bSample.addEventListener('click', function () {
+      if (!isPro()) { setMsg('batchMsg', 'Batch CSV generation is part of the full version (' + (CFG.price || '$9') + ' one-time, regular ' + (CFG.regularPrice || '$19') + '). See the Pro tab.', true); return; }
+      if ($('batchCsv')) $('batchCsv').value = BATCH_SAMPLE;
+      runBatchUI();
+    });
+    var bClear = $('batchClearBtn');
+    if (bClear) bClear.addEventListener('click', function () {
+      if ($('batchCsv')) $('batchCsv').value = '';
+      batchResults = [];
+      renderBatchResults();
+      setMsg('batchMsg', '', false);
+      setMsg('batchStatus', '', false);
+    });
+    var bCsv = $('batchCsvBtn'); if (bCsv) bCsv.addEventListener('click', downloadBatchCsv);
+    var bSheet = $('batchSheetBtn'); if (bSheet) bSheet.addEventListener('click', printBatchSheet);
+
+    /* JSON project */
+    var eJson = $('exportJsonBtn'); if (eJson) eJson.addEventListener('click', exportProjectJson);
+    var iJson = $('importJsonBtn');
+    if (iJson) iJson.addEventListener('click', function () {
+      if (!isPro()) { setMsg('jsonMsg', 'Project backup is part of the full version (' + (CFG.price || '$9') + '). See the Pro tab.', true); return; }
+      var f = $('importJsonFile');
+      if (f && typeof f.click === 'function') f.click();
+    });
+    var iFile = $('importJsonFile'); if (iFile) iFile.addEventListener('change', onImportFileChange);
+
+    /* pro */
+    var pill = $('proPill'); if (pill) pill.addEventListener('click', function () { switchView('pro'); });
+    var wipe = $('wipeBtn'); if (wipe) wipe.addEventListener('click', onWipe);
+
+    /* checkout link placeholder guard */
+    var co = $('checkoutLink');
+    if (co) co.addEventListener('click', function (ev) {
+      var href = co.getAttribute('href') || '';
+      if (!href || href === '#' || /example\.com/i.test(href)) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        toast('Checkout link is not configured yet — replace checkoutUrl in window.APP_CONFIG.', 'warn');
+        announce('Checkout link placeholder is not set yet.');
+      }
+    });
+  }
+
+  /* ------------------------------------------------------- init */
+
+  function init() {
+    setText('brandName', CFG.brandName || 'J. Lee | Strategist');
+    setText('productName', CFG.productName || 'Permanent QR Studio');
+    setText('heroTitle', CFG.productName || 'Permanent QR Studio');
+    setText('priceNow', CFG.price || '$9');
+    setText('priceReg', CFG.regularPrice || '$15');
+    setText('priceNote', CFG.priceNote || '');
+    var co = $('checkoutLink');
+    if (co) {
+      co.setAttribute('href', CFG.checkoutUrl || '#');
+      co.textContent = 'Get the full version — ' + (CFG.price || '$9');
+    }
+    var gl = $('gumroadLink'); if (gl) gl.setAttribute('href', CFG.gumroadUrl || '#');
+    var cb = $('ctaBuy'); if (cb) cb.setAttribute('href', CFG.checkoutUrl || '#');
+    var cg = $('ctaGumroad'); if (cg) cg.setAttribute('href', CFG.gumroadUrl || '#');
+    setText('ctaProduct', CFG.productName || 'Permanent QR Studio');
+    setText('ctaPrice', CFG.price || '$9');
+    setText('ctaRegular', CFG.regularPrice || '$19');
+    var plist = $('proList');
+    if (plist) {
+      clear(plist);
+      var feats = CFG.proFeatures || [];
+      for (var i = 0; i < feats.length; i++) plist.appendChild(E('li', '', feats[i]));
+    }
+    try { if (!PREVIEW_BUILD) document.title = (CFG.productName || 'Permanent QR Studio') + ' — Static QR Codes That Never Expire'; } catch (e) { /* ignore */ }
+
+    var loaded = loadState();
+    if (!loaded) state = PQR.emptyState();
+    syncInputsFromState();
+    bindEvents();
+    syncProGate();
+    switchView('content');
+    renderPayload();
+    if (!storage()) toast('Local storage is unavailable — changes stay in this tab only.', 'warn');
+  }
+
+  window.PQR_APP = {
+    getState: function () { return JSON.parse(JSON.stringify(state)); },
+    getQr: function () { return currentQr; },
+    getSvg: function () { return currentSvg; },
+    getPayload: function () { return currentPayload; },
+    getBatch: function () { return batchResults; },
+    getView: function () { return currentView; },
+    isPro: isPro,
+    switchView: switchView,
+    selectType: selectType
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
