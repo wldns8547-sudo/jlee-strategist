@@ -119,12 +119,16 @@ h1.game-title{margin:8px 0 2px;font-size:clamp(34px,5vw,58px);line-height:1;lett
 #painFillWrap{width:16px;height:178px;border-radius:8px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
 #painFill{position:absolute;left:0;bottom:0;width:100%;height:0%;background:linear-gradient(0deg,#ffb347,#ff5a3c);border-radius:8px;transition:height .1s linear}
 #safetyText{font-size:10.5px;font-weight:900;letter-spacing:1px}
-#depthCtl{position:absolute;right:20px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:auto}
-#depthCtl .dbtn{width:46px;height:38px;border-radius:12px;border:1px solid rgba(255,205,150,.25);background:rgba(22,11,7,.7);color:#ffdca8;font-size:16px;font-weight:900;cursor:pointer;backdrop-filter:blur(8px);font-family:inherit}
+#depthCtl{position:absolute;right:20px;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:auto;touch-action:none}
+#depthCtl .dbtn{width:46px;height:40px;border-radius:12px;border:1px solid rgba(255,205,150,.25);background:rgba(22,11,7,.7);color:#ffdca8;font-size:16px;font-weight:900;cursor:pointer;backdrop-filter:blur(8px);font-family:inherit;touch-action:manipulation}
 #depthCtl .dbtn:hover{background:rgba(60,30,14,.85)}
+#depthCtl .dbtn:active{background:rgba(90,46,20,.9)}
 #depthLabel{font-size:9.5px;letter-spacing:1px;color:#cdb6a3;font-weight:700;text-align:center;line-height:1.25}
-#depthBar{width:6px;height:70px;border-radius:3px;background:rgba(255,255,255,.1);position:relative}
-#depthDot{position:absolute;left:-3px;width:12px;height:12px;border-radius:50%;background:#ffc36b;bottom:0;transform:translateY(50%);box-shadow:0 0 10px rgba(255,180,80,.8)}
+#depthSlot{width:46px;height:118px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;position:relative;border-radius:14px;background:radial-gradient(ellipse at 50% 50%, rgba(255,205,150,.10), rgba(255,205,150,0) 70%)}
+#depthSlot:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:linear-gradient(180deg,rgba(255,205,150,.30),rgba(255,205,150,.04) 22%,rgba(255,205,150,.04) 78%,rgba(255,205,150,.30))}
+#depthBar{width:8px;height:100%;border-radius:4px;background:rgba(255,255,255,.10);position:relative;box-shadow:inset 0 0 0 1px rgba(255,205,150,.10)}
+#depthFill{position:absolute;left:0;bottom:0;width:100%;border-radius:4px;background:linear-gradient(0deg,rgba(255,180,90,.55),rgba(255,210,140,.16));height:0%}
+#depthDot{position:absolute;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#ffc36b;bottom:0;transform:translateY(50%);box-shadow:0 0 10px rgba(255,180,80,.8),0 0 0 3px rgba(20,10,5,.65)}
 
 /* reticle */
 #reticle{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;z-index:11;transition:opacity .2s}
@@ -152,6 +156,73 @@ h1.game-title{margin:8px 0 2px;font-size:clamp(34px,5vw,58px);line-height:1;lett
 @keyframes shk{0%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}100%{transform:translate(0,0)}}
 @media (max-width:860px){.tool{width:68px}.tool .tname{font-size:9px}#topLeft{max-width:230px}#objective{display:none}.gauge{width:60px}}
 
+/* ---------- phone portrait : each HUD cluster keeps its own lane (no overlap) ---------- */
+@media (max-width:600px){
+  .overlay{padding:10px}
+  .card{padding:22px 16px 20px;border-radius:20px}
+  .title-corner{right:10px;top:10px;gap:6px}
+  .title-corner .iconbtn{width:34px;height:34px;font-size:12px}
+  .title-kicker{font-size:10px;letter-spacing:2px;padding-right:80px}
+  h1.game-title{font-size:clamp(30px,9.6vw,44px)}
+  .subtitle{font-size:14px}
+  .tagline{font-size:12px}
+  .title-tools{gap:8px;margin-top:16px}
+  .tt{padding:6px 10px;font-size:11px;border-radius:10px}
+  .tt svg{width:22px;height:22px}
+  .title-actions{gap:10px;margin-top:18px}
+  .btn{padding:12px 18px;font-size:15px}
+  .title-note{font-size:10.5px}
+  .lvgrid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .lvcard{min-height:146px;padding:12px 10px 10px;border-radius:14px}
+  .lvcard .num{font-size:22px}
+  .lvcard .lname{font-size:13px}
+  .lvcard .ldesc{font-size:10.5px}
+  .lvcard .stars{font-size:12px}
+  .lv-head h2{font-size:20px}
+  .lv-head .btn.small{padding:8px 10px;font-size:12px}
+  .howitem svg{width:32px;height:32px}
+  .statgrid{grid-template-columns:repeat(2,1fr)}
+  .res-stars{font-size:42px}
+
+  #topLeft{left:8px;top:8px;max-width:calc(100% - 140px);padding:7px 12px 8px;border-radius:12px}
+  #lvNum{font-size:9px;letter-spacing:1.8px}
+  #lvName{font-size:15px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #objective{display:none}
+  #topRight{right:8px;top:8px;gap:6px}
+  .iconbtn{width:36px;height:36px;font-size:14px}
+  #cleanWrap{left:8px;right:8px;top:62px;width:auto;transform:none;padding:6px 12px 8px;border-radius:12px}
+  #cleanTop{font-size:10px;letter-spacing:.8px;margin-bottom:4px}
+  #cleanBar{height:8px}
+  #scoreBox{left:8px;bottom:96px;min-width:0;padding:7px 12px 7px;border-radius:12px}
+  #scoreVal{font-size:22px}
+  #scoreSub{font-size:10px;margin-top:2px;gap:8px}
+  #timeBox{font-size:10px;margin-top:2px}
+  #gauges{right:6px;top:46%;transform:translateY(-50%);gap:5px;align-items:flex-start}
+  .gauge{width:50px;padding:6px 3px 6px;gap:3px;border-radius:12px}
+  .gauge .glabel{font-size:8px;letter-spacing:.4px}
+  .gtrack,#painFillWrap{width:13px;height:128px}
+  .gauge .gval{font-size:10px}
+  #safetyText{font-size:8.5px;letter-spacing:.4px}
+  #depthCtl{right:2px;bottom:88px;gap:3px}
+  #depthCtl .dbtn{width:44px;height:42px;font-size:17px}
+  #depthSlot{width:44px;height:96px}
+  #depthLabel{font-size:8.5px}
+  #toolbar{left:6px;right:6px;bottom:6px;transform:none;width:auto;justify-content:space-between;gap:4px;padding:5px;border-radius:18px}
+  .tool{flex:1 1 0;width:auto;min-width:0;padding:8px 2px 6px;border-radius:12px;gap:1px}
+  .tool svg{width:27px;height:27px}
+  .tool .tname{font-size:8.5px;min-height:20px;letter-spacing:-.2px}
+  .tool .key{left:3px;top:3px;font-size:8.5px;padding:0 4px;line-height:13px}
+  .tool.active{transform:translateY(-4px)}
+  #hint{left:8px;right:76px;bottom:180px;transform:none;margin:0 auto;max-width:none;font-size:11.5px;padding:7px 12px;border-radius:10px}
+  #toast{font-size:18px;top:24%}
+  #toast small{font-size:11px}
+  #reticle{width:44px;height:44px;margin:-22px 0 0 -22px}
+}
+@media (max-width:600px) and (max-height:700px){
+  #hint{display:none}
+  #depthSlot{height:70px}
+  .gtrack,#painFillWrap{height:100px}
+}
 @media (max-height:620px){.gtrack,#painFillWrap{height:112px}#gauges{transform:translateY(-58%)}#hint{bottom:100px;font-size:12px}}
 /* title & level-select let the 3D otoscope view show through (trailer-friendly) */
 #ovTitle,#ovLevels{background:radial-gradient(circle at 50% 45%, rgba(10,5,3,.20), rgba(5,2,1,.74));backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
@@ -218,8 +289,11 @@ var Z0 = 0.8;            /* entrance plane z          */
 var CANAL_L = 15.0;      /* canal length              */
 var DRUM_Z = Z0 - CANAL_L; /* -14.2 eardrum z         */
 var CAM_Z0 = 1.2;        /* camera z at depth 0       */
-var AIM_REACH = 2.5;     /* how far the tool tip reaches when aiming at empty space */
-var MAX_REACH = 4.4;     /* furthest wax interaction distance from camera */
+var TIP_REACH = 2.42;    /* tool tip working distance in front of the camera (the pointer drives the tip) */
+var TIP_EXTEND = 1.15;   /* the tip can reach this much further to touch wax ahead of its plane */
+var TIP_RETRACT = 1.05;  /* the tip can pull back this much to touch wax nearer than its plane */
+var ANCHOR_REACH = 0.30; /* anchor pick radius around the tool tip's aim line */
+var TOOL_TIP_LEN = [0.15, 0.375, 0.0, 0.18, 0.07]; /* visible tip offset (local -Z) of each tool model */
 var SAFE_DIST = 3.0;     /* tip-to-eardrum distances  */
 var CAUTION_DIST = 1.3;
 var TOUCH_DIST = 0.36;
@@ -251,6 +325,8 @@ var G = {
   pointerClient: { x: 0, y: 0 },
   pointerDown: false,
   pointerInside: false,
+  activePointerId: null, depthDrag: false, depthPointerId: null, pointerType: 'mouse',
+  scrubAnchor: null, scrubOwner: null,
   score: 0, baseScore: 0, intactBonus: 0,
   cleanliness: 0,
   elapsed: 0,
@@ -1496,7 +1572,7 @@ var TEXT = {
     'tool.4.d': 'Cotton applicator. Swabs away leftover moisture and residue film to finish the clean-up.',
     'tool.5.d': 'Cerumen drop dropper. Squeeze softening drops onto hard wax to lower adhesion and speed up scraping.',
     'how.title': 'How to Play',
-    'how.ctrl': '<kbd>1</kbd>–<kbd>5</kbd> or click the toolbar to switch tools &nbsp;·&nbsp; <b>Move mouse</b> to pan the otoscope &nbsp;·&nbsp; <b>Wheel</b> or <kbd>▲</kbd><kbd>▼</kbd> to move deeper / shallower &nbsp;·&nbsp; <b>Hold left button</b> on wax to work on it &nbsp;·&nbsp; <kbd>M</kbd> mute &nbsp;·&nbsp; <kbd>Esc</kbd> levels',
+    'how.ctrl': '<kbd>1</kbd>–<kbd>5</kbd> or click the toolbar to switch tools &nbsp;·&nbsp; <b>Move the pointer</b> — the tool tip follows it and works wherever the tip touches &nbsp;·&nbsp; <b>Wheel</b>, <kbd>▲</kbd><kbd>▼</kbd> or drag the depth bar to move the tip deeper / shallower &nbsp;·&nbsp; <b>Hold</b> to work on the wax &nbsp;·&nbsp; <kbd>M</kbd> mute &nbsp;·&nbsp; <kbd>Esc</kbd> levels',
     'how.rule1': '<b>Hard plug attached at 4 points:</b> switching to forceps too early cracks it and loses the intact bonus.',
     'how.rule2': '<b>Eardrum safety:</b> the gauge reacts to your tool tip. In the red zone the screen trembles — touching the pearl eardrum ends the case.',
     'how.rule3': '<b>Canal wall:</b> pressing a tool into the bare canal wall causes irritation, pain risk rises, and the edge flashes warm red. Ease off the trigger.',
@@ -1521,8 +1597,9 @@ var TEXT = {
     'hint.danger': '⚠ Too close to the eardrum! Move back with ▼ / scroll down.',
     'hint.coat': 'A wet coat covers the plug — suction it with the Micro Suction (3) first.',
     'hint.flakeCurette': 'These dry flakes can be grabbed directly with the forceps — or loosen them with the Ear Loop first.',
-    'hint.deep': 'Scroll or press ▲▼ (right) to move the otoscope deeper into the canal.',
+    'hint.deep': 'Scroll, press ▲▼ or drag the depth bar to move the tool tip deeper.',
     'hint.almost': 'Almost clean — finish every remaining item to hit 100%.',
+    'hint.shallow': 'Too deep — pull back with ▼ or scroll up so the tool tip meets the wax.',
     'res.complete': 'CHECK-UP COMPLETE', 'res.failDrum': 'Eardrum touched!', 'res.failPain': 'Patient discomfort!',
     'res.failDrumSub': 'The patient flinched. Keep the tip a safe distance from the pearl eardrum.', 'res.failPainSub': 'The instrument pressed and irritated the canal wall. Reduce pressure and stay inside the lumen.',
     'res.score': 'SCORE', 'res.clean': 'CLEANLINESS', 'res.intact': 'INTACT', 'res.time': 'TIME', 'res.breakdown': 'Base {a} · Intact {b} · Clean {c} · Time {d} · Penalty {e}',
@@ -1566,7 +1643,7 @@ var TEXT = {
     'tool.4.d': '면봉. 남은 수분과 잔여물 막을 부드럽게 닦아 마무리합니다.',
     'tool.5.d': '연화액 드로퍼. 딱딱한 귀지에 방울을 떨어뜨려 접착력을 낮추고 긁힘 속도를 높입니다.',
     'how.title': '조작법',
-    'how.ctrl': '<kbd>1</kbd>–<kbd>5</kbd> 또는 하단 툴바로 도구 전환 &nbsp;·&nbsp; <b>마우스 이동</b>으로 내시경 미세 패닝 &nbsp;·&nbsp; <b>휠</b> 또는 <kbd>▲</kbd><kbd>▼</kbd>로 깊이 조절 &nbsp;·&nbsp; 대상에 <b>마우스 누른 채 유지</b> &nbsp;·&nbsp; <kbd>M</kbd> 음소거 &nbsp;·&nbsp; <kbd>Esc</kbd> 레벨 선택',
+    'how.ctrl': '<kbd>1</kbd>–<kbd>5</kbd> 또는 하단 툴바로 도구 전환 &nbsp;·&nbsp; <b>포인터를 움직이면 도구 끝이 따라오고, 도구 끝이 닿는 곳에서 바로 작동</b>합니다 &nbsp;·&nbsp; <b>휠</b>·<kbd>▲</kbd><kbd>▼</kbd>·심도 막대 드래그로 도구 끝을 더 깊이 / 얕게 &nbsp;·&nbsp; <b>누른 채 유지</b>하면 작동 &nbsp;·&nbsp; <kbd>M</kbd> 음소거 &nbsp;·&nbsp; <kbd>Esc</kbd> 레벨 선택',
     'how.rule1': '<b>4개 접착부로 붙은 딱딱한 귀지:</b> 포셉으로 너무 일찍 당기면 덩어리가 부서지며 통째 추출 보너스를 잃습니다.',
     'how.rule2': '<b>고막 안전 거리:</b> 게이지는 도구 끝과 고막 사이 거리를 보여줍니다. 붉은 구역에서는 화면이 떨리고, 진주빛 고막을 건드리면 실패입니다.',
     'how.rule3': '<b>외이도 벽:</b> 도구로 벽을 누르면 접촉 부위가 붉게 번쩍이고 통증 위험이 올라갑니다. 100%가 되면 실패 — 누르는 힘을 빼세요.',
@@ -1591,8 +1668,9 @@ var TEXT = {
     'hint.danger': '⚠ 고막에 너무 가깝습니다! ▼ 또는 휠로 뒤로 물러나세요.',
     'hint.coat': '습식 층이 덮고 있습니다 — 먼저 미세 석션(3)으로 빨아내세요.',
     'hint.flakeCurette': '마른 귀지는 포셉으로 바로 집거나, 루프 큐렛으로 먼저 풀 수도 있습니다.',
-    'hint.deep': '휠 또는 ▲▼(오른쪽)로 내시경을 더 깊이 넣으세요.',
+    'hint.deep': '휠·▲▼ 버튼 또는 심도 막대를 끌어 도구 끝을 더 깊이 넣으세요.',
     'hint.almost': '거의 다 됐습니다 — 남은 것을 모두 마무리해 100%를 만드세요.',
+    'hint.shallow': '너무 깊습니다 — ▼ 또는 휠로 뒤로 물러나 도구 끝을 귀지에 맞추세요.',
     'res.complete': '진료 완료!', 'res.failDrum': '고막을 건드렸습니다!', 'res.failPain': '환자가 불편해합니다!',
     'res.failDrumSub': '환자가 움찔했습니다. 진주빛 고막과 안전 거리를 지키세요.', 'res.failPainSub': '도구가 외이도 벽을 누르고 자극했습니다. 압력을 줄이고 통로 안쪽으로 유지하세요.',
     'res.score': '점수', 'res.clean': '청결도', 'res.intact': '통째 추출', 'res.time': '시간', 'res.breakdown': '기본 {a} · 통째 {b} · 청결 {c} · 시간 {d} · 감점 {e}',
@@ -1671,9 +1749,10 @@ function buildUI() {
       '</div>' +
     '</div>' +
     '<div id="depthCtl">' +
-      '<button class="dbtn" id="depthUp" data-act="deep">&#9650;</button>' +
-      '<div id="depthBar"><div id="depthDot"></div></div>' +
-      '<button class="dbtn" id="depthDown" data-act="shallow">&#9660;</button>' +
+      '<button class="dbtn" id="depthUp" data-act="deep" aria-label="deeper">&#9650;</button>' +
+      '<div id="depthSlot"><div id="depthBar"><div id="depthFill"></div><div id="depthDot"></div></div></div>' +
+      '<button class="dbtn" id="depthDown" data-act="shallow" aria-label="shallower">&#9660;</button>' +
+      '<div id="depthLabel"></div>' +
     '</div>' +
     '<div id="toolbar"></div>' +
     '<div id="hint" class="glass empty"></div>';
@@ -1689,7 +1768,7 @@ function buildUI() {
     lvNum: $('lvNum'), lvName: $('lvName'), objective: $('objective'), cleanLabel: $('cleanLabel'), cleanPct: $('cleanPct'), cleanFill: $('cleanFill'),
     btnLang: $('btnLang'), btnSound: $('btnSound'), scoreLabel: $('scoreLabel'), scoreVal: $('scoreVal'), intactSub: $('intactSub'), timeBox: $('timeBox'),
     safetyLabel: $('safetyLabel'), safetyMarker: $('safetyMarker'), safetyText: $('safetyText'), painLabel: $('painLabel'), painFill: $('painFill'), painVal: $('painVal'),
-    depthDot: $('depthDot'), hint: $('hint'), reticle: $('reticle'), reticleRing: $('reticleRing'), toast: $('toast'),
+    depthDot: $('depthDot'), depthFill: $('depthFill'), depthLabel: $('depthLabel'), hint: $('hint'), reticle: $('reticle'), reticleRing: $('reticleRing'), toast: $('toast'),
     dangerVig: $('dangerVig'), irritVig: $('irritVig'), healVig: $('healVig'), toolbar: $('toolbar'),
     tools: document.querySelectorAll('#toolbar .tool'), lastHint: '__', lastToastT: 0
   };
@@ -1861,7 +1940,9 @@ function updateHUD() {
   UI.safetyText.style.color = st === 'safe' ? '#5fe6a8' : (st === 'caution' ? '#ffd06a' : '#ff7a63');
   UI.painFill.style.height = clamp(G.pain, 0, 100) + '%';
   UI.painVal.textContent = Math.round(G.pain) + '%';
-  UI.depthDot.style.bottom = (clamp(G.camDepth / L.depthMax, 0, 1) * 100) + '%';
+  var depthK = clamp(G.camDepth / L.depthMax, 0, 1);
+  UI.depthDot.style.bottom = (depthK * 100) + '%';
+  if (UI.depthFill) UI.depthFill.style.height = (depthK * 100) + '%';
   UI.dangerVig.style.opacity = (st === 'danger') ? (0.55 + 0.45 * Math.sin(G.time * 12)) : 0;
 }
 
@@ -1876,6 +1957,7 @@ function renderStaticHUDLabels() {
   UI.safetyLabel.textContent = t('g.safety');
   UI.painLabel.textContent = t('g.pain');
   UI.btnLang.textContent = G.lang.toUpperCase();
+  if (UI.depthLabel) UI.depthLabel.textContent = t('hud.depth');
   UI.btnSound.innerHTML = G.muted ? '&#128263;' : '&#9835;';
   UI.btnSound.classList.toggle('off', G.muted);
   UI.lastHint = '__';
@@ -1946,7 +2028,7 @@ function initGame() {
 
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x060302);
-  camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.02, 60);
+  camera = new THREE.PerspectiveCamera(computeFov(), window.innerWidth / window.innerHeight, 0.02, 60);
   camera.rotation.order = 'YXZ';
   scene.add(camera);
 
@@ -1997,34 +2079,57 @@ function initGame() {
   animate();
 }
 
+/* vertical FOV: 72° on wide screens; on portrait phones widen it so the horizontal view stays >= ~70°
+   and every wax on the canal wall stays visible (otherwise side items sit off-screen on a 390px phone) */
+function computeFov() {
+  var a = clamp(window.innerWidth / Math.max(1, window.innerHeight), 0.3, 4);
+  var half = Math.max(Math.tan(36 * Math.PI / 180), Math.tan(35 * Math.PI / 180) / a);
+  return Math.min(114, 2 * Math.atan(half) * 180 / Math.PI);
+}
 function onResize() {
   if (!renderer) return;
   renderer.setSize(window.innerWidth, window.innerHeight);
   camera.aspect = window.innerWidth / window.innerHeight;
+  camera.fov = computeFov();
   camera.updateProjectionMatrix();
 }
 
 /* ============ INPUT ============ */
+/* lift (css px) the tool tip above a finger so the fingertip never hides it; the mouse stays exact */
+function touchLiftPx() { return clamp(window.innerHeight * 0.06, 34, 58); }
+function pointerToAim(clientX, clientY, pointerType) {
+  G.pointerClient.x = clientX; G.pointerClient.y = clientY;
+  G.pointerType = pointerType || 'mouse';
+  var lift = (G.pointerType === 'touch') ? touchLiftPx() : 0;
+  var px = clamp(clientX, 0, window.innerWidth);
+  var py = clamp(clientY - lift, 0, window.innerHeight);
+  G.ndc.x = (px / window.innerWidth) * 2 - 1;
+  G.ndc.y = -(py / window.innerHeight) * 2 + 1;
+}
 function bindEvents() {
   var canvas = $('gl');
   window.addEventListener('pointermove', function (e) {
-    G.pointerClient.x = e.clientX; G.pointerClient.y = e.clientY;
-    G.ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
-    G.ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
-    if (UI && UI.reticle) { UI.reticle.style.left = e.clientX + 'px'; UI.reticle.style.top = e.clientY + 'px'; }
+    if (G.depthDrag) return;
+    if (G.activePointerId !== null) { if (e.pointerId !== G.activePointerId) return; }
+    else if (G.screen === 'play' && e.target !== canvas) return;
+    pointerToAim(e.clientX, e.clientY, e.pointerType);
   });
   canvas.addEventListener('pointerdown', function (e) {
     if (G.screen !== 'play') return;
     if (e.button !== undefined && e.button !== 0) return;
-    G.pointerDown = true;
-    G.ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
-    G.ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    G.pointerDown = true; G.activePointerId = e.pointerId;
+    pointerToAim(e.clientX, e.clientY, e.pointerType);
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     Snd.ensure();
     e.preventDefault();
   });
-  window.addEventListener('pointerup', function () { G.pointerDown = false; });
-  window.addEventListener('pointercancel', function () { G.pointerDown = false; releaseGrab(); });
-  window.addEventListener('blur', function () { G.pointerDown = false; releaseGrab(); });
+  window.addEventListener('pointerup', function (e) {
+    if (G.activePointerId === null || e.pointerId === G.activePointerId) { G.pointerDown = false; G.activePointerId = null; }
+  });
+  window.addEventListener('pointercancel', function (e) {
+    if (G.activePointerId === null || e.pointerId === G.activePointerId) { G.pointerDown = false; G.activePointerId = null; releaseGrab(); }
+  });
+  window.addEventListener('blur', function () { G.pointerDown = false; G.activePointerId = null; releaseGrab(); });
   window.addEventListener('wheel', function (e) {
     if (G.screen !== 'play' || !G.level) return;
     G.camDepthTarget = clamp(G.camDepthTarget + e.deltaY * 0.0032, 0, G.level.depthMax);
@@ -2033,9 +2138,42 @@ function bindEvents() {
   window.addEventListener('keydown', function (e) {
     var k = e.key;
     if (k >= '1' && k <= '5') { if (G.screen === 'play') setTool(parseInt(k, 10)); }
+    else if (k === 'ArrowUp' || k === 'ArrowDown') {
+      if (G.screen === 'play' && G.level) {
+        G.camDepthTarget = clamp(G.camDepthTarget + (k === 'ArrowUp' ? 0.45 : -0.45), 0, G.level.depthMax);
+        e.preventDefault();
+      }
+    }
     else if (k === 'm' || k === 'M') toggleSound();
     else if (k === 'Escape') { if (G.screen === 'play') leaveToLevels(); else if (G.screen === 'levels' || G.screen === 'howto') showScreen('title'); }
   });
+  /* depth slider : drag the bar / slot (46px wide touch lane) to move the tool tip deeper or shallower */
+  var slot = $('depthSlot');
+  if (slot) {
+    var depthFromY = function (cy) {
+      if (!G.level) return;
+      var r = slot.getBoundingClientRect();
+      var k = clamp(1 - (cy - r.top) / Math.max(1, r.height), 0, 1);
+      G.camDepthTarget = k * G.level.depthMax;
+    };
+    slot.addEventListener('pointerdown', function (e) {
+      if (G.screen !== 'play') return;
+      G.depthDrag = true; G.depthPointerId = e.pointerId;
+      try { slot.setPointerCapture(e.pointerId); } catch (err) {}
+      depthFromY(e.clientY);
+      e.preventDefault(); e.stopPropagation();
+    });
+    slot.addEventListener('pointermove', function (e) {
+      if (!G.depthDrag || e.pointerId !== G.depthPointerId) return;
+      depthFromY(e.clientY);
+      e.preventDefault();
+    });
+    var endDepthDrag = function (e) {
+      if (G.depthDrag && e.pointerId === G.depthPointerId) { G.depthDrag = false; G.depthPointerId = null; }
+    };
+    slot.addEventListener('pointerup', endDepthDrag);
+    slot.addEventListener('pointercancel', endDepthDrag);
+  }
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
     if (!el) return;
@@ -2089,6 +2227,7 @@ function startLevel(idx) {
   G.tool = P.startTool || 1; lastTool = G.tool; toolSwapT = 1; curTipInit = false;
   G.camDepth = Math.max(0, P.depthStart - 1.4); G.camDepthTarget = P.depthStart;
   G.pan.x = G.pan.y = 0; G.ndc.x = G.ndc.y = 0; G.pointerDown = false;
+  G.activePointerId = null; G.depthDrag = false; G.depthPointerId = null; G.scrubAnchor = null; G.scrubOwner = null;
   G.hover = null; G.hoverAnchor = null; G.completeTimer = -1; G.failReason = null;
   G.ts.grab = null; G.ts.sprayCd = 0; G.ts.sndCd = 0; G.ts.beepCd = 0; G.ts.suctionOn = false; G.ts.bulb = 0;
   if (G.ts.suctionSnd) { Snd.suctionStop(); G.ts.suctionSnd = false; }
@@ -2102,7 +2241,8 @@ function startLevel(idx) {
   G.ndc.x = 0; G.ndc.y = 0;
 }
 function leaveToLevels() {
-  G.pointerDown = false; releaseGrab(); Snd.suctionStop(); G.ts.suctionSnd = false;
+  G.pointerDown = false; G.activePointerId = null; G.depthDrag = false; G.depthPointerId = null; G.scrubAnchor = null; G.scrubOwner = null;
+  releaseGrab(); Snd.suctionStop(); G.ts.suctionSnd = false;
   G.screen = 'levels';
   /* attractive background for the menu */
   loadPatient(1);
@@ -2244,19 +2384,23 @@ function anchorWorld(w, a, out) {
   w.group.localToWorld(out);
   return out;
 }
-/* anchor whose 3D point lies closest to the pointer ray (aim tolerance in world units) */
-function anchorUnderRay(w, ray, tol) {
-  var best = null, bp = tol, v = new THREE.Vector3();
+/* anchor that the tool tip (which rides the aim ray) is touching : nearest anchor to the tip's line,
+   inside the tip's reach envelope. The anchor being scraped keeps a wider latch so it never flickers. */
+function anchorOnTipLine(w, ray, tPlane, latch) {
+  var prev = (G.scrubOwner === w) ? G.scrubAnchor : null;
+  var best = null, bp = 1e9, v = new THREE.Vector3();
   for (var i = 0; i < w.anchors.length; i++) {
     var a = w.anchors[i]; if (a.done) continue;
     anchorWorld(w, a, v);
     var wx = v.x - ray.origin.x, wy = v.y - ray.origin.y, wz = v.z - ray.origin.z;
     var along = wx * ray.direction.x + wy * ray.direction.y + wz * ray.direction.z;
-    if (along < 0.25 || along > MAX_REACH + 0.6) continue;
+    if (along < tPlane - TIP_RETRACT - 0.9 || along > tPlane + TIP_EXTEND + 1.0) continue;
     var px = wx - ray.direction.x * along, py = wy - ray.direction.y * along, pz = wz - ray.direction.z * along;
     var perp = Math.sqrt(px * px + py * py + pz * pz);
-    if (perp < bp) { bp = perp; best = a; }
+    var tol = (latch && a === prev) ? ANCHOR_REACH * 1.45 : ANCHOR_REACH;
+    if (perp < tol && perp < bp) { bp = perp; best = a; }
   }
+  G.scrubAnchor = best; G.scrubOwner = best ? w : null;
   return best;
 }
 
@@ -2280,63 +2424,66 @@ function updatePlay(dt) {
   } else if (G.completeTimer < 0) {
     G.elapsed += dt;
   }
-  /* camera */
+  /* camera : depth only. The pointer no longer pans the view — it drives the tool tip directly */
   G.camDepth += (G.camDepthTarget - G.camDepth) * Math.min(1, dt * 7);
-  G.pan.x += (G.ndc.x * 0.40 - G.pan.x) * Math.min(1, dt * 4);
-  G.pan.y += (G.ndc.y * 0.40 - G.pan.y) * Math.min(1, dt * 4);
+  G.pan.x += (0 - G.pan.x) * Math.min(1, dt * 8);
+  G.pan.y += (0 - G.pan.y) * Math.min(1, dt * 8);
   applyCamera(dt);
   scene.updateMatrixWorld(true);
 
-  /* aim ray */
+  /* aim ray through the pointer (touch lift already applied) */
   ndcVec.set(G.ndc.x, G.ndc.y);
   raycaster.setFromCamera(ndcVec, camera);
   var ray = raycaster.ray;
-  var aim = tmpV.copy(ray.direction).multiplyScalar(AIM_REACH).add(ray.origin);
-  if (aim.z > Z0) aim.z = Z0;
-  var onWall = clampInsideCanal(aim, 0.10);
+  var dirZ = ray.direction.z; if (dirZ > -0.05) dirZ = -0.05;
+  /* the tool tip rides this ray at TIP_REACH in front of the camera */
+  var tPlane = (camera.position.z - TIP_REACH - ray.origin.z) / dirZ;
+  var aim = tmpV.copy(ray.direction).multiplyScalar(tPlane).add(ray.origin);
+  var tTipMin = Math.max(0.55, tPlane - TIP_RETRACT);
+  var tTipMax = tPlane + TIP_EXTEND;
 
-  /* wax picking (only items the current tool can work on) */
+  /* tip-based wax picking : a wax is workable only while its surface lies inside the tip's reach envelope */
   var best = null, bestT = 1e9, bestPoint = null;
   for (i = 0; i < G.waxes.length; i++) {
     var w = G.waxes[i];
     if (!w.active || !toolAccepts(G.tool, w)) continue;
     var ocx = w.worldPos.x - ray.origin.x, ocy = w.worldPos.y - ray.origin.y, ocz = w.worldPos.z - ray.origin.z;
     var tca = ocx * ray.direction.x + ocy * ray.direction.y + ocz * ray.direction.z;
-    if (tca < 0.25 || tca > MAX_REACH + w.hitRadius) continue;
+    if (tca < tTipMin - w.hitRadius || tca > tTipMax + w.hitRadius) continue;
     var d2 = ocx * ocx + ocy * ocy + ocz * ocz - tca * tca;
     var rr = w.hitRadius * w.hitRadius;
     if (d2 > rr) continue;
     var th = tca - Math.sqrt(rr - d2);
-    if (th < 0.2) th = 0.2;
-    if (th > MAX_REACH) continue;
+    if (th < tTipMin || th > tTipMax) continue;
     if (th < bestT) {
       bestT = th; best = w;
       bestPoint = new THREE.Vector3().copy(ray.origin).addScaledVector(ray.direction, th);
     }
   }
-  /* eardrum boundary test */
+  /* eardrum boundary test — only fails when the tip itself can reach the drum */
   var drumTouch = false;
-  var tDrum = (DRUM_Z + TOUCH_DIST + 0.07 - ray.origin.z) / ray.direction.z;
-  if (tDrum > 0.25 && tDrum <= AIM_REACH && (!best || bestT > tDrum)) {
+  var tDrum = (DRUM_Z + TOUCH_DIST + 0.07 - ray.origin.z) / dirZ;
+  if (tDrum > 0.25 && tDrum <= tPlane + 0.02 && (!best || bestT > tDrum)) {
     var hx = ray.origin.x + ray.direction.x * tDrum, hy = ray.origin.y + ray.direction.y * tDrum;
     var dc = centerAt(1);
     if (Math.sqrt((hx - dc.x) * (hx - dc.x) + (hy - dc.y) * (hy - dc.y)) < 1.36) {
       drumTouch = true;
       aim.z = DRUM_Z + TOUCH_DIST + 0.07;
-      onWall = clampInsideCanal(aim, 0.10);
     }
   }
+  if (aim.z > Z0) aim.z = Z0;
+  var onWall = clampInsideCanal(aim, 0.10);
   G.onWall = onWall; G.onDrum = drumTouch;
 
-  /* tool tip target */
+  /* tool tip target : the point the tip actually touches (wax surface, or the aim plane clamped to the lumen) */
   var tip = tmpV2;
-  if (best) { tip.copy(bestPoint).addScaledVector(ray.direction, -0.035); }
+  if (best) { tip.copy(bestPoint).addScaledVector(ray.direction, -0.03); }
   else { tip.copy(aim); }
 
   if (G.tool !== lastTool) { lastTool = G.tool; toolSwapT = 1; curTipInit = false; }
   if (toolSwapT > 0) toolSwapT = Math.max(0, toolSwapT - dt * 4.5);
   if (!curTipInit) { curTip.copy(tip); curTipInit = true; }
-  else curTip.lerp(tip, 1 - Math.exp(-20 * dt));
+  else curTip.lerp(tip, 1 - Math.exp(-26 * dt));
 
   /* eardrum danger state */
   var dist = curTip.z - DRUM_Z;
@@ -2362,13 +2509,18 @@ function updatePlay(dt) {
 
   /* ---------- tool 1 : ear loop curette ---------- */
   if (G.tool === 1) {
+    /* the tip lights the attachment point it is about to scrape, even before pressing */
+    var tipAnc = null;
+    if (best && best.kind === 'plug' && best.state === 'attached') {
+      tipAnc = anchorOnTipLine(best, ray, tPlane, G.pointerDown);
+      G.hoverAnchor = tipAnc;
+    }
     if (G.pointerDown && best) {
       if (best.kind === 'plug' && best.state === 'attached') {
-        var a = anchorUnderRay(best, ray, 0.17);
-        G.hoverAnchor = a;
+        var a = tipAnc;
         if (a) {
           anchorWorld(best, a, tmpV3);
-          curTip.lerp(tmpV3, Math.min(1, dt * 14));
+          curTip.lerp(tmpV3, Math.min(1, dt * 16));
           var mult = 0.50 + 1.55 * best.softness;
           a.progress = Math.min(1, a.progress + dt * 0.70 * mult);
           working = true; ringOn = true; ringP = a.progress * 100;
@@ -2500,7 +2652,8 @@ function updatePlay(dt) {
   if (G.tool === 3 && G.ts.suctionOn) { jx = Math.sin(G.time * 61) * 0.006; jy = Math.cos(G.time * 71) * 0.006; }
   if (G.tool === 1 && working) { jx = Math.sin(G.time * 41) * 0.016; jy = Math.cos(G.time * 44) * 0.010; }
   var placePos = new THREE.Vector3().copy(curTip).addScaledVector(camRight, jx).addScaledVector(camUp, jy);
-  placePos.addScaledVector(HANDLE_DIR, -toolSwapT * 0.95);
+  /* the visible tip of the model sits exactly on curTip (each tool has its own tip length) */
+  placePos.addScaledVector(HANDLE_DIR, TOOL_TIP_LEN[G.tool - 1] - toolSwapT * 0.95);
   tActive.group.position.copy(placePos);
   tActive.group.quaternion.setFromUnitVectors(Z_AXIS, HANDLE_DIR);
   tActive.group.rotateZ(ROLLS[G.tool - 1]);
@@ -2509,8 +2662,11 @@ function updatePlay(dt) {
   /* wax visuals + reticle + hint */
   updateWaxVisuals(dt, working);
 
-  /* reticle */
+  /* reticle : pinned to the real screen position of the tool tip (never to a detached pointer) */
   var ret = UI.reticle;
+  tmpV3.copy(curTip).project(camera);
+  ret.style.left = ((tmpV3.x * 0.5 + 0.5) * window.innerWidth).toFixed(1) + 'px';
+  ret.style.top = ((-tmpV3.y * 0.5 + 0.5) * window.innerHeight).toFixed(1) + 'px';
   ret.classList.toggle('ok', !!best);
   ret.classList.toggle('dead', !best && (onWall || drumTouch));
   UI.reticleRing.classList.toggle('on', ringOn);
@@ -2729,7 +2885,8 @@ function updateWaxVisuals(dt, working) {
           var a = w.anchors[k]; if (a.done) continue;
           a.ring.rotation.z += dt * 1.4;
           var activeAnchor = (G.hover === w && G.tool === 1);
-          var baseO = activeAnchor ? 0.85 : (w.state === 'loose' ? 0.12 : 0.30);
+          var tipAnchor = activeAnchor && (G.hoverAnchor === a);
+          var baseO = tipAnchor ? 0.98 : (activeAnchor ? 0.46 : (w.state === 'loose' ? 0.12 : 0.30));
           a.ringMat.opacity = baseO + 0.15 * Math.sin(G.time * 4 + k);
           a.ring.scale.setScalar((1 + 0.08 * Math.sin(G.time * 5 + k)) * (1 - 0.3 * a.progress));
           var cc = new THREE.Color(0x9fe4ff).lerp(new THREE.Color(0x7dffb0), a.progress);
@@ -2810,15 +2967,15 @@ function updateHint(best, onWall, drumTouch) {
   else if (G.tool === 1 && best && best.kind === 'plug' && best.state === 'attached' && coatCovers && best.softness < 0.2) s = t('hint.coat');
   else if (G.tool === 3 && best && best.kind === 'plug') s = t('hint.coat');
   else if (!best) {
-    /* are there active targets out of reach? */
-    var far = false, minT = 1e9;
+    /* where is the nearest target relative to the tool tip? */
+    var minD = 1e9, minDz = 0;
     for (var j = 0; j < G.waxes.length; j++) {
       var w = G.waxes[j]; if (!w.active || !toolAccepts(G.tool, w)) continue;
       var d = w.worldPos.distanceTo(camera.position);
-      if (d < minT) minT = d;
-      if (d > MAX_REACH) far = true;
+      if (d < minD) { minD = d; minDz = w.worldPos.z - curTip.z; }
     }
-    if (minT < 1e8 && minT > MAX_REACH - 0.2 && G.camDepthTarget < G.level.depthMax - 0.3) s = t('hint.deep');
+    if (minD < 1e8 && minDz > TIP_EXTEND + 0.5 && G.camDepthTarget < G.level.depthMax - 0.05) s = t('hint.deep');
+    else if (minD < 1e8 && minDz < -(TIP_RETRACT + 0.5) && G.camDepthTarget > 0.05) s = t('hint.shallow');
     else if (G.completeTimer > 0) s = t('hint.almost');
     else s = t('hint.' + G.tool);
   } else {
@@ -2867,7 +3024,11 @@ window.addEventListener('DOMContentLoaded', function () {
         drum: G.drumState, tipDist: +G.tipDrumDist.toFixed(2), pain: Math.round(G.pain), onWall: !!G.onWall, contact: !!G.contact, breaks: G.breaks, intact: G.intactCount,
         hover: G.hover ? { kind: G.hover.kind, state: G.hover.state, anchors: G.hover.anchorsLeft, soft: +G.hover.softness.toFixed(2), pull: +G.hover.pull.toFixed(2), prog: +G.hover.progress.toFixed(2), id: G.waxes.indexOf(G.hover) } : null,
         waxes: G.waxes.map(function (w, i) { return { i: i, kind: w.kind, state: w.state, prog: +w.progress.toFixed(2), anchors: w.anchorsLeft, soft: +w.softness.toFixed(2), active: w.active, aProg: w.anchors.map(function (a) { return a.done ? 1 : +a.progress.toFixed(2); }) }; }),
-        tip: [+curTip.x.toFixed(2), +curTip.y.toFixed(2), +curTip.z.toFixed(2)], errors: G.errors.slice(),
+        tip: [+curTip.x.toFixed(2), +curTip.y.toFixed(2), +curTip.z.toFixed(2)],
+        tipScreen: (function () { var v = curTip.clone().project(camera); return [Math.round((v.x * 0.5 + 0.5) * window.innerWidth), Math.round((-v.y * 0.5 + 0.5) * window.innerHeight)]; })(),
+        pointer: [Math.round(G.pointerClient.x), Math.round(G.pointerClient.y)], pointerType: G.pointerType,
+        anchorTarget: G.hoverAnchor ? G.hoverAnchor.dir : null, depthTarget: +G.camDepthTarget.toFixed(2),
+        errors: G.errors.slice(),
         calls: renderer ? renderer.info.render.calls : 0, tris: renderer ? renderer.info.render.triangles : 0
       };
     },
