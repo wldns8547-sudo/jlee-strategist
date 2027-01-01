@@ -449,6 +449,21 @@ select.select { appearance: auto; }
 .cta-text { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.55; flex: 1 1 420px; }
 .cta-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn[disabled], .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- conversion patch (2027-01-01): hero summary, sticky checkout CTA, upsell line ---------- */
+.hero-summary {
+  margin-top: 14px; padding: 12px 15px; max-width: 780px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.hero-summary ul { margin: 0; padding-left: 18px; }
+.hero-summary li { margin: 3px 0; font-size: 14px; color: var(--ink-soft); }
+.hero-summary li strong { color: var(--ink); }
+.hero-trust { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.upsell-line { margin-top: 10px; }
+#proPill { white-space: nowrap; }
+@media (max-width: 640px) {
+  #proPill { order: 99; width: 100%; padding: 10px 14px; }
+}
 </style>
 </head>
 <body data-theme="sand">
@@ -471,7 +486,7 @@ select.select { appearance: auto; }
       <option value="night">Night Desk</option>
     </select>
     <button type="button" class="btn" id="undoBtn" aria-label="Undo last change" disabled>Undo</button>
-    <button type="button" class="btn btn-pro" id="proPill">Free plan · Unlock Pro</button>
+    <a class="btn btn-pro" id="proPill" href="https://payhip.com/b/2vh8J" rel="noopener">Get full version — $14 (reg. $19) · one-time</a>
   </div>
 </header>
 
@@ -482,6 +497,18 @@ select.select { appearance: auto; }
     <div class="event-row">
       <label class="inline-label" for="eventName">Event name</label>
       <input id="eventName" class="input event-input" type="text" maxlength="80" autocomplete="off" value="Untitled event">
+    </div>
+    <div class="hero-summary" id="heroSummary" data-preview-only>
+      <ul>
+        <li><strong>Launch price $14 (regular $19)</strong> — one-time, no subscription, no account.</li>
+        <li><strong>Free:</strong> 30 guests · 6 tables · auto-seat solver · click-to-swap · undo · 3 themes.</li>
+        <li><strong>Pro $14:</strong> unlimited guests &amp; tables · bulk CSV import · seating CSV export · JSON backup &amp; restore · print place cards, table tents &amp; master roster.</li>
+      </ul>
+      <p class="hero-trust">Runs 100% in your browser — no account, no upload, no tracking.</p>
+    </div>
+    <div class="form-actions" id="heroActions">
+      <button type="button" class="btn btn-primary" id="heroWeddingBtn">See a 28-guest wedding solved in 1 click</button>
+      <span class="hint">Loads the 28-guest sample, runs the auto-seat solver and opens the Seating chart tab.</span>
     </div>
   </section>
 
@@ -658,8 +685,9 @@ select.select { appearance: auto; }
       <p class="hint" id="proStatus">You are on the Free plan. Free covers 30 guests, 6 tables, the auto-seat solver and click-to-swap fine tuning.</p>
       <ul class="pro-list" id="proList"></ul>
       <div class="form-actions">
-        <a class="btn btn-primary" id="checkoutLink" href="#" rel="noopener">Unlock Pro — $14</a>
+        <a class="btn btn-primary" id="checkoutLink" href="https://payhip.com/b/2vh8J" rel="noopener">Unlock Pro — $14 (reg. $19)</a>
       </div>
+      <p class="hint upsell-line" id="allAccessLine" data-preview-only>Also from J. Lee Digital Studio: <a href="https://payhip.com/b/WSb7x" rel="noopener">All-Access Pass</a> — 25 paid ebooks, Excel kits &amp; templates (worth $307.80) for $14.99/30 days or $99/yr. (Separate from SeatSolver Pro.)</p>
       <p class="hint">One-time purchase · no account, no subscription, no network request. After checkout you receive the full HTML file with every Pro feature unlocked. Also available on Gumroad — see the button at the bottom of this page.</p>
     </div>
 
@@ -711,13 +739,11 @@ select.select { appearance: auto; }
   </section>
 </main>
 
-</main>
-
 <footer class="cta" id="ctaBar">
   <p class="cta-text"><strong id="ctaProduct">SeatSolver</strong> full version: <span id="ctaPrice">$14</span> one-time (regular price <span id="ctaRegular">$19</span>). Unlimited guests and tables, CSV import and export, JSON backup and all three print layouts — one offline HTML file, no account, no subscription.</p>
   <div class="cta-actions">
-    <a id="ctaBuy" class="btn btn-primary" href="#" rel="noopener">Get the full version — $14</a>
-    <a id="ctaGumroad" class="btn" href="#" rel="noopener">Also on Gumroad</a>
+    <a id="ctaBuy" class="btn btn-primary" href="https://payhip.com/b/2vh8J" rel="noopener">Get the full version — $14 (reg. $19)</a>
+    <a id="ctaGumroad" class="btn" href="https://jleedigitalstudio.gumroad.com/l/seat-solver" rel="noopener">Also on Gumroad</a>
   </div>
 </footer>
 
@@ -2818,8 +2844,13 @@ window.APP_CONFIG = {
         : 'You are on the Free plan. Free covers ' + FREE_GUESTS + ' guests, ' + FREE_TABLES + ' tables, the auto-seat solver and click-to-swap fine tuning. Unlock Pro once for ' + (CFG.price || '$14') + ' (regular ' + (CFG.regularPrice || '$19') + ') to lift the limits and unlock CSV import/export, JSON backup and all three print layouts.';
       status.className = pro ? 'hint pro-active' : 'hint';
     }
-    setText('proPill', pro ? (PREVIEW_BUILD ? 'Pro unlocked' : 'Full version · licensed') : 'Free plan · Unlock Pro');
-    setText('checkoutLink', 'Unlock Pro — ' + (CFG.price || '$14'));
+    setText('proPill', pro ? (PREVIEW_BUILD ? 'Pro unlocked' : 'Full version · licensed') : 'Get full version — ' + (CFG.price || '$14') + ' (reg. ' + (CFG.regularPrice || '$19') + ') · one-time');
+    var pillLink = $('proPill');
+    if (pillLink && pillLink.tagName === 'A') {
+      if (pro) { pillLink.removeAttribute('href'); pillLink.hidden = true; }
+      else { pillLink.setAttribute('href', CFG.checkoutUrl || '#'); pillLink.hidden = false; }
+    }
+    setText('checkoutLink', 'Unlock Pro — ' + (CFG.price || '$14') + ' (reg. ' + (CFG.regularPrice || '$19') + ')');
     var proBox = $('proTitle');
     if (proBox) proBox.textContent = (CFG.productName || 'SeatSolver') + ' Pro';
   }
@@ -3221,6 +3252,15 @@ window.APP_CONFIG = {
     announce(msg);
   }
 
+  function onHeroWedding() {
+    loadPreset(SS.presetWedding);
+    if ($('seedInput')) $('seedInput').value = String(state.seed || 1);
+    onSolve();
+    switchView('chart');
+    var board = $('chartBoard');
+    if (board && typeof board.scrollIntoView === 'function') board.scrollIntoView({ block: 'start' });
+  }
+
   function onPresetClear() {
     if (state.guests.length === 0 && state.tables.length === 0) {
       toast('The chart is already empty.', 'warn');
@@ -3251,13 +3291,6 @@ window.APP_CONFIG = {
     state.eventName = SS.cleanText(input.value, 80) || 'Untitled event';
     input.value = state.eventName;
     saveState();
-  }
-
-  function onProPill() {
-    switchView('export');
-    var target = $('proStatus');
-    if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView({ block: 'center' });
-    announce('Pro plan details are on screen.');
   }
 
   function onDemoUnlock() {
@@ -3293,8 +3326,6 @@ window.APP_CONFIG = {
     if (evInput) evInput.addEventListener('change', onEventNameChange);
     var undoBtn = $('undoBtn');
     if (undoBtn) undoBtn.addEventListener('click', undo);
-    var pill = $('proPill');
-    if (pill) pill.addEventListener('click', onProPill);
 
     for (var i = 0; i < TABS.length; i++) {
       (function (idx) {
@@ -3308,6 +3339,7 @@ window.APP_CONFIG = {
     var pw = $('presetWedding'); if (pw) pw.addEventListener('click', function () { loadPreset(SS.presetWedding); });
     var po = $('presetOffsite'); if (po) po.addEventListener('click', function () { loadPreset(SS.presetOffsite); });
     var pc = $('presetClear'); if (pc) pc.addEventListener('click', onPresetClear);
+    var hw = $('heroWeddingBtn'); if (hw) hw.addEventListener('click', onHeroWedding);
 
     var gForm = $('guestForm'); if (gForm) gForm.addEventListener('submit', onGuestSubmit);
     var gSubmit = $('guestSubmit');
@@ -3336,7 +3368,7 @@ window.APP_CONFIG = {
     var printBtn = $('printBtn'); if (printBtn) printBtn.addEventListener('click', onPrint);
     var wipeBtn = $('wipeBtn'); if (wipeBtn) wipeBtn.addEventListener('click', onWipe);
 
-    var links = [$('checkoutLink'), $('ctaBuy'), $('ctaGumroad')];
+    var links = [$('checkoutLink'), $('ctaBuy'), $('ctaGumroad'), $('proPill')];
     for (var l = 0; l < links.length; l++) {
       if (!links[l]) continue;
       links[l].addEventListener('click', function (ev) {
@@ -3362,6 +3394,11 @@ window.APP_CONFIG = {
     var co = $('checkoutLink'); if (co) co.setAttribute('href', CFG.checkoutUrl || '#');
     var cb = $('ctaBuy'); if (cb) cb.setAttribute('href', CFG.checkoutUrl || '#');
     var cg = $('ctaGumroad'); if (cg) cg.setAttribute('href', CFG.gumroadUrl || '#');
+    var pillInit = $('proPill'); if (pillInit && pillInit.tagName === 'A') pillInit.setAttribute('href', CFG.checkoutUrl || '#');
+    if (!PREVIEW_BUILD) {
+      var pvOnly = document.querySelectorAll('[data-preview-only]');
+      for (var pvIdx = 0; pvIdx < pvOnly.length; pvIdx++) pvOnly[pvIdx].hidden = true;
+    }
     setText('ctaProduct', CFG.productName || 'SeatSolver');
     setText('ctaPrice', CFG.price || '$14');
     setText('ctaRegular', CFG.regularPrice || '$19');
