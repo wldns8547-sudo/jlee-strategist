@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; media-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Gridlock Daily — Free Preview · Daily Logic Grid Puzzle</title>
+<meta name="description" content="One-minute logic puzzle, every day. Fill the grid so every row and column matches its numbers. Free preview: daily 4×4 and 5×5 puzzles, the last 7 days of archive, streaks, hints and a shareable result. One HTML file, offline, no account, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wldns8547-sudo.github.io/jlee-strategist/gridlock-daily/">
+<meta property="og:title" content="Gridlock Daily — Free Preview · Daily Logic Grid Puzzle">
+<meta property="og:description" content="One-minute logic puzzle, every day. Fill the grid so every row and column matches its numbers. Free preview: daily 4×4 and 5×5 puzzles, the last 7 days of archive, streaks, hints and a shareable result. One HTML file, offline, no account, no tracking.">
+<meta property="og:image" content="https://wldns8547-sudo.github.io/jlee-strategist/gridlock-daily/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gridlock Daily — Free Preview · Daily Logic Grid Puzzle">
+<meta name="twitter:description" content="One-minute logic puzzle, every day. Fill the grid so every row and column matches its numbers. Free preview: daily 4×4 and 5×5 puzzles, the last 7 days of archive, streaks, hints and a shareable result. One HTML file, offline, no account, no tracking.">
+<meta name="twitter:image" content="https://wldns8547-sudo.github.io/jlee-strategist/gridlock-daily/og-image.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='5' fill='%230E7C66'/%3E%3Crect x='6' y='6' width='5' height='5' rx='1.5' fill='%23FAF7F0'/%3E%3Crect x='13' y='13' width='5' height='5' rx='1.5' fill='%23FAF7F0'/%3E%3C/svg%3E">
+<style>
+/* ---------- themes ---------- */
+html[data-theme="cream"] {
+  --bg: #FAF7F0; --bg2: #EFEADD; --panel: #FFFFFF; --ink: #1C2A27; --muted: #5F6E69;
+  --thin: rgba(28,42,39,.14); --accent: #0E7C66; --accent-ink: #FFFFFF;
+  --soft: #E3F0EA; --danger: #C8412B; --xcolor: #9AA7A2; --shadow: rgba(28,42,39,.14);
+}
+html[data-theme="midnight"] {
+  --bg: #0F1418; --bg2: #1B2329; --panel: #171E24; --ink: #E9F0EC; --muted: #93A39D;
+  --thin: rgba(233,240,236,.12); --accent: #58E0B8; --accent-ink: #08120F;
+  --soft: #16322C; --danger: #FF7A66; --xcolor: #6E7E78; --shadow: rgba(0,0,0,.5);
+}
+html[data-theme="slate"] {
+  --bg: #EEF1F4; --bg2: #E1E6EC; --panel: #FFFFFF; --ink: #161B22; --muted: #5A6572;
+  --thin: rgba(22,27,34,.13); --accent: #2F4FE0; --accent-ink: #FFFFFF;
+  --soft: #E2E7FB; --danger: #CC3B2C; --xcolor: #9AA4B0; --shadow: rgba(22,27,34,.14);
+}
+html[data-theme="forest"] {
+  --bg: #EFF3EA; --bg2: #E1E8D8; --panel: #FBFDF8; --ink: #1A2A1B; --muted: #5B6D58;
+  --thin: rgba(26,42,27,.13); --accent: #2E6B3E; --accent-ink: #FFFFFF;
+  --soft: #DDEBD6; --danger: #B8452C; --xcolor: #97A593; --shadow: rgba(26,42,27,.15);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+:root { --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#app { max-width: 620px; margin: 0 auto; padding: 0 16px 120px; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ---------- header ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 0 10px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mark { flex: none; display: block; }
+.brandname { font-family: var(--serif); font-weight: 700; font-size: 21px; letter-spacing: -.01em; line-height: 1.1; white-space: nowrap; }
+.brandsub { font-size: 11px; letter-spacing: .10em; text-transform: uppercase; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.badge { font-size: 10px; font-weight: 700; letter-spacing: .09em; padding: 4px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); border: 1px solid var(--accent); white-space: nowrap; }
+.iconbtn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--thin); background: var(--panel); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1; }
+.iconbtn:hover { border-color: var(--accent); }
+
+@media (max-width: 440px) {
+  .brandsub { display: none; }
+  .brandname { font-size: 19px; }
+  .badge { font-size: 9px; padding: 3px 6px; letter-spacing: .06em; }
+  .top { gap: 6px; }
+  .top-actions { gap: 4px; }
+  .iconbtn { width: 32px; height: 32px; }
+}
+/* ---------- tabs ---------- */
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--bg2); padding: 4px; border-radius: 12px; margin-bottom: 16px; }
+.tab { border: 0; background: transparent; padding: 9px 4px; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.tab.on { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px var(--shadow); }
+
+/* ---------- views ---------- */
+.view { animation: fade .18s ease; }
+@keyframes fade { from { opacity: .4; } to { opacity: 1; } }
+h1 { font-family: var(--serif); font-size: 27px; margin: 0; letter-spacing: -.01em; line-height: 1.15; }
+h2 { font-family: var(--serif); font-size: 20px; margin: 0 0 10px; }
+.pzhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 12px; }
+.pzsub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.pzstat { text-align: right; flex: none; }
+.timer { font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; letter-spacing: .01em; }
+.streak { font-size: 12px; color: var(--muted); margin-top: 1px; white-space: nowrap; }
+
+.tiertabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+.tiertabs button { border: 1px solid var(--thin); background: var(--panel); border-radius: 11px; padding: 7px 4px 6px; font-weight: 700; font-size: 14px; display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.2; }
+.tiertabs button span { font-weight: 500; font-size: 11px; color: var(--muted); }
+.tiertabs button em { font-style: normal; font-size: 9px; font-weight: 700; letter-spacing: .06em; color: var(--accent); background: var(--soft); border-radius: 5px; padding: 1px 5px; margin-top: 2px; }
+.tiertabs button.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.tiertabs button.locked { opacity: .62; }
+
+.boardwrap { display: flex; justify-content: center; }
+.board {
+  --bw: min(94vw, 430px);
+  display: grid; gap: 3px; width: var(--bw); aspect-ratio: 1;
+  padding: 8px; background: var(--panel); border: 1px solid var(--thin); border-radius: 16px;
+  grid-template-columns: 52px repeat(var(--n), minmax(0, 1fr));
+  grid-template-rows: 46px repeat(var(--n), minmax(0, 1fr));
+  box-shadow: 0 10px 30px -12px var(--shadow);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.corner { display: block; }
+.rclue, .cclue { display: flex; align-items: center; justify-content: flex-end; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1; }
+.rclue { gap: .42em; padding-right: 8px; font-size: calc(var(--bw) / var(--n) * 0.21); }
+.cclue { flex-direction: column; justify-content: flex-end; gap: .18em; padding-bottom: 6px; font-size: calc(var(--bw) / var(--n) * 0.21); }
+.cell { position: relative; border: 0; padding: 0; margin: 0; background: var(--bg2); border-radius: 8px; display: block; min-width: 0; transition: background .12s ease, transform .08s ease; }
+.cell:hover { filter: brightness(1.05); }
+.cell:active { transform: scale(.96); }
+.cell.sig { background: var(--accent); box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); }
+.cell.x .mk::after { content: "✕"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: calc(var(--bw) / var(--n) * 0.36); font-weight: 600; color: var(--xcolor); }
+.cell.wrong { background: var(--danger); animation: shake .3s ease; }
+@keyframes shake { 0%,100%{transform:none} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
+.cell.hintflash { animation: flash .9s ease 2; box-shadow: 0 0 0 3px var(--accent); }
+@keyframes flash { 0%,100%{filter:none} 50%{filter:brightness(1.4)} }
+.cell.locked { cursor: default; }
+.cell.solved { background: var(--accent); }
+.board.done .cell.sig { background: var(--accent); }
+
+.statusline { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 24px; margin: 12px 2px 10px; font-size: 13px; }
+#progress { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.msg { text-align: right; font-weight: 600; color: var(--accent); }
+.msg.warn { color: var(--danger); }
+.msg.neutral { color: var(--muted); font-weight: 500; }
+
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; background: var(--bg2); padding: 4px; border-radius: 12px; }
+.modes button { border: 0; background: transparent; border-radius: 9px; padding: 9px 6px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.modes button.on { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px var(--shadow); }
+.toolbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.toolbar button { border: 1px solid var(--thin); background: var(--panel); border-radius: 11px; padding: 11px 2px; font-weight: 600; font-size: 13px; }
+.toolbar button:hover:not(:disabled) { border-color: var(--accent); }
+.toolbar button:disabled { opacity: .4; cursor: default; }
+.legend { font-size: 12.5px; color: var(--muted); margin: 14px 2px 0; line-height: 1.55; }
+.legend b { color: var(--ink); font-weight: 600; }
+
+/* ---------- lists ---------- */
+.list { display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid var(--thin); background: var(--panel); border-radius: 12px; padding: 11px 13px; }
+.row:hover { border-color: var(--accent); }
+.row .anum { font-weight: 700; font-variant-numeric: tabular-nums; width: 58px; flex: none; }
+.row .adate { flex: 1; color: var(--muted); font-size: 13.5px; }
+.row .apill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--bg2); color: var(--muted); white-space: nowrap; }
+.row .apill.done { background: var(--soft); color: var(--accent); }
+.row .apill.lock { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.row.today { border-color: var(--accent); }
+.row.locked { opacity: .7; }
+.note { font-size: 12.5px; color: var(--muted); margin: 12px 2px 0; }
+
+/* ---------- stats ---------- */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+.stat { border: 1px solid var(--thin); background: var(--panel); border-radius: 13px; padding: 12px 14px; }
+.stat .v { font-family: var(--serif); font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat .k { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-top: 3px; }
+.themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 8px; }
+.themeBtn { display: flex; align-items: center; gap: 10px; border: 1px solid var(--thin); background: var(--panel); border-radius: 12px; padding: 10px 12px; font-weight: 600; font-size: 14px; text-align: left; }
+.themeBtn i { width: 22px; height: 22px; border-radius: 7px; flex: none; border: 1px solid var(--thin); }
+.themeBtn.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.themeBtn.locked { opacity: .62; }
+.themeBtn small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
+.btnrow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.btn { border: 1px solid var(--thin); background: var(--panel); border-radius: 11px; padding: 10px 14px; font-weight: 600; font-size: 13.5px; text-decoration: none; display: inline-block; color: var(--ink); }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--danger); }
+.btn.locked { opacity: .62; }
+.section { margin-bottom: 22px; }
+.small { font-size: 12.5px; color: var(--muted); margin: 6px 2px 0; }
+
+/* ---------- footer CTA (preview build only) ---------- */
+.cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--ink); color: var(--bg); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.cta .ctatext { font-size: 13.5px; font-weight: 600; }
+.cta .ctatext s { opacity: .6; font-weight: 400; margin-left: 4px; }
+.cta a { text-decoration: none; }
+.cta .gobtn { background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.cta .alt { font-size: 12px; opacity: .8; text-decoration: underline; color: var(--bg); white-space: nowrap; }
+.profoot { text-align: center; font-size: 11.5px; color: var(--muted); padding: 18px 0 8px; }
+
+/* ---------- modals ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; background: rgba(10,14,16,.55); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.sheet { background: var(--panel); color: var(--ink); border-radius: 18px; max-width: 420px; width: 100%; padding: 22px 20px 18px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.5); max-height: 88vh; overflow-y: auto; }
+.sheet h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 4px; }
+.sheet p { margin: 8px 0; font-size: 14px; }
+.sheet ul { margin: 10px 0 14px; padding-left: 18px; font-size: 13.5px; }
+.sheet li { margin: 4px 0; }
+.sheet .big { font-size: 30px; font-family: var(--serif); font-weight: 700; line-height: 1.1; }
+.wingrid { font-size: 22px; line-height: 1.25; letter-spacing: 2px; margin: 14px 0; padding: 12px 14px; background: var(--bg2); border-radius: 12px; overflow-x: auto; white-space: pre; }
+.sharebox { width: 100%; min-height: 84px; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--bg2); border: 1px solid var(--thin); border-radius: 10px; padding: 8px; margin: 6px 0 4px; resize: vertical; }
+.price { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 2px; }
+.price b { font-size: 24px; font-family: var(--serif); }
+.price s { color: var(--muted); font-size: 14px; }
+.pwlist { color: var(--muted); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 86px; z-index: 80; background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: 0 10px 30px -8px rgba(0,0,0,.45); max-width: 90vw; text-align: center; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="var(--accent)"/><rect x="6" y="6" width="5" height="5" rx="1.5" fill="var(--panel)"/><rect x="13" y="13" width="5" height="5" rx="1.5" fill="var(--panel)"/></svg>
+      <div>
+        <div class="brandname">Gridlock Daily</div>
+        <div class="brandsub">Daily logic grid puzzle</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge" id="previewBadge">FREE PREVIEW</span>
+      <button class="iconbtn" id="btnSound" type="button" aria-label="Toggle sound" title="Sound">♪</button>
+      <button class="iconbtn" id="btnTheme" type="button" aria-label="Next theme" title="Theme">◐</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button class="tab on" type="button" data-tab="daily">Daily</button>
+    <button class="tab" type="button" data-tab="archive">Archive</button>
+    <button class="tab" type="button" data-tab="practice">Practice</button>
+    <button class="tab" type="button" data-tab="stats">Stats</button>
+  </nav>
+
+  <main>
+    <!-- ============ DAILY ============ -->
+    <section class="view" id="view-daily">
+      <div class="pzhead">
+        <div>
+          <h1 id="pzTitle">Daily</h1>
+          <div class="pzsub" id="pzSub">Loading…</div>
+        </div>
+        <div class="pzstat">
+          <div class="timer" id="timer">0:00</div>
+          <div class="streak" id="streak">Streak 0</div>
+        </div>
+      </div>
+      <div class="tiertabs" id="tierTabs" role="group" aria-label="Difficulty">
+        <button type="button" data-size="4">4×4<span>Easy</span></button>
+        <button type="button" data-size="5">5×5<span>Standard</span></button>
+        <button type="button" data-size="6" id="tierExpert">6×6<span>Expert</span><em id="tierLock">PRO</em></button>
+      </div>
+      <div class="boardwrap"><div class="board" id="board" role="grid" aria-label="Gridlock Daily puzzle grid"></div></div>
+      <div class="statusline"><span id="progress">0 of 5 filled</span><span id="msg" class="msg" role="status" aria-live="polite"></span></div>
+      <div class="modes" id="modes" role="group" aria-label="Tap action">
+        <button type="button" id="modeS" class="on">■ Fill</button>
+        <button type="button" id="modeX">✕ Mark empty</button>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="btnUndo" title="Undo (Z)">Undo</button>
+        <button type="button" id="btnRedo" title="Redo (Y)">Redo</button>
+        <button type="button" id="btnClear" title="Clear all marks">Clear</button>
+        <button type="button" id="btnCheck" title="Check your filled cells">Check</button>
+        <button type="button" id="btnHint" title="Reveal one logically forced cell">Hint</button>
+      </div>
+      <p class="legend">Fill cells so every <b>row</b> and <b>column</b> matches its numbers, in order — a <b>3</b> means three filled cells in a row, and separate numbers need at least one empty cell between them. Tap with <b>■ Fill</b> to fill a cell, or <b>✕ Mark empty</b> to cross out a cell you know is blank.</p>
+    </section>
+
+    <!-- ============ ARCHIVE ============ -->
+    <section class="view" id="view-archive" hidden>
+      <h2>Daily archive</h2>
+      <p class="small" id="archiveNote">Every day has its own puzzle. Pick a date to play it.</p>
+      <div class="list" id="archiveList"></div>
+    </section>
+
+    <!-- ============ PRACTICE ============ -->
+    <section class="view" id="view-practice" hidden>
+      <h2>Practice</h2>
+      <p class="small" id="practiceNote">Practice puzzles are generated from a seed and never expire.</p>
+      <div class="btnrow"><button type="button" class="btn primary" id="btnPractice">New practice puzzle</button></div>
+      <p class="small" id="practiceInfo"></p>
+      <div class="list" id="practiceList"></div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="view" id="view-stats" hidden>
+      <h2>Statistics</h2>
+      <div class="grid2">
+        <div class="stat"><div class="v" id="statSolved">0</div><div class="k">Puzzles solved</div></div>
+        <div class="stat"><div class="v" id="statStreak">0</div><div class="k">Current streak</div></div>
+        <div class="stat"><div class="v" id="statBest">0</div><div class="k">Best streak</div></div>
+        <div class="stat"><div class="v" id="statPerfect">0</div><div class="k">No hint, no check</div></div>
+        <div class="stat"><div class="v" id="statTime">0:00</div><div class="k">Time played</div></div>
+        <div class="stat"><div class="v" id="statDaily">0</div><div class="k">Daily puzzles solved</div></div>
+      </div>
+
+      <div class="section">
+        <h2>Themes</h2>
+        <div class="themes" id="themeList"></div>
+        <p class="small" id="themeNote"></p>
+      </div>
+
+      <div class="section">
+        <h2>Backup</h2>
+        <div class="btnrow">
+          <button type="button" class="btn" id="btnExport">Export stats (JSON)</button>
+          <button type="button" class="btn" id="btnImport">Import stats (JSON)</button>
+          <input type="file" id="fileImport" accept="application/json,.json" hidden>
+        </div>
+        <p class="small" id="backupNote">Your progress is stored only in this browser. Export a JSON copy to move it to another device.</p>
+      </div>
+
+      <div class="section">
+        <h2>Reset</h2>
+        <div class="btnrow"><button type="button" class="btn danger" id="btnReset">Erase all progress</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="profoot">Gridlock Daily v1.0.0 · Full version · Single-user license · © J. Lee | Strategist</div>
+</div>
+
+
+<div class="cta" id="ctaBar">
+  <span class="ctatext">Get the full version — $4.99 <s>$9</s></span>
+  <a class="gobtn" id="ctaPayhip" href="https://payhip.com/JLeeDigitalStudio" target="_blank" rel="noopener">Get Gridlock Daily</a>
+  <a class="alt" id="ctaGumroad" href="https://jleedigitalstudio.gumroad.com/l/gridlock-daily" target="_blank" rel="noopener">Also on Gumroad</a>
+</div>
+
+
+<!-- ============ win modal ============ -->
+<div class="modal" id="mWin" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="sheet">
+    <h2 id="winTitle">Solved</h2>
+    <p id="winSub" class="small"></p>
+    <div class="big" id="winTime">0:00</div>
+    <pre class="wingrid" id="winGrid" aria-label="Shareable result"></pre>
+    <p class="small" id="winStats"></p>
+    <div class="btnrow" style="margin-top:12px">
+      <button type="button" class="btn primary" id="btnCopy">Copy result</button>
+      <button type="button" class="btn" id="btnShare2">Share</button>
+      <button type="button" class="btn ghost" id="winClose">Close</button>
+    </div>
+    <textarea class="sharebox" id="shareBox" readonly hidden aria-label="Result text"></textarea>
+  </div>
+</div>
+
+<!-- ============ paywall modal ============ -->
+<div class="modal" id="mPaywall" hidden role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="sheet">
+    <h2 id="pwTitle">This is part of the full version</h2>
+    <p id="pwBody">Gridlock Daily's full version unlocks the whole archive and every mode.</p>
+    <ul class="pwlist">
+      <li>Every daily puzzle — 4×4 Easy, 5×5 Standard and 6×6 Expert</li>
+      <li>180+ days of archive (the free preview shows the last 7 days)</li>
+      <li>Unlimited practice puzzles with any seed</li>
+      <li>Two extra themes: Slate and Forest</li>
+      <li>Stats JSON backup and restore</li>
+    </ul>
+    <div class="price"><b>$4.99</b><s>$9 regular</s><span class="small">one-time</span></div>
+    <div class="btnrow" style="margin-top:10px">
+      <a class="btn primary" id="pwPayhip" href="https://payhip.com/JLeeDigitalStudio" target="_blank" rel="noopener">Get it on Payhip</a>
+      <a class="btn" id="pwGumroad" href="https://jleedigitalstudio.gumroad.com/l/gridlock-daily" target="_blank" rel="noopener">Also on Gumroad</a>
+      <button type="button" class="btn ghost" id="pwClose">Not now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ confirm modal ============ -->
+<div class="modal" id="mConfirm" hidden role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+  <div class="sheet">
+    <h2 id="cfTitle">Are you sure?</h2>
+    <p id="cfText"></p>
+    <div class="btnrow" style="margin-top:12px">
+      <button type="button" class="btn danger" id="cfOk">Yes</button>
+      <button type="button" class="btn ghost" id="cfCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ======================================================================
+   Gridlock Daily — configuration block (build replaces these values)
+   ====================================================================== */
+var CFG = {
+  version: '1.0.0',
+  price: '$4.99',
+  regular: '$9',
+  payhip: 'https://payhip.com/JLeeDigitalStudio',
+  gumroad: 'https://jleedigitalstudio.gumroad.com/l/gridlock-daily',
+  preview: true,
+  shareUrl: 'https://wldns8547-sudo.github.io/jlee-strategist/gridlock-daily/',
+  previewDays: 7,
+  archiveShown: 30,
+  proArchiveDays: 180,
+  storageKey: 'gridlock.v1'
+};
+
+var TIERS = { 4: 'Easy', 5: 'Standard', 6: 'Expert' };
+var FREE_THEMES = ['cream', 'midnight'];
+var THEMES = [
+  { id: 'cream', label: 'Cream', sw: '#FAF7F0', pro: false },
+  { id: 'midnight', label: 'Midnight', sw: '#0F1418', pro: false },
+  { id: 'slate', label: 'Slate', sw: '#EEF1F4', pro: true },
+  { id: 'forest', label: 'Forest', sw: '#EFF3EA', pro: true }
+];
+
+/* ======================================================================
+   Deterministic puzzle generation: same daily puzzle on every device.
+   A puzzle is a small nonogram derived from a random bitmap; it is accepted
+   only when line logic alone reaches exactly one solution (no guessing).
+   ====================================================================== */
+function hashStr(s) {
+  var h = 2166136261 >>> 0;
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function cluesFrom(cells, n) {
+  var rows = [], cols = [], r, c, run, a;
+  for (r = 0; r < n; r++) {
+    run = 0; a = [];
+    for (c = 0; c < n; c++) { if (cells[r * n + c]) run++; else if (run) { a.push(run); run = 0; } }
+    if (run) a.push(run);
+    rows.push(a.length ? a : [0]);
+  }
+  for (c = 0; c < n; c++) {
+    run = 0; a = [];
+    for (r = 0; r < n; r++) { if (cells[r * n + c]) run++; else if (run) { a.push(run); run = 0; } }
+    if (run) a.push(run);
+    cols.push(a.length ? a : [0]);
+  }
+  return { rows: rows, cols: cols };
+}
+var placementCache = {};
+/* All ways a clue can sit in a line of length len, as bitmasks (bit c = column c). */
+function linePlacements(len, clue) {
+  var key = len + ':' + clue.join(',');
+  if (placementCache[key]) return placementCache[key];
+  var res = [];
+  if (clue.length === 1 && clue[0] === 0) { res.push(0); placementCache[key] = res; return res; }
+  (function rec(ci, start, mask) {
+    if (ci === clue.length) { res.push(mask); return; }
+    var maxStart = len, k;
+    for (k = ci; k < clue.length; k++) maxStart -= clue[k];
+    maxStart -= (clue.length - ci - 1);
+    for (var s = start; s <= maxStart; s++) {
+      var m = mask;
+      for (k = 0; k < clue[ci]; k++) m |= (1 << (s + k));
+      rec(ci + 1, s + clue[ci] + 1, m);
+    }
+  })(0, 0, 0);
+  placementCache[key] = res;
+  return res;
+}
+/* Line-logic propagation from a partly known grid (-1 unknown, 0 empty, 1 filled).
+   Returns {ok, grid, why}; why[i] = {t:'row'|'col', i:index} for cells it determined. */
+function propagate(n, rowsClue, colsClue, startGrid) {
+  var grid = startGrid.slice();
+  var rowPl = [], colPl = [], r, c, i;
+  for (r = 0; r < n; r++) rowPl.push(linePlacements(n, rowsClue[r]).slice());
+  for (c = 0; c < n; c++) colPl.push(linePlacements(n, colsClue[c]).slice());
+  var why = new Array(n * n).fill(null);
+  var changed = true, ok = true;
+  while (changed) {
+    changed = false;
+    for (r = 0; r < n; r++) {
+      var keep = [];
+      for (var a = 0; a < rowPl[r].length; a++) {
+        var m = rowPl[r][a], fits = true;
+        for (c = 0; c < n; c++) { var v = grid[r * n + c]; if (v >= 0 && ((m >> c) & 1) !== v) { fits = false; break; } }
+        if (fits) keep.push(m);
+      }
+      if (!keep.length) { ok = false; return { ok: false, grid: grid, why: why }; }
+      rowPl[r] = keep;
+      for (c = 0; c < n; c++) {
+        var all1 = true, all0 = true;
+        for (var k = 0; k < keep.length; k++) { if ((keep[k] >> c) & 1) all0 = false; else all1 = false; }
+        if (grid[r * n + c] === -1 && (all1 || all0)) { grid[r * n + c] = all1 ? 1 : 0; why[r * n + c] = { t: 'row', i: r }; changed = true; }
+      }
+    }
+    for (c = 0; c < n; c++) {
+      var keepC = [];
+      for (var b = 0; b < colPl[c].length; b++) {
+        var mc = colPl[c][b], fitsC = true;
+        for (r = 0; r < n; r++) { var vc = grid[r * n + c]; if (vc >= 0 && ((mc >> r) & 1) !== vc) { fitsC = false; break; } }
+        if (fitsC) keepC.push(mc);
+      }
+      if (!keepC.length) { ok = false; return { ok: false, grid: grid, why: why }; }
+      colPl[c] = keepC;
+      for (r = 0; r < n; r++) {
+        var cAll1 = true, cAll0 = true;
+        for (var k2 = 0; k2 < keepC.length; k2++) { if ((keepC[k2] >> r) & 1) cAll0 = false; else cAll1 = false; }
+        if (grid[r * n + c] === -1 && (cAll1 || cAll0)) { grid[r * n + c] = cAll1 ? 1 : 0; why[r * n + c] = { t: 'col', i: c }; changed = true; }
+      }
+    }
+  }
+  return { ok: true, grid: grid, why: why };
+}
+/* Full search (used for verification and for counting solutions). */
+function solveNonogram(n, rowsClue, colsClue, capNodes, capCount) {
+  var grid = new Int8Array(n * n).fill(-1);
+  var nodes = 0, count = 0, solution = null;
+  function rec(g) {
+    if (count >= capCount || nodes >= capNodes) return;
+    nodes++;
+    var pr = propagate(n, rowsClue, colsClue, g);
+    if (!pr.ok) return;
+    var g2 = pr.grid, idx = -1;
+    for (var i = 0; i < n * n; i++) if (g2[i] === -1) { idx = i; break; }
+    if (idx < 0) { count++; if (!solution) solution = Array.from(g2); return; }
+    for (var t = 0; t < 2; t++) {
+      var branch = g2.slice();
+      branch[idx] = t === 0 ? 1 : 0;
+      rec(branch);
+      if (count >= capCount || nodes >= capNodes) return;
+    }
+  }
+  rec(grid);
+  return { count: count, solution: solution, nodes: nodes, logicOnly: nodes === 1 && count === 1 };
+}
+function makePuzzle(seedStr, n) {
+  var rnd = mulberry32(hashStr(seedStr));
+  var dens = n <= 4 ? 0.52 : (n <= 5 ? 0.54 : 0.56);
+  for (var t = 0; t < 4000; t++) {
+    var cells = new Int8Array(n * n);
+    for (var i = 0; i < n * n; i++) cells[i] = rnd() < dens ? 1 : 0;
+    var cl = cluesFrom(cells, n);
+    var boring = false;
+    for (var r = 0; r < n; r++) { if (cl.rows[r][0] === 0 || cl.cols[r][0] === 0 || cl.rows[r][0] === n || cl.cols[r][0] === n) { boring = true; break; } }
+    if (boring) continue;  // no empty lines and no all-filled lines: every puzzle has a real clue
+    var res = solveNonogram(n, cl.rows, cl.cols, 3000, 2);
+    if (res.count === 1 && res.nodes === 1) {
+      return { n: n, cells: Int8Array.from(res.solution), rows: cl.rows, cols: cl.cols, tries: t + 1, seed: seedStr };
+    }
+  }
+  return null;
+}
+var puzzleCache = {};
+function getPuzzle(seedStr, n) {
+  var key = seedStr + '|' + n;
+  if (!puzzleCache[key]) puzzleCache[key] = makePuzzle(seedStr, n);
+  return puzzleCache[key];
+}
+
+/* ======================================================================
+   Dates
+   ====================================================================== */
+function pad2(x) { return (x < 10 ? '0' : '') + x; }
+function dateToStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function todayStr() { return dateToStr(new Date()); }
+function addDays(dstr, delta) {
+  var p = dstr.split('-').map(Number);
+  var d = new Date(p[0], p[1] - 1, p[2]);
+  d.setDate(d.getDate() + delta);
+  return dateToStr(d);
+}
+function dayNum(dstr) {
+  var p = dstr.split('-').map(Number);
+  return Math.round((Date.UTC(p[0], p[1] - 1, p[2]) - Date.UTC(2025, 0, 1)) / 86400000) + 1;
+}
+function prettyDate(dstr) {
+  var p = dstr.split('-').map(Number);
+  var d = new Date(p[0], p[1] - 1, p[2]);
+  var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
+  var mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()];
+  return wd + ', ' + mo + ' ' + p[2];
+}
+function fmtTime(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  if (m >= 60) { var h = Math.floor(m / 60); return h + ':' + pad2(m % 60) + ':' + pad2(s); }
+  return m + ':' + pad2(s);
+}
+
+/* ======================================================================
+   Persistent state
+   ====================================================================== */
+var DEFAULT_ST = {
+  theme: 'cream', sound: true, size: 5,
+  puzzles: {},             // id -> {m:[cells], t:seconds, solved, hints, checks, practice, seed, size, date}
+  stats: { solved: 0, streak: 0, best: 0, lastDaily: '', daily: 0, perfect: 0, time: 0 },
+  practiceDay: '', practiceCount: 0
+};
+var st = null;
+function loadState() {
+  try {
+    var raw = localStorage.getItem(CFG.storageKey);
+    if (raw) {
+      var o = JSON.parse(raw);
+      st = Object.assign({}, DEFAULT_ST, o);
+      st.stats = Object.assign({}, DEFAULT_ST.stats, o.stats || {});
+      if (!st.puzzles || typeof st.puzzles !== 'object') st.puzzles = {};
+    } else st = JSON.parse(JSON.stringify(DEFAULT_ST));
+  } catch (e) { st = JSON.parse(JSON.stringify(DEFAULT_ST)); }
+  var validThemes = THEMES.map(function (t) { return t.id; });
+  if (validThemes.indexOf(st.theme) < 0) st.theme = 'cream';
+  if (CFG.preview && FREE_THEMES.indexOf(st.theme) < 0) st.theme = 'cream';
+  if (CFG.preview && st.size === 6) st.size = 5;
+}
+function saveState() {
+  try { localStorage.setItem(CFG.storageKey, JSON.stringify(st)); } catch (e) {}
+}
+
+/* ======================================================================
+   DOM helpers
+   ====================================================================== */
+function $(id) { return document.getElementById(id); }
+function show(el, on) { if (el) el.hidden = !on; }
+var toastTimer = null;
+function toast(text) {
+  var t = $('toast');
+  t.textContent = text; t.hidden = false;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
+}
+
+/* ======================================================================
+   Audio (Web Audio, no assets)
+   ====================================================================== */
+var actx = null;
+function beep(freq, dur, type, gain) {
+  if (!st.sound) return;
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(gain || 0.05, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur);
+  } catch (e) {}
+}
+function sfx(kind) {
+  if (kind === 'x') beep(420, 0.05, 'triangle', 0.03);
+  else if (kind === 'sig') beep(660, 0.07, 'sine', 0.05);
+  else if (kind === 'off') beep(300, 0.04, 'triangle', 0.025);
+  else if (kind === 'warn') beep(180, 0.16, 'sawtooth', 0.035);
+  else if (kind === 'hint') { beep(520, 0.09, 'sine', 0.04); setTimeout(function () { beep(780, 0.12, 'sine', 0.04); }, 90); }
+  else if (kind === 'win') { [523, 659, 784, 1047].forEach(function (f, i) { setTimeout(function () { beep(f, 0.18, 'sine', 0.05); }, i * 110); }); }
+}
+
+/* ======================================================================
+   Current puzzle session
+   ====================================================================== */
+var P = null;            // current puzzle session
+var mode = 1;            // 1 = fill, 2 = ✕ mark
+var activeTab = 'daily';
+var tickHandle = null;
+
+function puzzleIdFor(dateStr, size) { return 'd' + dateStr + '-' + size; }
+
+function newSession(opts) {
+  var pz = getPuzzle(opts.seedStr, opts.n);
+  var saved = st.puzzles[opts.id] || null;
+  var moves = new Array(opts.n * opts.n).fill(0);
+  var s = {
+    id: opts.id, n: opts.n, size: opts.size, dateStr: opts.dateStr || null, practice: !!opts.practice,
+    num: opts.num || null, seedStr: opts.seedStr, pz: pz,
+    moves: moves, elapsed: 0, solved: false, hints: 0, checks: 0,
+    undo: [], redo: []
+  };
+  if (saved && saved.m && saved.m.length === moves.length) {
+    s.moves = saved.m.slice();
+    s.elapsed = saved.t || 0;
+    s.solved = !!solvedFlag(opts.id);
+    s.hints = saved.hints || 0;
+    s.checks = saved.checks || 0;
+  }
+  return s;
+}
+function solvedFlag(id) { return !!(st.puzzles[id] && st.puzzles[id].solved); }
+
+function persistSession() {
+  if (!P) return;
+  var rec = st.puzzles[P.id] || {};
+  rec.m = P.moves;
+  rec.t = P.elapsed;
+  rec.solved = P.solved;
+  rec.hints = P.hints;
+  rec.checks = P.checks;
+  rec.practice = P.practice;
+  rec.size = P.size;
+  rec.date = P.dateStr || '';
+  rec.seed = P.seedStr;
+  st.puzzles[P.id] = rec;
+  saveState();
+}
+
+/* ======================================================================
+   Rendering the board
+   ====================================================================== */
+var boardEl = $('board');
+function buildBoard() {
+  var n = P.n, pz = P.pz, r, c;
+  boardEl.style.setProperty('--n', n);
+  boardEl.innerHTML = '';
+  var corner = document.createElement('div'); corner.className = 'corner'; boardEl.appendChild(corner);
+  var cc = document.createElement('div'); cc.className = 'cclue'; cc.id = 'colClue0'; // placeholder removed below
+  // Column clues: one grid item per column, each stacking its numbers vertically.
+  for (c = 0; c < n; c++) {
+    var d = document.createElement('div');
+    d.className = 'cclue';
+    d.setAttribute('aria-label', 'Column ' + (c + 1) + ' clue ' + pz.cols[c].join(' '));
+    for (var k = 0; k < pz.cols[c].length; k++) { var sp = document.createElement('span'); sp.textContent = pz.cols[c][k]; d.appendChild(sp); }
+    boardEl.appendChild(d);
+  }
+  for (r = 0; r < n; r++) {
+    var rc = document.createElement('div');
+    rc.className = 'rclue';
+    rc.setAttribute('aria-label', 'Row ' + (r + 1) + ' clue ' + pz.rows[r].join(' '));
+    for (var k2 = 0; k2 < pz.rows[r].length; k2++) { var sp2 = document.createElement('span'); sp2.textContent = pz.rows[r][k2]; rc.appendChild(sp2); }
+    boardEl.appendChild(rc);
+    for (c = 0; c < n; c++) {
+      var idx = r * n + c;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'cell'; b.dataset.i = String(idx);
+      b.setAttribute('aria-label', 'Row ' + (r + 1) + ', column ' + (c + 1));
+      b.innerHTML = '<span class="mk"></span>';
+      boardEl.appendChild(b);
+    }
+  }
+  paintAll();
+}
+function cellEl(idx) {
+  // cells follow clues in DOM order; find by data attribute for safety
+  var list = boardEl.querySelectorAll('.cell');
+  return list[idx] || null;
+}
+function paintCell(idx) {
+  var el = boardEl.querySelector('.cell[data-i="' + idx + '"]');
+  if (!el) return;
+  var v = P.moves[idx];
+  el.classList.toggle('sig', v === 1);
+  el.classList.toggle('x', v === 2);
+  el.classList.remove('wrong');
+}
+function paintAll() {
+  for (var i = 0; i < P.n * P.n; i++) paintCell(i);
+  updateHud();
+}
+function updateHud() {
+  var n = P.n, filled = 0, target = 0, i;
+  for (i = 0; i < n * n; i++) { if (P.moves[i] === 1) filled++; if (P.pz.cells[i]) target++; }
+  $('progress').textContent = filled + ' of ' + target + ' filled';
+  $('timer').textContent = fmtTime(P.elapsed);
+  $('timer').style.color = P.solved ? 'var(--accent)' : '';
+  var streak = liveStreak();
+  $('streak').textContent = (streak > 0 ? '🔥 ' : '') + 'Streak ' + streak;
+  $('btnUndo').disabled = P.undo.length === 0 || P.solved;
+  $('btnRedo').disabled = P.redo.length === 0 || P.solved;
+  ['btnClear', 'btnCheck', 'btnHint'].forEach(function (id) { $(id).disabled = P.solved; });
+  boardEl.classList.toggle('locked', P.solved);
+}
+function liveStreak() {
+  var last = st.stats.lastDaily;
+  if (!last) return 0;
+  var t = todayStr();
+  if (last === t || last === addDays(t, -1)) return st.stats.streak;
+  return 0;
+}
+
+/* ======================================================================
+   Moves, undo / redo
+   ====================================================================== */
+function applyMove(idx, val, record) {
+  if (!P || P.solved) return;
+  var prev = P.moves[idx];
+  if (prev === val) return;
+  if (record !== false) { P.undo.push([idx, prev, val]); P.redo.length = 0; }
+  P.moves[idx] = val;
+  paintCell(idx);
+  persistSession();
+  updateHud();
+  if (val === 1) sfx('sig'); else if (val === 2) sfx('x'); else sfx('off');
+  checkWin();
+}
+function undo() {
+  if (!P || P.solved || !P.undo.length) return;
+  var mv = P.undo.pop();
+  P.moves[mv[0]] = mv[1]; P.redo.push(mv);
+  paintCell(mv[0]); persistSession(); updateHud(); sfx('off');
+}
+function redo() {
+  if (!P || P.solved || !P.redo.length) return;
+  var mv = P.redo.pop();
+  P.moves[mv[0]] = mv[2]; P.undo.push(mv);
+  paintCell(mv[0]); persistSession(); updateHud(); sfx('sig');
+}
+function clearBoard() {
+  if (!P || P.solved) return;
+  var changed = false;
+  for (var i = 0; i < P.moves.length; i++) {
+    if (P.moves[i] !== 0) { P.undo.push([i, P.moves[i], 0]); P.moves[i] = 0; changed = true; }
+  }
+  if (changed) { P.redo.length = 0; paintAll(); persistSession(); setMsg('Board cleared', 'neutral'); sfx('off'); }
+}
+
+/* ======================================================================
+   Win / check / hint
+   ====================================================================== */
+function isSolvedBoard() {
+  var n = P.n, sol = P.pz.cells;
+  for (var i = 0; i < n * n; i++) {
+    if ((P.moves[i] === 1) !== (sol[i] === 1)) return false;
+  }
+  return true;
+}
+function checkWin() {
+  if (isSolvedBoard()) win();
+}
+function win() {
+  P.solved = true;
+  if (tickHandle) { clearInterval(tickHandle); tickHandle = null; }
+  var isDaily = !!P.dateStr && !P.practice;
+  var today = todayStr();
+  st.stats.solved += 1;
+  st.stats.time += P.elapsed;
+  if (P.hints === 0 && P.checks === 0) st.stats.perfect += 1;
+  if (isDaily) {
+    st.stats.daily += 1;
+    if (P.dateStr === today && st.stats.lastDaily !== today) {
+      st.stats.streak = (st.stats.lastDaily === addDays(today, -1)) ? st.stats.streak + 1 : 1;
+      st.stats.lastDaily = today;
+      if (st.stats.streak > st.stats.best) st.stats.best = st.stats.streak;
+    }
+  }
+  persistSession();
+  updateHud();
+  sfx('win');
+  setMsg('Solved in ' + fmtTime(P.elapsed) + ' · Streak ' + liveStreak(), 'ok');
+  renderArchive();
+  renderStats();
+  openWinModal();
+}
+function doCheck() {
+  if (!P || P.solved) return;
+  var n = P.n, sol = P.pz.cells, wrong = 0, right = 0, any = false;
+  P.checks += 1;
+  for (var i = 0; i < n * n; i++) {
+    if (P.moves[i] === 1) {
+      any = true;
+      var el = boardEl.querySelector('.cell[data-i="' + i + '"]');
+      if (sol[i]) { right++; if (el) el.classList.remove('wrong'); }
+      else { wrong++; if (el) el.classList.add('wrong'); }
+    }
+  }
+  if (!any) setMsg('Nothing filled yet', 'neutral');
+  else if (wrong === 0) { setMsg('✓ All ' + right + ' filled cell' + (right === 1 ? ' is' : 's are') + ' correct', 'ok'); sfx('sig'); }
+  else { setMsg(wrong + ' filled cell' + (wrong === 1 ? '' : 's') + ' should be empty', 'warn'); sfx('warn'); }
+  persistSession();
+}
+function doHint() {
+  if (!P || P.solved) return;
+  var n = P.n, sol = P.pz.cells, i;
+  for (i = 0; i < n * n; i++) {
+    if (P.moves[i] === 1 && !sol[i]) { setMsg('A filled cell conflicts with the solution — Check, then remove it', 'warn'); sfx('warn'); return; }
+  }
+  var g = new Int8Array(n * n).fill(-1);
+  for (i = 0; i < n * n; i++) if (P.moves[i] === 1) g[i] = 1;
+  var pr = propagate(n, P.pz.rows, P.pz.cols, g);
+  if (!pr.ok) { setMsg('Could not deduce further from here', 'warn'); return; }
+  var target = -1;
+  for (i = 0; i < n * n; i++) if (P.moves[i] === 0 && pr.grid[i] >= 0) { target = i; break; }
+  if (target < 0) { setMsg('Everything is already placed', 'neutral'); return; }
+  var val = pr.grid[target] === 1 ? 1 : 2;
+  var r = ((target / n) | 0) + 1, c = (target % n) + 1;
+  var why = pr.why[target] || { t: 'row', i: r - 1 };
+  var clue = why.t === 'row' ? P.pz.rows[why.i].join(' ') : P.pz.cols[why.i].join(' ');
+  var reason = (why.t === 'row' ? 'Row ' + (why.i + 1) : 'Column ' + (why.i + 1)) + ' (clue ' + clue + ') leaves only one placement → R' + r + 'C' + c + ' is ' + (val === 1 ? 'filled.' : 'empty.');
+  P.hints += 1;
+  applyMove(target, val, true);
+  var el = boardEl.querySelector('.cell[data-i="' + target + '"]');
+  if (el) { el.classList.add('hintflash'); setTimeout(function () { el.classList.remove('hintflash'); }, 2200); }
+  if (!P.solved) { setMsg(reason, 'ok'); sfx('hint'); }
+}
+
+var msgTimer = null;
+function setMsg(text, kind) {
+  var m = $('msg');
+  m.textContent = text;
+  m.className = 'msg' + (kind === 'warn' ? ' warn' : kind === 'neutral' ? ' neutral' : '');
+  if (msgTimer) clearTimeout(msgTimer);
+  msgTimer = setTimeout(function () { m.textContent = ''; }, 6000);
+}
+
+/* ======================================================================
+   Share
+   ====================================================================== */
+function shareText() {
+  var n = P.n, squares = '';
+  for (var r = 0; r < n; r++) squares += '🟩';
+  var head = P.practice
+    ? 'Gridlock Daily — Practice · ' + n + '×' + n + ' ' + TIERS[n]
+    : 'Gridlock Daily #' + P.num + ' · ' + n + '×' + n + ' ' + TIERS[n];
+  var meta = '⏱ ' + fmtTime(P.elapsed) + ' · Hint ' + P.hints + ' · Check ' + P.checks + ' · 🔥 ' + liveStreak();
+  return head + '\n' + meta + '\n' + squares + '\n\nPlay free: ' + CFG.shareUrl;
+}
+function copyResult() {
+  var text = shareText();
+  function fallback() {
+    var box = $('shareBox');
+    box.value = text; box.hidden = false;
+    try {
+      box.focus(); box.select();
+      var ok = document.execCommand('copy');
+      toast(ok ? 'Result copied' : 'Select the text above and copy it');
+    } catch (e) { toast('Select the text above and copy it'); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast('Result copied'); }, fallback);
+  } else fallback();
+}
+function nativeShare() {
+  var text = shareText();
+  if (navigator.share) {
+    navigator.share({ title: 'Gridlock Daily', text: text }).catch(function () {});
+  } else { copyResult(); }
+}
+
+/* ======================================================================
+   Modals
+   ====================================================================== */
+function openWinModal() {
+  var n = P.n, squares = '';
+  for (var r = 0; r < n; r++) squares += '🟩';
+  $('winTitle').textContent = P.practice ? 'Practice solved' : 'Solved — Daily #' + P.num;
+  $('winSub').textContent = n + '×' + n + ' ' + TIERS[n] + ' · ' + (P.practice ? 'Practice' : prettyDate(P.dateStr));
+  $('winTime').textContent = fmtTime(P.elapsed);
+  $('winGrid').textContent = squares;
+  $('winStats').textContent = 'Hint ' + P.hints + ' · Check ' + P.checks + ' · Streak ' + liveStreak() + ' · Best ' + st.stats.best;
+  $('shareBox').hidden = true;
+  show($('mWin'), true);
+}
+function openPaywall(title, body) {
+  $('pwTitle').textContent = title || 'This is part of the full version';
+  $('pwBody').textContent = body || "Gridlock Daily's full version unlocks the whole archive and every mode.";
+  show($('mPaywall'), true);
+}
+function openConfirm(text, onOk) {
+  $('cfText').textContent = text;
+  show($('mConfirm'), true);
+  confirmCb = onOk;
+}
+var confirmCb = null;
+
+/* ======================================================================
+   Views: Daily / Archive / Practice / Stats
+   ====================================================================== */
+function setTab(tab) {
+  activeTab = tab;
+  var tabs = document.querySelectorAll('#tabs .tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].dataset.tab === tab);
+  ['daily', 'archive', 'practice', 'stats'].forEach(function (v) { show($('view-' + v), v === tab); });
+  if (tab === 'archive') renderArchive();
+  if (tab === 'practice') renderPractice();
+  if (tab === 'stats') renderStats();
+}
+
+function updateTierTabs() {
+  var btns = document.querySelectorAll('#tierTabs button');
+  for (var i = 0; i < btns.length; i++) {
+    var sz = Number(btns[i].dataset.size);
+    btns[i].classList.toggle('on', sz === P.size);
+    btns[i].classList.toggle('locked', sz === 6 && CFG.preview);
+  }
+  var tl = $('tierLock');
+  if (tl) tl.hidden = !CFG.preview;
+}
+function daysBetween(older, newer) {
+  function utc(s) { var p = s.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); }
+  return Math.round((utc(newer) - utc(older)) / 86400000);
+}
+function openDaily(dateStr, size) {
+  dateStr = dateStr || todayStr();
+  size = Number(size) || st.size;
+  if (size === 6 && CFG.preview) {
+    openPaywall('6×6 Expert is part of the full version',
+      'The free preview includes 4×4 Easy and 5×5 Standard every day. 6×6 Expert unlocks with the full version ($4.99 one-time).');
+    return;
+  }
+  var today = todayStr();
+  if (CFG.preview && dateStr !== today && daysBetween(dateStr, today) >= CFG.previewDays) {
+    openPaywall('Older archive days are part of the full version',
+      'The free preview keeps the last 7 days of daily puzzles. The full version includes 180+ days.');
+    return;
+  }
+  st.size = size;
+  saveState();
+  var id = puzzleIdFor(dateStr, size);
+  var seedStr = 'GD|' + dateStr + '|' + size;
+  P = newSession({ id: id, n: size, seedStr: seedStr, dateStr: dateStr, practice: false, size: size, num: dayNum(dateStr) });
+  setTab('daily');
+  $('pzTitle').textContent = 'Daily #' + P.num;
+  $('pzSub').textContent = size + '×' + size + ' ' + TIERS[size] + ' · ' + prettyDate(dateStr) + (dateStr === today ? ' · Today' : '');
+  startSession();
+}
+function openPractice(seedHex, size) {
+  seedHex = seedHex || '';
+  size = Number(size) || 5;
+  if (size === 6 && CFG.preview) {
+    openPaywall('6×6 Expert is part of the full version', 'Practice puzzles in 6×6 unlock with the full version ($4.99 one-time).');
+    return;
+  }
+  if (CFG.preview) {
+    var today = todayStr();
+    if (st.practiceDay !== today) { st.practiceDay = today; st.practiceCount = 0; }
+    if (st.practiceCount >= 1 && seedHex.indexOf('daily-') !== 0) {
+      openPaywall('Unlimited practice is part of the full version',
+        'The free preview includes one practice puzzle per day. The full version gives you unlimited practice puzzles with any grid size.');
+      return;
+    }
+    st.practiceCount += 1;
+    saveState();
+    seedHex = 'daily-' + today;
+    size = 5;
+  } else if (!seedHex) {
+    seedHex = randomSeed();
+  }
+  var id = 'p' + size + '-' + seedHex;
+  P = newSession({ id: id, n: size, seedStr: 'GDP|' + seedHex + '|' + size, dateStr: null, practice: true, size: size, num: null });
+  setTab('daily');
+  $('pzTitle').textContent = 'Practice';
+  $('pzSub').textContent = size + '×' + size + ' ' + TIERS[size] + ' · Seed ' + seedHex.toUpperCase();
+  startSession();
+}
+function randomSeed() {
+  var a = new Uint32Array(1);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(a);
+  else a[0] = Math.floor(Math.random() * 4294967296);
+  return ((a[0] >>> 0) % 0xFFFFFF).toString(16).toUpperCase();
+}
+function startSession() {
+  buildBoard();
+  updateTierTabs();
+  updateHud();
+  setMsg('', 'neutral');
+  if (tickHandle) { clearInterval(tickHandle); tickHandle = null; }
+  if (!P.solved) {
+    tickHandle = setInterval(function () {
+      if (!P || P.solved || activeTab !== 'daily') return;
+      if (document.visibilityState === 'hidden') return;
+      P.elapsed += 1;
+      if (P.elapsed % 5 === 0) persistSession();
+      $('timer').textContent = fmtTime(P.elapsed);
+    }, 1000);
+  }
+}
+
+function renderArchive() {
+  var list = $('archiveList');
+  list.innerHTML = '';
+  var today = todayStr();
+  var maxDays = CFG.preview ? CFG.archiveShown : CFG.proArchiveDays;
+  for (var d = 0; d < maxDays; d++) {
+    var ds = addDays(today, -d);
+    var locked = CFG.preview && d >= CFG.previewDays;
+    var id = puzzleIdFor(ds, st.size);
+    var done = solvedFlag(id);
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'row' + (d === 0 ? ' today' : '') + (locked ? ' locked' : '');
+    b.dataset.date = ds;
+    var pill = locked ? '<span class="apill lock">PRO 🔒</span>' : (done ? '<span class="apill done">✓ Solved</span>' : '<span class="apill">' + (d === 0 ? 'Play' : 'Open') + '</span>');
+    b.innerHTML = '<span class="anum">#' + dayNum(ds) + '</span><span class="adate">' + prettyDate(ds) + (d === 0 ? ' · Today' : '') + '</span>' + pill;
+    list.appendChild(b);
+  }
+  $('archiveNote').textContent = CFG.preview
+    ? 'The free preview unlocks the last 7 days. Days marked PRO need the full version — which includes 180+ days of puzzles.'
+    : 'Every day has its own puzzle — 180 days of archive. Pick a date to play it.';
+}
+function renderPractice() {
+  var info = $('practiceInfo');
+  if (CFG.preview) {
+    var used = st.practiceDay === todayStr() && st.practiceCount >= 1;
+    info.textContent = used
+      ? 'Free preview: your one practice puzzle for today has been used. Unlimited practice with any seed is in the full version.'
+      : 'Free preview: one 5×5 practice puzzle per day. Unlimited practice puzzles are in the full version.';
+  } else {
+    info.textContent = 'Choose a grid size — each practice puzzle gets a fresh random seed.';
+  }
+  var list = $('practiceList');
+  list.innerHTML = '';
+  var keys = Object.keys(st.puzzles).filter(function (k) { return k.charAt(0) === 'p'; }).reverse().slice(0, 12);
+  keys.forEach(function (k) {
+    var rec = st.puzzles[k];
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'row'; b.dataset.pid = k;
+    var seedShown = String(rec.seed || '').replace(/^GDP\|/, '').split('|')[0].toUpperCase();
+    b.innerHTML = '<span class="anum">' + rec.size + '×' + rec.size + '</span><span class="adate">Seed ' + seedShown + '</span>' + (rec.solved ? '<span class="apill done">✓ Solved</span>' : '<span class="apill">Resume</span>');
+    list.appendChild(b);
+  });
+}
+function renderStats() {
+  $('statSolved').textContent = st.stats.solved;
+  $('statStreak').textContent = liveStreak();
+  $('statBest').textContent = st.stats.best;
+  $('statPerfect').textContent = st.stats.perfect;
+  $('statTime').textContent = fmtTime(st.stats.time);
+  $('statDaily').textContent = st.stats.daily;
+  var tl = $('themeList');
+  tl.innerHTML = '';
+  THEMES.forEach(function (t) {
+    var locked = CFG.preview && t.pro;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'themeBtn' + (st.theme === t.id ? ' on' : '') + (locked ? ' locked' : '');
+    b.dataset.theme = t.id;
+    b.innerHTML = '<i style="background:' + t.sw + '"></i><span>' + t.label + (locked ? ' 🔒' : '') + (t.pro ? '<small>Full version</small>' : '<small>Included</small>') + '</span>';
+    tl.appendChild(b);
+  });
+  $('themeNote').textContent = CFG.preview
+    ? 'Free preview includes Cream and Midnight. Slate and Forest are in the full version.'
+    : 'All four themes are included in your full version.';
+  var backupNote = $('backupNote');
+  if (CFG.preview) {
+    backupNote.textContent = 'Stats JSON export and import are part of the full version. In the free preview your progress stays in this browser only.';
+    $('btnExport').classList.add('locked'); $('btnImport').classList.add('locked');
+  } else {
+    backupNote.textContent = 'Your progress is stored only in this browser. Export a JSON copy to move it to another device.';
+    $('btnExport').classList.remove('locked'); $('btnImport').classList.remove('locked');
+  }
+}
+
+/* ======================================================================
+   Theme / sound
+   ====================================================================== */
+function applyTheme(id) {
+  document.documentElement.setAttribute('data-theme', id);
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) meta.setAttribute('content', id === 'midnight' ? 'dark' : 'light');
+}
+function setTheme(id) {
+  if (CFG.preview && FREE_THEMES.indexOf(id) < 0) {
+    openPaywall('This theme is part of the full version', 'The free preview includes Cream and Midnight. Slate and Forest unlock with the full version ($4.99 one-time).');
+    return;
+  }
+  st.theme = id; saveState(); applyTheme(id); renderStats();
+  var t = THEMES.filter(function (x) { return x.id === id; })[0];
+  toast('Theme: ' + (t ? t.label : id));
+}
+function nextTheme() {
+  var ids = CFG.preview ? FREE_THEMES : THEMES.map(function (t) { return t.id; });
+  var i = ids.indexOf(st.theme);
+  setTheme(ids[(i + 1) % ids.length]);
+}
+
+/* ======================================================================
+   Backup (full version)
+   ====================================================================== */
+function exportStats() {
+  if (CFG.preview) { openPaywall('Stats backup is part of the full version', 'Export and import your statistics as a JSON file with the full version ($4.99 one-time).'); return; }
+  var blob = new Blob([JSON.stringify(st, null, 2)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = 'gridlock-daily-backup.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+  toast('Backup downloaded');
+}
+function importStats(file) {
+  if (CFG.preview) { openPaywall('Stats backup is part of the full version', 'Export and import your statistics as a JSON file with the full version ($4.99 one-time).'); return; }
+  var fr = new FileReader();
+  fr.onload = function () {
+    try {
+      var o = JSON.parse(fr.result);
+      if (!o || typeof o !== 'object' || !o.stats || typeof o.stats.solved !== 'number') throw new Error('bad file');
+      st = Object.assign({}, DEFAULT_ST, o);
+      st.stats = Object.assign({}, DEFAULT_ST.stats, o.stats);
+      if (!st.puzzles || typeof st.puzzles !== 'object') st.puzzles = {};
+      saveState();
+      applyTheme(st.theme);
+      renderStats(); renderArchive(); renderPractice();
+      toast('Backup restored');
+    } catch (e) { toast('That file is not a Gridlock Daily backup'); }
+  };
+  fr.readAsText(file);
+}
+
+/* ======================================================================
+   Events
+   ====================================================================== */
+boardEl.addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('.cell') : null;
+  if (!b || !P || P.solved) return;
+  var idx = Number(b.dataset.i);
+  var cur = P.moves[idx];
+  applyMove(idx, cur === mode ? 0 : mode);
+});
+boardEl.addEventListener('contextmenu', function (ev) {
+  ev.preventDefault();
+  var b = ev.target.closest ? ev.target.closest('.cell') : null;
+  if (!b || !P || P.solved) return;
+  var idx = Number(b.dataset.i);
+  applyMove(idx, P.moves[idx] === 2 ? 0 : 2);
+});
+$('tabs').addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('.tab') : null;
+  if (b) setTab(b.dataset.tab);
+});
+$('tierTabs').addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('button') : null;
+  if (!b) return;
+  var sz = Number(b.dataset.size);
+  var date = (P && P.dateStr) ? P.dateStr : todayStr();
+  openDaily(date, sz);
+});
+$('modeS').addEventListener('click', function () { mode = 1; $('modeS').classList.add('on'); $('modeX').classList.remove('on'); });
+$('modeX').addEventListener('click', function () { mode = 2; $('modeS').classList.remove('on'); $('modeX').classList.add('on'); });
+$('btnUndo').addEventListener('click', undo);
+$('btnRedo').addEventListener('click', redo);
+$('btnClear').addEventListener('click', clearBoard);
+$('btnCheck').addEventListener('click', doCheck);
+$('btnHint').addEventListener('click', doHint);
+$('btnSound').addEventListener('click', function () { st.sound = !st.sound; saveState(); $('btnSound').textContent = st.sound ? '♪' : '✕'; $('btnSound').style.opacity = st.sound ? '' : '.45'; if (st.sound) sfx('sig'); });
+$('btnTheme').addEventListener('click', nextTheme);
+
+$('archiveList').addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('.row') : null;
+  if (!b) return;
+  var ds = b.dataset.date;
+  if (CFG.preview && daysBetween(ds, todayStr()) >= CFG.previewDays) {
+    openPaywall('Older archive days are part of the full version', 'The free preview keeps the last 7 days of daily puzzles. The full version includes 180+ days.');
+    return;
+  }
+  openDaily(ds, st.size);
+});
+$('btnPractice').addEventListener('click', function () { openPractice('', st.size === 6 ? 6 : 5); });
+$('practiceList').addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('.row') : null;
+  if (!b) return;
+  var rec = st.puzzles[b.dataset.pid];
+  if (!rec) return;
+  var seed = String(rec.seed || '').replace(/^GDP\|/, '').split('|')[0];
+  openPractice(seed, rec.size || 5);
+});
+$('themeList').addEventListener('click', function (ev) {
+  var b = ev.target.closest ? ev.target.closest('.themeBtn') : null;
+  if (b) setTheme(b.dataset.theme);
+});
+$('btnExport').addEventListener('click', exportStats);
+$('btnImport').addEventListener('click', function () {
+  if (CFG.preview) { openPaywall('Stats backup is part of the full version', 'Export and import your statistics as a JSON file with the full version ($4.99 one-time).'); return; }
+  $('fileImport').click();
+});
+$('fileImport').addEventListener('change', function (e) { if (e.target.files && e.target.files[0]) importStats(e.target.files[0]); e.target.value = ''; });
+$('btnReset').addEventListener('click', function () {
+  openConfirm('This erases every solved puzzle, streak and setting stored in this browser.', function () {
+    var theme = st.theme, sound = st.sound;
+    st = JSON.parse(JSON.stringify(DEFAULT_ST));
+    st.theme = theme; st.sound = sound;
+    saveState(); renderStats(); renderArchive(); renderPractice();
+    toast('Progress erased');
+  });
+});
+
+$('winClose').addEventListener('click', function () { show($('mWin'), false); });
+$('btnCopy').addEventListener('click', copyResult);
+$('btnShare2').addEventListener('click', nativeShare);
+$('mWin').addEventListener('click', function (e) { if (e.target === $('mWin')) show($('mWin'), false); });
+$('pwClose').addEventListener('click', function () { show($('mPaywall'), false); });
+$('mPaywall').addEventListener('click', function (e) { if (e.target === $('mPaywall')) show($('mPaywall'), false); });
+$('cfCancel').addEventListener('click', function () { show($('mConfirm'), false); confirmCb = null; });
+$('cfOk').addEventListener('click', function () { show($('mConfirm'), false); var cb = confirmCb; confirmCb = null; if (cb) cb(); });
+$('mConfirm').addEventListener('click', function (e) { if (e.target === $('mConfirm')) show($('mConfirm'), false); });
+
+document.addEventListener('keydown', function (e) {
+  if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  var k = e.key.toLowerCase();
+  if (k === 'z') { e.preventDefault(); undo(); }
+  else if (k === 'y') { e.preventDefault(); redo(); }
+  else if (k === '1') { $('modeS').click(); }
+  else if (k === '2') { $('modeX').click(); }
+  else if (k === 'escape') { show($('mWin'), false); show($('mPaywall'), false); show($('mConfirm'), false); }
+});
+
+/* ======================================================================
+   Boot + test API
+   ====================================================================== */
+function boot() {
+  loadState();
+  applyTheme(st.theme);
+  $('btnSound').textContent = st.sound ? '♪' : '✕';
+  $('btnSound').style.opacity = st.sound ? '' : '.45';
+  if (CFG.preview) {
+    var links = document.querySelectorAll('a[href^="__"]');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('href', '#');
+  } else {
+    ['mPaywall', 'ctaBar'].forEach(function (id) { var el = $(id); if (el) el.remove(); });
+  }
+  openDaily(todayStr(), st.size);
+}
+
+window.GD_API = {
+  CFG: CFG,
+  getState: function () { return st; },
+  getSession: function () {
+    if (!P) return null;
+    return { id: P.id, n: P.n, size: P.size, dateStr: P.dateStr, practice: P.practice, num: P.num, elapsed: P.elapsed, solved: P.solved, hints: P.hints, checks: P.checks, moves: P.moves.slice(), cells: Array.from(P.pz.cells), rows: P.pz.rows, cols: P.pz.cols, tries: P.pz.tries };
+  },
+  puzzle: function (seedStr, n) { var p = getPuzzle(seedStr, n); return p ? { cells: Array.from(p.cells), rows: p.rows, cols: p.cols, tries: p.tries } : null; },
+  solve: function (n, rows, cols) { var r = solveNonogram(n, rows, cols, 20000, 3); return { count: r.count, nodes: r.nodes, solution: r.solution }; },
+  _gen: { hashStr: hashStr, mulberry32: mulberry32, cluesFrom: cluesFrom, linePlacements: linePlacements, propagate: propagate, solveNonogram: solveNonogram, makePuzzle: makePuzzle },
+  openDaily: openDaily, openPractice: openPractice, setTab: setTab, setTheme: setTheme,
+  shareText: shareText, doCheck: doCheck, doHint: doHint, undo: undo, redo: redo, clearBoard: clearBoard,
+  play: function (i) { applyMove(i, mode); },
+  setMode: function (m) { mode = m; $('modeS').classList.toggle('on', m === 1); $('modeX').classList.toggle('on', m === 2); },
+  elapsed: function (sec) { if (P) { P.elapsed = sec; updateHud(); } },
+  tick: function () { if (P && !P.solved) { P.elapsed += 1; $('timer').textContent = fmtTime(P.elapsed); } }
+};
+boot();
+})();
+</script>
+</body>
+</html>
